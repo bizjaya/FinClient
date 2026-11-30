@@ -1,7 +1,7 @@
 import { expect, it, vi } from 'vitest';
 import { FinClient, type FinCopyDto } from '../src/index.js';
 
-const Values: FinCopyDto<'DtoAIBotValues'> = {
+const Values: FinCopyDto<'DtoFtrdValues'> = {
   Numbers: { 'SYMSTG.BNLOT': { Mode: 'RANGE', Val: .02, Min: .01, Max: .1 } },
   Signals: {}, Trends: { 'SigWarm.BuyTrd': { Mode: 'STRAT', Val: null, Min: null, Max: 'NU' } }, Confidence: {},
   Methods: { BAMODE: { Mode: 'STRAT', Val: 'WDCA', Opts: ['WDCA', 'GDCA'] } }, NewsFilter: { Mode: 'FIXED', Val: false },

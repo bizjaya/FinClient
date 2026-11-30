@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.17.0 (2026-11-30)
+
+This is a breaking rename of FinCopy's public API: FinTrader replaces AIBot and FinAdvisor replaces Advisor.
+Update every caller at the FinCopy cutover; old methods, DTOs, fields and routes are removed. FinCopy's snapshot is
+refreshed from FC.Api's renamed public document, and all three SDKs carry version 0.17.0.
+
+### Changed
+
+| 0.16.0 (.NET; TypeScript and Python alike) | 0.17.0 | Route or field |
+| --- | --- | --- |
+| `GetAIBotAsync` | `GetFtrdAsync` | `GET /v1/fxs/accounts/{acno}/ftrd` |
+| `SetAIBotStateAsync`, `RetuneAIBotAsync`, `SaveAIBotSettingsAsync` | `SetFtrdStateAsync`, `RetuneFtrdAsync`, `SaveFtrdSettingsAsync` | `POST ftrd/state`, `ftrd/retune`, `ftrd/settings` |
+| `SetAIBotPairModeAsync`, `SaveAIBotPairRulesAsync` | `SetFtrdPairModeAsync`, `SaveFtrdPairRulesAsync` | `POST ftrd/pair-mode`, `ftrd/pair-rules` |
+| `AIBotTicketsAsync`, `AIBotAdviceAsync`, `AIBotDecisionsAsync` | `FtrdTicketsAsync`, `FtrdAdviceAsync`, `FtrdDecisionsAsync` | `GET ftrd/tickets`, `ftrd/advice`, `ftrd/decisions` |
+| `PreviewAdvisorAsync`, `SendAdvisorAsync` | `PreviewFadvAsync`, `SendFadvAsync` | `GET fadv/preview`, `POST fadv/asks` |
+| `GetAdvisorSettingsAsync`, `SaveAdvisorSettingsAsync` | `GetFadvSettingsAsync`, `SaveFadvSettingsAsync` | `GET`, `PUT fadv/settings` |
+| `AdvisorHistoryAsync`, `AdvisorHistoryViewAsync` | `FadvHistoryAsync`, `FadvHistoryViewAsync` | `GET fadv/asks`, `fadv/asks/{id}` |
+| `DecideAdvisorAsync`, `UndoAdvisorAsync` | `DecideFadvAsync`, `UndoFadvAsync` | `PATCH fadv/asks/{id}`, `POST fadv/undo` |
+| `DtoAIBotFullAuto`, `DtoAIBotFullAutoDecision`, `CmdAIBotFullAutoSettings`, `CmdAIBotFullAutoState` | `DtoFtrdAuto`, `DtoFtrdAutoDecision`, `CmdFtrdAutoSettings`, `CmdFtrdAutoState` | Dashboard, decisions and commands |
+| `DtoAdvState`, `DtoAdvStg`, `DtoAdvAskPreview`, `DtoFxsAdvAsk`, `CmdAdvAskMake/Ptch/Rset`, `CmdAdvStgEdit`, `AdvAskStatus`, `AdvDecision` | `DtoFadvState`, `DtoFadvStg`, `DtoFadvAskPreview`, `DtoFxsFadvAsk`, `CmdFadvAskMake/Ptch/Rset`, `CmdFadvStgEdit`, `FadvAskStatus`, `FadvDecision` | FinAdvisor types |
+| Other `AIBot*`, `*Advisor*`, `*FullAuto*` types and fields | `Ftrd*`, `*Fadv*`, `*FtrdAuto*` | For example `AIBotMode` -> `FtrdMode`, `FxsAdvisorSettings` -> `FxsFadvSettings`, `FxsFullAutoSettings` -> `FxsFtrdAutoSettings` |
+
+TypeScript uses lower camel case without `Async` (`getFtrd`, `previewFadv`, `fadvHistory`); Python uses snake case
+(`get_ftrd`, `ftrd_decisions`, `preview_fadv`, `fadv_history`, `fadv_history_pages`). FinTrader's former full-auto
+types collapse to one `FtrdAuto` prefix. The noun `Advice` stays, including `DtoFcAdviceSummary` and `ftrd/advice`.
+Account identity, PascalCase commands, paging and idempotency behavior stay the same.
+
+The refreshed document also carries FinAdvisor's rating payload types, including `FinRatingReading` and its parts.
+FinGraph, FinNews and FinSocial specifications and generated surfaces are unchanged.
+
 ## 0.16.0 (2026-11-26)
 
 This is a breaking change for everyone who calls FinCopy's account Advisor. FinCopy moved the Advisor to

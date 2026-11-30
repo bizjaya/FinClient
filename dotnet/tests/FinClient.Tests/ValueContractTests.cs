@@ -13,7 +13,7 @@ public sealed class ValueContractTests
     [Fact]
     public void NativeValuesRetainOwnershipNullableStepsAndBooleanChoices()
     {
-        var values = JsonSerializer.Deserialize<DtoAIBotValues>(Native, FinHttpTransport.ReadOptions)!;
+        var values = JsonSerializer.Deserialize<DtoFtrdValues>(Native, FinHttpTransport.ReadOptions)!;
         Assert.Equal(BotValMode.RANGE, values.Numbers!["SYMSTG.BNLOT"].Mode);
         Assert.Equal(0.01, values.Numbers["SYMSTG.BNLOT"].Min);
         Assert.Null(values.Trends!["SigWarm.BuyTrd"].Val);
@@ -21,7 +21,7 @@ public sealed class ValueContractTests
         Assert.Equal(Trend.NU, values.Trends["SigWarm.BuyTrd"].Max);
         Assert.Equal(AMode.WDCA, values.Methods!["BAMODE"].Val);
         Assert.False(values.NewsFilter!.Val);
-        var roundTrip = JsonSerializer.Deserialize<DtoAIBotValues>(JsonSerializer.Serialize(values, FinHttpTransport.WriteOptions), FinHttpTransport.ReadOptions)!;
+        var roundTrip = JsonSerializer.Deserialize<DtoFtrdValues>(JsonSerializer.Serialize(values, FinHttpTransport.WriteOptions), FinHttpTransport.ReadOptions)!;
         Assert.Equal(values.Methods["BAMODE"].Opts, roundTrip.Methods!["BAMODE"].Opts);
         Assert.Equal(BotValMode.STRAT, roundTrip.Trends!["SigWarm.BuyTrd"].Mode);
     }
@@ -41,7 +41,7 @@ public sealed class ValueContractTests
     [Fact]
     public void AccountAndPairPatchesCarryOrdinaryValueEdits()
     {
-        var values = JsonSerializer.Deserialize<DtoAIBotValues>(Native, FinHttpTransport.ReadOptions)!;
+        var values = JsonSerializer.Deserialize<DtoFtrdValues>(Native, FinHttpTransport.ReadOptions)!;
         var account = new CmdApiFxsAcctPatch { Values = values };
         var pair = new CmdApiFxsPairPatch { Values = values };
         Assert.Contains("\"Values\":", JsonSerializer.Serialize(account, FinHttpTransport.WriteOptions));

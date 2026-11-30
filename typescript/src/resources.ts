@@ -93,90 +93,90 @@ export class AccountsResource {
   getSettings(acno: number, options: FinRequestOptions = {}): Promise<D<"DtoFxsAcctResPonse">> {
     return this.http.request("GET", `${accountPath(acno)}/settings`, undefined, options);
   }
-  /** Reads the account AIBot dashboard, including its settings, pairs, advice and decisions. */
-  getAIBot(acno: number, options: FinRequestOptions = {}): Promise<D<"DtoAIBotFullAutoResPonse">> {
-    return this.http.request("GET", `${accountPath(acno)}/aibot`, undefined, options);
+  /** Reads the account FinTrader dashboard, including its settings, pairs, advice and decisions. */
+  getFtrd(acno: number, options: FinRequestOptions = {}): Promise<D<"DtoFtrdAutoResPonse">> {
+    return this.http.request("GET", `${accountPath(acno)}/ftrd`, undefined, options);
   }
   /**
-   * Advisor's Review step: what the next ask would send (its sections, sizes and exact text) and what it costs. `kind` is
+   * FinAdvisor's Review step: what the next ask would send (its sections, sizes and exact text) and what it costs. `kind` is
    * ON_DEMAND (ask now, the server's default) or PLAN (let AI choose); `symbols` are the pairs to send (none: the scheduled
    * selection). Nothing is sent or charged; the preview expires in fifteen minutes.
    */
-  previewAdvisor(acno: number, kind?: "ON_DEMAND" | "PLAN", symbols: readonly string[] = [], options: FinRequestOptions = {}): Promise<D<"DtoAdvAskPreviewResPonse">> {
+  previewFadv(acno: number, kind?: "ON_DEMAND" | "PLAN", symbols: readonly string[] = [], options: FinRequestOptions = {}): Promise<D<"DtoFadvAskPreviewResPonse">> {
     const params = new URLSearchParams();
     if (kind !== undefined) params.set("kind", kind);
     for (const symbol of symbols) params.append("syms", symbol);
     const suffix = params.toString();
-    return this.http.request("GET", `${accountPath(acno)}/advisor/preview${suffix ? `?${suffix}` : ""}`, undefined, options);
+    return this.http.request("GET", `${accountPath(acno)}/fadv/preview${suffix ? `?${suffix}` : ""}`, undefined, options);
   }
   /**
-   * Sends an Advisor ask, with a PreviewId from `previewAdvisor` or without one (priced now). It returns at once with the ask
-   * QUEUED; read it again with `advisorHistoryView` (or follow the change feed) for its answer. FinCopy handles Ultra, credits
+   * Sends a FinAdvisor ask, with a PreviewId from `previewFadv` or without one (priced now). It returns at once with the ask
+   * QUEUED; read it again with `fadvHistoryView` (or follow the change feed) for its answer. FinCopy handles Ultra, credits
    * and refunds. Requires a trade key and options.idempotencyKey.
    */
-  sendAdvisor(acno: number, command: CopyDto<"CmdAdvAskMake">, options: FinRequestOptions = {}): Promise<D<"DtoFxsAdvAskResPonse">> {
-    return this.http.request("POST", `${accountPath(acno)}/advisor/asks`, command, options);
+  sendFadv(acno: number, command: CopyDto<"CmdFadvAskMake">, options: FinRequestOptions = {}): Promise<D<"DtoFxsFadvAskResPonse">> {
+    return this.http.request("POST", `${accountPath(acno)}/fadv/asks`, command, options);
   }
-  /** The account's Advisor state: its settings, the entitlement, the credits and today's asks, the pairs an ask can send, the running ask and the newest answer. */
-  getAdvisorSettings(acno: number, options: FinRequestOptions = {}): Promise<D<"DtoAdvStateResPonse">> {
-    return this.http.request("GET", `${accountPath(acno)}/advisor/settings`, undefined, options);
+  /** The account's FinAdvisor state: its settings, the entitlement, the credits and today's asks, the pairs an ask can send, the running ask and the newest answer. */
+  getFadvSettings(acno: number, options: FinRequestOptions = {}): Promise<D<"DtoFadvStateResPonse">> {
+    return this.http.request("GET", `${accountPath(acno)}/fadv/settings`, undefined, options);
   }
-  /** Saves the account's Advisor settings and returns its Advisor state. Only the account owner's trade key may save; requires options.idempotencyKey. */
-  saveAdvisorSettings(acno: number, command: CopyDto<"CmdAdvStgEdit">, options: FinRequestOptions = {}): Promise<D<"DtoAdvStateResPonse">> {
-    return this.http.request("PUT", `${accountPath(acno)}/advisor/settings`, command, options);
+  /** Saves the account's FinAdvisor settings and returns its FinAdvisor state. Only the account owner's trade key may save; requires options.idempotencyKey. */
+  saveFadvSettings(acno: number, command: CopyDto<"CmdFadvStgEdit">, options: FinRequestOptions = {}): Promise<D<"DtoFadvStateResPonse">> {
+    return this.http.request("PUT", `${accountPath(acno)}/fadv/settings`, command, options);
   }
-  /** The account's Advisor asks, newest first, with their answers, decisions and charges (without the text sent). */
-  advisorHistory(acno: number, page: FinPageQuery = {}, options: FinRequestOptions = {}): Promise<FinPage<CopyDto<"DtoFxsAdvAsk">>> {
-    return this.http.requestPage("GET", queryPath(`${accountPath(acno)}/advisor/asks`, page), options);
+  /** The account's FinAdvisor asks, newest first, with their answers, decisions and charges (without the text sent). */
+  fadvHistory(acno: number, page: FinPageQuery = {}, options: FinRequestOptions = {}): Promise<FinPage<CopyDto<"DtoFxsFadvAsk">>> {
+    return this.http.requestPage("GET", queryPath(`${accountPath(acno)}/fadv/asks`, page), options);
   }
-  /** One Advisor ask within this account; another account's id is not found. `sent` adds the exact text and the readable context the ask sent. */
-  advisorHistoryView(acno: number, id: string, sent = false, options: FinRequestOptions = {}): Promise<D<"DtoFxsAdvAskResPonse">> {
+  /** One FinAdvisor ask within this account; another account's id is not found. `sent` adds the exact text and the readable context the ask sent. */
+  fadvHistoryView(acno: number, id: string, sent = false, options: FinRequestOptions = {}): Promise<D<"DtoFxsFadvAskResPonse">> {
     if (!id) throw new TypeError("id must not be empty.");
-    return this.http.request("GET", queryPath(`${accountPath(acno)}/advisor/asks/${encodeURIComponent(id)}`, undefined, { sent: sent || undefined }), undefined, options);
+    return this.http.request("GET", queryPath(`${accountPath(acno)}/fadv/asks/${encodeURIComponent(id)}`, undefined, { sent: sent || undefined }), undefined, options);
   }
   /**
    * Accepts or declines the newest waiting answer pair by pair (Pairs) and its account block (Account), or cancels an ask that
    * is still queued (Cancel; refunded). A pair left out stays as it is. Requires a trade key and options.idempotencyKey.
    */
-  decideAdvisor(acno: number, id: string, command: CopyDto<"CmdAdvAskPtch">, options: FinRequestOptions = {}): Promise<D<"DtoFxsAdvAskResPonse">> {
+  decideFadv(acno: number, id: string, command: CopyDto<"CmdFadvAskPtch">, options: FinRequestOptions = {}): Promise<D<"DtoFxsFadvAskResPonse">> {
     if (!id) throw new TypeError("id must not be empty.");
-    return this.http.request("PATCH", `${accountPath(acno)}/advisor/asks/${encodeURIComponent(id)}`, command, options);
+    return this.http.request("PATCH", `${accountPath(acno)}/fadv/asks/${encodeURIComponent(id)}`, command, options);
   }
-  /** Undoes the last applied Advisor answer: what it changed goes back. Requires a trade key and options.idempotencyKey. */
-  undoAdvisor(acno: number, command: CopyDto<"CmdAdvAskRset">, options: FinRequestOptions = {}): Promise<D<"DtoFxsAdvAskResPonse">> {
-    return this.http.request("POST", `${accountPath(acno)}/advisor/undo`, command, options);
+  /** Undoes the last applied FinAdvisor answer: what it changed goes back. Requires a trade key and options.idempotencyKey. */
+  undoFadv(acno: number, command: CopyDto<"CmdFadvAskRset">, options: FinRequestOptions = {}): Promise<D<"DtoFxsFadvAskResPonse">> {
+    return this.http.request("POST", `${accountPath(acno)}/fadv/undo`, command, options);
   }
-  /** Sets the account AIBot state to Off, Watch or On. Writes require options.idempotencyKey. */
-  setAIBotState(acno: number, command: CopyDto<"CmdAIBotFullAutoState">, options: FinRequestOptions = {}): Promise<D<"DtoAIBotFullAutoResPonse">> {
-    return this.http.request("POST", `${accountPath(acno)}/aibot/state`, command, options);
+  /** Sets the account FinTrader state to Off, Watch or On. Writes require options.idempotencyKey. */
+  setFtrdState(acno: number, command: CopyDto<"CmdFtrdAutoState">, options: FinRequestOptions = {}): Promise<D<"DtoFtrdAutoResPonse">> {
+    return this.http.request("POST", `${accountPath(acno)}/ftrd/state`, command, options);
   }
-  /** Retunes account AIBot values from its strategy. Writes require options.idempotencyKey. */
-  retuneAIBot(acno: number, command: CopyDto<"CmdAIBotRetune">, options: FinRequestOptions = {}): Promise<D<"DtoAIBotFullAutoResPonse">> {
-    return this.http.request("POST", `${accountPath(acno)}/aibot/retune`, command, options);
+  /** Retunes account FinTrader values from its strategy. Writes require options.idempotencyKey. */
+  retuneFtrd(acno: number, command: CopyDto<"CmdFtrdRetune">, options: FinRequestOptions = {}): Promise<D<"DtoFtrdAutoResPonse">> {
+    return this.http.request("POST", `${accountPath(acno)}/ftrd/retune`, command, options);
   }
-  /** Saves account AIBot settings. Writes require options.idempotencyKey. */
-  saveAIBotSettings(acno: number, command: CopyDto<"CmdAIBotFullAutoSettings">, options: FinRequestOptions = {}): Promise<D<"DtoAIBotFullAutoResPonse">> {
-    return this.http.request("POST", `${accountPath(acno)}/aibot/settings`, command, options);
+  /** Saves account FinTrader settings. Writes require options.idempotencyKey. */
+  saveFtrdSettings(acno: number, command: CopyDto<"CmdFtrdAutoSettings">, options: FinRequestOptions = {}): Promise<D<"DtoFtrdAutoResPonse">> {
+    return this.http.request("POST", `${accountPath(acno)}/ftrd/settings`, command, options);
   }
-  /** Sets one pair's AIBot mode. Writes require options.idempotencyKey. */
-  setAIBotPairMode(acno: number, command: CopyDto<"CmdAIBotPairMode">, options: FinRequestOptions = {}): Promise<D<"DtoAIBotFullAutoResPonse">> {
-    return this.http.request("POST", `${accountPath(acno)}/aibot/pair-mode`, command, options);
+  /** Sets one pair's FinTrader mode. Writes require options.idempotencyKey. */
+  setFtrdPairMode(acno: number, command: CopyDto<"CmdFtrdPairMode">, options: FinRequestOptions = {}): Promise<D<"DtoFtrdAutoResPonse">> {
+    return this.http.request("POST", `${accountPath(acno)}/ftrd/pair-mode`, command, options);
   }
-  /** Saves one pair's AIBot rules. Writes require options.idempotencyKey. */
-  saveAIBotPairRules(acno: number, command: CopyDto<"CmdAIBotPairRules">, options: FinRequestOptions = {}): Promise<D<"DtoAIBotFullAutoResPonse">> {
-    return this.http.request("POST", `${accountPath(acno)}/aibot/pair-rules`, command, options);
+  /** Saves one pair's FinTrader rules. Writes require options.idempotencyKey. */
+  saveFtrdPairRules(acno: number, command: CopyDto<"CmdFtrdPairRules">, options: FinRequestOptions = {}): Promise<D<"DtoFtrdAutoResPonse">> {
+    return this.http.request("POST", `${accountPath(acno)}/ftrd/pair-rules`, command, options);
   }
-  /** Reads the account's AIBot tickets and pair modes. */
-  aibotTickets(acno: number, options: FinRequestOptions = {}): Promise<D<"DtoAIBotTicketsViewResPonse">> {
-    return this.http.request("GET", `${accountPath(acno)}/aibot/tickets`, undefined, options);
+  /** Reads the account's FinTrader tickets and pair modes. */
+  ftrdTickets(acno: number, options: FinRequestOptions = {}): Promise<D<"DtoFtrdTicketsViewResPonse">> {
+    return this.http.request("GET", `${accountPath(acno)}/ftrd/tickets`, undefined, options);
   }
-  /** Lists AIAdvisor advice for the account. */
-  aibotAdvice(acno: number, options: FinRequestOptions = {}): Promise<D<"DtoFcAdviceSummaryListResPonse">> {
-    return this.http.request("GET", `${accountPath(acno)}/aibot/advice`, undefined, options);
+  /** Lists FinTrader suggestions for the account. */
+  ftrdAdvice(acno: number, options: FinRequestOptions = {}): Promise<D<"DtoFcAdviceSummaryListResPonse">> {
+    return this.http.request("GET", `${accountPath(acno)}/ftrd/advice`, undefined, options);
   }
-  /** Lists recorded AIBot decisions for the account. */
-  aibotDecisions(acno: number, options: FinRequestOptions = {}): Promise<D<"DtoAIBotFullAutoDecisionListResPonse">> {
-    return this.http.request("GET", `${accountPath(acno)}/aibot/decisions`, undefined, options);
+  /** Lists recorded FinTrader decisions for the account. */
+  ftrdDecisions(acno: number, options: FinRequestOptions = {}): Promise<D<"DtoFtrdAutoDecisionListResPonse">> {
+    return this.http.request("GET", `${accountPath(acno)}/ftrd/decisions`, undefined, options);
   }
   /** Changes account settings. */
   patchSettings(acno: number, command: CopyDto<"CmdApiFxsAcctPatch">, options: FinRequestOptions = {}): Promise<D<"DtoFxsAcctResPonse">> {
