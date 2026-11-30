@@ -82,81 +82,81 @@ class AccountsResource(Group):
         """List pairs for one account."""
         return self._service.page("GET", f"{account_path(acno)}/pairs", query=with_filters(page, search=search))
 
-    def get_aibot(self, acno: int) -> t.DtoAIBotFullAuto:
-        """Read AIBot posture, hourly records and Advisor settings, balance and latest advice."""
-        return self._service.data("GET", f"{account_path(acno)}/aibot")
+    def get_ftrd(self, acno: int) -> t.DtoFtrdAuto:
+        """Read FinTrader posture and hourly records; get_fadv_settings reads FinAdvisor state."""
+        return self._service.data("GET", f"{account_path(acno)}/ftrd")
 
-    def preview_advisor(
+    def preview_fadv(
         self, acno: int, kind: Optional[str] = None, symbols: Optional[Sequence[str]] = None
-    ) -> t.DtoAdvAskPreview:
-        """Advisor's Review step: what the next ask would send and what it costs.
+    ) -> t.DtoFadvAskPreview:
+        """FinAdvisor's Review step: what the next ask would send and what it costs.
 
         ``kind`` is ON_DEMAND (ask now, the server's default) or PLAN (let AI choose); ``symbols`` are the pairs to send
         (none: the scheduled selection). Nothing is sent or charged; the preview expires in fifteen minutes."""
         return self._service.data(
-            "GET", f"{account_path(acno)}/advisor/preview", query=[("kind", kind), ("syms", list(symbols or ()))])
+            "GET", f"{account_path(acno)}/fadv/preview", query=[("kind", kind), ("syms", list(symbols or ()))])
 
-    def send_advisor(
-        self, acno: int, command: t.CmdAdvAskMake, *, idempotency_key: Optional[str] = None
-    ) -> t.DtoFxsAdvAsk:
-        """Send an Advisor ask, with a PreviewId from :meth:`preview_advisor` or without one (priced now).
+    def send_fadv(
+        self, acno: int, command: t.CmdFadvAskMake, *, idempotency_key: Optional[str] = None
+    ) -> t.DtoFxsFadvAsk:
+        """Send a FinAdvisor ask, with a PreviewId from :meth:`preview_fadv` or without one (priced now).
 
-        It returns at once with the ask QUEUED; read it again with :meth:`advisor_history_view` for its answer.
+        It returns at once with the ask QUEUED; read it again with :meth:`fadv_history_view` for its answer.
         Requires a trade key."""
         return self._service.data(
-            "POST", f"{account_path(acno)}/advisor/asks", body=command, idempotency_key=idempotency_key)
+            "POST", f"{account_path(acno)}/fadv/asks", body=command, idempotency_key=idempotency_key)
 
-    def get_advisor_settings(self, acno: int) -> t.DtoAdvState:
-        """Read the account's Advisor state: settings, entitlement, credits, today's asks, the running ask and the
+    def get_fadv_settings(self, acno: int) -> t.DtoFadvState:
+        """Read the account's FinAdvisor state: settings, entitlement, credits, today's asks, the running ask and the
         newest answer."""
-        return self._service.data("GET", f"{account_path(acno)}/advisor/settings")
+        return self._service.data("GET", f"{account_path(acno)}/fadv/settings")
 
-    def save_advisor_settings(
-        self, acno: int, command: t.CmdAdvStgEdit, *, idempotency_key: Optional[str] = None
-    ) -> t.DtoAdvState:
-        """Save the account's Advisor settings and return its Advisor state.
+    def save_fadv_settings(
+        self, acno: int, command: t.CmdFadvStgEdit, *, idempotency_key: Optional[str] = None
+    ) -> t.DtoFadvState:
+        """Save the account's FinAdvisor settings and return its FinAdvisor state.
 
         Only the account owner's trade key may save."""
         return self._service.data(
-            "PUT", f"{account_path(acno)}/advisor/settings", body=command, idempotency_key=idempotency_key)
+            "PUT", f"{account_path(acno)}/fadv/settings", body=command, idempotency_key=idempotency_key)
 
-    def advisor_history(self, acno: int, page: Optional[PageQuery] = None) -> Page[t.DtoFxsAdvAsk]:
-        """The account's Advisor asks, newest first, with their answers, decisions and charges (not the text sent)."""
-        return self._service.page("GET", f"{account_path(acno)}/advisor/asks", query=page_pairs(page))
+    def fadv_history(self, acno: int, page: Optional[PageQuery] = None) -> Page[t.DtoFxsFadvAsk]:
+        """The account's FinAdvisor asks, newest first, with answers, decisions and charges (not the text sent)."""
+        return self._service.page("GET", f"{account_path(acno)}/fadv/asks", query=page_pairs(page))
 
-    def advisor_history_pages(self, acno: int, page: Optional[PageQuery] = None) -> Iterator[Page[t.DtoFxsAdvAsk]]:
-        """Yield every page of :meth:`advisor_history`."""
-        return iterate_pages(lambda q: self.advisor_history(acno, q), page)
+    def fadv_history_pages(self, acno: int, page: Optional[PageQuery] = None) -> Iterator[Page[t.DtoFxsFadvAsk]]:
+        """Yield every page of :meth:`fadv_history`."""
+        return iterate_pages(lambda q: self.fadv_history(acno, q), page)
 
-    def advisor_history_view(self, acno: int, ask_id: str, *, sent: bool = False) -> t.DtoFxsAdvAsk:
-        """Read one Advisor ask within this account; another account's id is not found.
+    def fadv_history_view(self, acno: int, ask_id: str, *, sent: bool = False) -> t.DtoFxsFadvAsk:
+        """Read one FinAdvisor ask within this account; another account's id is not found.
 
         ``sent`` adds the exact text and the readable context the ask sent."""
         return self._service.data(
-            "GET", f"{account_path(acno)}/advisor/asks/{seg(require_text(ask_id, 'ask_id'))}",
+            "GET", f"{account_path(acno)}/fadv/asks/{seg(require_text(ask_id, 'ask_id'))}",
             query=[("sent", True if sent else None)])
 
-    def decide_advisor(
-        self, acno: int, ask_id: str, command: t.CmdAdvAskPtch, *, idempotency_key: Optional[str] = None
-    ) -> t.DtoFxsAdvAsk:
+    def decide_fadv(
+        self, acno: int, ask_id: str, command: t.CmdFadvAskPtch, *, idempotency_key: Optional[str] = None
+    ) -> t.DtoFxsFadvAsk:
         """Accept or decline the newest waiting answer pair by pair (Pairs) and its account block (Account).
 
         Or cancel an ask that is still queued (Cancel; refunded). A pair left out stays as it is.
         Requires a trade key."""
         return self._service.data(
-            "PATCH", f"{account_path(acno)}/advisor/asks/{seg(require_text(ask_id, 'ask_id'))}", body=command,
+            "PATCH", f"{account_path(acno)}/fadv/asks/{seg(require_text(ask_id, 'ask_id'))}", body=command,
             idempotency_key=idempotency_key)
 
-    def undo_advisor(
-        self, acno: int, command: t.CmdAdvAskRset, *, idempotency_key: Optional[str] = None
-    ) -> t.DtoFxsAdvAsk:
-        """Undo the last applied Advisor answer: what it changed goes back. Requires a trade key."""
+    def undo_fadv(
+        self, acno: int, command: t.CmdFadvAskRset, *, idempotency_key: Optional[str] = None
+    ) -> t.DtoFxsFadvAsk:
+        """Undo the last applied FinAdvisor answer: what it changed goes back. Requires a trade key."""
         return self._service.data(
-            "POST", f"{account_path(acno)}/advisor/undo", body=command, idempotency_key=idempotency_key)
+            "POST", f"{account_path(acno)}/fadv/undo", body=command, idempotency_key=idempotency_key)
 
-    def aibot_decisions(self, acno: int) -> List[t.DtoAIBotFullAutoDecision]:
-        """Read the account's AIBot decision record."""
-        return self._service.data("GET", f"{account_path(acno)}/aibot/decisions")
+    def ftrd_decisions(self, acno: int) -> List[t.DtoFtrdAutoDecision]:
+        """Read the account's FinTrader decision record."""
+        return self._service.data("GET", f"{account_path(acno)}/ftrd/decisions")
 
     def pairs_pages(
         self, acno: int, page: Optional[PageQuery] = None, search: Optional[str] = None

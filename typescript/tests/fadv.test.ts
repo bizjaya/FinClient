@@ -3,7 +3,7 @@ import { FinClient } from "../src/index.js";
 
 type Call = { method: string; url: URL; headers: Headers; body: unknown };
 
-function advisorClient() {
+function fadvClient() {
   const calls: Call[] = [];
   const fetch = vi.fn<typeof globalThis.fetch>(async (input, init) => {
     const url = new URL(String(input));
@@ -19,27 +19,27 @@ function advisorClient() {
   return { calls, accounts: new FinClient({ apiKey: "owner-key", fetch }).copy.accounts };
 }
 
-it("keeps Advisor account routes, PascalCase commands, owner key and idempotency", async () => {
-  const { calls, accounts: a } = advisorClient();
-  const preview = await a.previewAdvisor(42, "PLAN", ["EURUSD", "XAUUSD"]);
-  const ask = await a.sendAdvisor(42, { ACNO: 42, PreviewId: preview.PreviewId, Kind: "PLAN" }, { idempotencyKey: "send-one" });
+it("keeps FinAdvisor account routes, PascalCase commands, owner key and idempotency", async () => {
+  const { calls, accounts: a } = fadvClient();
+  const preview = await a.previewFadv(42, "PLAN", ["EURUSD", "XAUUSD"]);
+  const ask = await a.sendFadv(42, { ACNO: 42, PreviewId: preview.PreviewId, Kind: "PLAN" }, { idempotencyKey: "send-one" });
   expect(ask.Status).toBe("QUEUED");
-  const state = await a.getAdvisorSettings(42);
+  const state = await a.getFadvSettings(42);
   expect(state.Balance).toBe(30);
   expect(state.Settings?.NotifyEmail).toBe(true);
-  await a.saveAdvisorSettings(42, { ACNO: 42, Settings: { Enabled: true, AdviceTime: "22:00", PaidReasks: false } }, { idempotencyKey: "save-one" });
-  const history = await a.advisorHistory(42, { PageNo: 2, PageSize: 10 });
+  await a.saveFadvSettings(42, { ACNO: 42, Settings: { Enabled: true, AdviceTime: "22:00", PaidReasks: false } }, { idempotencyKey: "save-one" });
+  const history = await a.fadvHistory(42, { PageNo: 2, PageSize: 10 });
   expect(history.items[0]?.Refunded).toBe(true);
   expect(history.paging?.pageNo).toBe(2);
-  await a.advisorHistoryView(42, "ask/one", true);
-  await a.decideAdvisor(42, "ask/one", { ACNO: 42, Account: "DECLINE", Pairs: [{ SYM: "EURUSD", Decision: "ACCEPT" }] }, { idempotencyKey: "decide-one" });
-  await a.undoAdvisor(42, { ACNO: 42 }, { idempotencyKey: "undo-one" });
+  await a.fadvHistoryView(42, "ask/one", true);
+  await a.decideFadv(42, "ask/one", { ACNO: 42, Account: "DECLINE", Pairs: [{ SYM: "EURUSD", Decision: "ACCEPT" }] }, { idempotencyKey: "decide-one" });
+  await a.undoFadv(42, { ACNO: 42 }, { idempotencyKey: "undo-one" });
 
   expect(calls.map(x => x.method)).toEqual(["GET", "POST", "GET", "PUT", "GET", "GET", "PATCH", "POST"]);
   expect(calls.map(x => x.url.pathname)).toEqual([
-    "/v1/fxs/accounts/42/advisor/preview", "/v1/fxs/accounts/42/advisor/asks", "/v1/fxs/accounts/42/advisor/settings",
-    "/v1/fxs/accounts/42/advisor/settings", "/v1/fxs/accounts/42/advisor/asks", "/v1/fxs/accounts/42/advisor/asks/ask%2Fone",
-    "/v1/fxs/accounts/42/advisor/asks/ask%2Fone", "/v1/fxs/accounts/42/advisor/undo",
+    "/v1/fxs/accounts/42/fadv/preview", "/v1/fxs/accounts/42/fadv/asks", "/v1/fxs/accounts/42/fadv/settings",
+    "/v1/fxs/accounts/42/fadv/settings", "/v1/fxs/accounts/42/fadv/asks", "/v1/fxs/accounts/42/fadv/asks/ask%2Fone",
+    "/v1/fxs/accounts/42/fadv/asks/ask%2Fone", "/v1/fxs/accounts/42/fadv/undo",
   ]);
   expect(calls[0]?.url.search).toBe("?kind=PLAN&syms=EURUSD&syms=XAUUSD");
   expect(calls[4]?.url.searchParams.get("PageNo")).toBe("2");
@@ -52,9 +52,9 @@ it("keeps Advisor account routes, PascalCase commands, owner key and idempotency
 });
 
 it("previews and reads an ask without query values when none are given", async () => {
-  const { calls, accounts: a } = advisorClient();
-  await a.previewAdvisor(42);
-  await a.advisorHistoryView(42, "ask");
+  const { calls, accounts: a } = fadvClient();
+  await a.previewFadv(42);
+  await a.fadvHistoryView(42, "ask");
   expect(calls.map(x => x.url.search)).toEqual(["", ""]);
-  expect(() => a.decideAdvisor(42, "", { ACNO: 42, Cancel: true })).toThrow(TypeError);
+  expect(() => a.decideFadv(42, "", { ACNO: 42, Cancel: true })).toThrow(TypeError);
 });

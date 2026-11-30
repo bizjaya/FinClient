@@ -89,7 +89,7 @@ Session trade writes pass the member's trade-PIN gate on the server.
 
 DTO fields keep the API's PascalCase wire names. List methods return a page (`Items` / `items`) with its paging block.
 
-Pair lists and pair views include read-only `AIBotMode`: `OFF` (Off), `EXITS` (Exits only), or `FULL` (Full auto).
+Pair lists and pair views include read-only `FtrdMode`: `OFF` (Off), `EXITS` (Exits only), or `FULL` (FinTrader).
 The public API cannot change this mode.
 
 Trade calls return when the work is queued for the terminal. Follow the stream, change feed or webhook to see the result.
@@ -106,20 +106,20 @@ breaks (a network error); open it again in a loop and wait a few seconds between
 To verify a webhook in TypeScript, import `FinWebhook` from `@bizjaya/finclient/webhook` (Node.js only). In .NET, use
 `Fin.FinWebhook`.
 
-## Account AI Advisor
+## Account FinAdvisor
 
-FinCopy's account Advisor is available with the account owner's key, under `/v1/fxs/accounts/{acno}/advisor`. All clients
+FinCopy's account FinAdvisor is available with the account owner's key, under `/v1/fxs/accounts/{acno}/fadv`. All clients
 expose the preview, sending an ask, its state and settings, the asks and one ask, the decision and Undo: .NET
-`PreviewAdvisorAsync`, `SendAdvisorAsync`, `GetAdvisorSettingsAsync`, `SaveAdvisorSettingsAsync`, `AdvisorHistoryAsync`,
-`AdvisorHistoryViewAsync`, `DecideAdvisorAsync`, `UndoAdvisorAsync`; TypeScript uses the same names in lower camel case
-without `Async`; Python uses `preview_advisor`, `send_advisor`, `get_advisor_settings`, `save_advisor_settings`,
-`advisor_history`, `advisor_history_view`, `decide_advisor`, `undo_advisor`.
+`PreviewFadvAsync`, `SendFadvAsync`, `GetFadvSettingsAsync`, `SaveFadvSettingsAsync`, `FadvHistoryAsync`,
+`FadvHistoryViewAsync`, `DecideFadvAsync`, `UndoFadvAsync`; TypeScript uses the same names in lower camel case
+without `Async`; Python uses `preview_fadv`, `send_fadv`, `get_fadv_settings`, `save_fadv_settings`,
+`fadv_history`, `fadv_history_view`, `decide_fadv`, `undo_fadv`.
 
-An ask returns at once with its status `QUEUED`; read it again, or follow the change feed, for its answer. The Advisor state
-(`GetAdvisorSettingsAsync`) carries the settings, the entitlement, the credits and today's asks, the running ask and the newest
-answer; the AIBot dashboard keeps the posture and hourly records. Use a stable idempotency key for writes; FinCopy retains Ultra
-gating, charging and refunds. 0.16.0 moved these methods to the new routes; see the [CHANGELOG](./CHANGELOG.md#0160-2026-11-26).
-See the [.NET account example](dotnet/README.md#account-ai-advisor). These routes require an API key, including when other
+An ask returns at once with its status `QUEUED`; read it again, or follow the change feed, for its answer. The FinAdvisor state
+(`GetFadvSettingsAsync`) carries the settings, the entitlement, the credits and today's asks, the running ask and the newest
+answer; the FinTrader dashboard keeps the posture and hourly records. Use a stable idempotency key for writes; FinCopy retains Ultra
+gating, charging and refunds. 0.17.0 renames the methods, routes and types; see the [CHANGELOG](./CHANGELOG.md#0170-2026-11-30).
+See the [.NET account example](dotnet/README.md#account-finadvisor). These routes require an API key, including when other
 resources use a member session.
 
 ## FinGraph, FinNews and FinSocial

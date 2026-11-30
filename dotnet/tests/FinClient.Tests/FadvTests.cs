@@ -6,37 +6,37 @@ using Xunit;
 
 namespace Fin.Tests;
 
-public sealed class AdvisorTests
+public sealed class FadvTests
 {
     [Fact]
-    public async Task AdvisorRoutesKeepAccountIdentityCommandsAndIdempotency()
+    public async Task FadvRoutesKeepAccountIdentityCommandsAndIdempotency()
     {
         var handler = new Handler();
         using var fin = new FinClient(new FinClientOptions("owner-key"), handler);
         var accounts = fin.Copy.Accounts;
-        var preview = await accounts.PreviewAdvisorAsync(42, "PLAN", ["EURUSD", "XAUUSD"]);
+        var preview = await accounts.PreviewFadvAsync(42, "PLAN", ["EURUSD", "XAUUSD"]);
         Assert.Equal("preview", preview.PreviewId);
-        var ask = await accounts.SendAdvisorAsync(42, new CmdAdvAskMake { ACNO = 42, PreviewId = preview.PreviewId, Kind = "PLAN" }, "send-one");
-        Assert.Equal(AdvAskStatus.QUEUED, ask.Status);
-        var state = await accounts.GetAdvisorSettingsAsync(42);
+        var ask = await accounts.SendFadvAsync(42, new CmdFadvAskMake { ACNO = 42, PreviewId = preview.PreviewId, Kind = "PLAN" }, "send-one");
+        Assert.Equal(FadvAskStatus.QUEUED, ask.Status);
+        var state = await accounts.GetFadvSettingsAsync(42);
         Assert.Equal(30, state.Balance);
-        await accounts.SaveAdvisorSettingsAsync(42, new CmdAdvStgEdit { ACNO = 42,
-            Settings = new DtoAdvStg { Enabled = true, AdviceTime = "22:00", PaidReasks = false, EveryFourHours = false } }, "save-one");
-        var history = await accounts.AdvisorHistoryAsync(42, new FinPageQuery { PageNo = 2, PageSize = 10 });
+        await accounts.SaveFadvSettingsAsync(42, new CmdFadvStgEdit { ACNO = 42,
+            Settings = new DtoFadvStg { Enabled = true, AdviceTime = "22:00", PaidReasks = false, EveryFourHours = false } }, "save-one");
+        var history = await accounts.FadvHistoryAsync(42, new FinPageQuery { PageNo = 2, PageSize = 10 });
         Assert.True(history.Items.Single().Refunded);
         Assert.Equal(2, history.Paging?.PageNo);
-        var detail = await accounts.AdvisorHistoryViewAsync(42, "ask/one", sent: true);
+        var detail = await accounts.FadvHistoryViewAsync(42, "ask/one", sent: true);
         Assert.Equal("ask", detail.Id);
-        await accounts.DecideAdvisorAsync(42, "ask/one", new CmdAdvAskPtch { ACNO = 42, Account = AdvDecision.DECLINE,
-            Pairs = [new DtoAdvPairDecision { SYM = "EURUSD", Decision = AdvDecision.ACCEPT }] }, "decide-one");
-        await accounts.UndoAdvisorAsync(42, new CmdAdvAskRset { ACNO = 42 }, "undo-one");
+        await accounts.DecideFadvAsync(42, "ask/one", new CmdFadvAskPtch { ACNO = 42, Account = FadvDecision.DECLINE,
+            Pairs = [new DtoFadvPairDecision { SYM = "EURUSD", Decision = FadvDecision.ACCEPT }] }, "decide-one");
+        await accounts.UndoFadvAsync(42, new CmdFadvAskRset { ACNO = 42 }, "undo-one");
 
         Assert.Equal(new[] { "GET", "POST", "GET", "PUT", "GET", "GET", "PATCH", "POST" }, handler.Calls.Select(x => x.Method));
         Assert.Equal(new[]
         {
-            "/v1/fxs/accounts/42/advisor/preview", "/v1/fxs/accounts/42/advisor/asks", "/v1/fxs/accounts/42/advisor/settings",
-            "/v1/fxs/accounts/42/advisor/settings", "/v1/fxs/accounts/42/advisor/asks", "/v1/fxs/accounts/42/advisor/asks/ask%2Fone",
-            "/v1/fxs/accounts/42/advisor/asks/ask%2Fone", "/v1/fxs/accounts/42/advisor/undo",
+            "/v1/fxs/accounts/42/fadv/preview", "/v1/fxs/accounts/42/fadv/asks", "/v1/fxs/accounts/42/fadv/settings",
+            "/v1/fxs/accounts/42/fadv/settings", "/v1/fxs/accounts/42/fadv/asks", "/v1/fxs/accounts/42/fadv/asks/ask%2Fone",
+            "/v1/fxs/accounts/42/fadv/asks/ask%2Fone", "/v1/fxs/accounts/42/fadv/undo",
         }, handler.Calls.Select(x => x.Url.AbsolutePath));
         Assert.Equal("?kind=PLAN&syms=EURUSD&syms=XAUUSD", handler.Calls[0].Url.Query);
         Assert.Equal("?PageNo=2&PageSize=10", handler.Calls[4].Url.Query);
@@ -59,17 +59,17 @@ public sealed class AdvisorTests
         var handler = new Handler();
         using var fin = new FinClient(new FinClientOptions("owner-key"), handler);
 
-        await fin.Copy.Accounts.PreviewAdvisorAsync(42);
-        await fin.Copy.Accounts.AdvisorHistoryViewAsync(42, "ask");
+        await fin.Copy.Accounts.PreviewFadvAsync(42);
+        await fin.Copy.Accounts.FadvHistoryViewAsync(42, "ask");
 
         Assert.Equal("", handler.Calls[0].Url.Query);
         Assert.Equal("", handler.Calls[1].Url.Query);
     }
 
     [Fact]
-    public void AdvisorStateDeserializesSettingsCreditsAndTheNewestAnswer()
+    public void FadvStateDeserializesSettingsCreditsAndTheNewestAnswer()
     {
-        var state = JsonSerializer.Deserialize<DtoAdvState>("""
+        var state = JsonSerializer.Deserialize<DtoFadvState>("""
             {"ACNO":42,"Allowed":true,"Balance":30,"AsksToday":2,"IncludedUsed":true,"UndoAskId":"ask",
              "Settings":{"Enabled":true,"AdviceTime":"22:00","AdviceMode":"ASK","ExcludedSymbols":["EURUSD"],"NotifyEmail":true},
              "Newest":{"Id":"ask","Status":"READY","CanDecide":true,"Credits":10,"Refunded":false,
@@ -79,9 +79,9 @@ public sealed class AdvisorTests
         Assert.True(state.IncludedUsed);
         Assert.Equal("EURUSD", state.Settings!.ExcludedSymbols!.Single());
         Assert.True(state.Settings.NotifyEmail);
-        Assert.Equal(AdvAskStatus.READY, state.Newest!.Status);
+        Assert.Equal(FadvAskStatus.READY, state.Newest!.Status);
         Assert.Equal("BUY_ONLY", state.Newest.Pairs!.Single().Stance);
-        Assert.Equal(AdvDecision.NONE, state.Newest.Pairs!.Single().Decision);
+        Assert.Equal(FadvDecision.NONE, state.Newest.Pairs!.Single().Decision);
     }
 
     private sealed class Handler : HttpMessageHandler

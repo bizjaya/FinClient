@@ -97,99 +97,99 @@ public sealed class AccountsResource
     public Task<DtoFxsAcct> GetSettingsAsync(long acno, CancellationToken cancellationToken = default) =>
         _http.SendAsync<DtoFxsAcct>("GET", Account(acno) + "/settings", cancellationToken: cancellationToken);
 
-    /// <summary>Reads the account AIBot dashboard, including its settings, pairs, advice and decisions.</summary>
-    public Task<DtoAIBotFullAuto> GetAIBotAsync(long acno, CancellationToken cancellationToken = default) =>
-        _http.SendAsync<DtoAIBotFullAuto>("GET", Account(acno) + "/aibot", cancellationToken: cancellationToken);
+    /// <summary>Reads the account FinTrader dashboard, including its settings, pairs, advice and decisions.</summary>
+    public Task<DtoFtrdAuto> GetFtrdAsync(long acno, CancellationToken cancellationToken = default) =>
+        _http.SendAsync<DtoFtrdAuto>("GET", Account(acno) + "/ftrd", cancellationToken: cancellationToken);
 
-    /// <summary>Advisor's Review step: what the next ask would send (its sections, sizes and exact text) and what it costs.
+    /// <summary>FinAdvisor's Review step: what the next ask would send (its sections, sizes and exact text) and what it costs.
     /// <paramref name="kind"/> is ON_DEMAND (ask now, the server's default) or PLAN (let AI choose); <paramref name="symbols"/>
     /// are the pairs to send (none: the scheduled selection). Nothing is sent or charged; the preview expires in fifteen minutes.</summary>
-    public Task<DtoAdvAskPreview> PreviewAdvisorAsync(long acno, string? kind = null, IEnumerable<string>? symbols = null,
+    public Task<DtoFadvAskPreview> PreviewFadvAsync(long acno, string? kind = null, IEnumerable<string>? symbols = null,
         CancellationToken cancellationToken = default) =>
-        _http.SendAsync<DtoAdvAskPreview>("GET", Query(Account(acno) + "/advisor/preview", null,
+        _http.SendAsync<DtoFadvAskPreview>("GET", Query(Account(acno) + "/fadv/preview", null,
             [("kind", kind), .. (symbols ?? []).Select(symbol => ("syms", (object?)symbol))]), cancellationToken: cancellationToken);
 
-    /// <summary>Sends an Advisor ask, with a PreviewId from <see cref="PreviewAdvisorAsync"/> or without one (priced now). It
-    /// returns at once with the ask QUEUED; read it again with <see cref="AdvisorHistoryViewAsync"/> (or follow the change feed)
+    /// <summary>Sends a FinAdvisor ask, with a PreviewId from <see cref="PreviewFadvAsync"/> or without one (priced now). It
+    /// returns at once with the ask QUEUED; read it again with <see cref="FadvHistoryViewAsync"/> (or follow the change feed)
     /// for its answer. FinCopy handles Ultra, credits and refunds. Requires a trade key and a stable Idempotency-Key.</summary>
-    public Task<DtoFxsAdvAsk> SendAdvisorAsync(long acno, CmdAdvAskMake command,
+    public Task<DtoFxsFadvAsk> SendFadvAsync(long acno, CmdFadvAskMake command,
         string? idempotencyKey = null, CancellationToken cancellationToken = default) =>
-        _http.SendAsync<DtoFxsAdvAsk>("POST", Account(acno) + "/advisor/asks", command, idempotencyKey, cancellationToken);
+        _http.SendAsync<DtoFxsFadvAsk>("POST", Account(acno) + "/fadv/asks", command, idempotencyKey, cancellationToken);
 
-    /// <summary>Reads the account's Advisor state: its settings, the entitlement, the credits and today's asks, the pairs an ask
+    /// <summary>Reads the account's FinAdvisor state: its settings, the entitlement, the credits and today's asks, the pairs an ask
     /// can send, the running ask and the newest answer.</summary>
-    public Task<DtoAdvState> GetAdvisorSettingsAsync(long acno, CancellationToken cancellationToken = default) =>
-        _http.SendAsync<DtoAdvState>("GET", Account(acno) + "/advisor/settings", cancellationToken: cancellationToken);
+    public Task<DtoFadvState> GetFadvSettingsAsync(long acno, CancellationToken cancellationToken = default) =>
+        _http.SendAsync<DtoFadvState>("GET", Account(acno) + "/fadv/settings", cancellationToken: cancellationToken);
 
-    /// <summary>Saves the account's Advisor settings and returns its Advisor state. Only the account owner's trade key may save;
+    /// <summary>Saves the account's FinAdvisor settings and returns its FinAdvisor state. Only the account owner's trade key may save;
     /// requires a stable Idempotency-Key.</summary>
-    public Task<DtoAdvState> SaveAdvisorSettingsAsync(long acno, CmdAdvStgEdit command,
+    public Task<DtoFadvState> SaveFadvSettingsAsync(long acno, CmdFadvStgEdit command,
         string? idempotencyKey = null, CancellationToken cancellationToken = default) =>
-        _http.SendAsync<DtoAdvState>("PUT", Account(acno) + "/advisor/settings", command, idempotencyKey, cancellationToken);
+        _http.SendAsync<DtoFadvState>("PUT", Account(acno) + "/fadv/settings", command, idempotencyKey, cancellationToken);
 
-    /// <summary>Lists the account's Advisor asks, newest first, with their answers, decisions and charges (without the text
+    /// <summary>Lists the account's FinAdvisor asks, newest first, with their answers, decisions and charges (without the text
     /// sent).</summary>
-    public Task<FinPage<DtoFxsAdvAsk>> AdvisorHistoryAsync(long acno, FinPageQuery? page = null,
+    public Task<FinPage<DtoFxsFadvAsk>> FadvHistoryAsync(long acno, FinPageQuery? page = null,
         CancellationToken cancellationToken = default) =>
-        _http.SendPageAsync<DtoFxsAdvAsk>("GET", Query(Account(acno) + "/advisor/asks", page), cancellationToken: cancellationToken);
+        _http.SendPageAsync<DtoFxsFadvAsk>("GET", Query(Account(acno) + "/fadv/asks", page), cancellationToken: cancellationToken);
 
-    /// <summary>Reads one Advisor ask within the account; another account's id is not found. <paramref name="sent"/> adds the
+    /// <summary>Reads one FinAdvisor ask within the account; another account's id is not found. <paramref name="sent"/> adds the
     /// exact text and the readable context the ask sent.</summary>
-    public Task<DtoFxsAdvAsk> AdvisorHistoryViewAsync(long acno, string id, bool sent = false,
+    public Task<DtoFxsFadvAsk> FadvHistoryViewAsync(long acno, string id, bool sent = false,
         CancellationToken cancellationToken = default) =>
-        _http.SendAsync<DtoFxsAdvAsk>("GET", Query(Account(acno) + "/advisor/asks/" + FinQuery.Segment(id), null,
+        _http.SendAsync<DtoFxsFadvAsk>("GET", Query(Account(acno) + "/fadv/asks/" + FinQuery.Segment(id), null,
             ("sent", sent ? true : null)), cancellationToken: cancellationToken);
 
     /// <summary>Accepts or declines the newest waiting answer pair by pair (Pairs) and its account block (Account), or cancels an
     /// ask that is still queued (Cancel; refunded). A pair left out stays as it is. Requires a trade key and a stable
     /// Idempotency-Key.</summary>
-    public Task<DtoFxsAdvAsk> DecideAdvisorAsync(long acno, string id, CmdAdvAskPtch command,
+    public Task<DtoFxsFadvAsk> DecideFadvAsync(long acno, string id, CmdFadvAskPtch command,
         string? idempotencyKey = null, CancellationToken cancellationToken = default) =>
-        _http.SendAsync<DtoFxsAdvAsk>("PATCH", Account(acno) + "/advisor/asks/" + FinQuery.Segment(id), command, idempotencyKey,
+        _http.SendAsync<DtoFxsFadvAsk>("PATCH", Account(acno) + "/fadv/asks/" + FinQuery.Segment(id), command, idempotencyKey,
             cancellationToken);
 
-    /// <summary>Undoes the last applied Advisor answer: what it changed goes back. Requires a trade key and a stable
+    /// <summary>Undoes the last applied FinAdvisor answer: what it changed goes back. Requires a trade key and a stable
     /// Idempotency-Key.</summary>
-    public Task<DtoFxsAdvAsk> UndoAdvisorAsync(long acno, CmdAdvAskRset command,
+    public Task<DtoFxsFadvAsk> UndoFadvAsync(long acno, CmdFadvAskRset command,
         string? idempotencyKey = null, CancellationToken cancellationToken = default) =>
-        _http.SendAsync<DtoFxsAdvAsk>("POST", Account(acno) + "/advisor/undo", command, idempotencyKey, cancellationToken);
+        _http.SendAsync<DtoFxsFadvAsk>("POST", Account(acno) + "/fadv/undo", command, idempotencyKey, cancellationToken);
 
-    /// <summary>Sets the account AIBot state to Off, Watch or On. Requires a stable Idempotency-Key.</summary>
-    public Task<DtoAIBotFullAuto> SetAIBotStateAsync(long acno, CmdAIBotFullAutoState command,
+    /// <summary>Sets the account FinTrader state to Off, Watch or On. Requires a stable Idempotency-Key.</summary>
+    public Task<DtoFtrdAuto> SetFtrdStateAsync(long acno, CmdFtrdAutoState command,
         string? idempotencyKey = null, CancellationToken cancellationToken = default) =>
-        _http.SendAsync<DtoAIBotFullAuto>("POST", Account(acno) + "/aibot/state", command, idempotencyKey, cancellationToken);
+        _http.SendAsync<DtoFtrdAuto>("POST", Account(acno) + "/ftrd/state", command, idempotencyKey, cancellationToken);
 
-    /// <summary>Retunes account AIBot values from its strategy. Requires a stable Idempotency-Key.</summary>
-    public Task<DtoAIBotFullAuto> RetuneAIBotAsync(long acno, CmdAIBotRetune command,
+    /// <summary>Retunes account FinTrader values from its strategy. Requires a stable Idempotency-Key.</summary>
+    public Task<DtoFtrdAuto> RetuneFtrdAsync(long acno, CmdFtrdRetune command,
         string? idempotencyKey = null, CancellationToken cancellationToken = default) =>
-        _http.SendAsync<DtoAIBotFullAuto>("POST", Account(acno) + "/aibot/retune", command, idempotencyKey, cancellationToken);
+        _http.SendAsync<DtoFtrdAuto>("POST", Account(acno) + "/ftrd/retune", command, idempotencyKey, cancellationToken);
 
-    /// <summary>Saves account AIBot settings. Requires a stable Idempotency-Key.</summary>
-    public Task<DtoAIBotFullAuto> SaveAIBotSettingsAsync(long acno, CmdAIBotFullAutoSettings command,
+    /// <summary>Saves account FinTrader settings. Requires a stable Idempotency-Key.</summary>
+    public Task<DtoFtrdAuto> SaveFtrdSettingsAsync(long acno, CmdFtrdAutoSettings command,
         string? idempotencyKey = null, CancellationToken cancellationToken = default) =>
-        _http.SendAsync<DtoAIBotFullAuto>("POST", Account(acno) + "/aibot/settings", command, idempotencyKey, cancellationToken);
+        _http.SendAsync<DtoFtrdAuto>("POST", Account(acno) + "/ftrd/settings", command, idempotencyKey, cancellationToken);
 
-    /// <summary>Sets one pair's AIBot mode. Requires a stable Idempotency-Key.</summary>
-    public Task<DtoAIBotFullAuto> SetAIBotPairModeAsync(long acno, CmdAIBotPairMode command,
+    /// <summary>Sets one pair's FinTrader mode. Requires a stable Idempotency-Key.</summary>
+    public Task<DtoFtrdAuto> SetFtrdPairModeAsync(long acno, CmdFtrdPairMode command,
         string? idempotencyKey = null, CancellationToken cancellationToken = default) =>
-        _http.SendAsync<DtoAIBotFullAuto>("POST", Account(acno) + "/aibot/pair-mode", command, idempotencyKey, cancellationToken);
+        _http.SendAsync<DtoFtrdAuto>("POST", Account(acno) + "/ftrd/pair-mode", command, idempotencyKey, cancellationToken);
 
-    /// <summary>Saves one pair's AIBot rules. Requires a stable Idempotency-Key.</summary>
-    public Task<DtoAIBotFullAuto> SaveAIBotPairRulesAsync(long acno, CmdAIBotPairRules command,
+    /// <summary>Saves one pair's FinTrader rules. Requires a stable Idempotency-Key.</summary>
+    public Task<DtoFtrdAuto> SaveFtrdPairRulesAsync(long acno, CmdFtrdPairRules command,
         string? idempotencyKey = null, CancellationToken cancellationToken = default) =>
-        _http.SendAsync<DtoAIBotFullAuto>("POST", Account(acno) + "/aibot/pair-rules", command, idempotencyKey, cancellationToken);
+        _http.SendAsync<DtoFtrdAuto>("POST", Account(acno) + "/ftrd/pair-rules", command, idempotencyKey, cancellationToken);
 
-    /// <summary>Reads the account's AIBot tickets and pair modes.</summary>
-    public Task<DtoAIBotTicketsView> AIBotTicketsAsync(long acno, CancellationToken cancellationToken = default) =>
-        _http.SendAsync<DtoAIBotTicketsView>("GET", Account(acno) + "/aibot/tickets", cancellationToken: cancellationToken);
+    /// <summary>Reads the account's FinTrader tickets and pair modes.</summary>
+    public Task<DtoFtrdTicketsView> FtrdTicketsAsync(long acno, CancellationToken cancellationToken = default) =>
+        _http.SendAsync<DtoFtrdTicketsView>("GET", Account(acno) + "/ftrd/tickets", cancellationToken: cancellationToken);
 
-    /// <summary>Lists AIAdvisor advice for the account.</summary>
-    public Task<IReadOnlyList<DtoFcAdviceSummary>> AIBotAdviceAsync(long acno, CancellationToken cancellationToken = default) =>
-        _http.SendAsync<IReadOnlyList<DtoFcAdviceSummary>>("GET", Account(acno) + "/aibot/advice", cancellationToken: cancellationToken);
+    /// <summary>Lists FinTrader suggestions for the account.</summary>
+    public Task<IReadOnlyList<DtoFcAdviceSummary>> FtrdAdviceAsync(long acno, CancellationToken cancellationToken = default) =>
+        _http.SendAsync<IReadOnlyList<DtoFcAdviceSummary>>("GET", Account(acno) + "/ftrd/advice", cancellationToken: cancellationToken);
 
-    /// <summary>Lists recorded AIBot decisions for the account.</summary>
-    public Task<IReadOnlyList<DtoAIBotFullAutoDecision>> AIBotDecisionsAsync(long acno, CancellationToken cancellationToken = default) =>
-        _http.SendAsync<IReadOnlyList<DtoAIBotFullAutoDecision>>("GET", Account(acno) + "/aibot/decisions", cancellationToken: cancellationToken);
+    /// <summary>Lists recorded FinTrader decisions for the account.</summary>
+    public Task<IReadOnlyList<DtoFtrdAutoDecision>> FtrdDecisionsAsync(long acno, CancellationToken cancellationToken = default) =>
+        _http.SendAsync<IReadOnlyList<DtoFtrdAutoDecision>>("GET", Account(acno) + "/ftrd/decisions", cancellationToken: cancellationToken);
 
     /// <summary>Changes trading settings for one account.</summary>
     public Task<DtoFxsAcct> PatchSettingsAsync(long acno, CmdApiFxsAcctPatch command, string? idempotencyKey = null,

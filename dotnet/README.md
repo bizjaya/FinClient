@@ -70,28 +70,28 @@ client retries rate limits and transient network/gateway errors while reusing ea
 connection throws `FinApiException` with `ErrorCode` "network". Open it again in a loop, waiting a few seconds between
 attempts. Cancelling the token ends it on every target framework.
 
-## Account AI Advisor
+## Account FinAdvisor
 
 Use the account owner's FinCopy key. These routes are key-only, even when the client also supports member sessions.
-`GetAdvisorSettingsAsync(acno)` reads the Advisor state: settings, entitlement, credits and today's asks, the pairs an ask can
+`GetFadvSettingsAsync(acno)` reads the FinAdvisor state: settings, entitlement, credits and today's asks, the pairs an ask can
 send, the running ask and the newest answer. FinCopy enforces the account's Ultra entitlement and handles its included ask,
 extra-ask charges and refunds.
 
 ```csharp
-var preview = await fin.Copy.Accounts.PreviewAdvisorAsync(acno, "ON_DEMAND", ["EURUSD", "XAUUSD"]);
-// Show preview.Sections / preview.Input and preview.Charge. Closing here sends no Advisor ask.
-var ask = await fin.Copy.Accounts.SendAdvisorAsync(acno,
-    new CmdAdvAskMake { ACNO = acno, PreviewId = preview.PreviewId, Kind = "ON_DEMAND" },
+var preview = await fin.Copy.Accounts.PreviewFadvAsync(acno, "ON_DEMAND", ["EURUSD", "XAUUSD"]);
+// Show preview.Sections / preview.Input and preview.Charge. Closing here sends no FinAdvisor ask.
+var ask = await fin.Copy.Accounts.SendFadvAsync(acno,
+    new CmdFadvAskMake { ACNO = acno, PreviewId = preview.PreviewId, Kind = "ON_DEMAND" },
     idempotencyKey: Guid.NewGuid().ToString("N"));
 // ask.Status is QUEUED; read it again (or follow the change feed) for the answer.
-var answered = await fin.Copy.Accounts.AdvisorHistoryViewAsync(acno, ask.Id!);
+var answered = await fin.Copy.Accounts.FadvHistoryViewAsync(acno, ask.Id!);
 ```
 
 Without a `PreviewId` the ask is priced when sent. Reuse the same idempotency key when retrying the same write.
-`AdvisorHistoryAsync` pages the asks, newest first, without the text sent; `AdvisorHistoryViewAsync(acno, id, sent: true)` adds
-it. `DecideAdvisorAsync` accepts or declines the newest waiting answer pair by pair and its account block, or cancels an ask
-that is still queued; `UndoAdvisorAsync` puts back what the last applied answer changed. `SaveAdvisorSettingsAsync` saves the
-settings; counters and timestamps stay server-owned. No second Advisor or wallet is created by a client.
+`FadvHistoryAsync` pages the asks, newest first, without the text sent; `FadvHistoryViewAsync(acno, id, sent: true)` adds
+it. `DecideFadvAsync` accepts or declines the newest waiting answer pair by pair and its account block, or cancels an ask
+that is still queued; `UndoFadvAsync` puts back what the last applied answer changed. `SaveFadvSettingsAsync` saves the
+settings; counters and timestamps stay server-owned. No second FinAdvisor or wallet is created by a client.
 
 ## FinGraph, FinNews and FinSocial
 

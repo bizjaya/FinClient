@@ -84,115 +84,18 @@ namespace Fin.Copy
 
     }
 
-    /// <summary>
-    /// TP538 §2.2: where one Advisor ask is. Stored as a number with its string twin (FxsAdvAsk.Status / Status_).
-    /// <br/>            QUEUED, RESEARCH and THINKING are the task; READY waits on the member (Ask-First); the rest are its end.
-    /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public enum AdvAskStatus
+    public enum BlockVerdict
     {
 
-        [System.Runtime.Serialization.EnumMember(Value = @"QUEUED")]
-        QUEUED = 0,
+        [System.Runtime.Serialization.EnumMember(Value = @"CONFIRMS")]
+        CONFIRMS = 0,
 
-        [System.Runtime.Serialization.EnumMember(Value = @"RESEARCH")]
-        RESEARCH = 1,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"THINKING")]
-        THINKING = 2,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"READY")]
-        READY = 3,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"APPLIED")]
-        APPLIED = 4,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"ACCEPTED")]
-        ACCEPTED = 5,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"PARTLY")]
-        PARTLY = 6,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"DECLINED")]
-        DECLINED = 7,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"EXPIRED")]
-        EXPIRED = 8,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"FAILED")]
-        FAILED = 9,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"CANCELLED")]
-        CANCELLED = 10,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"UNDONE")]
-        UNDONE = 11,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"WATCH")]
-        WATCH = 12,
-
-    }
-
-    /// <summary>
-    /// TP538 Q849-B: how an ask's charge was worked out. INCLUDED: the day's included ask (free). FLAT: a fixed price
-    /// <br/>            (Let AI choose keeps its credit action's price). SIZE: the estimate × AdvCostMarkup ÷ AdvCreditUsd, rounded up.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public enum AdvChargeBasis
-    {
-
-        [System.Runtime.Serialization.EnumMember(Value = @"INCLUDED")]
-        INCLUDED = 0,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"FLAT")]
-        FLAT = 1,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"SIZE")]
-        SIZE = 2,
-
-    }
-
-    /// <summary>
-    /// TP538 Q848-A: what became of one pair's part of an answer, or of its account block. AUTO: applied by itself
-    /// <br/>            (Auto-Apply). NARROWED: a narrowing stance or a lower AIBot mode applied at once under Ask-First, the rest still waiting.
-    /// <br/>            NONE: waiting, or a Watch pair.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public enum AdvDecision
-    {
+        [System.Runtime.Serialization.EnumMember(Value = @"CONTRADICTS")]
+        CONTRADICTS = 1,
 
         [System.Runtime.Serialization.EnumMember(Value = @"NONE")]
-        NONE = 0,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"ACCEPT")]
-        ACCEPT = 1,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"DECLINE")]
-        DECLINE = 2,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"AUTO")]
-        AUTO = 3,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"NARROWED")]
-        NARROWED = 4,
-
-    }
-
-    /// <summary>
-    /// TP538 Q854-A: how an answer leans overall. A label, not a setting: nothing reads it but the page.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public enum AdvTilt
-    {
-
-        [System.Runtime.Serialization.EnumMember(Value = @"DEFENSIVE")]
-        DEFENSIVE = 0,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"BALANCED")]
-        BALANCED = 1,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"OFFENSIVE")]
-        OFFENSIVE = 2,
+        NONE = 2,
 
     }
 
@@ -308,15 +211,345 @@ namespace Fin.Copy
 
     }
 
+    /// <summary>
+    /// Public API settings patch. Account identity comes from the ACNO route. Every field is optional: absent leaves it as
+    /// <br/>            stored. SigCold, SigWarm and SigHot are the account's own signal sets (COLD, WARM and HOT), each replaced whole: per side the
+    /// <br/>            weakest signal (any step of the scale: BUY VSS-VSB, SELL mirrored VSB-VSS) and trend (any step of the scale, or null for Any)
+    /// <br/>            accepted, the lowest confidence, and on COLD and WARM a minimum score 0-10 (HOT has none). Each is checked as the member's own
+    /// <br/>            Ftrd settings are, and a change is written to the account log. A member session (the member's screens) that sends any of the
+    /// <br/>            three sets gives its Trading PIN in TrPin, as the member's own Ftrd settings do; an API key does not.
+    /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class CmdAIBotFullAutoSettings
+    public partial class CmdApiFxsAcctPatch
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Enabled")]
+        public bool? Enabled { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ISNO")]
+        public int? ISNO { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SigMode")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<TMode>))]
+        public TMode? SigMode { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("DCACooloffMins")]
+        public int? DCACooloffMins { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("AccStg")]
+        public DtoEAAccStg? AccStg { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SymbolDefaults")]
+        public DtoFxsStgSymStg? SymbolDefaults { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("CascadeSymbolDefaults")]
+        public bool? CascadeSymbolDefaults { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SigCold")]
+        public SigMins? SigCold { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SigWarm")]
+        public SigMins? SigWarm { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SigHot")]
+        public SigMins? SigHot { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("TrPin")]
+        public string? TrPin { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Values")]
+        public DtoFtrdValues? Values { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// T709 (Q257-A): press "Adopt open trades" for the account in the route. Preview returns what would happen and writes
+    /// <br/>            nothing. Send an Idempotency-Key: a second press with the same key returns the first answer.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class CmdApiFxsAdopt
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Preview")]
+        public bool? Preview { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// Public paired hedge request. Account identity comes from the ACNO route.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class CmdApiFxsHedgeMake
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
+        public string? SYM { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("BUY")]
+        public CmdFxsHedgeLeg? BUY { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SELL")]
+        public CmdFxsHedgeLeg? SELL { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("TrPin")]
+        public string? TrPin { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("RequestId")]
+        public string? RequestId { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("RouteId")]
+        public string? RouteId { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ChannelId")]
+        public string? ChannelId { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdAdviceId")]
+        public string? FtrdAdviceId { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdAcceptedSettings")]
+        public System.Collections.Generic.IDictionary<string, System.Collections.Generic.ICollection<string>>? FtrdAcceptedSettings { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// Public trade request. Account identity comes from the ACNO route.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class CmdApiFxsOrdrMake
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
+        public string? SYM { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ACT")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FxsOrderAction>))]
+        public FxsOrderAction? ACT { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("OTY")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FxsOrderType>))]
+        public FxsOrderType? OTY { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("LOT")]
+        public double? LOT { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("PRC")]
+        public double? PRC { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("TID")]
+        public long? TID { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("OID")]
+        public long? OID { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SLP")]
+        public double? SLP { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SYMSTG")]
+        public DtoEASymStg? SYMSTG { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Expiry")]
+        public System.DateTimeOffset? Expiry { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ExitsByPrice")]
+        public bool? ExitsByPrice { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("TP")]
+        public double? TP { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SL")]
+        public double? SL { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("TrPin")]
+        public string? TrPin { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("RequestId")]
+        public string? RequestId { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("RouteId")]
+        public string? RouteId { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ChannelId")]
+        public string? ChannelId { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdAdviceId")]
+        public string? FtrdAdviceId { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdAcceptedSettings")]
+        public System.Collections.Generic.IDictionary<string, System.Collections.Generic.ICollection<string>>? FtrdAcceptedSettings { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// Public API pair patch. Pair identity comes from the PRNO route.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class CmdApiFxsPairPatch
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Enabled")]
+        public bool? Enabled { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("EnDcaGateBuy")]
+        public bool? EnDcaGateBuy { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("EnDcaGateSell")]
+        public bool? EnDcaGateSell { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SymbolSettings")]
+        public DtoEASymStg? SymbolSettings { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("TrPin")]
+        public string? TrPin { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ExternalRef")]
+        public string? ExternalRef { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Values")]
+        public DtoFtrdValues? Values { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// Public trade preflight request. Account identity comes from the ACNO route.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class CmdApiFxsPreInfo
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("PRNO")]
+        public long? PRNO { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
+        public string? SYM { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// Apply one of the member's strategies to the account in the route (preview or apply).
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class CmdApiFxsStgApply
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("ISNO")]
+        public int? ISNO { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// The key's webhook: the HTTPS address (port 443 only) FinCopy POSTs to when the key's accounts change.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class CmdApiWebhookSet
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Url")]
+        public string? Url { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// AskMake: send an ask. With a PreviewId the ask sends that preview's pairs and pays its charge; without one it is
+    /// <br/>            priced now. Returns at once with the ask (QUEUED); the runner answers it.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class CmdFadvAskMake
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
+        public long? ACNO { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Kind")]
+        public string? Kind { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("PreviewId")]
+        public string? PreviewId { get; set; } = default!;
+
+        /// <summary>
+        /// The ticked pairs; null: the scheduled selection. Must match the preview's when a PreviewId is given.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Syms")]
+        public System.Collections.Generic.ICollection<string>? Syms { get; set; } = default!;
+
+        /// <summary>
+        /// Keep this selection for scheduled asks (stored as Fadv.ExcludedSymbols, the pairs left out).
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("SaveSelection")]
+        public bool? SaveSelection { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// AskPtch: decide an answer pair by pair and its account block (Q848-A), or cancel a QUEUED ask. Anything accepted
+    /// <br/>            needs the Trading PIN (the member routes); a pair left out of Pairs stays as it is.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class CmdFadvAskPtch
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
+        public long? ACNO { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("AskId")]
+        public string? AskId { get; set; } = default!;
+
+        /// <summary>
+        /// Cancel the ask while it is QUEUED (refunded). Pairs and Account are ignored.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Cancel")]
+        public bool? Cancel { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Pairs")]
+        public System.Collections.Generic.ICollection<DtoFadvPairDecision>? Pairs { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Account")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvDecision>))]
+        public FadvDecision? Account { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("TrPin")]
+        public string? TrPin { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// AskRset: undo the last applied answer (FxsAcct.Fadv.UndoAskId).
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class CmdFadvAskRset
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
+        public long? ACNO { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("TrPin")]
+        public string? TrPin { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// StgEdit: save the account's Fadv settings.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class CmdFadvStgEdit
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
+        public long? ACNO { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Settings")]
+        public DtoFadvStg? Settings { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class CmdFtrdAutoSettings
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("HedgeOn")]
         public bool? HedgeOn { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("Values")]
-        public DtoAIBotValues? Values { get; set; } = default!;
+        public DtoFtrdValues? Values { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("ResetDrawdown")]
         public bool? ResetDrawdown { get; set; } = default!;
@@ -346,7 +579,7 @@ namespace Fin.Copy
         public string? DdMeasure { get; set; } = default!;
 
         /// <summary>
-        /// T709 (Q375-A): most AIBot trades open on one side at once.
+        /// T709 (Q375-A): most Ftrd trades open on one side at once.
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("OpenPerSide")]
         public int? OpenPerSide { get; set; } = default!;
@@ -390,7 +623,7 @@ namespace Fin.Copy
         public int? DCACooloffMins { get; set; } = default!;
 
         /// <summary>
-        /// T709: the methods AIBot may choose per side (never COPY), the account template's and every one of its pairs'
+        /// T709: the methods Ftrd may choose per side (never COPY), the account template's and every one of its pairs'
         /// <br/>            (SYMSTG.BALLOWED / SALLOWED); null leaves them.
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("BALLOWED")]
@@ -409,8 +642,8 @@ namespace Fin.Copy
         [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<AMode>))]
         public AMode? SAMODE { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotPairDefaults")]
-        public FxsAIBotStgPair? AIBotPairDefaults { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdPairDefaults")]
+        public FxsFtrdStgPair? FtrdPairDefaults { get; set; } = default!;
 
         /// <summary>
         /// Q446-A: the opening lot per side (lots).
@@ -517,7 +750,7 @@ namespace Fin.Copy
         public double? SFRATIO { get; set; } = default!;
 
         /// <summary>
-        /// Q446-A: the SL a new trade starts with per side (%); 0 is off (AIBot's fallback SL applies).
+        /// Q446-A: the SL a new trade starts with per side (%); 0 is off (Ftrd's fallback SL applies).
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("BSLP")]
         public double? BSLP { get; set; } = default!;
@@ -587,7 +820,7 @@ namespace Fin.Copy
     }
 
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class CmdAIBotFullAutoState
+    public partial class CmdFtrdAutoState
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
@@ -602,10 +835,10 @@ namespace Fin.Copy
     }
 
     /// <summary>
-    /// T701 (Q2-B): set one pair's AIBot mode.
+    /// T701 (Q2-B): set one pair's Ftrd mode.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class CmdAIBotPairMode
+    public partial class CmdFtrdPairMode
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
@@ -628,11 +861,11 @@ namespace Fin.Copy
     /// <br/>            rules keep only the FinNews filter.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class CmdAIBotPairRules
+    public partial class CmdFtrdPairRules
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("Values")]
-        public DtoAIBotValues? Values { get; set; } = default!;
+        public DtoFtrdValues? Values { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
         public long? ACNO { get; set; } = default!;
@@ -644,7 +877,7 @@ namespace Fin.Copy
         public DtoEASymStg? SYMSTG { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("Entry")]
-        public FxsAIBotEntryRules? Entry { get; set; } = default!;
+        public FxsFtrdEntryRules? Entry { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("TrPin")]
         public string? TrPin { get; set; } = default!;
@@ -658,7 +891,7 @@ namespace Fin.Copy
     }
 
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class CmdAIBotRetune
+    public partial class CmdFtrdRetune
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
@@ -666,336 +899,6 @@ namespace Fin.Copy
 
         [System.Text.Json.Serialization.JsonPropertyName("TrPin")]
         public string? TrPin { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// AskMake: send an ask. With a PreviewId the ask sends that preview's pairs and pays its charge; without one it is
-    /// <br/>            priced now. Returns at once with the ask (QUEUED); the runner answers it.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class CmdAdvAskMake
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
-        public long? ACNO { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Kind")]
-        public string? Kind { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("PreviewId")]
-        public string? PreviewId { get; set; } = default!;
-
-        /// <summary>
-        /// The ticked pairs; null: the scheduled selection. Must match the preview's when a PreviewId is given.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Syms")]
-        public System.Collections.Generic.ICollection<string>? Syms { get; set; } = default!;
-
-        /// <summary>
-        /// Keep this selection for scheduled asks (stored as Advisor.ExcludedSymbols, the pairs left out).
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("SaveSelection")]
-        public bool? SaveSelection { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// AskPtch: decide an answer pair by pair and its account block (Q848-A), or cancel a QUEUED ask. Anything accepted
-    /// <br/>            needs the Trading PIN (the member routes); a pair left out of Pairs stays as it is.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class CmdAdvAskPtch
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
-        public long? ACNO { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("AskId")]
-        public string? AskId { get; set; } = default!;
-
-        /// <summary>
-        /// Cancel the ask while it is QUEUED (refunded). Pairs and Account are ignored.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Cancel")]
-        public bool? Cancel { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Pairs")]
-        public System.Collections.Generic.ICollection<DtoAdvPairDecision>? Pairs { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Account")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<AdvDecision>))]
-        public AdvDecision? Account { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("TrPin")]
-        public string? TrPin { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// AskRset: undo the last applied answer (FxsAcct.Advisor.UndoAskId).
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class CmdAdvAskRset
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
-        public long? ACNO { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("TrPin")]
-        public string? TrPin { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// StgEdit: save the account's Advisor settings.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class CmdAdvStgEdit
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
-        public long? ACNO { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Settings")]
-        public DtoAdvStg? Settings { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// Public API settings patch. Account identity comes from the ACNO route. Every field is optional: absent leaves it as
-    /// <br/>            stored. SigCold, SigWarm and SigHot are the account's own signal sets (COLD, WARM and HOT), each replaced whole: per side the
-    /// <br/>            weakest signal (any step of the scale: BUY VSS-VSB, SELL mirrored VSB-VSS) and trend (any step of the scale, or null for Any)
-    /// <br/>            accepted, the lowest confidence, and on COLD and WARM a minimum score 0-10 (HOT has none). Each is checked as the member's own
-    /// <br/>            AIBot settings are, and a change is written to the account log. A member session (the member's screens) that sends any of the
-    /// <br/>            three sets gives its Trading PIN in TrPin, as the member's own AIBot settings do; an API key does not.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class CmdApiFxsAcctPatch
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("Enabled")]
-        public bool? Enabled { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ISNO")]
-        public int? ISNO { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SigMode")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<TMode>))]
-        public TMode? SigMode { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("DCACooloffMins")]
-        public int? DCACooloffMins { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("AccStg")]
-        public DtoEAAccStg? AccStg { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SymbolDefaults")]
-        public DtoFxsStgSymStg? SymbolDefaults { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("CascadeSymbolDefaults")]
-        public bool? CascadeSymbolDefaults { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SigCold")]
-        public SigMins? SigCold { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SigWarm")]
-        public SigMins? SigWarm { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SigHot")]
-        public SigMins? SigHot { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("TrPin")]
-        public string? TrPin { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Values")]
-        public DtoAIBotValues? Values { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// T709 (Q257-A): press "Adopt open trades" for the account in the route. Preview returns what would happen and writes
-    /// <br/>            nothing. Send an Idempotency-Key: a second press with the same key returns the first answer.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class CmdApiFxsAdopt
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("Preview")]
-        public bool? Preview { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// Public paired hedge request. Account identity comes from the ACNO route.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class CmdApiFxsHedgeMake
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
-        public string? SYM { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("BUY")]
-        public CmdFxsHedgeLeg? BUY { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SELL")]
-        public CmdFxsHedgeLeg? SELL { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("TrPin")]
-        public string? TrPin { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("RequestId")]
-        public string? RequestId { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("RouteId")]
-        public string? RouteId { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ChannelId")]
-        public string? ChannelId { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotAdviceId")]
-        public string? AIBotAdviceId { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotAcceptedSettings")]
-        public System.Collections.Generic.IDictionary<string, System.Collections.Generic.ICollection<string>>? AIBotAcceptedSettings { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// Public trade request. Account identity comes from the ACNO route.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class CmdApiFxsOrdrMake
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
-        public string? SYM { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ACT")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FxsOrderAction>))]
-        public FxsOrderAction? ACT { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("OTY")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FxsOrderType>))]
-        public FxsOrderType? OTY { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("LOT")]
-        public double? LOT { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("PRC")]
-        public double? PRC { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("TID")]
-        public long? TID { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("OID")]
-        public long? OID { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SLP")]
-        public double? SLP { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SYMSTG")]
-        public DtoEASymStg? SYMSTG { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Expiry")]
-        public System.DateTimeOffset? Expiry { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ExitsByPrice")]
-        public bool? ExitsByPrice { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("TP")]
-        public double? TP { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SL")]
-        public double? SL { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("TrPin")]
-        public string? TrPin { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("RequestId")]
-        public string? RequestId { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("RouteId")]
-        public string? RouteId { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ChannelId")]
-        public string? ChannelId { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotAdviceId")]
-        public string? AIBotAdviceId { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotAcceptedSettings")]
-        public System.Collections.Generic.IDictionary<string, System.Collections.Generic.ICollection<string>>? AIBotAcceptedSettings { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// Public API pair patch. Pair identity comes from the PRNO route.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class CmdApiFxsPairPatch
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("Enabled")]
-        public bool? Enabled { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("EnDcaGateBuy")]
-        public bool? EnDcaGateBuy { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("EnDcaGateSell")]
-        public bool? EnDcaGateSell { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SymbolSettings")]
-        public DtoEASymStg? SymbolSettings { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("TrPin")]
-        public string? TrPin { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ExternalRef")]
-        public string? ExternalRef { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Values")]
-        public DtoAIBotValues? Values { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// Public trade preflight request. Account identity comes from the ACNO route.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class CmdApiFxsPreInfo
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("PRNO")]
-        public long? PRNO { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
-        public string? SYM { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// Apply one of the member's strategies to the account in the route (preview or apply).
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class CmdApiFxsStgApply
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("ISNO")]
-        public int? ISNO { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// The key's webhook: the HTTPS address (port 443 only) FinCopy POSTs to when the key's accounts change.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class CmdApiWebhookSet
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("Url")]
-        public string? Url { get; set; } = default!;
 
     }
 
@@ -1104,19 +1007,19 @@ namespace Fin.Copy
     }
 
     /// <summary>
-    /// TP496 Q285-A: a strategy's AIBot settings as a save sends them. Sent, its two parts replace the strategy's limits and
+    /// TP496 Q285-A: a strategy's Ftrd settings as a save sends them. Sent, its two parts replace the strategy's limits and
     /// <br/>            pair defaults (a null part or a null field is then not part of the strategy and never travels); not sent, both stay as they are.
     /// <br/>            T709: Protection (SL or DCA, the ladder) is the strategy's preference; null leaves it.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class CmdFxsStgAIBot
+    public partial class CmdFxsStgFtrd
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("Limits")]
-        public FxsAIBotStgLimits? Limits { get; set; } = default!;
+        public FxsFtrdStgLimits? Limits { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("PairDefaults")]
-        public FxsAIBotStgPair? PairDefaults { get; set; } = default!;
+        public FxsFtrdStgPair? PairDefaults { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("Camp")]
         [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FxsCamp>))]
@@ -1157,8 +1060,8 @@ namespace Fin.Copy
         [System.Text.Json.Serialization.JsonPropertyName("SYMSTG")]
         public DtoFxsStgSymRng? SYMSTG { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("AIBot")]
-        public CmdFxsStgAIBot? AIBot { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("Ftrd")]
+        public CmdFxsStgFtrd? Ftrd { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("CopyFrom")]
         public int? CopyFrom { get; set; } = default!;
@@ -1215,8 +1118,8 @@ namespace Fin.Copy
         [System.Text.Json.Serialization.JsonPropertyName("SYMSTG")]
         public DtoFxsStgSymRng? SYMSTG { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("AIBot")]
-        public CmdFxsStgAIBot? AIBot { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("Ftrd")]
+        public CmdFxsStgFtrd? Ftrd { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("SigCold")]
         public SigMinsRng? SigCold { get; set; } = default!;
@@ -1477,1287 +1380,6 @@ namespace Fin.Copy
 
         [System.Runtime.Serialization.EnumMember(Value = @"Removed")]
         Removed = 2,
-
-    }
-
-    /// <summary>
-    /// TP545: the next DYNM step's size, per side the side rule (DYSIDE) allows, BUY first.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAIBotDynNext
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("SideRule")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<DynSide>))]
-        public DynSide? SideRule { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Sides")]
-        public System.Collections.Generic.ICollection<DtoAIBotDynNextSide>? Sides { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// TP545: one side's next DYNM step as FxsDynm.SizeStep sizes it now.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAIBotDynNextSide
-    {
-
-        /// <summary>
-        /// BUY or SELL.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Side")]
-        public string? Side { get; set; } = default!;
-
-        /// <summary>
-        /// The lot, rounded to the broker's lot step; 0 when it cannot be sized now (Why says why).
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Lot")]
-        public double? Lot { get; set; } = default!;
-
-        /// <summary>
-        /// The step's own loss at its SL, in the account's currency.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("StepLoss")]
-        public double? StepLoss { get; set; } = default!;
-
-        /// <summary>
-        /// Cut to DYSTEP, the ledger cap or the broker's largest lot: a win wins back only part of the ledger.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Partial")]
-        public bool? Partial { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("End")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<DynEnd>))]
-        public DynEnd? End { get; set; } = default!;
-
-        /// <summary>
-        /// How the lot was reached, or why it cannot be sized now.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Why")]
-        public string? Why { get; set; } = default!;
-
-    }
-
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAIBotFullAuto
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("Values")]
-        public DtoAIBotValues? Values { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("StrategyChanges")]
-        public System.Collections.Generic.ICollection<string>? StrategyChanges { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("StrategyChangedAt")]
-        public System.DateTimeOffset? StrategyChangedAt { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("RetuneValues")]
-        public DtoAIBotValues? RetuneValues { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Platform")]
-        public string? Platform { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
-        public long? ACNO { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ISNO")]
-        public int? ISNO { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("StrategyName")]
-        public string? StrategyName { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Granted")]
-        public bool? Granted { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("State")]
-        public string? State { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("BreakerTripped")]
-        public bool? BreakerTripped { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("BreakerReason")]
-        public string? BreakerReason { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("BreakerTrippedAt")]
-        public System.DateTimeOffset? BreakerTrippedAt { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("TradingHours")]
-        public string? TradingHours { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("MaximumHoldHours")]
-        public double? MaximumHoldHours { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("DayFirmPct")]
-        public double? DayFirmPct { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("DayClosePct")]
-        public double? DayClosePct { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("DdFirmPct")]
-        public double? DdFirmPct { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("DdClosePct")]
-        public double? DdClosePct { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("DdMeasure")]
-        public string? DdMeasure { get; set; } = default!;
-
-        /// <summary>
-        /// T709 (Q375-A): most AIBot trades open on one side at once (GRID).
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("OpenPerSide")]
-        public int? OpenPerSide { get; set; } = default!;
-
-        /// <summary>
-        /// T709 (Q396-A): the account's daily loss (ACCSTG.DAYSL): AIBot's Stop new trades at stage; 0 or empty is off.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("DAYSL")]
-        public double? DAYSL { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("MAXDDFRC")]
-        public double? MAXDDFRC { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SigCold")]
-        public SigMins? SigCold { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SigWarm")]
-        public SigMins? SigWarm { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SigHot")]
-        public SigMins? SigHot { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SigMode")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<TMode>))]
-        public TMode? SigMode { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("EntMode")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<TMode>))]
-        public TMode? EntMode { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("AvgMode")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<TMode>))]
-        public TMode? AvgMode { get; set; } = default!;
-
-        /// <summary>
-        /// Minutes between the terminal's DCA requests or adds on one side (sent as DCATGMINS).
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("DCACooloffMins")]
-        public int? DCACooloffMins { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SYMSTG")]
-        public DtoFxsStgSymStg? SYMSTG { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotPairDefaults")]
-        public FxsAIBotStgPair? AIBotPairDefaults { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("AdvisorLine")]
-        public DtoAdvLine? AdvisorLine { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Posture")]
-        public string? Posture { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("PostureWhy")]
-        public string? PostureWhy { get; set; } = default!;
-
-        /// <summary>
-        /// TP545 (Q936-A, TP538 Q859-B): why this account may not choose DYNM (not a demo account while DYNM on real accounts
-        /// <br/>            is off, or a terminal below EA 2.43), or null when it may.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("DynmRefusal")]
-        public string? DynmRefusal { get; set; } = default!;
-
-        /// <summary>
-        /// TP545 (Q932-A): what the account's running DYNM ledgers owe in all (the sum of its pairs' Dyn.Owed): a read model,
-        /// <br/>            each pair keeps its own ledger.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("DynmOwed")]
-        public double? DynmOwed { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("HedgeOn")]
-        public bool? HedgeOn { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("HourlyRecords")]
-        public System.Collections.Generic.ICollection<DtoAIBotFullAutoDecision>? HourlyRecords { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Strategy")]
-        public DtoFxsStg? Strategy { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Pairs")]
-        public System.Collections.Generic.ICollection<DtoAIBotFullAutoPair>? Pairs { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Decisions")]
-        public System.Collections.Generic.ICollection<DtoAIBotFullAutoDecision>? Decisions { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Outcomes")]
-        public System.Collections.Generic.ICollection<DtoAIBotFullAutoOutcome>? Outcomes { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Lessons")]
-        public System.Collections.Generic.ICollection<DtoAIBotFullAutoLesson>? Lessons { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Playbooks")]
-        public System.Collections.Generic.ICollection<DtoAIBotFullAutoPlaybook>? Playbooks { get; set; } = default!;
-
-    }
-
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAIBotFullAutoDecision
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("Id")]
-        public string? Id { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
-        public long? ACNO { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("LookAt")]
-        public System.DateTimeOffset? LookAt { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Trigger")]
-        public string? Trigger { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Model")]
-        public string? Model { get; set; } = default!;
-
-        /// <summary>
-        /// The rule checks behind the decision, per pair and side (no model call).
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("RulesJson")]
-        public string? RulesJson { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("InputTokens")]
-        public int? InputTokens { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("OutputTokens")]
-        public int? OutputTokens { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("CostUsd")]
-        public double? CostUsd { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("GuardVerdict")]
-        public string? GuardVerdict { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("AnswerJson")]
-        public string? AnswerJson { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("OrdersWritten")]
-        public System.Collections.Generic.ICollection<FxsAIBotOrderLink>? OrdersWritten { get; set; } = default!;
-
-    }
-
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAIBotFullAutoDecisionListResPonse
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("data")]
-        public System.Collections.Generic.ICollection<DtoAIBotFullAutoDecision>? Data { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("code")]
-        public int? Code { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("isOk")]
-        public bool? IsOk { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("message")]
-        public string? Message { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("errors")]
-        public System.Collections.Generic.ICollection<string>? Errors { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("chksum")]
-        public string? Chksum { get; set; } = default!;
-
-    }
-
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAIBotFullAutoLesson
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
-        public string? SYM { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Cause")]
-        public string? Cause { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SetupTags")]
-        public System.Collections.Generic.ICollection<string>? SetupTags { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SuggestedRule")]
-        public string? SuggestedRule { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("MemberAdvice")]
-        public string? MemberAdvice { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ReviewedAt")]
-        public System.DateTimeOffset? ReviewedAt { get; set; } = default!;
-
-    }
-
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAIBotFullAutoOutcome
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("Id")]
-        public string? Id { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
-        public string? SYM { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Side")]
-        public string? Side { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("OpenedAt")]
-        public System.DateTimeOffset? OpenedAt { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ClosedAt")]
-        public System.DateTimeOffset? ClosedAt { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Pnl")]
-        public double? Pnl { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Swap")]
-        public double? Swap { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Commission")]
-        public double? Commission { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("DurationSeconds")]
-        public long? DurationSeconds { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("CloseReason")]
-        public string? CloseReason { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Mae")]
-        public double? Mae { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Mfe")]
-        public double? Mfe { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SetupTags")]
-        public System.Collections.Generic.ICollection<string>? SetupTags { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Lesson")]
-        public string? Lesson { get; set; } = default!;
-
-        /// <summary>
-        /// T701 (Q7-A): OPENED or MANAGED.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Role")]
-        public string? Role { get; set; } = default!;
-
-        /// <summary>
-        /// TP545: the DYNM step this trade was; null for every other method.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("DynStep")]
-        public int? DynStep { get; set; } = default!;
-
-    }
-
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAIBotFullAutoPair
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("PendingStance")]
-        public string? PendingStance { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("PendingStanceReadings")]
-        public int? PendingStanceReadings { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("OwnStance")]
-        public string? OwnStance { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("StanceSource")]
-        public string? StanceSource { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("BuyCanUndoTune")]
-        public bool? BuyCanUndoTune { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SellCanUndoTune")]
-        public bool? SellCanUndoTune { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("DeferredAccountValueKeys")]
-        public System.Collections.Generic.ICollection<string>? DeferredAccountValueKeys { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Values")]
-        public DtoAIBotValues? Values { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("BuyEntryWait")]
-        public string? BuyEntryWait { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SellEntryWait")]
-        public string? SellEntryWait { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
-        public string? SYM { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SYM6")]
-        public string? SYM6 { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("EN")]
-        public bool? EN { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("BuyOpenLots")]
-        public double? BuyOpenLots { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SellOpenLots")]
-        public double? SellOpenLots { get; set; } = default!;
-
-        /// <summary>
-        /// T709 Q446-A: nothing open on either side (the pair's counts, FxsPairDefaults.NothingOpen), so a settings save
-        /// <br/>            carries the pair defaults it sends to this pair; a pair holding trades keeps its own.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Flat")]
-        public bool? Flat { get; set; } = default!;
-
-        /// <summary>
-        /// T701 (Q2-B): OFF, WATCH (Watch, TP523 Q556-A: recorded only), EXITS (Exits only) or FULL (Full auto).
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Mode")]
-        public string? Mode { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Entry")]
-        public FxsAIBotEntryRules? Entry { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SYMSTG")]
-        public DtoEASymStg? SYMSTG { get; set; } = default!;
-
-        /// <summary>
-        /// AIBot's own stance, overridden by live enabled Advisor advice for a selected pair.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Stance")]
-        public string? Stance { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("StanceUntil")]
-        public System.DateTimeOffset? StanceUntil { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("StanceWhy")]
-        public string? StanceWhy { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Condition")]
-        public string? Condition { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ConditionWhy")]
-        public string? ConditionWhy { get; set; } = default!;
-
-        /// <summary>
-        /// TP538: the pair's fields Advisor set that still hold Advisor's value (the AIBot page marks them "Set by Advisor"),
-        /// <br/>            with the answer that set them.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Advised")]
-        public System.Collections.Generic.ICollection<FxsAIBotAdvised>? Advised { get; set; } = default!;
-
-        /// <summary>
-        /// The pair's starting lot (NLOT).
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("NLOT")]
-        public double? NLOT { get; set; } = default!;
-
-        /// <summary>
-        /// The broker maximum from the existing symbol spec, not a clamp on saved settings.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("BrokerMaxLot")]
-        public double? BrokerMaxLot { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Tickets")]
-        public System.Collections.Generic.ICollection<DtoAIBotTicket>? Tickets { get; set; } = default!;
-
-        /// <summary>
-        /// T709 incident (Q459-A): the SL changes FinCopy holds back on this pair because they would close open trades at once,
-        /// <br/>            one per side, each with the trades it would close and their P/L now; Confirm (Trading PIN) sends one, Discard puts the side's
-        /// <br/>            settings back to what the EA has.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("SlHolds")]
-        public System.Collections.Generic.ICollection<FxsSlHold>? SlHolds { get; set; } = default!;
-
-        /// <summary>
-        /// T709 incident (Q460-C): the open trades on each side AIBot does not own (trades FinCopy does not own, adopted ones not
-        /// <br/>            handed over, Telegram copies, tickets taken back). While a side holds any, it takes no SL; Hand to AIBot hands them over.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("BuySlOff")]
-        public int? BuySlOff { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SellSlOff")]
-        public int? SellSlOff { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Dyn")]
-        public FxsAIBotDynLedger? Dyn { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("DynLine")]
-        public string? DynLine { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("DynNext")]
-        public DtoAIBotDynNext? DynNext { get; set; } = default!;
-
-    }
-
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAIBotFullAutoPlaybook
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("Id")]
-        public string? Id { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Version")]
-        public string? Version { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("State")]
-        public string? State { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Trades")]
-        public long? Trades { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Expectancy")]
-        public double? Expectancy { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ProfitFactor")]
-        public double? ProfitFactor { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("DrawdownPct")]
-        public double? DrawdownPct { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Rules")]
-        public string? Rules { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("AdviceToLoosen")]
-        public string? AdviceToLoosen { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("CreatedAt")]
-        public System.DateTimeOffset? CreatedAt { get; set; } = default!;
-
-    }
-
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAIBotFullAutoResPonse
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("data")]
-        public DtoAIBotFullAuto? Data { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("code")]
-        public int? Code { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("isOk")]
-        public bool? IsOk { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("message")]
-        public string? Message { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("errors")]
-        public System.Collections.Generic.ICollection<string>? Errors { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("chksum")]
-        public string? Chksum { get; set; } = default!;
-
-    }
-
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAIBotPairModeRow
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
-        public string? SYM { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Mode")]
-        public string? Mode { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// T701 (Q5-B, Q6-A): an open ticket and who manages its exits.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAIBotTicket
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("TID")]
-        public long? TID { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
-        public string? SYM { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Side")]
-        public string? Side { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Lot")]
-        public double? Lot { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("OpenPrice")]
-        public double? OpenPrice { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("TakeProfitPrice")]
-        public double? TakeProfitPrice { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("StopLossPrice")]
-        public double? StopLossPrice { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("TrailPercent")]
-        public double? TrailPercent { get; set; } = default!;
-
-        /// <summary>
-        /// AIBOT, MEMBER (the member took it back), SIGNAL (a Telegram copy, never managed) or OFF (the pair is Off).
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Manager")]
-        public string? Manager { get; set; } = default!;
-
-        /// <summary>
-        /// OPENED when AIBot opened it, MANAGED when AIBot set its exits.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Role")]
-        public string? Role { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ExitsSet")]
-        public bool? ExitsSet { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ExitError")]
-        public string? ExitError { get; set; } = default!;
-
-        /// <summary>
-        /// T709: FinCopy adopted this trade from outside; true until Let AIBot manage hands it over.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Adopted")]
-        public bool? Adopted { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("AdoptedHanded")]
-        public bool? AdoptedHanded { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// T701: the account's pairs with their AIBot mode and the open tickets, for the trade lists and trade window.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAIBotTicketsView
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
-        public long? ACNO { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Pairs")]
-        public System.Collections.Generic.ICollection<DtoAIBotPairModeRow>? Pairs { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Tickets")]
-        public System.Collections.Generic.ICollection<DtoAIBotTicket>? Tickets { get; set; } = default!;
-
-    }
-
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAIBotTicketsViewResPonse
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("data")]
-        public DtoAIBotTicketsView? Data { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("code")]
-        public int? Code { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("isOk")]
-        public bool? IsOk { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("message")]
-        public string? Message { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("errors")]
-        public System.Collections.Generic.ICollection<string>? Errors { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("chksum")]
-        public string? Chksum { get; set; } = default!;
-
-    }
-
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAIBotValueCounts
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("Fixed")]
-        public int? Fixed { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Range")]
-        public int? Range { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Strategy")]
-        public int? Strategy { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// Ordinary per-value edits. There is no account-wide stored switch.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAIBotValues
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("Numbers")]
-        public System.Collections.Generic.IDictionary<string, BotDec>? Numbers { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Signals")]
-        public System.Collections.Generic.IDictionary<string, SignalBotStep>? Signals { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Trends")]
-        public System.Collections.Generic.IDictionary<string, TrendBotStep>? Trends { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Confidence")]
-        public System.Collections.Generic.IDictionary<string, ConfidenceBotStep>? Confidence { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Methods")]
-        public System.Collections.Generic.IDictionary<string, AModeBotPick>? Methods { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("NewsFilter")]
-        public BooleanBotPick? NewsFilter { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("TrendGuard")]
-        public TrendGuardBotPick? TrendGuard { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("TaGuard")]
-        public TaGuardBotPick? TaGuard { get; set; } = default!;
-
-        /// <summary>
-        /// TP545 (Q930-A): on / off values with a state, by field path: SYMSTG.BTRAIL and SYMSTG.STRAIL, each side's TP / TS
-        /// <br/>            switch (on: the TP arms a TS, no broker TP; off: a hard TP). Fixed: only the member; My range (Opts) or Strategy: Advisor
-        /// <br/>            and AIBot (by the camp or the posture) may flip it.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Switches")]
-        public System.Collections.Generic.IDictionary<string, BooleanBotPick>? Switches { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Camp")]
-        public FxsCampBotPick? Camp { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("DYGATE")]
-        public DynGateBotPick? DYGATE { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("DYSIDE")]
-        public DynSideBotPick? DYSIDE { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// The Review step: the sections and their sizes, the exact text, the charge, and the staff estimate when the viewer
-    /// <br/>            may see it. Send with its PreviewId within 15 minutes; the charge Send takes is this preview's, never more.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAdvAskPreview
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("PreviewId")]
-        public string? PreviewId { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("BuiltAt")]
-        public System.DateTimeOffset? BuiltAt { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ExpiresAt")]
-        public System.DateTimeOffset? ExpiresAt { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
-        public long? ACNO { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Kind")]
-        public string? Kind { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Syms")]
-        public System.Collections.Generic.ICollection<string>? Syms { get; set; } = default!;
-
-        /// <summary>
-        /// Characters of the exact text.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Chars")]
-        public int? Chars { get; set; } = default!;
-
-        /// <summary>
-        /// What Advisor reads, section by section, in order. Each names where its readable view is: a key of ContextJson
-        /// <br/>            (Ask, Account, MarketClimate, Readings, News, MayChange), one pair (Account.Pairs[SYM]), or the instructions (the text of
-        /// <br/>            Input around ContextJson).
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Sections")]
-        public System.Collections.Generic.ICollection<DtoAdvSection>? Sections { get; set; } = default!;
-
-        /// <summary>
-        /// The exact text Advisor reads.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Input")]
-        public string? Input { get; set; } = default!;
-
-        /// <summary>
-        /// The readable context inside Input.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("ContextJson")]
-        public string? ContextJson { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Charge")]
-        public DtoAdvCharge? Charge { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Estimate")]
-        public DtoAdvEstimate? Estimate { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ShowCost")]
-        public bool? ShowCost { get; set; } = default!;
-
-    }
-
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAdvAskPreviewResPonse
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("data")]
-        public DtoAdvAskPreview? Data { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("code")]
-        public int? Code { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("isOk")]
-        public bool? IsOk { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("message")]
-        public string? Message { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("errors")]
-        public System.Collections.Generic.ICollection<string>? Errors { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("chksum")]
-        public string? Chksum { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// What an ask costs the member (Q849-B): the day's included ask is free; an extra ask is priced by size; a Let AI
-    /// <br/>            choose plan keeps its credit action's price.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAdvCharge
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("Basis")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<AdvChargeBasis>))]
-        public AdvChargeBasis? Basis { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Credits")]
-        public double? Credits { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Included")]
-        public bool? Included { get; set; } = default!;
-
-        /// <summary>
-        /// Staff are never charged.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Staff")]
-        public bool? Staff { get; set; } = default!;
-
-        /// <summary>
-        /// The member's Advisor credits now.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Balance")]
-        public double? Balance { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("AsksToday")]
-        public int? AsksToday { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Ceiling")]
-        public int? Ceiling { get; set; } = default!;
-
-        /// <summary>
-        /// When today's included ask was used; null while it is still free.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("IncludedAt")]
-        public System.DateTimeOffset? IncludedAt { get; set; } = default!;
-
-        /// <summary>
-        /// One line for the member: "Included: the first ask of the day", "25 Advisor credits".
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Words")]
-        public string? Words { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// The staff panel's estimate (Q849-B, Q850-C): input tokens = characters ÷ 4; expected output = the average output of
-    /// <br/>            this account's last 10 completed asks (2,500 when there are none); the prompt's model prices from FinCopy's key price list;
-    /// <br/>            plus the research cap. Credits = ceil(TotalUsd × Markup ÷ CreditUsd).
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAdvEstimate
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("PromptKey")]
-        public string? PromptKey { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("PromptVer")]
-        public int? PromptVer { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ExtCall")]
-        public bool? ExtCall { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Route")]
-        public string? Route { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Provider")]
-        public string? Provider { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Model")]
-        public string? Model { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("MaxOutTok")]
-        public int? MaxOutTok { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Chars")]
-        public int? Chars { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("EstInTok")]
-        public int? EstInTok { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("EstOutTok")]
-        public int? EstOutTok { get; set; } = default!;
-
-        /// <summary>
-        /// How many completed asks the output estimate averaged (0: the 2,500 default).
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("OutSample")]
-        public int? OutSample { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("InUsdPerM")]
-        public double? InUsdPerM { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("OutUsdPerM")]
-        public double? OutUsdPerM { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("InUsd")]
-        public double? InUsd { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("OutUsd")]
-        public double? OutUsd { get; set; } = default!;
-
-        /// <summary>
-        /// The model cost, input and output.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("EstUsd")]
-        public double? EstUsd { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ResearchUsd")]
-        public double? ResearchUsd { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("TotalUsd")]
-        public double? TotalUsd { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Markup")]
-        public double? Markup { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("CreditUsd")]
-        public double? CreditUsd { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("RawCredits")]
-        public double? RawCredits { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SizeCredits")]
-        public int? SizeCredits { get; set; } = default!;
-
-        /// <summary>
-        /// Bytes the request takes on the wire to FinApi, and FinApi's body limit.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("WireBytes")]
-        public int? WireBytes { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("BodyLimit")]
-        public int? BodyLimit { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// The AIBot page's one Advisor line (TP538 §2.1): mode, newest status, waiting count, last applied time.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAdvLine
-    {
-
-        /// <summary>
-        /// Advisor is enabled and the account's plan allows it.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("On")]
-        public bool? On { get; set; } = default!;
-
-        /// <summary>
-        /// ASK (Ask-First) or APPLY (Auto-Apply).
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Mode")]
-        public string? Mode { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Manual")]
-        public bool? Manual { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Status")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<AdvAskStatus>))]
-        public AdvAskStatus? Status { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("NewestAskId")]
-        public string? NewestAskId { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("NewestAt")]
-        public System.DateTimeOffset? NewestAt { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Waiting")]
-        public int? Waiting { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("LastAppliedAt")]
-        public System.DateTimeOffset? LastAppliedAt { get; set; } = default!;
-
-    }
-
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAdvPairDecision
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
-        public string? SYM { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Decision")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<AdvDecision>))]
-        public AdvDecision? Decision { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// Step 1's row: one pair AIBot trades on the account.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAdvPairRow
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
-        public string? SYM { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SYM6")]
-        public string? SYM6 { get; set; } = default!;
-
-        /// <summary>
-        /// AIBot's mode on the pair: OFF, WATCH, EXITS or FULL.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Mode")]
-        public string? Mode { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("BuyMethod")]
-        public string? BuyMethod { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SellMethod")]
-        public string? SellMethod { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Stance")]
-        public string? Stance { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("StanceUntil")]
-        public System.DateTimeOffset? StanceUntil { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Condition")]
-        public string? Condition { get; set; } = default!;
-
-        /// <summary>
-        /// The reading the pair's stance came from: BUY, SELL or NONE, and its confidence band.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("SignalSide")]
-        public string? SignalSide { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ConfidenceBand")]
-        public string? ConfidenceBand { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("OpenTrades")]
-        public int? OpenTrades { get; set; } = default!;
-
-        /// <summary>
-        /// AIBot's last refusal or action on the pair, when it has one.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("LastAction")]
-        public string? LastAction { get; set; } = default!;
-
-        /// <summary>
-        /// The pair is in the scheduled selection (not in Advisor.ExcludedSymbols).
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Scheduled")]
-        public bool? Scheduled { get; set; } = default!;
-
-        /// <summary>
-        /// Advisor can send this pair (AIBot is Watch, Exits only or Full auto on it).
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Sendable")]
-        public bool? Sendable { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// One section of an ask. Key: ask, account, climate, readings, news, pair, may, instructions.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAdvSection
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("Key")]
-        public string? Key { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Title")]
-        public string? Title { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Chars")]
-        public int? Chars { get; set; } = default!;
-
-        /// <summary>
-        /// The pair of a "pair" section; null otherwise.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
-        public string? SYM { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// StgView: what the Advisor page needs about one account before an ask: the settings, the entitlement, the credits and
-    /// <br/>            the day's count, the pairs to tick, the running task and the newest answer.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAdvState
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
-        public long? ACNO { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Login")]
-        public string? Login { get; set; } = default!;
-
-        /// <summary>
-        /// The account's plan allows Advisor (Ultra), or the viewer is staff.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Allowed")]
-        public bool? Allowed { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Staff")]
-        public bool? Staff { get; set; } = default!;
-
-        /// <summary>
-        /// Why Advisor cannot run on this account; null when it can.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("OffReason")]
-        public string? OffReason { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Settings")]
-        public DtoAdvStg? Settings { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Balance")]
-        public double? Balance { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("AsksToday")]
-        public int? AsksToday { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Ceiling")]
-        public int? Ceiling { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("IncludedUsed")]
-        public bool? IncludedUsed { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("IncludedAt")]
-        public System.DateTimeOffset? IncludedAt { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("LastAdviceAt")]
-        public System.DateTimeOffset? LastAdviceAt { get; set; } = default!;
-
-        /// <summary>
-        /// When the next scheduled ask is due (UTC); null when Manual or off.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("NextScheduledAt")]
-        public System.DateTimeOffset? NextScheduledAt { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("UndoAskId")]
-        public string? UndoAskId { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ShowCost")]
-        public bool? ShowCost { get; set; } = default!;
-
-        /// <summary>
-        /// Q849-B: the size price's parts, for the page's "about N credits" lines.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("CostMarkup")]
-        public double? CostMarkup { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("CreditUsd")]
-        public double? CreditUsd { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Pairs")]
-        public System.Collections.Generic.ICollection<DtoAdvPairRow>? Pairs { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Running")]
-        public DtoFxsAdvAsk? Running { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Newest")]
-        public DtoFxsAdvAsk? Newest { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Waiting")]
-        public int? Waiting { get; set; } = default!;
-
-    }
-
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAdvStateResPonse
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("data")]
-        public DtoAdvState? Data { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("code")]
-        public int? Code { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("isOk")]
-        public bool? IsOk { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("message")]
-        public string? Message { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("errors")]
-        public System.Collections.Generic.ICollection<string>? Errors { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("chksum")]
-        public string? Chksum { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// The member's Advisor settings (FxsAcct.Advisor): what StgEdit writes. Counters and times are never taken from it.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoAdvStg
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("Enabled")]
-        public bool? Enabled { get; set; } = default!;
-
-        /// <summary>
-        /// When the day's included ask runs, UTC, HH:mm.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("AdviceTime")]
-        public string? AdviceTime { get; set; } = default!;
-
-        /// <summary>
-        /// ASK (Ask-First) or APPLY (Auto-Apply).
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("AdviceMode")]
-        public string? AdviceMode { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("EveryFourHours")]
-        public bool? EveryFourHours { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("PaidReasks")]
-        public bool? PaidReasks { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Manual")]
-        public bool? Manual { get; set; } = default!;
-
-        /// <summary>
-        /// The pairs left out of scheduled asks.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("ExcludedSymbols")]
-        public System.Collections.Generic.ICollection<string>? ExcludedSymbols { get; set; } = default!;
-
-        /// <summary>
-        /// Q851-A: email the member when an answer is ready, applied or failed.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("NotifyEmail")]
-        public bool? NotifyEmail { get; set; } = default!;
-
-        /// <summary>
-        /// Q851-A: tell the member on the FinCopy bot (Telegram).
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("NotifyBot")]
-        public bool? NotifyBot { get; set; } = default!;
 
     }
 
@@ -3632,7 +2254,590 @@ namespace Fin.Copy
     }
 
     /// <summary>
-    /// One ask in the member's AIBot history. Refunded: its credits came back (a failed run, or a plan the check refused);
+    /// The Review step: the sections and their sizes, the exact text, the charge, and the staff estimate when the viewer
+    /// <br/>            may see it. Send with its PreviewId within 15 minutes; the charge Send takes is this preview's, never more.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFadvAskPreview
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Payload")]
+        public System.Collections.Generic.ICollection<DtoFadvPairPayload>? Payload { get; set; } = default!;
+
+        /// <summary>
+        /// Estimated input token count (characters / 4); not a provider tokenizer count.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("EstInTok")]
+        public int? EstInTok { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("PreviewId")]
+        public string? PreviewId { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("BuiltAt")]
+        public System.DateTimeOffset? BuiltAt { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ExpiresAt")]
+        public System.DateTimeOffset? ExpiresAt { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
+        public long? ACNO { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Kind")]
+        public string? Kind { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Syms")]
+        public System.Collections.Generic.ICollection<string>? Syms { get; set; } = default!;
+
+        /// <summary>
+        /// Characters of the exact text.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Chars")]
+        public int? Chars { get; set; } = default!;
+
+        /// <summary>
+        /// What Fadv reads, section by section, in order. Each names where its readable view is: a key of ContextJson
+        /// <br/>            (Ask, Account, MarketClimate, Readings, News, MayChange), one pair (Account.Pairs[SYM]), or the instructions (the text of
+        /// <br/>            Input around ContextJson).
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Sections")]
+        public System.Collections.Generic.ICollection<DtoFadvSection>? Sections { get; set; } = default!;
+
+        /// <summary>
+        /// The exact text Fadv reads.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Input")]
+        public string? Input { get; set; } = default!;
+
+        /// <summary>
+        /// The readable context inside Input.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("ContextJson")]
+        public string? ContextJson { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Charge")]
+        public DtoFadvCharge? Charge { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Estimate")]
+        public DtoFadvEstimate? Estimate { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ShowCost")]
+        public bool? ShowCost { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFadvAskPreviewResPonse
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
+        public DtoFadvAskPreview? Data { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        public int? Code { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("isOk")]
+        public bool? IsOk { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
+        public string? Message { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("errors")]
+        public System.Collections.Generic.ICollection<string>? Errors { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("chksum")]
+        public string? Chksum { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// What an ask costs the member (Q849-B): the day's included ask is free; an extra ask is priced by size; a Let AI
+    /// <br/>            choose plan keeps its credit action's price.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFadvCharge
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Basis")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvChargeBasis>))]
+        public FadvChargeBasis? Basis { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Credits")]
+        public double? Credits { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Included")]
+        public bool? Included { get; set; } = default!;
+
+        /// <summary>
+        /// Staff are never charged.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Staff")]
+        public bool? Staff { get; set; } = default!;
+
+        /// <summary>
+        /// The member's Fadv credits now.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Balance")]
+        public double? Balance { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("AsksToday")]
+        public int? AsksToday { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Ceiling")]
+        public int? Ceiling { get; set; } = default!;
+
+        /// <summary>
+        /// When today's included ask was used; null while it is still free.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("IncludedAt")]
+        public System.DateTimeOffset? IncludedAt { get; set; } = default!;
+
+        /// <summary>
+        /// One line for the member: "Included: the first ask of the day", "25 Fadv credits".
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Words")]
+        public string? Words { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// The staff panel's estimate (Q849-B, Q850-C): input tokens = characters ÷ 4; expected output = the average output of
+    /// <br/>            this account's last 10 completed asks (2,500 when there are none); the prompt's model prices from FinCopy's key price list;
+    /// <br/>            plus the research cap. Credits = ceil(TotalUsd × Markup ÷ CreditUsd).
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFadvEstimate
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("PromptKey")]
+        public string? PromptKey { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("PromptVer")]
+        public int? PromptVer { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ExtCall")]
+        public bool? ExtCall { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Route")]
+        public string? Route { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Provider")]
+        public string? Provider { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Model")]
+        public string? Model { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("MaxOutTok")]
+        public int? MaxOutTok { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Chars")]
+        public int? Chars { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("EstInTok")]
+        public int? EstInTok { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("EstOutTok")]
+        public int? EstOutTok { get; set; } = default!;
+
+        /// <summary>
+        /// How many completed asks the output estimate averaged (0: the 2,500 default).
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("OutSample")]
+        public int? OutSample { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("InUsdPerM")]
+        public double? InUsdPerM { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("OutUsdPerM")]
+        public double? OutUsdPerM { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("InUsd")]
+        public double? InUsd { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("OutUsd")]
+        public double? OutUsd { get; set; } = default!;
+
+        /// <summary>
+        /// The model cost, input and output.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("EstUsd")]
+        public double? EstUsd { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ResearchUsd")]
+        public double? ResearchUsd { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("TotalUsd")]
+        public double? TotalUsd { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Markup")]
+        public double? Markup { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("CreditUsd")]
+        public double? CreditUsd { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("RawCredits")]
+        public double? RawCredits { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SizeCredits")]
+        public int? SizeCredits { get; set; } = default!;
+
+        /// <summary>
+        /// Bytes the request takes on the wire to FinApi, and FinApi's body limit.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("WireBytes")]
+        public int? WireBytes { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("BodyLimit")]
+        public int? BodyLimit { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// The Ftrd page's one Fadv line (TP538 §2.1): mode, newest status, waiting count, last applied time.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFadvLine
+    {
+
+        /// <summary>
+        /// Fadv is enabled and the account's plan allows it.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("On")]
+        public bool? On { get; set; } = default!;
+
+        /// <summary>
+        /// ASK (Ask-First) or APPLY (Auto-Apply).
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Mode")]
+        public string? Mode { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Manual")]
+        public bool? Manual { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Status")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvAskStatus>))]
+        public FadvAskStatus? Status { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("NewestAskId")]
+        public string? NewestAskId { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("NewestAt")]
+        public System.DateTimeOffset? NewestAt { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Waiting")]
+        public int? Waiting { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("LastAppliedAt")]
+        public System.DateTimeOffset? LastAppliedAt { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFadvPairDecision
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
+        public string? SYM { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Decision")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvDecision>))]
+        public FadvDecision? Decision { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// A pair's view of the exact reviewed context, retaining every value and the source timestamps.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFadvPairPayload
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Symbol")]
+        public string? Symbol { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Blocks")]
+        public System.Collections.Generic.ICollection<DtoFadvPayloadBlock>? Blocks { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// Step 1's row: one pair Ftrd trades on the account.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFadvPairRow
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
+        public string? SYM { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SYM6")]
+        public string? SYM6 { get; set; } = default!;
+
+        /// <summary>
+        /// Ftrd's mode on the pair: OFF, WATCH, EXITS or FULL.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Mode")]
+        public string? Mode { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("BuyMethod")]
+        public string? BuyMethod { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SellMethod")]
+        public string? SellMethod { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Stance")]
+        public string? Stance { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("StanceUntil")]
+        public System.DateTimeOffset? StanceUntil { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Condition")]
+        public string? Condition { get; set; } = default!;
+
+        /// <summary>
+        /// The reading the pair's stance came from: BUY, SELL or NONE, and its confidence band.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("SignalSide")]
+        public string? SignalSide { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ConfidenceBand")]
+        public string? ConfidenceBand { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("OpenTrades")]
+        public int? OpenTrades { get; set; } = default!;
+
+        /// <summary>
+        /// Ftrd's last refusal or action on the pair, when it has one.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("LastAction")]
+        public string? LastAction { get; set; } = default!;
+
+        /// <summary>
+        /// The pair is in the scheduled selection (not in Fadv.ExcludedSymbols).
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Scheduled")]
+        public bool? Scheduled { get; set; } = default!;
+
+        /// <summary>
+        /// Fadv can send this pair (Ftrd is Watch, Exits only or FinTrader on it).
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Sendable")]
+        public bool? Sendable { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFadvPayloadBlock
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Key")]
+        public string? Key { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("AsOf")]
+        public System.DateTimeOffset? AsOf { get; set; } = default!;
+
+        /// <summary>
+        /// Time the context was assembled, distinct from a source's AsOf.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("ObservedAt")]
+        public System.DateTimeOffset? ObservedAt { get; set; } = default!;
+
+        /// <summary>
+        /// Shared news is matched to the selected currency terms, not attributed to this pair alone.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Shared")]
+        public bool? Shared { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Values")]
+        public object? Values { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// One section of an ask. Key: ask, account, climate, readings, news, pair, may, instructions.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFadvSection
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Key")]
+        public string? Key { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Title")]
+        public string? Title { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Chars")]
+        public int? Chars { get; set; } = default!;
+
+        /// <summary>
+        /// The pair of a "pair" section; null otherwise.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
+        public string? SYM { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// StgView: what the Fadv page needs about one account before an ask: the settings, the entitlement, the credits and
+    /// <br/>            the day's count, the pairs to tick, the running task and the newest answer.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFadvState
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
+        public long? ACNO { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Login")]
+        public string? Login { get; set; } = default!;
+
+        /// <summary>
+        /// The account's plan allows Fadv (Ultra), or the viewer is staff.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Allowed")]
+        public bool? Allowed { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Staff")]
+        public bool? Staff { get; set; } = default!;
+
+        /// <summary>
+        /// Why Fadv cannot run on this account; null when it can.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("OffReason")]
+        public string? OffReason { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Settings")]
+        public DtoFadvStg? Settings { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Balance")]
+        public double? Balance { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("AsksToday")]
+        public int? AsksToday { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Ceiling")]
+        public int? Ceiling { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("IncludedUsed")]
+        public bool? IncludedUsed { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("IncludedAt")]
+        public System.DateTimeOffset? IncludedAt { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("LastAdviceAt")]
+        public System.DateTimeOffset? LastAdviceAt { get; set; } = default!;
+
+        /// <summary>
+        /// When the next scheduled ask is due (UTC); null when Manual or off.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("NextScheduledAt")]
+        public System.DateTimeOffset? NextScheduledAt { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("UndoAskId")]
+        public string? UndoAskId { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ShowCost")]
+        public bool? ShowCost { get; set; } = default!;
+
+        /// <summary>
+        /// Q849-B: the size price's parts, for the page's "about N credits" lines.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("CostMarkup")]
+        public double? CostMarkup { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("CreditUsd")]
+        public double? CreditUsd { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Pairs")]
+        public System.Collections.Generic.ICollection<DtoFadvPairRow>? Pairs { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Running")]
+        public DtoFxsFadvAsk? Running { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Newest")]
+        public DtoFxsFadvAsk? Newest { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Waiting")]
+        public int? Waiting { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFadvStateResPonse
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
+        public DtoFadvState? Data { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        public int? Code { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("isOk")]
+        public bool? IsOk { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
+        public string? Message { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("errors")]
+        public System.Collections.Generic.ICollection<string>? Errors { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("chksum")]
+        public string? Chksum { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// The member's Fadv settings (FxsAcct.Fadv): what StgEdit writes. Counters and times are never taken from it.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFadvStg
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Enabled")]
+        public bool? Enabled { get; set; } = default!;
+
+        /// <summary>
+        /// When the day's included ask runs, UTC, HH:mm.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("AdviceTime")]
+        public string? AdviceTime { get; set; } = default!;
+
+        /// <summary>
+        /// ASK (Ask-First) or APPLY (Auto-Apply).
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("AdviceMode")]
+        public string? AdviceMode { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("EveryFourHours")]
+        public bool? EveryFourHours { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("PaidReasks")]
+        public bool? PaidReasks { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Manual")]
+        public bool? Manual { get; set; } = default!;
+
+        /// <summary>
+        /// The pairs left out of scheduled asks.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("ExcludedSymbols")]
+        public System.Collections.Generic.ICollection<string>? ExcludedSymbols { get; set; } = default!;
+
+        /// <summary>
+        /// Q851-A: email the member when an answer is ready, applied or failed.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("NotifyEmail")]
+        public bool? NotifyEmail { get; set; } = default!;
+
+        /// <summary>
+        /// Q851-A: tell the member on the FinCopy bot (Telegram).
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("NotifyBot")]
+        public bool? NotifyBot { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// One ask in the member's Ftrd history. Refunded: its credits came back (a failed run, or a plan the check refused);
     /// <br/>            ApiCredits and AiCredits still say what it was charged. Staff: asked by a staff member, so nothing was charged (T703 Q48-B).
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
@@ -3675,8 +2880,8 @@ namespace Fin.Copy
         [System.Text.Json.Serialization.JsonPropertyName("Confidence")]
         public double? Confidence { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotMode")]
-        public string? AIBotMode { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdMode")]
+        public string? FtrdMode { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("ValidationNote")]
         public string? ValidationNote { get; set; } = default!;
@@ -3819,6 +3024,755 @@ namespace Fin.Copy
     }
 
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFtrdAuto
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Values")]
+        public DtoFtrdValues? Values { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("StrategyChanges")]
+        public System.Collections.Generic.ICollection<string>? StrategyChanges { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("StrategyChangedAt")]
+        public System.DateTimeOffset? StrategyChangedAt { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("RetuneValues")]
+        public DtoFtrdValues? RetuneValues { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Platform")]
+        public string? Platform { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
+        public long? ACNO { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ISNO")]
+        public int? ISNO { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("StrategyName")]
+        public string? StrategyName { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Granted")]
+        public bool? Granted { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("State")]
+        public string? State { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("BreakerTripped")]
+        public bool? BreakerTripped { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("BreakerReason")]
+        public string? BreakerReason { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("BreakerTrippedAt")]
+        public System.DateTimeOffset? BreakerTrippedAt { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("TradingHours")]
+        public string? TradingHours { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("MaximumHoldHours")]
+        public double? MaximumHoldHours { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("DayFirmPct")]
+        public double? DayFirmPct { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("DayClosePct")]
+        public double? DayClosePct { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("DdFirmPct")]
+        public double? DdFirmPct { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("DdClosePct")]
+        public double? DdClosePct { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("DdMeasure")]
+        public string? DdMeasure { get; set; } = default!;
+
+        /// <summary>
+        /// T709 (Q375-A): most Ftrd trades open on one side at once (GRID).
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("OpenPerSide")]
+        public int? OpenPerSide { get; set; } = default!;
+
+        /// <summary>
+        /// T709 (Q396-A): the account's daily loss (ACCSTG.DAYSL): Ftrd's Stop new trades at stage; 0 or empty is off.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("DAYSL")]
+        public double? DAYSL { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("MAXDDFRC")]
+        public double? MAXDDFRC { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SigCold")]
+        public SigMins? SigCold { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SigWarm")]
+        public SigMins? SigWarm { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SigHot")]
+        public SigMins? SigHot { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SigMode")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<TMode>))]
+        public TMode? SigMode { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("EntMode")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<TMode>))]
+        public TMode? EntMode { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("AvgMode")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<TMode>))]
+        public TMode? AvgMode { get; set; } = default!;
+
+        /// <summary>
+        /// Minutes between the terminal's DCA requests or adds on one side (sent as DCATGMINS).
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("DCACooloffMins")]
+        public int? DCACooloffMins { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SYMSTG")]
+        public DtoFxsStgSymStg? SYMSTG { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdPairDefaults")]
+        public FxsFtrdStgPair? FtrdPairDefaults { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("FadvLine")]
+        public DtoFadvLine? FadvLine { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Posture")]
+        public string? Posture { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("PostureWhy")]
+        public string? PostureWhy { get; set; } = default!;
+
+        /// <summary>
+        /// TP545 (Q936-A, TP538 Q859-B): why this account may not choose DYNM (not a demo account while DYNM on real accounts
+        /// <br/>            is off, or a terminal below EA 2.43), or null when it may.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("DynmRefusal")]
+        public string? DynmRefusal { get; set; } = default!;
+
+        /// <summary>
+        /// TP545 (Q932-A): what the account's running DYNM ledgers owe in all (the sum of its pairs' Dyn.Owed): a read model,
+        /// <br/>            each pair keeps its own ledger.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("DynmOwed")]
+        public double? DynmOwed { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("HedgeOn")]
+        public bool? HedgeOn { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("HourlyRecords")]
+        public System.Collections.Generic.ICollection<DtoFtrdAutoDecision>? HourlyRecords { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Strategy")]
+        public DtoFxsStg? Strategy { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Pairs")]
+        public System.Collections.Generic.ICollection<DtoFtrdAutoPair>? Pairs { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Decisions")]
+        public System.Collections.Generic.ICollection<DtoFtrdAutoDecision>? Decisions { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Outcomes")]
+        public System.Collections.Generic.ICollection<DtoFtrdAutoOutcome>? Outcomes { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Lessons")]
+        public System.Collections.Generic.ICollection<DtoFtrdAutoLesson>? Lessons { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Playbooks")]
+        public System.Collections.Generic.ICollection<DtoFtrdAutoPlaybook>? Playbooks { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFtrdAutoDecision
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Id")]
+        public string? Id { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
+        public long? ACNO { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("LookAt")]
+        public System.DateTimeOffset? LookAt { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Trigger")]
+        public string? Trigger { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Model")]
+        public string? Model { get; set; } = default!;
+
+        /// <summary>
+        /// The rule checks behind the decision, per pair and side (no model call).
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("RulesJson")]
+        public string? RulesJson { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("InputTokens")]
+        public int? InputTokens { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("OutputTokens")]
+        public int? OutputTokens { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("CostUsd")]
+        public double? CostUsd { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("GuardVerdict")]
+        public string? GuardVerdict { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("AnswerJson")]
+        public string? AnswerJson { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("OrdersWritten")]
+        public System.Collections.Generic.ICollection<FxsFtrdOrderLink>? OrdersWritten { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFtrdAutoDecisionListResPonse
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
+        public System.Collections.Generic.ICollection<DtoFtrdAutoDecision>? Data { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        public int? Code { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("isOk")]
+        public bool? IsOk { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
+        public string? Message { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("errors")]
+        public System.Collections.Generic.ICollection<string>? Errors { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("chksum")]
+        public string? Chksum { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFtrdAutoLesson
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
+        public string? SYM { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Cause")]
+        public string? Cause { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SetupTags")]
+        public System.Collections.Generic.ICollection<string>? SetupTags { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SuggestedRule")]
+        public string? SuggestedRule { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("MemberAdvice")]
+        public string? MemberAdvice { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ReviewedAt")]
+        public System.DateTimeOffset? ReviewedAt { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFtrdAutoOutcome
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Id")]
+        public string? Id { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
+        public string? SYM { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Side")]
+        public string? Side { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("OpenedAt")]
+        public System.DateTimeOffset? OpenedAt { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ClosedAt")]
+        public System.DateTimeOffset? ClosedAt { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Pnl")]
+        public double? Pnl { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Swap")]
+        public double? Swap { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Commission")]
+        public double? Commission { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("DurationSeconds")]
+        public long? DurationSeconds { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("CloseReason")]
+        public string? CloseReason { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Mae")]
+        public double? Mae { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Mfe")]
+        public double? Mfe { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SetupTags")]
+        public System.Collections.Generic.ICollection<string>? SetupTags { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Lesson")]
+        public string? Lesson { get; set; } = default!;
+
+        /// <summary>
+        /// T701 (Q7-A): OPENED or MANAGED.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Role")]
+        public string? Role { get; set; } = default!;
+
+        /// <summary>
+        /// TP545: the DYNM step this trade was; null for every other method.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("DynStep")]
+        public int? DynStep { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFtrdAutoPair
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("PendingStance")]
+        public string? PendingStance { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("PendingStanceReadings")]
+        public int? PendingStanceReadings { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("OwnStance")]
+        public string? OwnStance { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("StanceSource")]
+        public string? StanceSource { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("BuyCanUndoTune")]
+        public bool? BuyCanUndoTune { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SellCanUndoTune")]
+        public bool? SellCanUndoTune { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("DeferredAccountValueKeys")]
+        public System.Collections.Generic.ICollection<string>? DeferredAccountValueKeys { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Values")]
+        public DtoFtrdValues? Values { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("BuyEntryWait")]
+        public string? BuyEntryWait { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SellEntryWait")]
+        public string? SellEntryWait { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
+        public string? SYM { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SYM6")]
+        public string? SYM6 { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("EN")]
+        public bool? EN { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("BuyOpenLots")]
+        public double? BuyOpenLots { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SellOpenLots")]
+        public double? SellOpenLots { get; set; } = default!;
+
+        /// <summary>
+        /// T709 Q446-A: nothing open on either side (the pair's counts, FxsPairDefaults.NothingOpen), so a settings save
+        /// <br/>            carries the pair defaults it sends to this pair; a pair holding trades keeps its own.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Flat")]
+        public bool? Flat { get; set; } = default!;
+
+        /// <summary>
+        /// T701 (Q2-B): OFF, WATCH (Watch, TP523 Q556-A: recorded only), EXITS (Exits only) or FULL (FinTrader).
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Mode")]
+        public string? Mode { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Entry")]
+        public FxsFtrdEntryRules? Entry { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SYMSTG")]
+        public DtoEASymStg? SYMSTG { get; set; } = default!;
+
+        /// <summary>
+        /// Ftrd's own stance, overridden by live enabled Fadv advice for a selected pair.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Stance")]
+        public string? Stance { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("StanceUntil")]
+        public System.DateTimeOffset? StanceUntil { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("StanceWhy")]
+        public string? StanceWhy { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Condition")]
+        public string? Condition { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ConditionWhy")]
+        public string? ConditionWhy { get; set; } = default!;
+
+        /// <summary>
+        /// TP538: the pair's fields Fadv set that still hold Fadv's value (the Ftrd page marks them "Set by Fadv"),
+        /// <br/>            with the answer that set them.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Advised")]
+        public System.Collections.Generic.ICollection<FxsFtrdAdvised>? Advised { get; set; } = default!;
+
+        /// <summary>
+        /// The pair's starting lot (NLOT).
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("NLOT")]
+        public double? NLOT { get; set; } = default!;
+
+        /// <summary>
+        /// The broker maximum from the existing symbol spec, not a clamp on saved settings.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("BrokerMaxLot")]
+        public double? BrokerMaxLot { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Tickets")]
+        public System.Collections.Generic.ICollection<DtoFtrdTicket>? Tickets { get; set; } = default!;
+
+        /// <summary>
+        /// T709 incident (Q459-A): the SL changes FinCopy holds back on this pair because they would close open trades at once,
+        /// <br/>            one per side, each with the trades it would close and their P/L now; Confirm (Trading PIN) sends one, Discard puts the side's
+        /// <br/>            settings back to what the EA has.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("SlHolds")]
+        public System.Collections.Generic.ICollection<FxsSlHold>? SlHolds { get; set; } = default!;
+
+        /// <summary>
+        /// T709 incident (Q460-C): the open trades on each side Ftrd does not own (trades FinCopy does not own, adopted ones not
+        /// <br/>            handed over, Telegram copies, tickets taken back). While a side holds any, it takes no SL; Hand to Ftrd hands them over.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("BuySlOff")]
+        public int? BuySlOff { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SellSlOff")]
+        public int? SellSlOff { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Dyn")]
+        public FxsFtrdDynLedger? Dyn { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("DynLine")]
+        public string? DynLine { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("DynNext")]
+        public DtoFtrdDynNext? DynNext { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFtrdAutoPlaybook
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Id")]
+        public string? Id { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Version")]
+        public string? Version { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("State")]
+        public string? State { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Trades")]
+        public long? Trades { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Expectancy")]
+        public double? Expectancy { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ProfitFactor")]
+        public double? ProfitFactor { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("DrawdownPct")]
+        public double? DrawdownPct { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Rules")]
+        public string? Rules { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("AdviceToLoosen")]
+        public string? AdviceToLoosen { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("CreatedAt")]
+        public System.DateTimeOffset? CreatedAt { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFtrdAutoResPonse
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
+        public DtoFtrdAuto? Data { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        public int? Code { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("isOk")]
+        public bool? IsOk { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
+        public string? Message { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("errors")]
+        public System.Collections.Generic.ICollection<string>? Errors { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("chksum")]
+        public string? Chksum { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// TP545: the next DYNM step's size, per side the side rule (DYSIDE) allows, BUY first.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFtrdDynNext
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("SideRule")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<DynSide>))]
+        public DynSide? SideRule { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Sides")]
+        public System.Collections.Generic.ICollection<DtoFtrdDynNextSide>? Sides { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// TP545: one side's next DYNM step as FxsDynm.SizeStep sizes it now.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFtrdDynNextSide
+    {
+
+        /// <summary>
+        /// BUY or SELL.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Side")]
+        public string? Side { get; set; } = default!;
+
+        /// <summary>
+        /// The lot, rounded to the broker's lot step; 0 when it cannot be sized now (Why says why).
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Lot")]
+        public double? Lot { get; set; } = default!;
+
+        /// <summary>
+        /// The step's own loss at its SL, in the account's currency.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("StepLoss")]
+        public double? StepLoss { get; set; } = default!;
+
+        /// <summary>
+        /// Cut to DYSTEP, the ledger cap or the broker's largest lot: a win wins back only part of the ledger.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Partial")]
+        public bool? Partial { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("End")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<DynEnd>))]
+        public DynEnd? End { get; set; } = default!;
+
+        /// <summary>
+        /// How the lot was reached, or why it cannot be sized now.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Why")]
+        public string? Why { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFtrdPairModeRow
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
+        public string? SYM { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Mode")]
+        public string? Mode { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// T701 (Q5-B, Q6-A): an open ticket and who manages its exits.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFtrdTicket
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("TID")]
+        public long? TID { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
+        public string? SYM { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Side")]
+        public string? Side { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Lot")]
+        public double? Lot { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("OpenPrice")]
+        public double? OpenPrice { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("TakeProfitPrice")]
+        public double? TakeProfitPrice { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("StopLossPrice")]
+        public double? StopLossPrice { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("TrailPercent")]
+        public double? TrailPercent { get; set; } = default!;
+
+        /// <summary>
+        /// FTRD, MEMBER (the member took it back), SIGNAL (a Telegram copy, never managed) or OFF (the pair is Off).
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Manager")]
+        public string? Manager { get; set; } = default!;
+
+        /// <summary>
+        /// OPENED when Ftrd opened it, MANAGED when Ftrd set its exits.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Role")]
+        public string? Role { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ExitsSet")]
+        public bool? ExitsSet { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ExitError")]
+        public string? ExitError { get; set; } = default!;
+
+        /// <summary>
+        /// T709: FinCopy adopted this trade from outside; true until Let Ftrd manage hands it over.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Adopted")]
+        public bool? Adopted { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("AdoptedHanded")]
+        public bool? AdoptedHanded { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// T701: the account's pairs with their Ftrd mode and the open tickets, for the trade lists and trade window.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFtrdTicketsView
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
+        public long? ACNO { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Pairs")]
+        public System.Collections.Generic.ICollection<DtoFtrdPairModeRow>? Pairs { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Tickets")]
+        public System.Collections.Generic.ICollection<DtoFtrdTicket>? Tickets { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFtrdTicketsViewResPonse
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
+        public DtoFtrdTicketsView? Data { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        public int? Code { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("isOk")]
+        public bool? IsOk { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
+        public string? Message { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("errors")]
+        public System.Collections.Generic.ICollection<string>? Errors { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("chksum")]
+        public string? Chksum { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFtrdValueCounts
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Fixed")]
+        public int? Fixed { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Range")]
+        public int? Range { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Strategy")]
+        public int? Strategy { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// Ordinary per-value edits. There is no account-wide stored switch.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFtrdValues
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Numbers")]
+        public System.Collections.Generic.IDictionary<string, BotDec>? Numbers { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Signals")]
+        public System.Collections.Generic.IDictionary<string, SignalBotStep>? Signals { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Trends")]
+        public System.Collections.Generic.IDictionary<string, TrendBotStep>? Trends { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Confidence")]
+        public System.Collections.Generic.IDictionary<string, ConfidenceBotStep>? Confidence { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Methods")]
+        public System.Collections.Generic.IDictionary<string, AModeBotPick>? Methods { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("NewsFilter")]
+        public BooleanBotPick? NewsFilter { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("TrendGuard")]
+        public TrendGuardBotPick? TrendGuard { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("TaGuard")]
+        public TaGuardBotPick? TaGuard { get; set; } = default!;
+
+        /// <summary>
+        /// TP545 (Q930-A): on / off values with a state, by field path: SYMSTG.BTRAIL and SYMSTG.STRAIL, each side's TP / TS
+        /// <br/>            switch (on: the TP arms a TS, no broker TP; off: a hard TP). Fixed: only the member; My range (Opts) or Strategy: Fadv
+        /// <br/>            and Ftrd (by the camp or the posture) may flip it.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Switches")]
+        public System.Collections.Generic.IDictionary<string, BooleanBotPick>? Switches { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Camp")]
+        public FxsCampBotPick? Camp { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("DYGATE")]
+        public DynGateBotPick? DYGATE { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("DYSIDE")]
+        public DynSideBotPick? DYSIDE { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
     public partial class DtoFxsAccountState
     {
 
@@ -3902,7 +3856,7 @@ namespace Fin.Copy
         public int? PairLimit { get; set; } = default!;
 
         /// <summary>
-        /// Enabled symbols on a short AIBot preview: they are quoted but do not count toward PairLimit.
+        /// Enabled symbols on a short Ftrd preview: they are quoted but do not count toward PairLimit.
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("PairPreviews")]
         public System.Collections.Generic.ICollection<string>? PairPreviews { get; set; } = default!;
@@ -3958,26 +3912,26 @@ namespace Fin.Copy
     public partial class DtoFxsAcct
     {
 
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotHedgeOn")]
-        public bool? AIBotHedgeOn { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdHedgeOn")]
+        public bool? FtrdHedgeOn { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotPosture")]
-        public string? AIBotPosture { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdPosture")]
+        public string? FtrdPosture { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotPostureWhy")]
-        public string? AIBotPostureWhy { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdPostureWhy")]
+        public string? FtrdPostureWhy { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotPostureHour")]
-        public System.DateTimeOffset? AIBotPostureHour { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdPostureHour")]
+        public System.DateTimeOffset? FtrdPostureHour { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("Values")]
-        public DtoAIBotValues? Values { get; set; } = default!;
+        public DtoFtrdValues? Values { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("Shared")]
         public long? Shared { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("Advisor")]
-        public FxsAdvisorSettings? Advisor { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("Fadv")]
+        public FxsFadvSettings? Fadv { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
         public long? ACNO { get; set; } = default!;
@@ -4105,11 +4059,11 @@ namespace Fin.Copy
         [System.Text.Json.Serialization.JsonPropertyName("STARTBAL")]
         public double? STARTBAL { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotPropFirm")]
-        public bool? AIBotPropFirm { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdPropFirm")]
+        public bool? FtrdPropFirm { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("FullAuto")]
-        public FxsFullAutoSettings? FullAuto { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdAuto")]
+        public FxsFtrdAutoSettings? FtrdAuto { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("ABSPNLAMT")]
         public double? ABSPNLAMT { get; set; } = default!;
@@ -4267,14 +4221,84 @@ namespace Fin.Copy
 
     }
 
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoFxsBook
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("CNT")]
+        public int? CNT { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("TLOT")]
+        public double? TLOT { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("GAVP")]
+        public double? GAVP { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("WAVP")]
+        public double? WAVP { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("TPRO")]
+        public double? TPRO { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("GRP")]
+        public int? GRP { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("LEV")]
+        public int? LEV { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("XLOT")]
+        public double? XLOT { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("FLOT")]
+        public double? FLOT { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SLPRC")]
+        public double? SLPRC { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("TPPRC")]
+        public double? TPPRC { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("TSPRC")]
+        public double? TSPRC { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SLP")]
+        public double? SLP { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("TPNotch")]
+        public int? TPNotch { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SLNotch")]
+        public int? SLNotch { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("TSNotch")]
+        public int? TSNotch { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("TPMissing")]
+        public int? TPMissing { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SLMissing")]
+        public int? SLMissing { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("TSA")]
+        public double? TSA { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("AMODE")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<AMode>))]
+        public AMode? AMODE { get; set; } = default!;
+
+    }
+
     /// <summary>
-    /// TP538: one Advisor ask as the member and public APIs return it. The list never carries Input and ContextJson; the
+    /// TP538: one Fadv ask as the member and public APIs return it. The list never carries Input and ContextJson; the
     /// <br/>            one-ask view carries them only on request. The model and cost fields are null unless the viewer may see the staff panel
-    /// <br/>            (Q850-C: staff always, members while FcStg.AdvShowModelCost is on); a null field is left off the wire.
+    /// <br/>            (Q850-C: staff always, members while FcStg.FadvShowModelCost is on); a null field is left off the wire.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoFxsAdvAsk
+    public partial class DtoFxsFadvAsk
     {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Payload")]
+        public System.Collections.Generic.ICollection<DtoFadvPairPayload>? Payload { get; set; } = default!;
 
         /// <summary>
         /// The ask's id.
@@ -4298,12 +4322,12 @@ namespace Fin.Copy
         public System.DateTimeOffset? AskedAt { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("Status")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<AdvAskStatus>))]
-        public AdvAskStatus? Status { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvAskStatus>))]
+        public FadvAskStatus? Status { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("Status_")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<AdvAskStatus>))]
-        public AdvAskStatus? Status_ { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvAskStatus>))]
+        public FadvAskStatus? Status_ { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("QueuedAt")]
         public System.DateTimeOffset? QueuedAt { get; set; } = default!;
@@ -4378,21 +4402,21 @@ namespace Fin.Copy
         public double? ResearchUsd { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("Pairs")]
-        public System.Collections.Generic.ICollection<FxsAdvAskPair>? Pairs { get; set; } = default!;
+        public System.Collections.Generic.ICollection<FxsFadvAskPair>? Pairs { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("Changes")]
-        public System.Collections.Generic.ICollection<FxsAdvChange>? Changes { get; set; } = default!;
+        public System.Collections.Generic.ICollection<FxsFadvChange>? Changes { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("Tilt")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<AdvTilt>))]
-        public AdvTilt? Tilt { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvTilt>))]
+        public FadvTilt? Tilt { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("Tilt_")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<AdvTilt>))]
-        public AdvTilt? Tilt_ { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvTilt>))]
+        public FadvTilt? Tilt_ { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("Sources")]
-        public System.Collections.Generic.ICollection<FxsAdvSource>? Sources { get; set; } = default!;
+        public System.Collections.Generic.ICollection<FxsFadvSource>? Sources { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("Credits")]
         public double? Credits { get; set; } = default!;
@@ -4407,12 +4431,12 @@ namespace Fin.Copy
         public string? CreditNote { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("ChargeBasis")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<AdvChargeBasis>))]
-        public AdvChargeBasis? ChargeBasis { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvChargeBasis>))]
+        public FadvChargeBasis? ChargeBasis { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("ChargeBasis_")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<AdvChargeBasis>))]
-        public AdvChargeBasis? ChargeBasis_ { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvChargeBasis>))]
+        public FadvChargeBasis? ChargeBasis_ { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("Model")]
         public string? Model { get; set; } = default!;
@@ -4445,7 +4469,7 @@ namespace Fin.Copy
         public bool? CanCancel { get; set; } = default!;
 
         /// <summary>
-        /// This is the answer Undo reverts (FxsAcct.Advisor.UndoAskId).
+        /// This is the answer Undo reverts (FxsAcct.Fadv.UndoAskId).
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("CanUndo")]
         public bool? CanUndo { get; set; } = default!;
@@ -4459,11 +4483,11 @@ namespace Fin.Copy
     }
 
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoFxsAdvAskResPaged
+    public partial class DtoFxsFadvAskResPaged
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("data")]
-        public System.Collections.Generic.ICollection<DtoFxsAdvAsk>? Data { get; set; } = default!;
+        public System.Collections.Generic.ICollection<DtoFxsFadvAsk>? Data { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("paging")]
         public ResPage? Paging { get; set; } = default!;
@@ -4486,11 +4510,11 @@ namespace Fin.Copy
     }
 
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoFxsAdvAskResPonse
+    public partial class DtoFxsFadvAskResPonse
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("data")]
-        public DtoFxsAdvAsk? Data { get; set; } = default!;
+        public DtoFxsFadvAsk? Data { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("code")]
         public int? Code { get; set; } = default!;
@@ -4506,73 +4530,6 @@ namespace Fin.Copy
 
         [System.Text.Json.Serialization.JsonPropertyName("chksum")]
         public string? Chksum { get; set; } = default!;
-
-    }
-
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoFxsBook
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("CNT")]
-        public int? CNT { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("TLOT")]
-        public double? TLOT { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("GAVP")]
-        public double? GAVP { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("WAVP")]
-        public double? WAVP { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("TPRO")]
-        public double? TPRO { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("GRP")]
-        public int? GRP { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("LEV")]
-        public int? LEV { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("XLOT")]
-        public double? XLOT { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("FLOT")]
-        public double? FLOT { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SLPRC")]
-        public double? SLPRC { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("TPPRC")]
-        public double? TPPRC { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("TSPRC")]
-        public double? TSPRC { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SLP")]
-        public double? SLP { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("TPNotch")]
-        public int? TPNotch { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SLNotch")]
-        public int? SLNotch { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("TSNotch")]
-        public int? TSNotch { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("TPMissing")]
-        public int? TPMissing { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SLMissing")]
-        public int? SLMissing { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("TSA")]
-        public double? TSA { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("AMODE")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<AMode>))]
-        public AMode? AMODE { get; set; } = default!;
 
     }
 
@@ -4789,11 +4746,11 @@ namespace Fin.Copy
         [System.Text.Json.Serialization.JsonPropertyName("AutoDecisionId")]
         public string? AutoDecisionId { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotAuto")]
-        public bool? AIBotAuto { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdAuto")]
+        public bool? FtrdAuto { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotRole")]
-        public string? AIBotRole { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdRole")]
+        public string? FtrdRole { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("PlannedHoldMins")]
         public int? PlannedHoldMins { get; set; } = default!;
@@ -5070,11 +5027,11 @@ namespace Fin.Copy
         [System.Text.Json.Serialization.JsonPropertyName("AutoDecisionId")]
         public string? AutoDecisionId { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotAuto")]
-        public bool? AIBotAuto { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdAuto")]
+        public bool? FtrdAuto { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotRole")]
-        public string? AIBotRole { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdRole")]
+        public string? FtrdRole { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("PlannedHoldMins")]
         public int? PlannedHoldMins { get; set; } = default!;
@@ -5179,7 +5136,7 @@ namespace Fin.Copy
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("Values")]
-        public DtoAIBotValues? Values { get; set; } = default!;
+        public DtoFtrdValues? Values { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("PRNO")]
         public long? PRNO { get; set; } = default!;
@@ -5219,11 +5176,11 @@ namespace Fin.Copy
         public bool? EN { get; set; } = default!;
 
         /// <summary>
-        /// Read-only AIBot mode: OFF (Off), WATCH (Watch), EXITS (Exits only), FULL (Full auto). Set through AIBot, never /v1.
+        /// Read-only Ftrd mode: OFF (Off), WATCH (Watch), EXITS (Exits only), FULL (FinTrader). Set through Ftrd, never /v1.
         /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotMode")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<DtoFxsPairAIBotMode>))]
-        public DtoFxsPairAIBotMode? AIBotMode { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdMode")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<DtoFxsPairFtrdMode>))]
+        public DtoFxsPairFtrdMode? FtrdMode { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("Dyn")]
         public DtoFxsPairDyn? Dyn { get; set; } = default!;
@@ -5531,7 +5488,7 @@ namespace Fin.Copy
 
     /// <summary>
     /// TP545 (Q932-A, prototype round 54's Pairs list 2.3.2): a pair's running DYNM ledger in a few read-only facts, on the pair the
-    /// <br/>lists serve (DtoFxsPair.Dyn on /v1/fxs/pairs and the member's pair view). Built from FxsAIBotPair.Dyn by FxsDynm.PairSummary;
+    /// <br/>lists serve (DtoFxsPair.Dyn on /v1/fxs/pairs and the member's pair view). Built from FxsFtrdPair.Dyn by FxsDynm.PairSummary;
     /// <br/>null where no ledger is open (none has run, or it closed). It is a read model: nothing writes it back.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
@@ -5569,7 +5526,7 @@ namespace Fin.Copy
         public bool? StepOpen { get; set; } = default!;
 
         /// <summary>
-        /// Why the next step waits, in the member's words: the cool-off until a time, the pair off Full auto (Q951-A), or the
+        /// Why the next step waits, in the member's words: the cool-off until a time, the pair off FinTrader (Q951-A), or the
         /// <br/>            reason the last rules pass wrote (the posture, the Defensive camp, the record, the gate, the room ...). Null while a step is
         /// <br/>            open, or before any pass has said why.
         /// </summary>
@@ -5971,6 +5928,9 @@ namespace Fin.Copy
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
     public partial class DtoFxsPreInfo
     {
+
+        [System.Text.Json.Serialization.JsonPropertyName("MarketReading")]
+        public FinRatingReading? MarketReading { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
         public long? ACNO { get; set; } = default!;
@@ -6389,8 +6349,8 @@ namespace Fin.Copy
         [System.Text.Json.Serialization.JsonPropertyName("SYMSTG")]
         public DtoFxsStgSymRng? SYMSTG { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("AIBot")]
-        public FxsAIBotStrategy? AIBot { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("Ftrd")]
+        public FxsFtrdStrategy? Ftrd { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("DCACooloffMins")]
         public DecRng? DCACooloffMins { get; set; } = default!;
@@ -6522,14 +6482,14 @@ namespace Fin.Copy
         [System.Text.Json.Serialization.JsonPropertyName("SellSidesHeld")]
         public int? SellSidesHeld { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotLimitsWritten")]
-        public int? AIBotLimitsWritten { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdLimitsWritten")]
+        public int? FtrdLimitsWritten { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotPairModesChanged")]
-        public int? AIBotPairModesChanged { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdPairModesChanged")]
+        public int? FtrdPairModesChanged { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotRefusals")]
-        public int? AIBotRefusals { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdRefusals")]
+        public int? FtrdRefusals { get; set; } = default!;
 
     }
 
@@ -6576,9 +6536,9 @@ namespace Fin.Copy
     }
 
     /// <summary>
-    /// One pair in a cascade preview. TP496 Q285-A: AIBot lists the AIBot mode, exit template and entry rule
-    /// <br/>            changes; AIBotRefused names why the pair's AIBot mode is not changed; ToFullAuto marks a pair
-    /// <br/>            the cascade puts on Full auto.
+    /// One pair in a cascade preview. TP496 Q285-A: Ftrd lists the Ftrd mode, exit template and entry rule
+    /// <br/>            changes; FtrdRefused names why the pair's Ftrd mode is not changed; ToFtrdAuto marks a pair
+    /// <br/>            the cascade puts on FinTrader.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
     public partial class DtoFxsStgCascadePair
@@ -6599,20 +6559,20 @@ namespace Fin.Copy
         [System.Text.Json.Serialization.JsonPropertyName("FieldsHeld")]
         public System.Collections.Generic.ICollection<string>? FieldsHeld { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("AIBot")]
-        public System.Collections.Generic.ICollection<DtoFxsStgCascadeChange>? AIBot { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("Ftrd")]
+        public System.Collections.Generic.ICollection<DtoFxsStgCascadeChange>? Ftrd { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotRefused")]
-        public string? AIBotRefused { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdRefused")]
+        public string? FtrdRefused { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("ToFullAuto")]
-        public bool? ToFullAuto { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("ToFtrdAuto")]
+        public bool? ToFtrdAuto { get; set; } = default!;
 
     }
 
     /// <summary>
-    /// What a cascade would change on one account. TP496 Q285-A: AIBotLimits lists the AIBot limits it writes,
-    /// <br/>            AIBotLimitsRefused names why none are written. AI Advisor settings and advice time remain per account;
+    /// What a cascade would change on one account. TP496 Q285-A: FtrdLimits lists the Ftrd limits it writes,
+    /// <br/>            FtrdLimitsRefused names why none are written. AI Fadv settings and advice time remain per account;
     /// <br/>            the cascade does not change them and AdviceTimeAlso is empty.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
@@ -6652,20 +6612,20 @@ namespace Fin.Copy
         [System.Text.Json.Serialization.JsonPropertyName("SVRNAME")]
         public string? SVRNAME { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotLimits")]
-        public System.Collections.Generic.ICollection<DtoFxsStgCascadeChange>? AIBotLimits { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdLimits")]
+        public System.Collections.Generic.ICollection<DtoFxsStgCascadeChange>? FtrdLimits { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotLimitsRefused")]
-        public string? AIBotLimitsRefused { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdLimitsRefused")]
+        public string? FtrdLimitsRefused { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("AdviceTimeAlso")]
         public System.Collections.Generic.ICollection<long>? AdviceTimeAlso { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("FullAutoPairs")]
-        public int? FullAutoPairs { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdAutoPairs")]
+        public int? FtrdAutoPairs { get; set; } = default!;
 
-        [System.Text.Json.Serialization.JsonPropertyName("AIBotRefusals")]
-        public int? AIBotRefusals { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("FtrdRefusals")]
+        public int? FtrdRefusals { get; set; } = default!;
 
     }
 
@@ -7311,51 +7271,12 @@ namespace Fin.Copy
 
     }
 
-    /// <summary>
-    /// Read-only AIBot and trade-mode summary projected onto a member account row.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class DtoMemberAIBotSummary
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("Posture")]
-        public string? Posture { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("State")]
-        public string? State { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Granted")]
-        public bool? Granted { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("AdviceMode")]
-        public string? AdviceMode { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("BreakerTripped")]
-        public bool? BreakerTripped { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("BreakerReason")]
-        public string? BreakerReason { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("EntryMode")]
-        public string? EntryMode { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("DcaMode")]
-        public string? DcaMode { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SignalMode")]
-        public string? SignalMode { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ValueCounts")]
-        public DtoAIBotValueCounts? ValueCounts { get; set; } = default!;
-
-    }
-
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
     public partial class DtoMemberAccount
     {
 
-        [System.Text.Json.Serialization.JsonPropertyName("AIBot")]
-        public DtoMemberAIBotSummary? AIBot { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonPropertyName("Ftrd")]
+        public DtoMemberFtrdSummary? Ftrd { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("ShareRole")]
         [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FxsShareRole>))]
@@ -7492,6 +7413,45 @@ namespace Fin.Copy
 
         [System.Text.Json.Serialization.JsonPropertyName("errors")]
         public System.Collections.Generic.ICollection<string>? Errors { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// Read-only Ftrd and trade-mode summary projected onto a member account row.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoMemberFtrdSummary
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Posture")]
+        public string? Posture { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("State")]
+        public string? State { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Granted")]
+        public bool? Granted { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("AdviceMode")]
+        public string? AdviceMode { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("BreakerTripped")]
+        public bool? BreakerTripped { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("BreakerReason")]
+        public string? BreakerReason { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("EntryMode")]
+        public string? EntryMode { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("DcaMode")]
+        public string? DcaMode { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SignalMode")]
+        public string? SignalMode { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ValueCounts")]
+        public DtoFtrdValueCounts? ValueCounts { get; set; } = default!;
 
     }
 
@@ -8009,10 +7969,10 @@ namespace Fin.Copy
     }
 
     /// <summary>
-    /// TP545 (Q933-A): why a DYNM ledger closed (FxsAIBotPair.Dyn.EndReason). TP: step 1 reached its TP and nothing was owed;
+    /// TP545 (Q933-A): why a DYNM ledger closed (FxsFtrdPair.Dyn.EndReason). TP: step 1 reached its TP and nothing was owed;
     /// <br/>            RECOVERED: the steps won back what the ledger owed; STEPS: written off at DYMAX steps; CAP: written off when the next step could
     /// <br/>            not fit DYCAP % of equity at step 1's lot; MAXLOT: written off when the broker's largest lot is below step 1's lot; RESET: the
-    /// <br/>            member reset it; MEMBER: the member changed the pair's method away from DYNM (the pair off Full auto only makes it wait). A written-off
+    /// <br/>            member reset it; MEMBER: the member changed the pair's method away from DYNM (the pair off FinTrader only makes it wait). A written-off
     /// <br/>            ledger (every end but TP and RECOVERED) leaves the symbol waiting 4 hours before its next step 1.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
@@ -8125,10 +8085,518 @@ namespace Fin.Copy
     }
 
     /// <summary>
-    /// TP538: one value Advisor set on a pair (FxsAdvChange.Field and its New), and the answer that set it.
+    /// TP538 §2.2: where one Fadv ask is. Stored as a number with its string twin (FxsFadvAsk.Status / Status_).
+    /// <br/>            QUEUED, RESEARCH and THINKING are the task; READY waits on the member (Ask-First); the rest are its end.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class FxsAIBotAdvised
+    public enum FadvAskStatus
+    {
+
+        [System.Runtime.Serialization.EnumMember(Value = @"QUEUED")]
+        QUEUED = 0,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"RESEARCH")]
+        RESEARCH = 1,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"THINKING")]
+        THINKING = 2,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"READY")]
+        READY = 3,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"APPLIED")]
+        APPLIED = 4,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"ACCEPTED")]
+        ACCEPTED = 5,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"PARTLY")]
+        PARTLY = 6,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"DECLINED")]
+        DECLINED = 7,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"EXPIRED")]
+        EXPIRED = 8,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"FAILED")]
+        FAILED = 9,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"CANCELLED")]
+        CANCELLED = 10,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"UNDONE")]
+        UNDONE = 11,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"WATCH")]
+        WATCH = 12,
+
+    }
+
+    /// <summary>
+    /// TP538 Q849-B: how an ask's charge was worked out. INCLUDED: the day's included ask (free). FLAT: a fixed price
+    /// <br/>            (Let AI choose keeps its credit action's price). SIZE: the estimate × FadvCostMarkup ÷ FadvCreditUsd, rounded up.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public enum FadvChargeBasis
+    {
+
+        [System.Runtime.Serialization.EnumMember(Value = @"INCLUDED")]
+        INCLUDED = 0,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"FLAT")]
+        FLAT = 1,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"SIZE")]
+        SIZE = 2,
+
+    }
+
+    /// <summary>
+    /// TP538 Q848-A: what became of one pair's part of an answer, or of its account block. AUTO: applied by itself
+    /// <br/>            (Auto-Apply). NARROWED: a narrowing stance or a lower Ftrd mode applied at once under Ask-First, the rest still waiting.
+    /// <br/>            NONE: waiting, or a Watch pair.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public enum FadvDecision
+    {
+
+        [System.Runtime.Serialization.EnumMember(Value = @"NONE")]
+        NONE = 0,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"ACCEPT")]
+        ACCEPT = 1,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"DECLINE")]
+        DECLINE = 2,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"AUTO")]
+        AUTO = 3,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"NARROWED")]
+        NARROWED = 4,
+
+    }
+
+    /// <summary>
+    /// TP538 Q854-A: how an answer leans overall. A label, not a setting: nothing reads it but the page.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public enum FadvTilt
+    {
+
+        [System.Runtime.Serialization.EnumMember(Value = @"DEFENSIVE")]
+        DEFENSIVE = 0,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"BALANCED")]
+        BALANCED = 1,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"OFFENSIVE")]
+        OFFENSIVE = 2,
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class FinRatingReading
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Frames")]
+        public System.Collections.Generic.ICollection<RatingFrame>? Frames { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Patterns")]
+        public RatingPatterns? Patterns { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("News")]
+        public RatingNews? News { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Calendar")]
+        public RatingCalendar? Calendar { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Symbol")]
+        public string? Symbol { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Bull")]
+        public int? Bull { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Bear")]
+        public int? Bear { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("BullBearWhy")]
+        public string? BullBearWhy { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("AsOf")]
+        public System.DateTimeOffset? AsOf { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Levels")]
+        public RatingLevels? Levels { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Swing")]
+        public RatingSwing? Swing { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Exits")]
+        public RatingExits? Exits { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Warnings")]
+        public System.Collections.Generic.ICollection<string>? Warnings { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public enum FrameStrength
+    {
+
+        [System.Runtime.Serialization.EnumMember(Value = @"WEAK")]
+        WEAK = 0,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"MODERATE")]
+        MODERATE = 1,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"STRONG")]
+        STRONG = 2,
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public enum FrameVerdict
+    {
+
+        [System.Runtime.Serialization.EnumMember(Value = @"WITH")]
+        WITH = 0,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"AGAINST")]
+        AGAINST = 1,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"MIXED")]
+        MIXED = 2,
+
+    }
+
+    /// <summary>
+    /// TP545 (Q928-C, Q929-A, Q948-A): the account's camp, a value with its state (Fixed or Strategy, never My range). Each moves the values
+    /// <br/>            its preset names (FxsCamps.Preset) that are not Fixed; Ftrd's posture (MANAGE, DEFEND) may only push it toward Defensive.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public enum FxsCamp
+    {
+
+        [System.Runtime.Serialization.EnumMember(Value = @"DEFENSIVE")]
+        DEFENSIVE = 0,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"AGGRESSIVE")]
+        AGGRESSIVE = 1,
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class FxsCampBotPick
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Mode")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<BotValMode>))]
+        public BotValMode? Mode { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Mode_")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<BotValMode>))]
+        public BotValMode? Mode_ { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Val")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FxsCamp>))]
+        public FxsCamp? Val { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Opts")]
+        // TODO(system.text.json): Add ItemConverterType with enum converter when supported
+        public System.Collections.Generic.ICollection<FxsCamp>? Opts { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// Why a leg closed, as the EA reports it (`CRSN`).
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public enum FxsCloseReason
+    {
+
+        [System.Runtime.Serialization.EnumMember(Value = @"UNK")]
+        UNK = 0,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"TP")]
+        TP = 1,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"SL")]
+        SL = 2,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"TS")]
+        TS = 3,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"GTP")]
+        GTP = 4,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"API")]
+        API = 5,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"EA")]
+        EA = 6,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"MAN")]
+        MAN = 7,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"SO")]
+        SO = 8,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"RBL")]
+        RBL = 9,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"DAY")]
+        DAY = 10,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"ETRAIL")]
+        ETRAIL = 11,
+
+    }
+
+    /// <summary>
+    /// TP538 (Q848-A): one pair's answer inside an ask (was FxsFtrdFadvPair). Its changes follow its Decision.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class FxsFadvAskPair
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("MarketReading")]
+        public FinRatingReading? MarketReading { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
+        public string? SYM { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SYM6")]
+        public string? SYM6 { get; set; } = default!;
+
+        /// <summary>
+        /// TRENDING_UP, TRENDING_DOWN, RANGING, VOLATILE or NEWS_RISK.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Condition")]
+        public string? Condition { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ConditionWhy")]
+        public string? ConditionWhy { get; set; } = default!;
+
+        /// <summary>
+        /// The FinGraph reading in this ask's input, kept when Ask-First is accepted later.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("SignalSide")]
+        public string? SignalSide { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ConfidenceBand")]
+        public string? ConfidenceBand { get; set; } = default!;
+
+        /// <summary>
+        /// TP523 Q556-A: the pair was on Watch: shown, never applied.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Watch")]
+        public bool? Watch { get; set; } = default!;
+
+        /// <summary>
+        /// The stance in force on the pair when the answer came (the folded card's "now -&gt; proposed").
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("StanceBefore")]
+        public string? StanceBefore { get; set; } = default!;
+
+        /// <summary>
+        /// Which new entries the stance allows: BOTH, BUY_ONLY, SELL_ONLY or STAY_OUT.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Stance")]
+        public string? Stance { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("StanceWhy")]
+        public string? StanceWhy { get; set; } = default!;
+
+        /// <summary>
+        /// When the stance ends: 24 hours at most after the ask.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("StanceUntil")]
+        public System.DateTimeOffset? StanceUntil { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Decision")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvDecision>))]
+        public FadvDecision? Decision { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Decision_")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvDecision>))]
+        public FadvDecision? Decision_ { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("DecidedAt")]
+        public System.DateTimeOffset? DecidedAt { get; set; } = default!;
+
+        /// <summary>
+        /// The owner or a Trader (their sign-in), or Fadv itself (AUTO and NARROWED).
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("DecidedBy")]
+        public string? DecidedBy { get; set; } = default!;
+
+        /// <summary>
+        /// TP538 Q853-A: the pair's Ftrd mode Fadv proposes (WATCH, EXITS or FULL); null: no change. Lowering it applies
+        /// <br/>            at once like a narrowing stance; raising it waits for Accept, even under Auto-Apply.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("ModeChange")]
+        public string? ModeChange { get; set; } = default!;
+
+        /// <summary>
+        /// The pair's mode when the ask was answered (what Undo and Decline put back).
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("ModeBefore")]
+        public string? ModeBefore { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ModeWhy")]
+        public string? ModeWhy { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Changes")]
+        public System.Collections.Generic.ICollection<FxsFadvChange>? Changes { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// One value Fadv wants changed, old to new (was FxsFtrdFadvChange). FC.Com.Doms.FxsFadvChange.Refused holds the reason the
+    /// <br/>            code refused it.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class FxsFadvChange
+    {
+
+        /// <summary>
+        /// A pair's: BTPP, STPP, BSLP, SSLP, BTSP, STSP, ENTRY.NEWSFILTER, AMODE.BUY, AMODE.SELL, NLOT, LGP, GGP, LMAX, GMAX,
+        /// <br/>            LMUL, GMUL, a pair value (BRISK …) or (Q853-A) BADDCAP / SADDCAP, the per-side add cap. The account's: WARM.* and HOT.*,
+        /// <br/>            an account number, or (Q853-A) HEDGE, the account's hedge switch.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Field")]
+        public string? Field { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Old")]
+        public string? Old { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("New")]
+        public string? New { get; set; } = default!;
+
+        /// <summary>
+        /// SHARPEN or LOOSEN.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Direction")]
+        public string? Direction { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Why")]
+        public string? Why { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Refused")]
+        public string? Refused { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Decision")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvDecision>))]
+        public FadvDecision? Decision { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Decision_")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvDecision>))]
+        public FadvDecision? Decision_ { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// TP529: the account's L3 module, independent of the deterministic Ftrd settings. TP538: it also holds the member's
+    /// <br/>            notice switches (Q851-A) and the answer Undo reverts (moved from FtrdAuto.UndoAdviceId, so Ftrd's block keeps no Fadv
+    /// <br/>            field).
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class FxsFadvSettings
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Enabled")]
+        public bool? Enabled { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("AdviceTime")]
+        public string? AdviceTime { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("AdviceMode")]
+        public string? AdviceMode { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("EveryFourHours")]
+        public bool? EveryFourHours { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("PaidReasks")]
+        public bool? PaidReasks { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Manual")]
+        public bool? Manual { get; set; } = default!;
+
+        /// <summary>
+        /// Only opt-outs are stored, so a pair added later starts included.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("ExcludedSymbols")]
+        public System.Collections.Generic.ICollection<string>? ExcludedSymbols { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("AsksToday")]
+        public int? AsksToday { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("DayKey")]
+        public System.DateTimeOffset? DayKey { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("IncludedUsed")]
+        public bool? IncludedUsed { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("LastAdviceAt")]
+        public System.DateTimeOffset? LastAdviceAt { get; set; } = default!;
+
+        /// <summary>
+        /// TP538 Q851-A: email the member when an answer is ready, applied or failed. On by default.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("NotifyEmail")]
+        public bool? NotifyEmail { get; set; } = default!;
+
+        /// <summary>
+        /// TP538 Q851-A: tell the member on the FinCopy bot (Telegram). On by default.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("NotifyBot")]
+        public bool? NotifyBot { get; set; } = default!;
+
+        /// <summary>
+        /// TP538: the applied answer Undo reverts (an fc_fadv_ask id); null when there is none.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("UndoAskId")]
+        public string? UndoAskId { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// TP538 Q852-A: one web page the ask's research read.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class FxsFadvSource
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Title")]
+        public string? Title { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Site")]
+        public string? Site { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Url")]
+        public string? Url { get; set; } = default!;
+
+        /// <summary>
+        /// When the page was published, when the research knows it.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("At")]
+        public System.DateTimeOffset? At { get; set; } = default!;
+
+        /// <summary>
+        /// The pair it was read for; null for the whole market.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
+        public string? SYM { get; set; } = default!;
+
+    }
+
+    /// <summary>
+    /// TP538: one value Fadv set on a pair (FxsFadvChange.Field and its New), and the answer that set it.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class FxsFtrdAdvised
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("Field")]
@@ -8145,14 +8613,75 @@ namespace Fin.Copy
 
     }
 
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class FxsFtrdAutoSettings
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("DdStartBalance")]
+        public double? DdStartBalance { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("DdPeakEquity")]
+        public double? DdPeakEquity { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Granted")]
+        public bool? Granted { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("State")]
+        public string? State { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("BreakerTripped")]
+        public bool? BreakerTripped { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("BreakerReason")]
+        public string? BreakerReason { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("BreakerTrippedAt")]
+        public System.DateTimeOffset? BreakerTrippedAt { get; set; } = default!;
+
+        /// <summary>
+        /// Broker-local day key used to reset the daily loss breaker across a date boundary.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("BrokerDayKey")]
+        public System.DateTimeOffset? BrokerDayKey { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("TradingHours")]
+        public string? TradingHours { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("MaximumHoldHours")]
+        public double? MaximumHoldHours { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("DayFirmPct")]
+        public double? DayFirmPct { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("DayClosePct")]
+        public double? DayClosePct { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("DdFirmPct")]
+        public double? DdFirmPct { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("DdClosePct")]
+        public double? DdClosePct { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("DdMeasure")]
+        public string? DdMeasure { get; set; } = default!;
+
+        /// <summary>
+        /// T709 (Q375-A): most Ftrd trades open on one side at once (the risk dial's "most open per side", standing on its
+        /// <br/>            own). It counts on a GRID side; every other method opens only on a flat side.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("OpenPerSide")]
+        public int? OpenPerSide { get; set; } = default!;
+
+    }
+
     /// <summary>
-    /// TP545 (Q932-A): one DYNM ledger on a pair: the money its steps have lost and not won back. AIBot writes it when step 1
+    /// TP545 (Q932-A): one DYNM ledger on a pair: the money its steps have lost and not won back. Ftrd writes it when step 1
     /// <br/>            opens, on each step's close, when it waits (once per reason) and when it closes; the rules pass, the pair's view and the hourly
-    /// <br/>            record read it. FC.Com.Doms.FxsAIBotDynLedger.Step is the step the ledger is on: the open step, or after a close that left it owing the next
-    /// <br/>            one, awaited while FC.Com.Doms.FxsAIBotDynLedger.NextAfter is set (its side is chosen when it opens, Q931-A).
+    /// <br/>            record read it. FC.Com.Doms.FxsFtrdDynLedger.Step is the step the ledger is on: the open step, or after a close that left it owing the next
+    /// <br/>            one, awaited while FC.Com.Doms.FxsFtrdDynLedger.NextAfter is set (its side is chosen when it opens, Q931-A).
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class FxsAIBotDynLedger
+    public partial class FxsFtrdDynLedger
     {
 
         /// <summary>
@@ -8245,7 +8774,7 @@ namespace Fin.Copy
 
         /// <summary>
         /// Q934-A: the reason the next step last waited for (the posture, the account, the pair's record, the gate ...), so
-        /// <br/>            AIBOT_DYN_WAIT is written once per reason, not on every pass; cleared when a step opens or closes.
+        /// <br/>            FTRD_DYN_WAIT is written once per reason, not on every pass; cleared when a step opens or closes.
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("WaitWhy")]
         public string? WaitWhy { get; set; } = default!;
@@ -8253,12 +8782,12 @@ namespace Fin.Copy
     }
 
     /// <summary>
-    /// T701 (Q8-A): when Full auto opens a side on a FinGraph reading change. T709 (Q378-A, Q385-A): the signal, trend,
+    /// T701 (Q8-A): when FinTrader opens a side on a FinGraph reading change. T709 (Q378-A, Q385-A): the signal, trend,
     /// <br/>            confidence and score minimums moved into the account's signal sets (FxsAcct.SigWarm, read through the shared SigMinsHlp.Passes);
     /// <br/>            the pair keeps only the FinNews filter.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class FxsAIBotEntryRules
+    public partial class FxsFtrdEntryRules
     {
 
         /// <summary>
@@ -8281,7 +8810,7 @@ namespace Fin.Copy
     /// Value fields copied into AI audit records without depending on the mutable live account document.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class FxsAIBotOrderLink
+    public partial class FxsFtrdOrderLink
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("AutoDecisionId")]
@@ -8302,10 +8831,10 @@ namespace Fin.Copy
     }
 
     /// <summary>
-    /// The advisor horizon and allowed exit types. The side method alone decides SL versus ladder (Q461-A).
+    /// The fadv horizon and allowed exit types. The side method alone decides SL versus ladder (Q461-A).
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class FxsAIBotPreferences
+    public partial class FxsFtrdPreferences
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("Horizon")]
@@ -8317,15 +8846,15 @@ namespace Fin.Copy
     }
 
     /// <summary>
-    /// TP496 Q285-A: the AIBot limits a strategy carries to the accounts on it, the fields of FC.Com.Doms.FxsFullAutoSettings
-    /// <br/>            a member edits on the AIBot page. Never the switch (State), the grant, the breaker's state or a counter: those stay each
+    /// TP496 Q285-A: the Ftrd limits a strategy carries to the accounts on it, the fields of FC.Com.Doms.FxsFtrdAutoSettings
+    /// <br/>            a member edits on the Ftrd page. Never the switch (State), the grant, the breaker's state or a counter: those stay each
     /// <br/>            account's. A null field is not part of the strategy and never travels; a cascade writes only the fields the strategy holds.
     /// <br/>            T709: the numbers are ranges (Q387-A), a cascade sends each one's Def (Q389-A); the risk dial and its ceiling are gone (Q375-A);
-    /// <br/>            FC.Com.Doms.FxsAIBotStgLimits.OpenPerSide is the dial step's "most open per side" standing on its own. The daily loss is ACCSTG.DAYSL, the
+    /// <br/>            FC.Com.Doms.FxsFtrdStgLimits.OpenPerSide is the dial step's "most open per side" standing on its own. The daily loss is ACCSTG.DAYSL, the
     /// <br/>            field the EA reads (Q396-A).
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class FxsAIBotStgLimits
+    public partial class FxsFtrdStgLimits
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("OpenPerSide")]
@@ -8340,423 +8869,44 @@ namespace Fin.Copy
     }
 
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class FxsAIBotStgPair
+    public partial class FxsFtrdStgPair
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("Mode")]
         public string? Mode { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("Entry")]
-        public FxsAIBotEntryRules? Entry { get; set; } = default!;
+        public FxsFtrdEntryRules? Entry { get; set; } = default!;
 
     }
 
     /// <summary>
-    /// A strategy's AIBot block. FC.Com.Doms.FxsAIBotStrategy.Preferences are the New bot wizard's policy boundaries for the model, not a
-    /// <br/>            trade plan. TP496 Q285-A: FC.Com.Doms.FxsAIBotStrategy.Limits and FC.Com.Doms.FxsAIBotStrategy.PairDefaults are the AIBot settings the strategy carries to
+    /// A strategy's Ftrd block. FC.Com.Doms.FxsFtrdStrategy.Preferences are the New bot wizard's policy boundaries for the model, not a
+    /// <br/>            trade plan. TP496 Q285-A: FC.Com.Doms.FxsFtrdStrategy.Limits and FC.Com.Doms.FxsFtrdStrategy.PairDefaults are the Ftrd settings the strategy carries to
     /// <br/>            its accounts and their pairs through a cascade, as its ACCSTG and SYMSTG carry the EA settings.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class FxsAIBotStrategy
+    public partial class FxsFtrdStrategy
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("Kind")]
         public string? Kind { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("Preferences")]
-        public FxsAIBotPreferences? Preferences { get; set; } = default!;
+        public FxsFtrdPreferences? Preferences { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("PlaybookVersionId")]
         public string? PlaybookVersionId { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("Limits")]
-        public FxsAIBotStgLimits? Limits { get; set; } = default!;
+        public FxsFtrdStgLimits? Limits { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("PairDefaults")]
-        public FxsAIBotStgPair? PairDefaults { get; set; } = default!;
+        public FxsFtrdStgPair? PairDefaults { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("Camp")]
         [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FxsCamp>))]
         public FxsCamp? Camp { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// TP538 (Q848-A): one pair's answer inside an ask (was FxsAIBotAdvisorPair). Its changes follow its Decision.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class FxsAdvAskPair
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
-        public string? SYM { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("SYM6")]
-        public string? SYM6 { get; set; } = default!;
-
-        /// <summary>
-        /// TRENDING_UP, TRENDING_DOWN, RANGING, VOLATILE or NEWS_RISK.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Condition")]
-        public string? Condition { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ConditionWhy")]
-        public string? ConditionWhy { get; set; } = default!;
-
-        /// <summary>
-        /// The FinGraph reading in this ask's input, kept when Ask-First is accepted later.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("SignalSide")]
-        public string? SignalSide { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ConfidenceBand")]
-        public string? ConfidenceBand { get; set; } = default!;
-
-        /// <summary>
-        /// TP523 Q556-A: the pair was on Watch: shown, never applied.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Watch")]
-        public bool? Watch { get; set; } = default!;
-
-        /// <summary>
-        /// The stance in force on the pair when the answer came (the folded card's "now -&gt; proposed").
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("StanceBefore")]
-        public string? StanceBefore { get; set; } = default!;
-
-        /// <summary>
-        /// Which new entries the stance allows: BOTH, BUY_ONLY, SELL_ONLY or STAY_OUT.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Stance")]
-        public string? Stance { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("StanceWhy")]
-        public string? StanceWhy { get; set; } = default!;
-
-        /// <summary>
-        /// When the stance ends: 24 hours at most after the ask.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("StanceUntil")]
-        public System.DateTimeOffset? StanceUntil { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Decision")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<AdvDecision>))]
-        public AdvDecision? Decision { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Decision_")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<AdvDecision>))]
-        public AdvDecision? Decision_ { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("DecidedAt")]
-        public System.DateTimeOffset? DecidedAt { get; set; } = default!;
-
-        /// <summary>
-        /// The owner or a Trader (their sign-in), or Advisor itself (AUTO and NARROWED).
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("DecidedBy")]
-        public string? DecidedBy { get; set; } = default!;
-
-        /// <summary>
-        /// TP538 Q853-A: the pair's AIBot mode Advisor proposes (WATCH, EXITS or FULL); null: no change. Lowering it applies
-        /// <br/>            at once like a narrowing stance; raising it waits for Accept, even under Auto-Apply.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("ModeChange")]
-        public string? ModeChange { get; set; } = default!;
-
-        /// <summary>
-        /// The pair's mode when the ask was answered (what Undo and Decline put back).
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("ModeBefore")]
-        public string? ModeBefore { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("ModeWhy")]
-        public string? ModeWhy { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Changes")]
-        public System.Collections.Generic.ICollection<FxsAdvChange>? Changes { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// One value Advisor wants changed, old to new (was FxsAIBotAdvisorChange). FC.Com.Doms.FxsAdvChange.Refused holds the reason the
-    /// <br/>            code refused it.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class FxsAdvChange
-    {
-
-        /// <summary>
-        /// A pair's: BTPP, STPP, BSLP, SSLP, BTSP, STSP, ENTRY.NEWSFILTER, AMODE.BUY, AMODE.SELL, NLOT, LGP, GGP, LMAX, GMAX,
-        /// <br/>            LMUL, GMUL, a pair value (BRISK …) or (Q853-A) BADDCAP / SADDCAP, the per-side add cap. The account's: WARM.* and HOT.*,
-        /// <br/>            an account number, or (Q853-A) HEDGE, the account's hedge switch.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Field")]
-        public string? Field { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Old")]
-        public string? Old { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("New")]
-        public string? New { get; set; } = default!;
-
-        /// <summary>
-        /// SHARPEN or LOOSEN.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("Direction")]
-        public string? Direction { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Why")]
-        public string? Why { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Refused")]
-        public string? Refused { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Decision")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<AdvDecision>))]
-        public AdvDecision? Decision { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Decision_")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<AdvDecision>))]
-        public AdvDecision? Decision_ { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// TP538 Q852-A: one web page the ask's research read.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class FxsAdvSource
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("Title")]
-        public string? Title { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Site")]
-        public string? Site { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Url")]
-        public string? Url { get; set; } = default!;
-
-        /// <summary>
-        /// When the page was published, when the research knows it.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("At")]
-        public System.DateTimeOffset? At { get; set; } = default!;
-
-        /// <summary>
-        /// The pair it was read for; null for the whole market.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("SYM")]
-        public string? SYM { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// TP529: the account's L3 module, independent of the deterministic AIBot settings. TP538: it also holds the member's
-    /// <br/>            notice switches (Q851-A) and the answer Undo reverts (moved from FullAuto.UndoAdviceId, so AIBot's block keeps no Advisor
-    /// <br/>            field).
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class FxsAdvisorSettings
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("Enabled")]
-        public bool? Enabled { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("AdviceTime")]
-        public string? AdviceTime { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("AdviceMode")]
-        public string? AdviceMode { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("EveryFourHours")]
-        public bool? EveryFourHours { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("PaidReasks")]
-        public bool? PaidReasks { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Manual")]
-        public bool? Manual { get; set; } = default!;
-
-        /// <summary>
-        /// Only opt-outs are stored, so a pair added later starts included.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("ExcludedSymbols")]
-        public System.Collections.Generic.ICollection<string>? ExcludedSymbols { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("AsksToday")]
-        public int? AsksToday { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("DayKey")]
-        public System.DateTimeOffset? DayKey { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("IncludedUsed")]
-        public bool? IncludedUsed { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("LastAdviceAt")]
-        public System.DateTimeOffset? LastAdviceAt { get; set; } = default!;
-
-        /// <summary>
-        /// TP538 Q851-A: email the member when an answer is ready, applied or failed. On by default.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("NotifyEmail")]
-        public bool? NotifyEmail { get; set; } = default!;
-
-        /// <summary>
-        /// TP538 Q851-A: tell the member on the FinCopy bot (Telegram). On by default.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("NotifyBot")]
-        public bool? NotifyBot { get; set; } = default!;
-
-        /// <summary>
-        /// TP538: the applied answer Undo reverts (an fc_adv_ask id); null when there is none.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("UndoAskId")]
-        public string? UndoAskId { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// TP545 (Q928-C, Q929-A, Q948-A): the account's camp, a value with its state (Fixed or Strategy, never My range). Each moves the values
-    /// <br/>            its preset names (FxsCamps.Preset) that are not Fixed; AIBot's posture (MANAGE, DEFEND) may only push it toward Defensive.
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public enum FxsCamp
-    {
-
-        [System.Runtime.Serialization.EnumMember(Value = @"DEFENSIVE")]
-        DEFENSIVE = 0,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"AGGRESSIVE")]
-        AGGRESSIVE = 1,
-
-    }
-
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class FxsCampBotPick
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("Mode")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<BotValMode>))]
-        public BotValMode? Mode { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Mode_")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<BotValMode>))]
-        public BotValMode? Mode_ { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Val")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FxsCamp>))]
-        public FxsCamp? Val { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Opts")]
-        // TODO(system.text.json): Add ItemConverterType with enum converter when supported
-        public System.Collections.Generic.ICollection<FxsCamp>? Opts { get; set; } = default!;
-
-    }
-
-    /// <summary>
-    /// Why a leg closed, as the EA reports it (`CRSN`).
-    /// </summary>
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public enum FxsCloseReason
-    {
-
-        [System.Runtime.Serialization.EnumMember(Value = @"UNK")]
-        UNK = 0,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"TP")]
-        TP = 1,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"SL")]
-        SL = 2,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"TS")]
-        TS = 3,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"GTP")]
-        GTP = 4,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"API")]
-        API = 5,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"EA")]
-        EA = 6,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"MAN")]
-        MAN = 7,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"SO")]
-        SO = 8,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"RBL")]
-        RBL = 9,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"DAY")]
-        DAY = 10,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"ETRAIL")]
-        ETRAIL = 11,
-
-    }
-
-    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public partial class FxsFullAutoSettings
-    {
-
-        [System.Text.Json.Serialization.JsonPropertyName("DdStartBalance")]
-        public double? DdStartBalance { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("DdPeakEquity")]
-        public double? DdPeakEquity { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("Granted")]
-        public bool? Granted { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("State")]
-        public string? State { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("BreakerTripped")]
-        public bool? BreakerTripped { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("BreakerReason")]
-        public string? BreakerReason { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("BreakerTrippedAt")]
-        public System.DateTimeOffset? BreakerTrippedAt { get; set; } = default!;
-
-        /// <summary>
-        /// Broker-local day key used to reset the daily loss breaker across a date boundary.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("BrokerDayKey")]
-        public System.DateTimeOffset? BrokerDayKey { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("TradingHours")]
-        public string? TradingHours { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("MaximumHoldHours")]
-        public double? MaximumHoldHours { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("DayFirmPct")]
-        public double? DayFirmPct { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("DayClosePct")]
-        public double? DayClosePct { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("DdFirmPct")]
-        public double? DdFirmPct { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("DdClosePct")]
-        public double? DdClosePct { get; set; } = default!;
-
-        [System.Text.Json.Serialization.JsonPropertyName("DdMeasure")]
-        public string? DdMeasure { get; set; } = default!;
-
-        /// <summary>
-        /// T709 (Q375-A): most AIBot trades open on one side at once (the risk dial's "most open per side", standing on its
-        /// <br/>            own). It counts on a GRID side; every other method opens only on a flat side.
-        /// </summary>
-        [System.Text.Json.Serialization.JsonPropertyName("OpenPerSide")]
-        public int? OpenPerSide { get; set; } = default!;
 
     }
 
@@ -8980,7 +9130,7 @@ namespace Fin.Copy
         public bool? SentHRSL { get; set; } = default!;
 
         /// <summary>
-        /// Who wrote the change (a name, AIBot, AIAdvisor, an admin, the EA) and when FinCopy held it.
+        /// Who wrote the change (a name, Ftrd, Fadv, an admin, the EA) and when FinCopy held it.
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("By")]
         public string? By { get; set; } = default!;
@@ -9046,7 +9196,7 @@ namespace Fin.Copy
         public double? PRO { get; set; } = default!;
 
         /// <summary>
-        /// Who opened it, as FinCopy records it (Outside, Adopted, AIBotAuto, Member ...).
+        /// Who opened it, as FinCopy records it (Outside, Adopted, FtrdAuto, Member ...).
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("Source")]
         public string? Source { get; set; } = default!;
@@ -9125,6 +9275,170 @@ namespace Fin.Copy
 
         [System.Runtime.Serialization.EnumMember(Value = @"Removed")]
         Removed = 5,
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class RatingCalendar
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Next")]
+        public System.Collections.Generic.ICollection<RatingCalendarEvent>? Next { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Pause")]
+        public bool? Pause { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Why")]
+        public string? Why { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class RatingCalendarEvent
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Currency")]
+        public string? Currency { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Event")]
+        public string? Event { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("AtUtc")]
+        public System.DateTimeOffset? AtUtc { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class RatingExitSide
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("TP")]
+        public double? TP { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SL")]
+        public double? SL { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class RatingExits
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("AsOf")]
+        public double? AsOf { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Buy")]
+        public RatingExitSide? Buy { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Sell")]
+        public RatingExitSide? Sell { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class RatingFrame
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Tf")]
+        public string? Tf { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Verdict")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FrameVerdict>))]
+        public FrameVerdict? Verdict { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Strength")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FrameStrength>))]
+        public FrameStrength? Strength { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Why")]
+        public string? Why { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class RatingLevel
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Px")]
+        public double? Px { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Why")]
+        public string? Why { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class RatingLevels
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("AsOf")]
+        public double? AsOf { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Support")]
+        public System.Collections.Generic.ICollection<RatingLevel>? Support { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Resistance")]
+        public System.Collections.Generic.ICollection<RatingLevel>? Resistance { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class RatingNews
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Verdict")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<BlockVerdict>))]
+        public BlockVerdict? Verdict { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Breaking")]
+        public bool? Breaking { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Why")]
+        public string? Why { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class RatingPatterns
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Completed")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<BlockVerdict>))]
+        public BlockVerdict? Completed { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Forming")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<BlockVerdict>))]
+        public BlockVerdict? Forming { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Why")]
+        public string? Why { get; set; } = default!;
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class RatingSwing
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Bias")]
+        public string? Bias { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("EntryLo")]
+        public double? EntryLo { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("EntryHi")]
+        public double? EntryHi { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Target")]
+        public double? Target { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Invalidation")]
+        public double? Invalidation { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Horizon")]
+        public string? Horizon { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Why")]
+        public string? Why { get; set; } = default!;
 
     }
 
@@ -9366,8 +9680,7 @@ namespace Fin.Copy
     /// <summary>
     /// TP545 (Q939-A): what the Trend guard reads beside FinGraph's medium and long trends (TA-Guard). TV: TradingView's
     /// <br/>            moving-average rating must agree too, where TradingView rates the pair (today's behaviour, and the default until a replay shows
-    /// <br/>            otherwise); TRENDS: FinGraph's trends only; FGRATE: FinGraph's own technical ratings must agree too, stored and validated but
-    /// <br/>            not available yet (FinGraph serves no ratings), so it reads as FinGraph's trends only until it does.
+    /// <br/>            otherwise); TRENDS: FinGraph's trends only. TP557 Q103-B: our TA is graded by Fadv, so the own-ratings choice is removed.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
     public enum TaGuard
@@ -9378,9 +9691,6 @@ namespace Fin.Copy
 
         [System.Runtime.Serialization.EnumMember(Value = @"TRENDS")]
         TRENDS = 1,
-
-        [System.Runtime.Serialization.EnumMember(Value = @"FGRATE")]
-        FGRATE = 2,
 
     }
 
@@ -9502,7 +9812,7 @@ namespace Fin.Copy
     }
 
     /// <summary>
-    /// TP538 (Q873-A): the Trend guard, an AIBot entry rule for every method: a new entry opens only when FinGraph's medium
+    /// TP538 (Q873-A): the Trend guard, an Ftrd entry rule for every method: a new entry opens only when FinGraph's medium
     /// <br/>            and long trends agree in the side's direction at High or above and TradingView's moving-average rating agrees (FinGraph alone
     /// <br/>            where there is no rating, Q874-A). METHOD: on for FIRR and DYNM, off for WDCA, GDCA, GRID and CONT (the default); ON: on for
     /// <br/>            every method; OFF: off for every method.
@@ -9545,7 +9855,7 @@ namespace Fin.Copy
     }
 
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
-    public enum DtoFxsPairAIBotMode
+    public enum DtoFxsPairFtrdMode
     {
 
         [System.Runtime.Serialization.EnumMember(Value = @"OFF")]

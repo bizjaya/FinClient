@@ -12,13 +12,7 @@ class AModeBotPick(TypedDict, total=False):
     Val: "AMode"
     Opts: Optional[List["AMode"]]
 
-AdvAskStatus = Literal["QUEUED", "RESEARCH", "THINKING", "READY", "APPLIED", "ACCEPTED", "PARTLY", "DECLINED", "EXPIRED", "FAILED", "CANCELLED", "UNDONE", "WATCH"]
-
-AdvChargeBasis = Literal["INCLUDED", "FLAT", "SIZE"]
-
-AdvDecision = Literal["NONE", "ACCEPT", "DECLINE", "AUTO", "NARROWED"]
-
-AdvTilt = Literal["DEFENSIVE", "BALANCED", "OFFENSIVE"]
+BlockVerdict = Literal["CONFIRMS", "CONTRADICTS", "NONE"]
 
 class BooleanBotPick(TypedDict, total=False):
     Mode: "BotValMode"
@@ -47,9 +41,132 @@ BrokerServerEnvironment = Literal["Demo", "Live", "Unknown"]
 
 BrokerServerStatus = Literal["Submitted", "Verified", "Retired"]
 
-class CmdAIBotFullAutoSettings(TypedDict, total=False):
+class CmdApiFxsAcctPatch(TypedDict, total=False):
+    """Public API settings patch. Account identity comes from the ACNO route. Every field is optional:
+    absent leaves it as
+    stored. SigCold, SigWarm and SigHot are the account's own signal sets (COLD, WARM and HOT), each
+    replaced whole: per side the
+    weakest signal (any step of the scale: BUY VSS-VSB, SELL mirrored VSB-VSS) and trend (any step
+    of the scale, or null for Any)
+    accepted, the lowest confidence, and on COLD and WARM a minimum score 0-10 (HOT has none). Each
+    is checked as the member's own
+    Ftrd settings are, and a change is written to the account log. A member session (the member's
+    screens) that sends any of the
+    three sets gives its Trading PIN in TrPin, as the member's own Ftrd settings do; an API key does
+    not.
+    """
+    Enabled: Optional[bool]
+    ISNO: Optional[int]
+    SigMode: "TMode"
+    DCACooloffMins: Optional[int]
+    AccStg: "DtoEAAccStg"
+    SymbolDefaults: "DtoFxsStgSymStg"
+    CascadeSymbolDefaults: bool
+    SigCold: "SigMins"
+    SigWarm: "SigMins"
+    SigHot: "SigMins"
+    TrPin: Optional[str]
+    Values: "DtoFtrdValues"
+
+class CmdApiFxsAdopt(TypedDict, total=False):
+    Preview: bool
+
+class CmdApiFxsHedgeMake(TypedDict, total=False):
+    """Public paired hedge request. Account identity comes from the ACNO route."""
+    SYM: Optional[str]
+    BUY: "CmdFxsHedgeLeg"
+    SELL: "CmdFxsHedgeLeg"
+    TrPin: Optional[str]
+    RequestId: Optional[str]
+    RouteId: Optional[str]
+    ChannelId: Optional[str]
+    FtrdAdviceId: Optional[str]
+    FtrdAcceptedSettings: Optional[Dict[str, List[str]]]
+
+class CmdApiFxsOrdrMake(TypedDict, total=False):
+    """Public trade request. Account identity comes from the ACNO route."""
+    SYM: Optional[str]
+    ACT: "FxsOrderAction"
+    OTY: "FxsOrderType"
+    LOT: Optional[float]
+    PRC: Optional[float]
+    TID: Optional[int]
+    OID: Optional[int]
+    SLP: Optional[float]
+    SYMSTG: "DtoEASymStg"
+    Expiry: Optional[str]
+    ExitsByPrice: bool
+    TP: Optional[float]
+    SL: Optional[float]
+    TrPin: Optional[str]
+    RequestId: Optional[str]
+    RouteId: Optional[str]
+    ChannelId: Optional[str]
+    FtrdAdviceId: Optional[str]
+    FtrdAcceptedSettings: Optional[Dict[str, List[str]]]
+
+class CmdApiFxsPairPatch(TypedDict, total=False):
+    """Public API pair patch. Pair identity comes from the PRNO route."""
+    Enabled: Optional[bool]
+    EnDcaGateBuy: Optional[bool]
+    EnDcaGateSell: Optional[bool]
+    SymbolSettings: "DtoEASymStg"
+    TrPin: Optional[str]
+    ExternalRef: Optional[str]
+    Values: "DtoFtrdValues"
+
+class CmdApiFxsPreInfo(TypedDict, total=False):
+    """Public trade preflight request. Account identity comes from the ACNO route."""
+    PRNO: Optional[int]
+    SYM: Optional[str]
+
+class CmdApiFxsStgApply(TypedDict, total=False):
+    """Apply one of the member's strategies to the account in the route (preview or apply)."""
+    ISNO: int
+
+class CmdApiWebhookSet(TypedDict, total=False):
+    """The key's webhook: the HTTPS address (port 443 only) FinCopy POSTs to when the key's accounts
+    change.
+    """
+    Url: Optional[str]
+
+class CmdFadvAskMake(TypedDict, total=False):
+    """AskMake: send an ask. With a PreviewId the ask sends that preview's pairs and pays its charge;
+    without one it is
+    priced now. Returns at once with the ask (QUEUED); the runner answers it.
+    """
+    ACNO: int
+    Kind: Optional[str]
+    PreviewId: Optional[str]
+    Syms: Optional[List[str]]
+    """The ticked pairs; null: the scheduled selection. Must match the preview's when a PreviewId is
+    given.
+    """
+    SaveSelection: bool
+    """Keep this selection for scheduled asks (stored as Fadv.ExcludedSymbols, the pairs left out)."""
+
+class CmdFadvAskPtch(TypedDict, total=False):
+    ACNO: int
+    AskId: Optional[str]
+    Cancel: bool
+    """Cancel the ask while it is QUEUED (refunded). Pairs and Account are ignored."""
+    Pairs: Optional[List["DtoFadvPairDecision"]]
+    Account: "FadvDecision"
+    TrPin: Optional[str]
+
+class CmdFadvAskRset(TypedDict, total=False):
+    """AskRset: undo the last applied answer (FxsAcct.Fadv.UndoAskId)."""
+    ACNO: int
+    TrPin: Optional[str]
+
+class CmdFadvStgEdit(TypedDict, total=False):
+    """StgEdit: save the account's Fadv settings."""
+    ACNO: int
+    Settings: "DtoFadvStg"
+
+class CmdFtrdAutoSettings(TypedDict, total=False):
     HedgeOn: Optional[bool]
-    Values: "DtoAIBotValues"
+    Values: "DtoFtrdValues"
     ResetDrawdown: bool
     ACNO: int
     TradingHours: Optional[str]
@@ -74,7 +191,7 @@ class CmdAIBotFullAutoSettings(TypedDict, total=False):
     SALLOWED: Optional[List["AMode"]]
     BAMODE: "AMode"
     SAMODE: "AMode"
-    AIBotPairDefaults: "FxsAIBotStgPair"
+    FtrdPairDefaults: "FxsFtrdStgPair"
     BNLOT: Optional[float]
     SNLOT: Optional[float]
     BLGP: Optional[float]
@@ -121,152 +238,29 @@ class CmdAIBotFullAutoSettings(TypedDict, total=False):
     DYSIDE: "DynSide"
     TrPin: Optional[str]
 
-class CmdAIBotFullAutoState(TypedDict, total=False):
+class CmdFtrdAutoState(TypedDict, total=False):
     ACNO: int
     State: Optional[str]
     TrPin: Optional[str]
 
-class CmdAIBotPairMode(TypedDict, total=False):
+class CmdFtrdPairMode(TypedDict, total=False):
     ACNO: int
     Symbol: Optional[str]
     Mode: Optional[str]
     TrPin: Optional[str]
 
-class CmdAIBotPairRules(TypedDict, total=False):
-    Values: "DtoAIBotValues"
+class CmdFtrdPairRules(TypedDict, total=False):
+    Values: "DtoFtrdValues"
     ACNO: int
     Symbol: Optional[str]
     SYMSTG: "DtoEASymStg"
-    Entry: "FxsAIBotEntryRules"
+    Entry: "FxsFtrdEntryRules"
     TrPin: Optional[str]
     ConfirmClose: bool
 
-class CmdAIBotRetune(TypedDict, total=False):
+class CmdFtrdRetune(TypedDict, total=False):
     ACNO: int
     TrPin: Optional[str]
-
-class CmdAdvAskMake(TypedDict, total=False):
-    """AskMake: send an ask. With a PreviewId the ask sends that preview's pairs and pays its charge;
-    without one it is
-    priced now. Returns at once with the ask (QUEUED); the runner answers it.
-    """
-    ACNO: int
-    Kind: Optional[str]
-    PreviewId: Optional[str]
-    Syms: Optional[List[str]]
-    """The ticked pairs; null: the scheduled selection. Must match the preview's when a PreviewId is
-    given.
-    """
-    SaveSelection: bool
-    """Keep this selection for scheduled asks (stored as Advisor.ExcludedSymbols, the pairs left out)."""
-
-class CmdAdvAskPtch(TypedDict, total=False):
-    ACNO: int
-    AskId: Optional[str]
-    Cancel: bool
-    """Cancel the ask while it is QUEUED (refunded). Pairs and Account are ignored."""
-    Pairs: Optional[List["DtoAdvPairDecision"]]
-    Account: "AdvDecision"
-    TrPin: Optional[str]
-
-class CmdAdvAskRset(TypedDict, total=False):
-    """AskRset: undo the last applied answer (FxsAcct.Advisor.UndoAskId)."""
-    ACNO: int
-    TrPin: Optional[str]
-
-class CmdAdvStgEdit(TypedDict, total=False):
-    """StgEdit: save the account's Advisor settings."""
-    ACNO: int
-    Settings: "DtoAdvStg"
-
-class CmdApiFxsAcctPatch(TypedDict, total=False):
-    """Public API settings patch. Account identity comes from the ACNO route. Every field is optional:
-    absent leaves it as
-    stored. SigCold, SigWarm and SigHot are the account's own signal sets (COLD, WARM and HOT), each
-    replaced whole: per side the
-    weakest signal (any step of the scale: BUY VSS-VSB, SELL mirrored VSB-VSS) and trend (any step
-    of the scale, or null for Any)
-    accepted, the lowest confidence, and on COLD and WARM a minimum score 0-10 (HOT has none). Each
-    is checked as the member's own
-    AIBot settings are, and a change is written to the account log. A member session (the member's
-    screens) that sends any of the
-    three sets gives its Trading PIN in TrPin, as the member's own AIBot settings do; an API key
-    does not.
-    """
-    Enabled: Optional[bool]
-    ISNO: Optional[int]
-    SigMode: "TMode"
-    DCACooloffMins: Optional[int]
-    AccStg: "DtoEAAccStg"
-    SymbolDefaults: "DtoFxsStgSymStg"
-    CascadeSymbolDefaults: bool
-    SigCold: "SigMins"
-    SigWarm: "SigMins"
-    SigHot: "SigMins"
-    TrPin: Optional[str]
-    Values: "DtoAIBotValues"
-
-class CmdApiFxsAdopt(TypedDict, total=False):
-    Preview: bool
-
-class CmdApiFxsHedgeMake(TypedDict, total=False):
-    """Public paired hedge request. Account identity comes from the ACNO route."""
-    SYM: Optional[str]
-    BUY: "CmdFxsHedgeLeg"
-    SELL: "CmdFxsHedgeLeg"
-    TrPin: Optional[str]
-    RequestId: Optional[str]
-    RouteId: Optional[str]
-    ChannelId: Optional[str]
-    AIBotAdviceId: Optional[str]
-    AIBotAcceptedSettings: Optional[Dict[str, List[str]]]
-
-class CmdApiFxsOrdrMake(TypedDict, total=False):
-    """Public trade request. Account identity comes from the ACNO route."""
-    SYM: Optional[str]
-    ACT: "FxsOrderAction"
-    OTY: "FxsOrderType"
-    LOT: Optional[float]
-    PRC: Optional[float]
-    TID: Optional[int]
-    OID: Optional[int]
-    SLP: Optional[float]
-    SYMSTG: "DtoEASymStg"
-    Expiry: Optional[str]
-    ExitsByPrice: bool
-    TP: Optional[float]
-    SL: Optional[float]
-    TrPin: Optional[str]
-    RequestId: Optional[str]
-    RouteId: Optional[str]
-    ChannelId: Optional[str]
-    AIBotAdviceId: Optional[str]
-    AIBotAcceptedSettings: Optional[Dict[str, List[str]]]
-
-class CmdApiFxsPairPatch(TypedDict, total=False):
-    """Public API pair patch. Pair identity comes from the PRNO route."""
-    Enabled: Optional[bool]
-    EnDcaGateBuy: Optional[bool]
-    EnDcaGateSell: Optional[bool]
-    SymbolSettings: "DtoEASymStg"
-    TrPin: Optional[str]
-    ExternalRef: Optional[str]
-    Values: "DtoAIBotValues"
-
-class CmdApiFxsPreInfo(TypedDict, total=False):
-    """Public trade preflight request. Account identity comes from the ACNO route."""
-    PRNO: Optional[int]
-    SYM: Optional[str]
-
-class CmdApiFxsStgApply(TypedDict, total=False):
-    """Apply one of the member's strategies to the account in the route (preview or apply)."""
-    ISNO: int
-
-class CmdApiWebhookSet(TypedDict, total=False):
-    """The key's webhook: the HTTPS address (port 443 only) FinCopy POSTs to when the key's accounts
-    change.
-    """
-    Url: Optional[str]
 
 class CmdFxsCancelWaiting(TypedDict, total=False):
     Oid: int
@@ -301,9 +295,9 @@ class CmdFxsPairInstrumentConfirm(TypedDict, total=False):
     NoMatch: bool
     PreviewOnly: Optional[bool]
 
-class CmdFxsStgAIBot(TypedDict, total=False):
-    Limits: "FxsAIBotStgLimits"
-    PairDefaults: "FxsAIBotStgPair"
+class CmdFxsStgFtrd(TypedDict, total=False):
+    Limits: "FxsFtrdStgLimits"
+    PairDefaults: "FxsFtrdStgPair"
     Camp: "FxsCamp"
 
 class CmdFxsStgMake(TypedDict, total=False):
@@ -316,7 +310,7 @@ class CmdFxsStgMake(TypedDict, total=False):
     DCACooloffMins: "DecRng"
     ACCSTG: "DtoFxsStgAccStg"
     SYMSTG: "DtoFxsStgSymRng"
-    AIBot: "CmdFxsStgAIBot"
+    Ftrd: "CmdFxsStgFtrd"
     CopyFrom: Optional[int]
     SigCold: "SigMinsRng"
     SigWarm: "SigMinsRng"
@@ -340,7 +334,7 @@ class CmdFxsStgPatch(TypedDict, total=False):
     DCACooloffMins: "DecRng"
     ACCSTG: "DtoFxsStgAccStg"
     SYMSTG: "DtoFxsStgSymRng"
-    AIBot: "CmdFxsStgAIBot"
+    Ftrd: "CmdFxsStgFtrd"
     SigCold: "SigMinsRng"
     SigWarm: "SigMinsRng"
     SigHot: "SigMinsRng"
@@ -406,420 +400,6 @@ DeployKind = Literal["Provision", "Upgrade", "Rollback", "Remove", "Start", "Sto
 DeployStatus = Literal["Running", "Done", "Failed", "RolledBack"]
 
 DesiredTermState = Literal["Running", "Stopped", "Removed"]
-
-class DtoAIBotDynNext(TypedDict, total=False):
-    SideRule: "DynSide"
-    Sides: Optional[List["DtoAIBotDynNextSide"]]
-
-class DtoAIBotDynNextSide(TypedDict, total=False):
-    Side: Optional[str]
-    """BUY or SELL."""
-    Lot: float
-    """The lot, rounded to the broker's lot step; 0 when it cannot be sized now (Why says why)."""
-    StepLoss: float
-    """The step's own loss at its SL, in the account's currency."""
-    Partial: bool
-    """Cut to DYSTEP, the ledger cap or the broker's largest lot: a win wins back only part of the
-    ledger.
-    """
-    End: "DynEnd"
-    Why: Optional[str]
-    """How the lot was reached, or why it cannot be sized now."""
-
-class DtoAIBotFullAuto(TypedDict, total=False):
-    Values: "DtoAIBotValues"
-    StrategyChanges: Optional[List[str]]
-    StrategyChangedAt: Optional[str]
-    RetuneValues: "DtoAIBotValues"
-    Platform: Optional[str]
-    ACNO: int
-    ISNO: int
-    StrategyName: Optional[str]
-    Granted: bool
-    State: Optional[str]
-    BreakerTripped: bool
-    BreakerReason: Optional[str]
-    BreakerTrippedAt: Optional[str]
-    TradingHours: Optional[str]
-    MaximumHoldHours: float
-    DayFirmPct: float
-    DayClosePct: float
-    DdFirmPct: float
-    DdClosePct: float
-    DdMeasure: Optional[str]
-    OpenPerSide: int
-    DAYSL: Optional[float]
-    MAXDDFRC: Optional[float]
-    SigCold: "SigMins"
-    SigWarm: "SigMins"
-    SigHot: "SigMins"
-    SigMode: "TMode"
-    EntMode: "TMode"
-    AvgMode: "TMode"
-    DCACooloffMins: int
-    """Minutes between the terminal's DCA requests or adds on one side (sent as DCATGMINS)."""
-    SYMSTG: "DtoFxsStgSymStg"
-    AIBotPairDefaults: "FxsAIBotStgPair"
-    AdvisorLine: "DtoAdvLine"
-    Posture: Optional[str]
-    PostureWhy: Optional[str]
-    DynmRefusal: Optional[str]
-    DynmOwed: float
-    HedgeOn: bool
-    HourlyRecords: Optional[List["DtoAIBotFullAutoDecision"]]
-    Strategy: "DtoFxsStg"
-    Pairs: Optional[List["DtoAIBotFullAutoPair"]]
-    Decisions: Optional[List["DtoAIBotFullAutoDecision"]]
-    Outcomes: Optional[List["DtoAIBotFullAutoOutcome"]]
-    Lessons: Optional[List["DtoAIBotFullAutoLesson"]]
-    Playbooks: Optional[List["DtoAIBotFullAutoPlaybook"]]
-
-class DtoAIBotFullAutoDecision(TypedDict, total=False):
-    Id: Optional[str]
-    ACNO: int
-    LookAt: str
-    Trigger: Optional[str]
-    Model: Optional[str]
-    RulesJson: Optional[str]
-    """The rule checks behind the decision, per pair and side (no model call)."""
-    InputTokens: int
-    OutputTokens: int
-    CostUsd: float
-    GuardVerdict: Optional[str]
-    AnswerJson: Optional[str]
-    OrdersWritten: Optional[List["FxsAIBotOrderLink"]]
-
-class DtoAIBotFullAutoDecisionListResPonse(TypedDict, total=False):
-    data: Optional[List["DtoAIBotFullAutoDecision"]]
-    code: int
-    isOk: bool
-    message: Optional[str]
-    errors: Optional[List[str]]
-    chksum: Optional[str]
-
-class DtoAIBotFullAutoLesson(TypedDict, total=False):
-    SYM: Optional[str]
-    Cause: Optional[str]
-    SetupTags: Optional[List[str]]
-    SuggestedRule: Optional[str]
-    MemberAdvice: Optional[str]
-    ReviewedAt: str
-
-class DtoAIBotFullAutoOutcome(TypedDict, total=False):
-    Id: Optional[str]
-    SYM: Optional[str]
-    Side: Optional[str]
-    OpenedAt: Optional[str]
-    ClosedAt: str
-    Pnl: float
-    Swap: float
-    Commission: float
-    DurationSeconds: int
-    CloseReason: Optional[str]
-    Mae: float
-    Mfe: float
-    SetupTags: Optional[List[str]]
-    Lesson: Optional[str]
-    Role: Optional[str]
-    DynStep: Optional[int]
-
-class DtoAIBotFullAutoPair(TypedDict, total=False):
-    PendingStance: Optional[str]
-    PendingStanceReadings: int
-    OwnStance: Optional[str]
-    StanceSource: Optional[str]
-    BuyCanUndoTune: bool
-    SellCanUndoTune: bool
-    DeferredAccountValueKeys: Optional[List[str]]
-    Values: "DtoAIBotValues"
-    BuyEntryWait: Optional[str]
-    SellEntryWait: Optional[str]
-    SYM: Optional[str]
-    SYM6: Optional[str]
-    EN: bool
-    BuyOpenLots: float
-    SellOpenLots: float
-    Flat: bool
-    Mode: Optional[str]
-    Entry: "FxsAIBotEntryRules"
-    SYMSTG: "DtoEASymStg"
-    Stance: Optional[str]
-    """AIBot's own stance, overridden by live enabled Advisor advice for a selected pair."""
-    StanceUntil: Optional[str]
-    StanceWhy: Optional[str]
-    Condition: Optional[str]
-    ConditionWhy: Optional[str]
-    Advised: Optional[List["FxsAIBotAdvised"]]
-    NLOT: Optional[float]
-    """The pair's starting lot (NLOT)."""
-    BrokerMaxLot: Optional[float]
-    """The broker maximum from the existing symbol spec, not a clamp on saved settings."""
-    Tickets: Optional[List["DtoAIBotTicket"]]
-    SlHolds: Optional[List["FxsSlHold"]]
-    BuySlOff: int
-    SellSlOff: int
-    Dyn: "FxsAIBotDynLedger"
-    DynLine: Optional[str]
-    DynNext: "DtoAIBotDynNext"
-
-class DtoAIBotFullAutoPlaybook(TypedDict, total=False):
-    Id: Optional[str]
-    Version: Optional[str]
-    State: Optional[str]
-    Trades: int
-    Expectancy: float
-    ProfitFactor: float
-    DrawdownPct: float
-    Rules: Optional[str]
-    AdviceToLoosen: Optional[str]
-    CreatedAt: str
-
-class DtoAIBotFullAutoResPonse(TypedDict, total=False):
-    data: "DtoAIBotFullAuto"
-    code: int
-    isOk: bool
-    message: Optional[str]
-    errors: Optional[List[str]]
-    chksum: Optional[str]
-
-class DtoAIBotPairModeRow(TypedDict, total=False):
-    SYM: Optional[str]
-    Mode: Optional[str]
-
-class DtoAIBotTicket(TypedDict, total=False):
-    TID: int
-    SYM: Optional[str]
-    Side: Optional[str]
-    Lot: float
-    OpenPrice: float
-    TakeProfitPrice: float
-    StopLossPrice: float
-    TrailPercent: float
-    Manager: Optional[str]
-    """AIBOT, MEMBER (the member took it back), SIGNAL (a Telegram copy, never managed) or OFF (the
-    pair is Off).
-    """
-    Role: Optional[str]
-    """OPENED when AIBot opened it, MANAGED when AIBot set its exits."""
-    ExitsSet: bool
-    ExitError: Optional[str]
-    Adopted: bool
-    AdoptedHanded: bool
-
-class DtoAIBotTicketsView(TypedDict, total=False):
-    ACNO: int
-    Pairs: Optional[List["DtoAIBotPairModeRow"]]
-    Tickets: Optional[List["DtoAIBotTicket"]]
-
-class DtoAIBotTicketsViewResPonse(TypedDict, total=False):
-    data: "DtoAIBotTicketsView"
-    code: int
-    isOk: bool
-    message: Optional[str]
-    errors: Optional[List[str]]
-    chksum: Optional[str]
-
-class DtoAIBotValueCounts(TypedDict, total=False):
-    Fixed: int
-    Range: int
-    Strategy: int
-
-class DtoAIBotValues(TypedDict, total=False):
-    """Ordinary per-value edits. There is no account-wide stored switch."""
-    Numbers: Optional[Dict[str, "BotDec"]]
-    Signals: Optional[Dict[str, "SignalBotStep"]]
-    Trends: Optional[Dict[str, "TrendBotStep"]]
-    Confidence: Optional[Dict[str, "ConfidenceBotStep"]]
-    Methods: Optional[Dict[str, "AModeBotPick"]]
-    NewsFilter: "BooleanBotPick"
-    TrendGuard: "TrendGuardBotPick"
-    TaGuard: "TaGuardBotPick"
-    Switches: Optional[Dict[str, "BooleanBotPick"]]
-    Camp: "FxsCampBotPick"
-    DYGATE: "DynGateBotPick"
-    DYSIDE: "DynSideBotPick"
-
-class DtoAdvAskPreview(TypedDict, total=False):
-    """The Review step: the sections and their sizes, the exact text, the charge, and the staff
-    estimate when the viewer
-    may see it. Send with its PreviewId within 15 minutes; the charge Send takes is this preview's,
-    never more.
-    """
-    PreviewId: Optional[str]
-    BuiltAt: str
-    ExpiresAt: str
-    ACNO: int
-    Kind: Optional[str]
-    Syms: Optional[List[str]]
-    Chars: int
-    """Characters of the exact text."""
-    Sections: Optional[List["DtoAdvSection"]]
-    """What Advisor reads, section by section, in order. Each names where its readable view is: a key
-    of ContextJson
-    (Ask, Account, MarketClimate, Readings, News, MayChange), one pair (Account.Pairs[SYM]), or the
-    instructions (the text of
-    Input around ContextJson).
-    """
-    Input: Optional[str]
-    """The exact text Advisor reads."""
-    ContextJson: Optional[str]
-    """The readable context inside Input."""
-    Charge: "DtoAdvCharge"
-    Estimate: "DtoAdvEstimate"
-    ShowCost: bool
-
-class DtoAdvAskPreviewResPonse(TypedDict, total=False):
-    data: "DtoAdvAskPreview"
-    code: int
-    isOk: bool
-    message: Optional[str]
-    errors: Optional[List[str]]
-    chksum: Optional[str]
-
-class DtoAdvCharge(TypedDict, total=False):
-    Basis: "AdvChargeBasis"
-    Credits: float
-    Included: bool
-    Staff: bool
-    """Staff are never charged."""
-    Balance: float
-    """The member's Advisor credits now."""
-    AsksToday: int
-    Ceiling: int
-    IncludedAt: Optional[str]
-    """When today's included ask was used; null while it is still free."""
-    Words: Optional[str]
-    """One line for the member: "Included: the first ask of the day", "25 Advisor credits"."""
-
-class DtoAdvEstimate(TypedDict, total=False):
-    PromptKey: Optional[str]
-    PromptVer: int
-    ExtCall: bool
-    Route: Optional[str]
-    Provider: Optional[str]
-    Model: Optional[str]
-    MaxOutTok: int
-    Chars: int
-    EstInTok: int
-    EstOutTok: int
-    OutSample: int
-    """How many completed asks the output estimate averaged (0: the 2,500 default)."""
-    InUsdPerM: float
-    OutUsdPerM: float
-    InUsd: float
-    OutUsd: float
-    EstUsd: float
-    """The model cost, input and output."""
-    ResearchUsd: float
-    TotalUsd: float
-    Markup: float
-    CreditUsd: float
-    RawCredits: float
-    SizeCredits: int
-    WireBytes: int
-    """Bytes the request takes on the wire to FinApi, and FinApi's body limit."""
-    BodyLimit: int
-
-class DtoAdvLine(TypedDict, total=False):
-    On: bool
-    """Advisor is enabled and the account's plan allows it."""
-    Mode: Optional[str]
-    """ASK (Ask-First) or APPLY (Auto-Apply)."""
-    Manual: bool
-    Status: "AdvAskStatus"
-    NewestAskId: Optional[str]
-    NewestAt: Optional[str]
-    Waiting: int
-    LastAppliedAt: Optional[str]
-
-class DtoAdvPairDecision(TypedDict, total=False):
-    SYM: Optional[str]
-    Decision: "AdvDecision"
-
-class DtoAdvPairRow(TypedDict, total=False):
-    """Step 1's row: one pair AIBot trades on the account."""
-    SYM: Optional[str]
-    SYM6: Optional[str]
-    Mode: Optional[str]
-    """AIBot's mode on the pair: OFF, WATCH, EXITS or FULL."""
-    BuyMethod: Optional[str]
-    SellMethod: Optional[str]
-    Stance: Optional[str]
-    StanceUntil: Optional[str]
-    Condition: Optional[str]
-    SignalSide: Optional[str]
-    """The reading the pair's stance came from: BUY, SELL or NONE, and its confidence band."""
-    ConfidenceBand: Optional[str]
-    OpenTrades: int
-    LastAction: Optional[str]
-    """AIBot's last refusal or action on the pair, when it has one."""
-    Scheduled: bool
-    """The pair is in the scheduled selection (not in Advisor.ExcludedSymbols)."""
-    Sendable: bool
-    """Advisor can send this pair (AIBot is Watch, Exits only or Full auto on it)."""
-
-class DtoAdvSection(TypedDict, total=False):
-    """One section of an ask. Key: ask, account, climate, readings, news, pair, may, instructions."""
-    Key: Optional[str]
-    Title: Optional[str]
-    Chars: int
-    SYM: Optional[str]
-    """The pair of a "pair" section; null otherwise."""
-
-class DtoAdvState(TypedDict, total=False):
-    """StgView: what the Advisor page needs about one account before an ask: the settings, the
-    entitlement, the credits and
-    the day's count, the pairs to tick, the running task and the newest answer.
-    """
-    ACNO: int
-    Login: Optional[str]
-    Allowed: bool
-    """The account's plan allows Advisor (Ultra), or the viewer is staff."""
-    Staff: bool
-    OffReason: Optional[str]
-    """Why Advisor cannot run on this account; null when it can."""
-    Settings: "DtoAdvStg"
-    Balance: float
-    AsksToday: int
-    Ceiling: int
-    IncludedUsed: bool
-    IncludedAt: Optional[str]
-    LastAdviceAt: Optional[str]
-    NextScheduledAt: Optional[str]
-    """When the next scheduled ask is due (UTC); null when Manual or off."""
-    UndoAskId: Optional[str]
-    ShowCost: bool
-    CostMarkup: float
-    CreditUsd: float
-    Pairs: Optional[List["DtoAdvPairRow"]]
-    Running: "DtoFxsAdvAsk"
-    Newest: "DtoFxsAdvAsk"
-    Waiting: int
-
-class DtoAdvStateResPonse(TypedDict, total=False):
-    data: "DtoAdvState"
-    code: int
-    isOk: bool
-    message: Optional[str]
-    errors: Optional[List[str]]
-    chksum: Optional[str]
-
-class DtoAdvStg(TypedDict, total=False):
-    """The member's Advisor settings (FxsAcct.Advisor): what StgEdit writes. Counters and times are
-    never taken from it.
-    """
-    Enabled: bool
-    AdviceTime: Optional[str]
-    """When the day's included ask runs, UTC, HH:mm."""
-    AdviceMode: Optional[str]
-    """ASK (Ask-First) or APPLY (Auto-Apply)."""
-    EveryFourHours: bool
-    PaidReasks: bool
-    Manual: bool
-    ExcludedSymbols: Optional[List[str]]
-    """The pairs left out of scheduled asks."""
-    NotifyEmail: bool
-    NotifyBot: bool
 
 class DtoApiChange(TypedDict, total=False):
     """One record FinCopy wrote. `Entity` is Account, Terminal, Pair, Order or History; the ids say
@@ -1123,6 +703,205 @@ class DtoEASymStg(TypedDict, total=False):
     DYGATE: "DynGate"
     DYSIDE: "DynSide"
 
+class DtoFadvAskPreview(TypedDict, total=False):
+    """The Review step: the sections and their sizes, the exact text, the charge, and the staff
+    estimate when the viewer
+    may see it. Send with its PreviewId within 15 minutes; the charge Send takes is this preview's,
+    never more.
+    """
+    Payload: Optional[List["DtoFadvPairPayload"]]
+    EstInTok: int
+    """Estimated input token count (characters / 4); not a provider tokenizer count."""
+    PreviewId: Optional[str]
+    BuiltAt: str
+    ExpiresAt: str
+    ACNO: int
+    Kind: Optional[str]
+    Syms: Optional[List[str]]
+    Chars: int
+    """Characters of the exact text."""
+    Sections: Optional[List["DtoFadvSection"]]
+    """What Fadv reads, section by section, in order. Each names where its readable view is: a key of
+    ContextJson
+    (Ask, Account, MarketClimate, Readings, News, MayChange), one pair (Account.Pairs[SYM]), or the
+    instructions (the text of
+    Input around ContextJson).
+    """
+    Input: Optional[str]
+    """The exact text Fadv reads."""
+    ContextJson: Optional[str]
+    """The readable context inside Input."""
+    Charge: "DtoFadvCharge"
+    Estimate: "DtoFadvEstimate"
+    ShowCost: bool
+
+class DtoFadvAskPreviewResPonse(TypedDict, total=False):
+    data: "DtoFadvAskPreview"
+    code: int
+    isOk: bool
+    message: Optional[str]
+    errors: Optional[List[str]]
+    chksum: Optional[str]
+
+class DtoFadvCharge(TypedDict, total=False):
+    Basis: "FadvChargeBasis"
+    Credits: float
+    Included: bool
+    Staff: bool
+    """Staff are never charged."""
+    Balance: float
+    """The member's Fadv credits now."""
+    AsksToday: int
+    Ceiling: int
+    IncludedAt: Optional[str]
+    """When today's included ask was used; null while it is still free."""
+    Words: Optional[str]
+    """One line for the member: "Included: the first ask of the day", "25 Fadv credits"."""
+
+class DtoFadvEstimate(TypedDict, total=False):
+    PromptKey: Optional[str]
+    PromptVer: int
+    ExtCall: bool
+    Route: Optional[str]
+    Provider: Optional[str]
+    Model: Optional[str]
+    MaxOutTok: int
+    Chars: int
+    EstInTok: int
+    EstOutTok: int
+    OutSample: int
+    """How many completed asks the output estimate averaged (0: the 2,500 default)."""
+    InUsdPerM: float
+    OutUsdPerM: float
+    InUsd: float
+    OutUsd: float
+    EstUsd: float
+    """The model cost, input and output."""
+    ResearchUsd: float
+    TotalUsd: float
+    Markup: float
+    CreditUsd: float
+    RawCredits: float
+    SizeCredits: int
+    WireBytes: int
+    """Bytes the request takes on the wire to FinApi, and FinApi's body limit."""
+    BodyLimit: int
+
+class DtoFadvLine(TypedDict, total=False):
+    On: bool
+    """Fadv is enabled and the account's plan allows it."""
+    Mode: Optional[str]
+    """ASK (Ask-First) or APPLY (Auto-Apply)."""
+    Manual: bool
+    Status: "FadvAskStatus"
+    NewestAskId: Optional[str]
+    NewestAt: Optional[str]
+    Waiting: int
+    LastAppliedAt: Optional[str]
+
+class DtoFadvPairDecision(TypedDict, total=False):
+    SYM: Optional[str]
+    Decision: "FadvDecision"
+
+class DtoFadvPairPayload(TypedDict, total=False):
+    """A pair's view of the exact reviewed context, retaining every value and the source timestamps."""
+    Symbol: Optional[str]
+    Blocks: Optional[List["DtoFadvPayloadBlock"]]
+
+class DtoFadvPairRow(TypedDict, total=False):
+    """Step 1's row: one pair Ftrd trades on the account."""
+    SYM: Optional[str]
+    SYM6: Optional[str]
+    Mode: Optional[str]
+    """Ftrd's mode on the pair: OFF, WATCH, EXITS or FULL."""
+    BuyMethod: Optional[str]
+    SellMethod: Optional[str]
+    Stance: Optional[str]
+    StanceUntil: Optional[str]
+    Condition: Optional[str]
+    SignalSide: Optional[str]
+    """The reading the pair's stance came from: BUY, SELL or NONE, and its confidence band."""
+    ConfidenceBand: Optional[str]
+    OpenTrades: int
+    LastAction: Optional[str]
+    """Ftrd's last refusal or action on the pair, when it has one."""
+    Scheduled: bool
+    """The pair is in the scheduled selection (not in Fadv.ExcludedSymbols)."""
+    Sendable: bool
+    """Fadv can send this pair (Ftrd is Watch, Exits only or FinTrader on it)."""
+
+class DtoFadvPayloadBlock(TypedDict, total=False):
+    Key: Optional[str]
+    AsOf: Optional[str]
+    ObservedAt: Optional[str]
+    """Time the context was assembled, distinct from a source's AsOf."""
+    Shared: bool
+    """Shared news is matched to the selected currency terms, not attributed to this pair alone."""
+    Values: Any
+
+class DtoFadvSection(TypedDict, total=False):
+    """One section of an ask. Key: ask, account, climate, readings, news, pair, may, instructions."""
+    Key: Optional[str]
+    Title: Optional[str]
+    Chars: int
+    SYM: Optional[str]
+    """The pair of a "pair" section; null otherwise."""
+
+class DtoFadvState(TypedDict, total=False):
+    """StgView: what the Fadv page needs about one account before an ask: the settings, the
+    entitlement, the credits and
+    the day's count, the pairs to tick, the running task and the newest answer.
+    """
+    ACNO: int
+    Login: Optional[str]
+    Allowed: bool
+    """The account's plan allows Fadv (Ultra), or the viewer is staff."""
+    Staff: bool
+    OffReason: Optional[str]
+    """Why Fadv cannot run on this account; null when it can."""
+    Settings: "DtoFadvStg"
+    Balance: float
+    AsksToday: int
+    Ceiling: int
+    IncludedUsed: bool
+    IncludedAt: Optional[str]
+    LastAdviceAt: Optional[str]
+    NextScheduledAt: Optional[str]
+    """When the next scheduled ask is due (UTC); null when Manual or off."""
+    UndoAskId: Optional[str]
+    ShowCost: bool
+    CostMarkup: float
+    CreditUsd: float
+    Pairs: Optional[List["DtoFadvPairRow"]]
+    Running: "DtoFxsFadvAsk"
+    Newest: "DtoFxsFadvAsk"
+    Waiting: int
+
+class DtoFadvStateResPonse(TypedDict, total=False):
+    data: "DtoFadvState"
+    code: int
+    isOk: bool
+    message: Optional[str]
+    errors: Optional[List[str]]
+    chksum: Optional[str]
+
+class DtoFadvStg(TypedDict, total=False):
+    """The member's Fadv settings (FxsAcct.Fadv): what StgEdit writes. Counters and times are never
+    taken from it.
+    """
+    Enabled: bool
+    AdviceTime: Optional[str]
+    """When the day's included ask runs, UTC, HH:mm."""
+    AdviceMode: Optional[str]
+    """ASK (Ask-First) or APPLY (Auto-Apply)."""
+    EveryFourHours: bool
+    PaidReasks: bool
+    Manual: bool
+    ExcludedSymbols: Optional[List[str]]
+    """The pairs left out of scheduled asks."""
+    NotifyEmail: bool
+    NotifyBot: bool
+
 class DtoFcAdviceSummary(TypedDict, total=False):
     Id: Optional[str]
     ACNO: int
@@ -1136,7 +915,7 @@ class DtoFcAdviceSummary(TypedDict, total=False):
     AiCredits: float
     CreatedAt: str
     Confidence: Optional[float]
-    AIBotMode: Optional[str]
+    FtrdMode: Optional[str]
     ValidationNote: Optional[str]
     Refunded: bool
     Staff: bool
@@ -1184,6 +963,238 @@ class DtoFleetAccountResPonse(TypedDict, total=False):
     errors: Optional[List[str]]
     chksum: Optional[str]
 
+class DtoFtrdAuto(TypedDict, total=False):
+    Values: "DtoFtrdValues"
+    StrategyChanges: Optional[List[str]]
+    StrategyChangedAt: Optional[str]
+    RetuneValues: "DtoFtrdValues"
+    Platform: Optional[str]
+    ACNO: int
+    ISNO: int
+    StrategyName: Optional[str]
+    Granted: bool
+    State: Optional[str]
+    BreakerTripped: bool
+    BreakerReason: Optional[str]
+    BreakerTrippedAt: Optional[str]
+    TradingHours: Optional[str]
+    MaximumHoldHours: float
+    DayFirmPct: float
+    DayClosePct: float
+    DdFirmPct: float
+    DdClosePct: float
+    DdMeasure: Optional[str]
+    OpenPerSide: int
+    DAYSL: Optional[float]
+    MAXDDFRC: Optional[float]
+    SigCold: "SigMins"
+    SigWarm: "SigMins"
+    SigHot: "SigMins"
+    SigMode: "TMode"
+    EntMode: "TMode"
+    AvgMode: "TMode"
+    DCACooloffMins: int
+    """Minutes between the terminal's DCA requests or adds on one side (sent as DCATGMINS)."""
+    SYMSTG: "DtoFxsStgSymStg"
+    FtrdPairDefaults: "FxsFtrdStgPair"
+    FadvLine: "DtoFadvLine"
+    Posture: Optional[str]
+    PostureWhy: Optional[str]
+    DynmRefusal: Optional[str]
+    DynmOwed: float
+    HedgeOn: bool
+    HourlyRecords: Optional[List["DtoFtrdAutoDecision"]]
+    Strategy: "DtoFxsStg"
+    Pairs: Optional[List["DtoFtrdAutoPair"]]
+    Decisions: Optional[List["DtoFtrdAutoDecision"]]
+    Outcomes: Optional[List["DtoFtrdAutoOutcome"]]
+    Lessons: Optional[List["DtoFtrdAutoLesson"]]
+    Playbooks: Optional[List["DtoFtrdAutoPlaybook"]]
+
+class DtoFtrdAutoDecision(TypedDict, total=False):
+    Id: Optional[str]
+    ACNO: int
+    LookAt: str
+    Trigger: Optional[str]
+    Model: Optional[str]
+    RulesJson: Optional[str]
+    """The rule checks behind the decision, per pair and side (no model call)."""
+    InputTokens: int
+    OutputTokens: int
+    CostUsd: float
+    GuardVerdict: Optional[str]
+    AnswerJson: Optional[str]
+    OrdersWritten: Optional[List["FxsFtrdOrderLink"]]
+
+class DtoFtrdAutoDecisionListResPonse(TypedDict, total=False):
+    data: Optional[List["DtoFtrdAutoDecision"]]
+    code: int
+    isOk: bool
+    message: Optional[str]
+    errors: Optional[List[str]]
+    chksum: Optional[str]
+
+class DtoFtrdAutoLesson(TypedDict, total=False):
+    SYM: Optional[str]
+    Cause: Optional[str]
+    SetupTags: Optional[List[str]]
+    SuggestedRule: Optional[str]
+    MemberAdvice: Optional[str]
+    ReviewedAt: str
+
+class DtoFtrdAutoOutcome(TypedDict, total=False):
+    Id: Optional[str]
+    SYM: Optional[str]
+    Side: Optional[str]
+    OpenedAt: Optional[str]
+    ClosedAt: str
+    Pnl: float
+    Swap: float
+    Commission: float
+    DurationSeconds: int
+    CloseReason: Optional[str]
+    Mae: float
+    Mfe: float
+    SetupTags: Optional[List[str]]
+    Lesson: Optional[str]
+    Role: Optional[str]
+    DynStep: Optional[int]
+
+class DtoFtrdAutoPair(TypedDict, total=False):
+    PendingStance: Optional[str]
+    PendingStanceReadings: int
+    OwnStance: Optional[str]
+    StanceSource: Optional[str]
+    BuyCanUndoTune: bool
+    SellCanUndoTune: bool
+    DeferredAccountValueKeys: Optional[List[str]]
+    Values: "DtoFtrdValues"
+    BuyEntryWait: Optional[str]
+    SellEntryWait: Optional[str]
+    SYM: Optional[str]
+    SYM6: Optional[str]
+    EN: bool
+    BuyOpenLots: float
+    SellOpenLots: float
+    Flat: bool
+    Mode: Optional[str]
+    Entry: "FxsFtrdEntryRules"
+    SYMSTG: "DtoEASymStg"
+    Stance: Optional[str]
+    """Ftrd's own stance, overridden by live enabled Fadv advice for a selected pair."""
+    StanceUntil: Optional[str]
+    StanceWhy: Optional[str]
+    Condition: Optional[str]
+    ConditionWhy: Optional[str]
+    Advised: Optional[List["FxsFtrdAdvised"]]
+    NLOT: Optional[float]
+    """The pair's starting lot (NLOT)."""
+    BrokerMaxLot: Optional[float]
+    """The broker maximum from the existing symbol spec, not a clamp on saved settings."""
+    Tickets: Optional[List["DtoFtrdTicket"]]
+    SlHolds: Optional[List["FxsSlHold"]]
+    BuySlOff: int
+    SellSlOff: int
+    Dyn: "FxsFtrdDynLedger"
+    DynLine: Optional[str]
+    DynNext: "DtoFtrdDynNext"
+
+class DtoFtrdAutoPlaybook(TypedDict, total=False):
+    Id: Optional[str]
+    Version: Optional[str]
+    State: Optional[str]
+    Trades: int
+    Expectancy: float
+    ProfitFactor: float
+    DrawdownPct: float
+    Rules: Optional[str]
+    AdviceToLoosen: Optional[str]
+    CreatedAt: str
+
+class DtoFtrdAutoResPonse(TypedDict, total=False):
+    data: "DtoFtrdAuto"
+    code: int
+    isOk: bool
+    message: Optional[str]
+    errors: Optional[List[str]]
+    chksum: Optional[str]
+
+class DtoFtrdDynNext(TypedDict, total=False):
+    SideRule: "DynSide"
+    Sides: Optional[List["DtoFtrdDynNextSide"]]
+
+class DtoFtrdDynNextSide(TypedDict, total=False):
+    Side: Optional[str]
+    """BUY or SELL."""
+    Lot: float
+    """The lot, rounded to the broker's lot step; 0 when it cannot be sized now (Why says why)."""
+    StepLoss: float
+    """The step's own loss at its SL, in the account's currency."""
+    Partial: bool
+    """Cut to DYSTEP, the ledger cap or the broker's largest lot: a win wins back only part of the
+    ledger.
+    """
+    End: "DynEnd"
+    Why: Optional[str]
+    """How the lot was reached, or why it cannot be sized now."""
+
+class DtoFtrdPairModeRow(TypedDict, total=False):
+    SYM: Optional[str]
+    Mode: Optional[str]
+
+class DtoFtrdTicket(TypedDict, total=False):
+    TID: int
+    SYM: Optional[str]
+    Side: Optional[str]
+    Lot: float
+    OpenPrice: float
+    TakeProfitPrice: float
+    StopLossPrice: float
+    TrailPercent: float
+    Manager: Optional[str]
+    """FTRD, MEMBER (the member took it back), SIGNAL (a Telegram copy, never managed) or OFF (the pair
+    is Off).
+    """
+    Role: Optional[str]
+    """OPENED when Ftrd opened it, MANAGED when Ftrd set its exits."""
+    ExitsSet: bool
+    ExitError: Optional[str]
+    Adopted: bool
+    AdoptedHanded: bool
+
+class DtoFtrdTicketsView(TypedDict, total=False):
+    ACNO: int
+    Pairs: Optional[List["DtoFtrdPairModeRow"]]
+    Tickets: Optional[List["DtoFtrdTicket"]]
+
+class DtoFtrdTicketsViewResPonse(TypedDict, total=False):
+    data: "DtoFtrdTicketsView"
+    code: int
+    isOk: bool
+    message: Optional[str]
+    errors: Optional[List[str]]
+    chksum: Optional[str]
+
+class DtoFtrdValueCounts(TypedDict, total=False):
+    Fixed: int
+    Range: int
+    Strategy: int
+
+class DtoFtrdValues(TypedDict, total=False):
+    """Ordinary per-value edits. There is no account-wide stored switch."""
+    Numbers: Optional[Dict[str, "BotDec"]]
+    Signals: Optional[Dict[str, "SignalBotStep"]]
+    Trends: Optional[Dict[str, "TrendBotStep"]]
+    Confidence: Optional[Dict[str, "ConfidenceBotStep"]]
+    Methods: Optional[Dict[str, "AModeBotPick"]]
+    NewsFilter: "BooleanBotPick"
+    TrendGuard: "TrendGuardBotPick"
+    TaGuard: "TaGuardBotPick"
+    Switches: Optional[Dict[str, "BooleanBotPick"]]
+    Camp: "FxsCampBotPick"
+    DYGATE: "DynGateBotPick"
+    DYSIDE: "DynSideBotPick"
+
 class DtoFxsAccountState(TypedDict, total=False):
     TerminalId: Optional[str]
     TERMID: Optional[str]
@@ -1217,7 +1228,7 @@ class DtoFxsAccountState(TypedDict, total=False):
     before saving.
     """
     PairPreviews: Optional[List[str]]
-    """Enabled symbols on a short AIBot preview: they are quoted but do not count toward PairLimit."""
+    """Enabled symbols on a short Ftrd preview: they are quoted but do not count toward PairLimit."""
     AccountType: "DtoFxsAccountType"
     Symbols: Optional[List["DtoFxsSymbolSpec"]]
 
@@ -1237,13 +1248,13 @@ class DtoFxsAccountType(TypedDict, total=False):
 DtoFxsAcct = TypedDict(
     "DtoFxsAcct",
     {
-        "AIBotHedgeOn": bool,
-        "AIBotPosture": Optional[str],
-        "AIBotPostureWhy": Optional[str],
-        "AIBotPostureHour": Optional[str],
-        "Values": "DtoAIBotValues",
+        "FtrdHedgeOn": bool,
+        "FtrdPosture": Optional[str],
+        "FtrdPostureWhy": Optional[str],
+        "FtrdPostureHour": Optional[str],
+        "Values": "DtoFtrdValues",
         "Shared": int,
-        "Advisor": "FxsAdvisorSettings",
+        "Fadv": "FxsFadvSettings",
         "ACNO": int,
         "USNO": int,
         "TermAccountIdText": Optional[str],
@@ -1284,8 +1295,8 @@ DtoFxsAcct = TypedDict(
         "ACCTMGNSO": Optional[float],
         "ACCTMGNSOMODE": Optional[str],
         "STARTBAL": Optional[float],
-        "AIBotPropFirm": bool,
-        "FullAuto": "FxsFullAutoSettings",
+        "FtrdPropFirm": bool,
+        "FtrdAuto": "FxsFtrdAutoSettings",
         "ABSPNLAMT": Optional[float],
         "PnlAmt": Optional[float],
         "PnlPct": Optional[float],
@@ -1341,7 +1352,30 @@ class DtoFxsAcctResPonse(TypedDict, total=False):
     errors: Optional[List[str]]
     chksum: Optional[str]
 
-class DtoFxsAdvAsk(TypedDict, total=False):
+class DtoFxsBook(TypedDict, total=False):
+    CNT: Optional[int]
+    TLOT: Optional[float]
+    GAVP: Optional[float]
+    WAVP: Optional[float]
+    TPRO: Optional[float]
+    GRP: Optional[int]
+    LEV: Optional[int]
+    XLOT: Optional[float]
+    FLOT: Optional[float]
+    SLPRC: Optional[float]
+    TPPRC: Optional[float]
+    TSPRC: Optional[float]
+    SLP: Optional[float]
+    TPNotch: Optional[int]
+    SLNotch: Optional[int]
+    TSNotch: Optional[int]
+    TPMissing: Optional[int]
+    SLMissing: Optional[int]
+    TSA: Optional[float]
+    AMODE: "AMode"
+
+class DtoFxsFadvAsk(TypedDict, total=False):
+    Payload: Optional[List["DtoFadvPairPayload"]]
     Id: Optional[str]
     """The ask's id."""
     USNO: int
@@ -1349,8 +1383,8 @@ class DtoFxsAdvAsk(TypedDict, total=False):
     ISNO: int
     Trigger: Optional[str]
     AskedAt: str
-    Status: "AdvAskStatus"
-    Status_: "AdvAskStatus"
+    Status: "FadvAskStatus"
+    Status_: "FadvAskStatus"
     QueuedAt: Optional[str]
     StartedAt: Optional[str]
     AnsweredAt: Optional[str]
@@ -1375,17 +1409,17 @@ class DtoFxsAdvAsk(TypedDict, total=False):
     EstUsd: Optional[float]
     WireBytes: Optional[int]
     ResearchUsd: Optional[float]
-    Pairs: Optional[List["FxsAdvAskPair"]]
-    Changes: Optional[List["FxsAdvChange"]]
-    Tilt: "AdvTilt"
-    Tilt_: "AdvTilt"
-    Sources: Optional[List["FxsAdvSource"]]
+    Pairs: Optional[List["FxsFadvAskPair"]]
+    Changes: Optional[List["FxsFadvChange"]]
+    Tilt: "FadvTilt"
+    Tilt_: "FadvTilt"
+    Sources: Optional[List["FxsFadvSource"]]
     Credits: float
     Included: bool
     Refunded: bool
     CreditNote: Optional[str]
-    ChargeBasis: "AdvChargeBasis"
-    ChargeBasis_: "AdvChargeBasis"
+    ChargeBasis: "FadvChargeBasis"
+    ChargeBasis_: "FadvChargeBasis"
     Model: Optional[str]
     InputTokens: Optional[int]
     OutputTokens: Optional[int]
@@ -1398,12 +1432,12 @@ class DtoFxsAdvAsk(TypedDict, total=False):
     CanCancel: bool
     """QUEUED: the member may still cancel it (refunded)."""
     CanUndo: bool
-    """This is the answer Undo reverts (FxsAcct.Advisor.UndoAskId)."""
+    """This is the answer Undo reverts (FxsAcct.Fadv.UndoAskId)."""
     AnswerSecs: Optional[int]
     """Seconds from QueuedAt to AnsweredAt, for History's "answered in"; null while it runs."""
 
-class DtoFxsAdvAskResPaged(TypedDict, total=False):
-    data: Optional[List["DtoFxsAdvAsk"]]
+class DtoFxsFadvAskResPaged(TypedDict, total=False):
+    data: Optional[List["DtoFxsFadvAsk"]]
     paging: "ResPage"
     grps: Optional[Dict[str, List["ResGrp"]]]
     code: int
@@ -1411,35 +1445,13 @@ class DtoFxsAdvAskResPaged(TypedDict, total=False):
     message: Optional[str]
     errors: Optional[List[str]]
 
-class DtoFxsAdvAskResPonse(TypedDict, total=False):
-    data: "DtoFxsAdvAsk"
+class DtoFxsFadvAskResPonse(TypedDict, total=False):
+    data: "DtoFxsFadvAsk"
     code: int
     isOk: bool
     message: Optional[str]
     errors: Optional[List[str]]
     chksum: Optional[str]
-
-class DtoFxsBook(TypedDict, total=False):
-    CNT: Optional[int]
-    TLOT: Optional[float]
-    GAVP: Optional[float]
-    WAVP: Optional[float]
-    TPRO: Optional[float]
-    GRP: Optional[int]
-    LEV: Optional[int]
-    XLOT: Optional[float]
-    FLOT: Optional[float]
-    SLPRC: Optional[float]
-    TPPRC: Optional[float]
-    TSPRC: Optional[float]
-    SLP: Optional[float]
-    TPNotch: Optional[int]
-    SLNotch: Optional[int]
-    TSNotch: Optional[int]
-    TPMissing: Optional[int]
-    SLMissing: Optional[int]
-    TSA: Optional[float]
-    AMODE: "AMode"
 
 class DtoFxsOrdh(TypedDict, total=False):
     Id: Optional[str]
@@ -1509,8 +1521,8 @@ class DtoFxsOrdh(TypedDict, total=False):
     HedgeId: Optional[str]
     RebalId: Optional[str]
     AutoDecisionId: Optional[str]
-    AIBotAuto: bool
-    AIBotRole: Optional[str]
+    FtrdAuto: bool
+    FtrdRole: Optional[str]
     PlannedHoldMins: Optional[int]
     DynStep: Optional[int]
     EXP: int
@@ -1600,8 +1612,8 @@ class DtoFxsOrdr(TypedDict, total=False):
     HedgeId: Optional[str]
     RebalId: Optional[str]
     AutoDecisionId: Optional[str]
-    AIBotAuto: bool
-    AIBotRole: Optional[str]
+    FtrdAuto: bool
+    FtrdRole: Optional[str]
     PlannedHoldMins: Optional[int]
     DynStep: Optional[int]
     EXP: int
@@ -1637,7 +1649,7 @@ class DtoFxsOrdrResPonse(TypedDict, total=False):
 DtoFxsPair = TypedDict(
     "DtoFxsPair",
     {
-        "Values": "DtoAIBotValues",
+        "Values": "DtoFtrdValues",
         "PRNO": int,
         "ACNO": int,
         "USNO": int,
@@ -1650,7 +1662,7 @@ DtoFxsPair = TypedDict(
         "SYM6": Optional[str],
         "ExternalRef": Optional[str],
         "EN": bool,
-        "AIBotMode": Optional[Literal["OFF", "WATCH", "EXITS", "FULL"]],
+        "FtrdMode": Optional[Literal["OFF", "WATCH", "EXITS", "FULL"]],
         "Dyn": "DtoFxsPairDyn",
         "BID": Optional[float],
         "ASK": Optional[float],
@@ -1904,6 +1916,7 @@ class DtoFxsPosition(TypedDict, total=False):
 DtoFxsPreInfo = TypedDict(
     "DtoFxsPreInfo",
     {
+        "MarketReading": "FinRatingReading",
         "ACNO": int,
         "PRNO": int,
         "SYM": Optional[str],
@@ -2044,7 +2057,7 @@ class DtoFxsStg(TypedDict, total=False):
     Virtual: bool
     ACCSTG: "DtoFxsStgAccStg"
     SYMSTG: "DtoFxsStgSymRng"
-    AIBot: "FxsAIBotStrategy"
+    Ftrd: "FxsFtrdStrategy"
     DCACooloffMins: "DecRng"
     StgLog: Optional[List[str]]
     AccountCount: int
@@ -2088,9 +2101,9 @@ class DtoFxsStgCascadeApplyResult(TypedDict, total=False):
     PairFieldsWritten: int
     BuySidesHeld: int
     SellSidesHeld: int
-    AIBotLimitsWritten: int
-    AIBotPairModesChanged: int
-    AIBotRefusals: int
+    FtrdLimitsWritten: int
+    FtrdPairModesChanged: int
+    FtrdRefusals: int
 
 class DtoFxsStgCascadeApplyResultResPonse(TypedDict, total=False):
     data: "DtoFxsStgCascadeApplyResult"
@@ -2112,9 +2125,9 @@ class DtoFxsStgCascadePair(TypedDict, total=False):
     SellHeld: bool
     FieldsToWrite: Optional[List[str]]
     FieldsHeld: Optional[List[str]]
-    AIBot: Optional[List["DtoFxsStgCascadeChange"]]
-    AIBotRefused: Optional[str]
-    ToFullAuto: bool
+    Ftrd: Optional[List["DtoFxsStgCascadeChange"]]
+    FtrdRefused: Optional[str]
+    ToFtrdAuto: bool
 
 class DtoFxsStgCascadePreview(TypedDict, total=False):
     ISNO: int
@@ -2128,11 +2141,11 @@ class DtoFxsStgCascadePreview(TypedDict, total=False):
     PairCountChanged: int
     Login: Optional[str]
     SVRNAME: Optional[str]
-    AIBotLimits: Optional[List["DtoFxsStgCascadeChange"]]
-    AIBotLimitsRefused: Optional[str]
+    FtrdLimits: Optional[List["DtoFxsStgCascadeChange"]]
+    FtrdLimitsRefused: Optional[str]
     AdviceTimeAlso: Optional[List[int]]
-    FullAutoPairs: int
-    AIBotRefusals: int
+    FtrdAutoPairs: int
+    FtrdRefusals: int
 
 class DtoFxsStgCascadePreviewResPonse(TypedDict, total=False):
     data: "DtoFxsStgCascadePreview"
@@ -2339,21 +2352,8 @@ class DtoFxsSymbolSpecResPonse(TypedDict, total=False):
     errors: Optional[List[str]]
     chksum: Optional[str]
 
-class DtoMemberAIBotSummary(TypedDict, total=False):
-    """Read-only AIBot and trade-mode summary projected onto a member account row."""
-    Posture: Optional[str]
-    State: Optional[str]
-    Granted: bool
-    AdviceMode: Optional[str]
-    BreakerTripped: bool
-    BreakerReason: Optional[str]
-    EntryMode: Optional[str]
-    DcaMode: Optional[str]
-    SignalMode: Optional[str]
-    ValueCounts: "DtoAIBotValueCounts"
-
 class DtoMemberAccount(TypedDict, total=False):
-    AIBot: "DtoMemberAIBotSummary"
+    Ftrd: "DtoMemberFtrdSummary"
     ShareRole: "FxsShareRole"
     OwnerName: Optional[str]
     Shares: Optional[List["DtoMemberShare"]]
@@ -2401,6 +2401,19 @@ class DtoMemberActivityResPaged(TypedDict, total=False):
     isOk: bool
     message: Optional[str]
     errors: Optional[List[str]]
+
+class DtoMemberFtrdSummary(TypedDict, total=False):
+    """Read-only Ftrd and trade-mode summary projected onto a member account row."""
+    Posture: Optional[str]
+    State: Optional[str]
+    Granted: bool
+    AdviceMode: Optional[str]
+    BreakerTripped: bool
+    BreakerReason: Optional[str]
+    EntryMode: Optional[str]
+    DcaMode: Optional[str]
+    SignalMode: Optional[str]
+    ValueCounts: "DtoFtrdValueCounts"
 
 class DtoMemberShare(TypedDict, total=False):
     Name: Optional[str]
@@ -2591,13 +2604,140 @@ class DynSideBotPick(TypedDict, total=False):
     Val: "DynSide"
     Opts: Optional[List["DynSide"]]
 
-class FxsAIBotAdvised(TypedDict, total=False):
+FadvAskStatus = Literal["QUEUED", "RESEARCH", "THINKING", "READY", "APPLIED", "ACCEPTED", "PARTLY", "DECLINED", "EXPIRED", "FAILED", "CANCELLED", "UNDONE", "WATCH"]
+
+FadvChargeBasis = Literal["INCLUDED", "FLAT", "SIZE"]
+
+FadvDecision = Literal["NONE", "ACCEPT", "DECLINE", "AUTO", "NARROWED"]
+
+FadvTilt = Literal["DEFENSIVE", "BALANCED", "OFFENSIVE"]
+
+class FinRatingReading(TypedDict, total=False):
+    Frames: Optional[List["RatingFrame"]]
+    Patterns: "RatingPatterns"
+    News: "RatingNews"
+    Calendar: "RatingCalendar"
+    Symbol: Optional[str]
+    Bull: int
+    Bear: int
+    BullBearWhy: Optional[str]
+    AsOf: Optional[str]
+    Levels: "RatingLevels"
+    Swing: "RatingSwing"
+    Exits: "RatingExits"
+    Warnings: Optional[List[str]]
+
+FrameStrength = Literal["WEAK", "MODERATE", "STRONG"]
+
+FrameVerdict = Literal["WITH", "AGAINST", "MIXED"]
+
+FxsCamp = Literal["DEFENSIVE", "AGGRESSIVE"]
+
+class FxsCampBotPick(TypedDict, total=False):
+    Mode: "BotValMode"
+    Mode_: "BotValMode"
+    Val: "FxsCamp"
+    Opts: Optional[List["FxsCamp"]]
+
+FxsCloseReason = Literal["UNK", "TP", "SL", "TS", "GTP", "API", "EA", "MAN", "SO", "RBL", "DAY", "ETRAIL"]
+"""Why a leg closed, as the EA reports it (`CRSN`)."""
+
+class FxsFadvAskPair(TypedDict, total=False):
+    MarketReading: "FinRatingReading"
+    SYM: Optional[str]
+    SYM6: Optional[str]
+    Condition: Optional[str]
+    """TRENDING_UP, TRENDING_DOWN, RANGING, VOLATILE or NEWS_RISK."""
+    ConditionWhy: Optional[str]
+    SignalSide: Optional[str]
+    """The FinGraph reading in this ask's input, kept when Ask-First is accepted later."""
+    ConfidenceBand: Optional[str]
+    Watch: bool
+    StanceBefore: Optional[str]
+    """The stance in force on the pair when the answer came (the folded card's "now -> proposed")."""
+    Stance: Optional[str]
+    """Which new entries the stance allows: BOTH, BUY_ONLY, SELL_ONLY or STAY_OUT."""
+    StanceWhy: Optional[str]
+    StanceUntil: Optional[str]
+    """When the stance ends: 24 hours at most after the ask."""
+    Decision: "FadvDecision"
+    Decision_: "FadvDecision"
+    DecidedAt: Optional[str]
+    DecidedBy: Optional[str]
+    """The owner or a Trader (their sign-in), or Fadv itself (AUTO and NARROWED)."""
+    ModeChange: Optional[str]
+    ModeBefore: Optional[str]
+    """The pair's mode when the ask was answered (what Undo and Decline put back)."""
+    ModeWhy: Optional[str]
+    Changes: Optional[List["FxsFadvChange"]]
+
+class FxsFadvChange(TypedDict, total=False):
+    """One value Fadv wants changed, old to new (was FxsFtrdFadvChange).
+    FC.Com.Doms.FxsFadvChange.Refused holds the reason the
+    code refused it.
+    """
+    Field: Optional[str]
+    Old: Optional[str]
+    New: Optional[str]
+    Direction: Optional[str]
+    """SHARPEN or LOOSEN."""
+    Why: Optional[str]
+    Refused: Optional[str]
+    Decision: "FadvDecision"
+    Decision_: "FadvDecision"
+
+class FxsFadvSettings(TypedDict, total=False):
+    Enabled: bool
+    AdviceTime: Optional[str]
+    AdviceMode: Optional[str]
+    EveryFourHours: bool
+    PaidReasks: bool
+    Manual: bool
+    ExcludedSymbols: Optional[List[str]]
+    """Only opt-outs are stored, so a pair added later starts included."""
+    AsksToday: int
+    DayKey: Optional[str]
+    IncludedUsed: bool
+    LastAdviceAt: Optional[str]
+    NotifyEmail: bool
+    NotifyBot: bool
+    UndoAskId: Optional[str]
+
+class FxsFadvSource(TypedDict, total=False):
+    Title: Optional[str]
+    Site: Optional[str]
+    Url: Optional[str]
+    At: Optional[str]
+    """When the page was published, when the research knows it."""
+    SYM: Optional[str]
+    """The pair it was read for; null for the whole market."""
+
+class FxsFtrdAdvised(TypedDict, total=False):
     Field: Optional[str]
     Value: Optional[str]
     AskId: Optional[str]
     At: str
 
-class FxsAIBotDynLedger(TypedDict, total=False):
+class FxsFtrdAutoSettings(TypedDict, total=False):
+    DdStartBalance: float
+    DdPeakEquity: float
+    Granted: bool
+    State: Optional[str]
+    BreakerTripped: bool
+    BreakerReason: Optional[str]
+    BreakerTrippedAt: Optional[str]
+    BrokerDayKey: Optional[str]
+    """Broker-local day key used to reset the daily loss breaker across a date boundary."""
+    TradingHours: Optional[str]
+    MaximumHoldHours: float
+    DayFirmPct: float
+    DayClosePct: float
+    DdFirmPct: float
+    DdClosePct: float
+    DdMeasure: Optional[str]
+    OpenPerSide: int
+
+class FxsFtrdDynLedger(TypedDict, total=False):
     Step: int
     """The step the ledger is on, 1 to DYMAX."""
     Side: Optional[str]
@@ -2639,9 +2779,9 @@ class FxsAIBotDynLedger(TypedDict, total=False):
     EndReason_: "DynEnd"
     WaitWhy: Optional[str]
 
-FxsAIBotEntryRules = TypedDict("FxsAIBotEntryRules", {"NewsFilter": bool, "TrendGuard": "TrendGuard", "TaGuard": "TaGuard"}, total=False)
+FxsFtrdEntryRules = TypedDict("FxsFtrdEntryRules", {"NewsFilter": bool, "TrendGuard": "TrendGuard", "TaGuard": "TaGuard"}, total=False)
 
-class FxsAIBotOrderLink(TypedDict, total=False):
+class FxsFtrdOrderLink(TypedDict, total=False):
     """Value fields copied into AI audit records without depending on the mutable live account
     document.
     """
@@ -2651,125 +2791,26 @@ class FxsAIBotOrderLink(TypedDict, total=False):
     Symbol: Optional[str]
     Side: Optional[str]
 
-class FxsAIBotPreferences(TypedDict, total=False):
+class FxsFtrdPreferences(TypedDict, total=False):
     Horizon: Optional[str]
     AllowedExitModes: Optional[List[str]]
 
-class FxsAIBotStgLimits(TypedDict, total=False):
+class FxsFtrdStgLimits(TypedDict, total=False):
     OpenPerSide: "DecRng"
     TradingHours: Optional[str]
     MaximumHoldHours: "DecRng"
 
-class FxsAIBotStgPair(TypedDict, total=False):
+class FxsFtrdStgPair(TypedDict, total=False):
     Mode: Optional[str]
-    Entry: "FxsAIBotEntryRules"
+    Entry: "FxsFtrdEntryRules"
 
-class FxsAIBotStrategy(TypedDict, total=False):
+class FxsFtrdStrategy(TypedDict, total=False):
     Kind: Optional[str]
-    Preferences: "FxsAIBotPreferences"
+    Preferences: "FxsFtrdPreferences"
     PlaybookVersionId: Optional[str]
-    Limits: "FxsAIBotStgLimits"
-    PairDefaults: "FxsAIBotStgPair"
+    Limits: "FxsFtrdStgLimits"
+    PairDefaults: "FxsFtrdStgPair"
     Camp: "FxsCamp"
-
-class FxsAdvAskPair(TypedDict, total=False):
-    SYM: Optional[str]
-    SYM6: Optional[str]
-    Condition: Optional[str]
-    """TRENDING_UP, TRENDING_DOWN, RANGING, VOLATILE or NEWS_RISK."""
-    ConditionWhy: Optional[str]
-    SignalSide: Optional[str]
-    """The FinGraph reading in this ask's input, kept when Ask-First is accepted later."""
-    ConfidenceBand: Optional[str]
-    Watch: bool
-    StanceBefore: Optional[str]
-    """The stance in force on the pair when the answer came (the folded card's "now -> proposed")."""
-    Stance: Optional[str]
-    """Which new entries the stance allows: BOTH, BUY_ONLY, SELL_ONLY or STAY_OUT."""
-    StanceWhy: Optional[str]
-    StanceUntil: Optional[str]
-    """When the stance ends: 24 hours at most after the ask."""
-    Decision: "AdvDecision"
-    Decision_: "AdvDecision"
-    DecidedAt: Optional[str]
-    DecidedBy: Optional[str]
-    """The owner or a Trader (their sign-in), or Advisor itself (AUTO and NARROWED)."""
-    ModeChange: Optional[str]
-    ModeBefore: Optional[str]
-    """The pair's mode when the ask was answered (what Undo and Decline put back)."""
-    ModeWhy: Optional[str]
-    Changes: Optional[List["FxsAdvChange"]]
-
-class FxsAdvChange(TypedDict, total=False):
-    """One value Advisor wants changed, old to new (was FxsAIBotAdvisorChange).
-    FC.Com.Doms.FxsAdvChange.Refused holds the reason the
-    code refused it.
-    """
-    Field: Optional[str]
-    Old: Optional[str]
-    New: Optional[str]
-    Direction: Optional[str]
-    """SHARPEN or LOOSEN."""
-    Why: Optional[str]
-    Refused: Optional[str]
-    Decision: "AdvDecision"
-    Decision_: "AdvDecision"
-
-class FxsAdvSource(TypedDict, total=False):
-    Title: Optional[str]
-    Site: Optional[str]
-    Url: Optional[str]
-    At: Optional[str]
-    """When the page was published, when the research knows it."""
-    SYM: Optional[str]
-    """The pair it was read for; null for the whole market."""
-
-class FxsAdvisorSettings(TypedDict, total=False):
-    Enabled: bool
-    AdviceTime: Optional[str]
-    AdviceMode: Optional[str]
-    EveryFourHours: bool
-    PaidReasks: bool
-    Manual: bool
-    ExcludedSymbols: Optional[List[str]]
-    """Only opt-outs are stored, so a pair added later starts included."""
-    AsksToday: int
-    DayKey: Optional[str]
-    IncludedUsed: bool
-    LastAdviceAt: Optional[str]
-    NotifyEmail: bool
-    NotifyBot: bool
-    UndoAskId: Optional[str]
-
-FxsCamp = Literal["DEFENSIVE", "AGGRESSIVE"]
-
-class FxsCampBotPick(TypedDict, total=False):
-    Mode: "BotValMode"
-    Mode_: "BotValMode"
-    Val: "FxsCamp"
-    Opts: Optional[List["FxsCamp"]]
-
-FxsCloseReason = Literal["UNK", "TP", "SL", "TS", "GTP", "API", "EA", "MAN", "SO", "RBL", "DAY", "ETRAIL"]
-"""Why a leg closed, as the EA reports it (`CRSN`)."""
-
-class FxsFullAutoSettings(TypedDict, total=False):
-    DdStartBalance: float
-    DdPeakEquity: float
-    Granted: bool
-    State: Optional[str]
-    BreakerTripped: bool
-    BreakerReason: Optional[str]
-    BreakerTrippedAt: Optional[str]
-    BrokerDayKey: Optional[str]
-    """Broker-local day key used to reset the daily loss breaker across a date boundary."""
-    TradingHours: Optional[str]
-    MaximumHoldHours: float
-    DayFirmPct: float
-    DayClosePct: float
-    DdFirmPct: float
-    DdClosePct: float
-    DdMeasure: Optional[str]
-    OpenPerSide: int
 
 FxsOrderAction = Literal["NEW", "AVL", "AVG", "CLO", "CLA", "CLG", "STP", "CSL", "MOD", "RBL"]
 
@@ -2800,7 +2841,7 @@ class FxsSlHold(TypedDict, total=False):
     SentSLP: Optional[float]
     SentHRSL: Optional[bool]
     By: Optional[str]
-    """Who wrote the change (a name, AIBot, AIAdvisor, an admin, the EA) and when FinCopy held it."""
+    """Who wrote the change (a name, Ftrd, Fadv, an admin, the EA) and when FinCopy held it."""
     At: str
     RefreshedAt: Optional[str]
     """When the trades and P/L below were last worked out (null: at FC.Com.Doms.FxsSlHold.At)."""
@@ -2822,7 +2863,7 @@ class FxsSlHoldTrade(TypedDict, total=False):
     PRO: float
     """Its P/L now."""
     Source: Optional[str]
-    """Who opened it, as FinCopy records it (Outside, Adopted, AIBotAuto, Member ...)."""
+    """Who opened it, as FinCopy records it (Outside, Adopted, FtrdAuto, Member ...)."""
 
 FxsStatus = Literal["NONE", "READY", "ACTIVE", "PENDING", "OFFLINE", "PAUSED", "PROBLEM"]
 
@@ -2835,6 +2876,59 @@ class ObjectResPonse(TypedDict, total=False):
     chksum: Optional[str]
 
 ObservedTermState = Literal["Unknown", "Starting", "Running", "Stopped", "Faulted", "Removed"]
+
+class RatingCalendar(TypedDict, total=False):
+    Next: Optional[List["RatingCalendarEvent"]]
+    Pause: bool
+    Why: Optional[str]
+
+class RatingCalendarEvent(TypedDict, total=False):
+    Currency: Optional[str]
+    Event: Optional[str]
+    AtUtc: str
+
+class RatingExitSide(TypedDict, total=False):
+    TP: Optional[float]
+    SL: Optional[float]
+
+class RatingExits(TypedDict, total=False):
+    AsOf: float
+    Buy: "RatingExitSide"
+    Sell: "RatingExitSide"
+
+class RatingFrame(TypedDict, total=False):
+    Tf: Optional[str]
+    Verdict: "FrameVerdict"
+    Strength: "FrameStrength"
+    Why: Optional[str]
+
+class RatingLevel(TypedDict, total=False):
+    Px: float
+    Why: Optional[str]
+
+class RatingLevels(TypedDict, total=False):
+    AsOf: float
+    Support: Optional[List["RatingLevel"]]
+    Resistance: Optional[List["RatingLevel"]]
+
+class RatingNews(TypedDict, total=False):
+    Verdict: "BlockVerdict"
+    Breaking: bool
+    Why: Optional[str]
+
+class RatingPatterns(TypedDict, total=False):
+    Completed: "BlockVerdict"
+    Forming: "BlockVerdict"
+    Why: Optional[str]
+
+class RatingSwing(TypedDict, total=False):
+    Bias: Optional[str]
+    EntryLo: Optional[float]
+    EntryHi: Optional[float]
+    Target: Optional[float]
+    Invalidation: Optional[float]
+    Horizon: Optional[str]
+    Why: Optional[str]
 
 RebalanceMode = Literal["OFF", "AUTO", "MANUAL"]
 
@@ -2887,7 +2981,7 @@ TMode = Literal["NONE", "AUTO", "HYBRID", "MANUAL"]
 
 TRDSRC = Literal["ANY", "API", "TRM"]
 
-TaGuard = Literal["TV", "TRENDS", "FGRATE"]
+TaGuard = Literal["TV", "TRENDS"]
 
 class TaGuardBotPick(TypedDict, total=False):
     Mode: "BotValMode"

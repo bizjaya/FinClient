@@ -14,18 +14,18 @@ public sealed class TransportTests
     [InlineData("OFF")]
     [InlineData("EXITS")]
     [InlineData("FULL")]
-    public async Task PairListAndViewCarryAIBotMode(string mode)
+    public async Task PairListAndViewCarryFtrdMode(string mode)
     {
-        var pair = "{\"PRNO\":12,\"SYM\":\"EURUSD\",\"AIBotMode\":\"" + mode + "\"}";
+        var pair = "{\"PRNO\":12,\"SYM\":\"EURUSD\",\"FtrdMode\":\"" + mode + "\"}";
         var handler = new QueueHandler(request => Json(HttpStatusCode.OK,
             "{\"data\":" + (request.RequestUri!.AbsolutePath.EndsWith("/12") ? pair : "[" + pair + "]")
             + ",\"code\":200,\"isOk\":true}"));
         using var fin = NewClient(new FinClientOptions("test"), handler);
         var list = await fin.Copy.Accounts.ListPairsAsync(1234);
         var view = await fin.Copy.Accounts.GetPairAsync(1234, 12);
-        Assert.Equal(mode, Assert.Single(list.Items).AIBotMode.ToString());
-        Assert.Equal(mode, view.AIBotMode.ToString());
-        Assert.Contains("\"AIBotMode\":\"" + mode + "\"", System.Text.Json.JsonSerializer.Serialize(view));
+        Assert.Equal(mode, Assert.Single(list.Items).FtrdMode.ToString());
+        Assert.Equal(mode, view.FtrdMode.ToString());
+        Assert.Contains("\"FtrdMode\":\"" + mode + "\"", System.Text.Json.JsonSerializer.Serialize(view));
     }
 
     [Fact]

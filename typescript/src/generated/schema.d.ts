@@ -122,7 +122,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/fxs/accounts/{acno}/advisor/preview": {
+    "/v1/fxs/accounts/{acno}/fadv/preview": {
         parameters: {
             query?: never;
             header?: never;
@@ -130,12 +130,12 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Advisor's Review step for this account: what the next ask would send (its sections, sizes and exact text) and
+         * Fadv's Review step for this account: what the next ask would send (its sections, sizes and exact text) and
          *                 what it costs. Kind is ON_DEMAND (Ask now) or PLAN (Let AI choose); Syms are the pairs to send (empty: the scheduled
          *                 selection). Nothing is sent or charged; FinCopy pays the preview's market research. The preview expires in fifteen
          *                 minutes. Ultra required.
          */
-        get: operations["AdvisorAskSrch"];
+        get: operations["FadvAskSrch"];
         put?: never;
         post?: never;
         delete?: never;
@@ -144,15 +144,15 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/fxs/accounts/{acno}/advisor/asks": {
+    "/v1/fxs/accounts/{acno}/fadv/asks": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** The account's Advisor asks, newest first, with their answers, decisions and charges (without the text sent). */
-        get: operations["AdvisorAskList"];
+        /** The account's Fadv asks, newest first, with their answers, decisions and charges (without the text sent). */
+        get: operations["FadvAskList"];
         put?: never;
         /**
          * Send an ask, with a PreviewId from the preview or without one (priced now). It returns at once with the ask
@@ -160,14 +160,14 @@ export interface paths {
          *                 included; an extra ask is priced by its size and never charged more than its preview showed; a failed or cancelled ask
          *                 is refunded. ACNO must match the route. Trade key and Idempotency-Key required.
          */
-        post: operations["AdvisorAskMake"];
+        post: operations["FadvAskMake"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/v1/fxs/accounts/{acno}/advisor/asks/{id}": {
+    "/v1/fxs/accounts/{acno}/fadv/asks/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -175,10 +175,10 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * One Advisor ask. sent=true adds the exact text and the readable context it sent. An id from any other account
+         * One Fadv ask. sent=true adds the exact text and the readable context it sent. An id from any other account
          *                 is not found.
          */
-        get: operations["AdvisorAskView"];
+        get: operations["FadvAskView"];
         put?: never;
         post?: never;
         delete?: never;
@@ -189,10 +189,10 @@ export interface paths {
          *                 ask that is still queued (Cancel; refunded). A pair left out stays as it is. ACNO must match the route. Trade key and
          *                 Idempotency-Key required.
          */
-        patch: operations["AdvisorAskPtch"];
+        patch: operations["FadvAskPtch"];
         trace?: never;
     };
-    "/v1/fxs/accounts/{acno}/advisor/undo": {
+    "/v1/fxs/accounts/{acno}/fadv/undo": {
         parameters: {
             query?: never;
             header?: never;
@@ -202,17 +202,17 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Undo the last applied Advisor answer: what it changed goes back. ACNO must match the route. Trade key and
+         * Undo the last applied Fadv answer: what it changed goes back. ACNO must match the route. Trade key and
          *                 Idempotency-Key required.
          */
-        post: operations["AdvisorAskRset"];
+        post: operations["FadvAskRset"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/v1/fxs/accounts/{acno}/advisor/settings": {
+    "/v1/fxs/accounts/{acno}/fadv/settings": {
         parameters: {
             query?: never;
             header?: never;
@@ -220,16 +220,16 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * The account's Advisor state: its settings, the entitlement, the credits and today's asks, the pairs an ask can
+         * The account's Fadv state: its settings, the entitlement, the credits and today's asks, the pairs an ask can
          *                 send, the running ask and the newest answer.
          */
-        get: operations["AdvisorStgView"];
+        get: operations["FadvStgView"];
         /**
-         * Save the account's Advisor settings: on or off, the advice time (UTC) and mode (ASK or APPLY), the pairs left out
+         * Save the account's Fadv settings: on or off, the advice time (UTC) and mode (ASK or APPLY), the pairs left out
          *                 of scheduled asks, the every-4-hours and paid re-asks, and the email and FinCopy bot notices. ACNO must match the route.
          *                 Trade key and Idempotency-Key required; only the account owner's key may save.
          */
-        put: operations["AdvisorStgEdit"];
+        put: operations["FadvStgEdit"];
         post?: never;
         delete?: never;
         options?: never;
@@ -428,7 +428,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/fxs/accounts/{acno}/aibot": {
+    "/v1/fxs/accounts/{acno}/ftrd": {
         parameters: {
             query?: never;
             header?: never;
@@ -436,11 +436,11 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Read the account's AIBot and AI Advisor settings and state: advice time, apply mode, paid switches,
-         *                 today's asks, included review, AI Advisor balance, latest advice, posture and hourly records.
-         *                 The balance and all Advisor charging belong to FinCopy; no second wallet or Advisor is used.
+         * Read the account's Ftrd and AI Fadv settings and state: advice time, apply mode, paid switches,
+         *                 today's asks, included review, AI Fadv balance, latest advice, posture and hourly records.
+         *                 The balance and all Fadv charging belong to FinCopy; no second wallet or Fadv is used.
          */
-        get: operations["AIBotView"];
+        get: operations["FtrdView"];
         put?: never;
         post?: never;
         delete?: never;
@@ -449,7 +449,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/fxs/accounts/{acno}/aibot/state": {
+    "/v1/fxs/accounts/{acno}/ftrd/state": {
         parameters: {
             query?: never;
             header?: never;
@@ -458,14 +458,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["AIBotState"];
+        post: operations["FtrdState"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/v1/fxs/accounts/{acno}/aibot/retune": {
+    "/v1/fxs/accounts/{acno}/ftrd/retune": {
         parameters: {
             query?: never;
             header?: never;
@@ -474,14 +474,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["AIBotRetune"];
+        post: operations["FtrdRetune"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/v1/fxs/accounts/{acno}/aibot/settings": {
+    "/v1/fxs/accounts/{acno}/ftrd/settings": {
         parameters: {
             query?: never;
             header?: never;
@@ -490,14 +490,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["AIBotSettings"];
+        post: operations["FtrdSettings"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/v1/fxs/accounts/{acno}/aibot/pair-mode": {
+    "/v1/fxs/accounts/{acno}/ftrd/pair-mode": {
         parameters: {
             query?: never;
             header?: never;
@@ -506,14 +506,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["AIBotPairMode"];
+        post: operations["FtrdPairMode"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/v1/fxs/accounts/{acno}/aibot/pair-rules": {
+    "/v1/fxs/accounts/{acno}/ftrd/pair-rules": {
         parameters: {
             query?: never;
             header?: never;
@@ -522,21 +522,21 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["AIBotPairRules"];
+        post: operations["FtrdPairRules"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/v1/fxs/accounts/{acno}/aibot/tickets": {
+    "/v1/fxs/accounts/{acno}/ftrd/tickets": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["AIBotTickets"];
+        get: operations["FtrdTickets"];
         put?: never;
         post?: never;
         delete?: never;
@@ -545,14 +545,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/fxs/accounts/{acno}/aibot/advice": {
+    "/v1/fxs/accounts/{acno}/ftrd/advice": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["AIBotAdvice"];
+        get: operations["FtrdAdvice"];
         put?: never;
         post?: never;
         delete?: never;
@@ -561,14 +561,14 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/fxs/accounts/{acno}/aibot/decisions": {
+    "/v1/fxs/accounts/{acno}/ftrd/decisions": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["AIBotDecisions"];
+        get: operations["FtrdDecisions"];
         put?: never;
         post?: never;
         delete?: never;
@@ -827,7 +827,7 @@ export interface paths {
         /**
          * Change the account's settings, as the member screens do, its three signal sets included; every change is written
          *                 to the account log. Needs the Trade permission. A member session that sends a signal set (SigCold, SigWarm or SigHot) gives
-         *                 its Trading PIN in TrPin, as the member's own AIBot settings do; an API key does not.
+         *                 its Trading PIN in TrPin, as the member's own Ftrd settings do; an API key does not.
          */
         patch: operations["AccountSettings"];
         trace?: never;
@@ -915,7 +915,7 @@ export interface paths {
         put?: never;
         /**
          * What applying a strategy to this account would change, per symbol, without changing anything. The strategy is
-         *                 one of your own or a FinCopy preset (list them with the strategies route). EA settings only: a strategy's AIBot settings
+         *                 one of your own or a FinCopy preset (list them with the strategies route). EA settings only: a strategy's Ftrd settings
          *                 never travel through this API. Needs the Trade permission on the account.
          */
         post: operations["AccountStrategyPreview"];
@@ -936,8 +936,8 @@ export interface paths {
         put?: never;
         /**
          * Apply a strategy (one of your own or a FinCopy preset) to this account: the account and its symbols take the strategy's settings, and a
-         *                 side that holds orders keeps what it must keep. The reply counts what changed and what was held. A strategy's AIBot
-         *                 settings never travel this way: AIBot is managed in FinCopy. Needs the Trade permission on the account.
+         *                 side that holds orders keeps what it must keep. The reply counts what changed and what was held. A strategy's Ftrd
+         *                 settings never travel this way: Ftrd is managed in FinCopy. Needs the Trade permission on the account.
          */
         post: operations["AccountStrategyApply"];
         delete?: never;
@@ -1284,30 +1284,8 @@ export interface components {
             Val?: components["schemas"]["AMode"];
             Opts?: components["schemas"]["AMode"][] | null;
         };
-        /**
-         * @description TP538 §2.2: where one Advisor ask is. Stored as a number with its string twin (FxsAdvAsk.Status / Status_).
-         *                 QUEUED, RESEARCH and THINKING are the task; READY waits on the member (Ask-First); the rest are its end.
-         * @enum {string}
-         */
-        AdvAskStatus: "QUEUED" | "RESEARCH" | "THINKING" | "READY" | "APPLIED" | "ACCEPTED" | "PARTLY" | "DECLINED" | "EXPIRED" | "FAILED" | "CANCELLED" | "UNDONE" | "WATCH";
-        /**
-         * @description TP538 Q849-B: how an ask's charge was worked out. INCLUDED: the day's included ask (free). FLAT: a fixed price
-         *                 (Let AI choose keeps its credit action's price). SIZE: the estimate × AdvCostMarkup ÷ AdvCreditUsd, rounded up.
-         * @enum {string}
-         */
-        AdvChargeBasis: "INCLUDED" | "FLAT" | "SIZE";
-        /**
-         * @description TP538 Q848-A: what became of one pair's part of an answer, or of its account block. AUTO: applied by itself
-         *                 (Auto-Apply). NARROWED: a narrowing stance or a lower AIBot mode applied at once under Ask-First, the rest still waiting.
-         *                 NONE: waiting, or a Watch pair.
-         * @enum {string}
-         */
-        AdvDecision: "NONE" | "ACCEPT" | "DECLINE" | "AUTO" | "NARROWED";
-        /**
-         * @description TP538 Q854-A: how an answer leans overall. A label, not a setting: nothing reads it but the page.
-         * @enum {string}
-         */
-        AdvTilt: "DEFENSIVE" | "BALANCED" | "OFFENSIVE";
+        /** @enum {string} */
+        BlockVerdict: "CONFIRMS" | "CONTRADICTS" | "NONE";
         BooleanBotPick: {
             Mode?: components["schemas"]["BotValMode"];
             Mode_?: components["schemas"]["BotValMode"];
@@ -1339,9 +1317,151 @@ export interface components {
         BrokerServerEnvironment: "Demo" | "Live" | "Unknown";
         /** @enum {string} */
         BrokerServerStatus: "Submitted" | "Verified" | "Retired";
-        CmdAIBotFullAutoSettings: {
+        /**
+         * @description Public API settings patch. Account identity comes from the ACNO route. Every field is optional: absent leaves it as
+         *                 stored. SigCold, SigWarm and SigHot are the account's own signal sets (COLD, WARM and HOT), each replaced whole: per side the
+         *                 weakest signal (any step of the scale: BUY VSS-VSB, SELL mirrored VSB-VSS) and trend (any step of the scale, or null for Any)
+         *                 accepted, the lowest confidence, and on COLD and WARM a minimum score 0-10 (HOT has none). Each is checked as the member's own
+         *                 Ftrd settings are, and a change is written to the account log. A member session (the member's screens) that sends any of the
+         *                 three sets gives its Trading PIN in TrPin, as the member's own Ftrd settings do; an API key does not.
+         */
+        CmdApiFxsAcctPatch: {
+            Enabled?: boolean | null;
+            /** Format: int32 */
+            ISNO?: number | null;
+            SigMode?: components["schemas"]["TMode"];
+            /** Format: int32 */
+            DCACooloffMins?: number | null;
+            AccStg?: components["schemas"]["DtoEAAccStg"];
+            SymbolDefaults?: components["schemas"]["DtoFxsStgSymStg"];
+            CascadeSymbolDefaults?: boolean;
+            SigCold?: components["schemas"]["SigMins"];
+            SigWarm?: components["schemas"]["SigMins"];
+            SigHot?: components["schemas"]["SigMins"];
+            TrPin?: string | null;
+            Values?: components["schemas"]["DtoFtrdValues"];
+        };
+        /**
+         * @description T709 (Q257-A): press "Adopt open trades" for the account in the route. Preview returns what would happen and writes
+         *                 nothing. Send an Idempotency-Key: a second press with the same key returns the first answer.
+         */
+        CmdApiFxsAdopt: {
+            Preview?: boolean;
+        };
+        /** @description Public paired hedge request. Account identity comes from the ACNO route. */
+        CmdApiFxsHedgeMake: {
+            SYM?: string | null;
+            BUY?: components["schemas"]["CmdFxsHedgeLeg"];
+            SELL?: components["schemas"]["CmdFxsHedgeLeg"];
+            TrPin?: string | null;
+            RequestId?: string | null;
+            RouteId?: string | null;
+            ChannelId?: string | null;
+            FtrdAdviceId?: string | null;
+            FtrdAcceptedSettings?: {
+                [key: string]: string[];
+            } | null;
+        };
+        /** @description Public trade request. Account identity comes from the ACNO route. */
+        CmdApiFxsOrdrMake: {
+            SYM?: string | null;
+            ACT?: components["schemas"]["FxsOrderAction"];
+            OTY?: components["schemas"]["FxsOrderType"];
+            /** Format: double */
+            LOT?: number | null;
+            /** Format: double */
+            PRC?: number | null;
+            /** Format: int64 */
+            TID?: number | null;
+            /** Format: int64 */
+            OID?: number | null;
+            /** Format: double */
+            SLP?: number | null;
+            SYMSTG?: components["schemas"]["DtoEASymStg"];
+            /** Format: date-time */
+            Expiry?: string | null;
+            ExitsByPrice?: boolean;
+            /** Format: double */
+            TP?: number | null;
+            /** Format: double */
+            SL?: number | null;
+            TrPin?: string | null;
+            RequestId?: string | null;
+            RouteId?: string | null;
+            ChannelId?: string | null;
+            FtrdAdviceId?: string | null;
+            FtrdAcceptedSettings?: {
+                [key: string]: string[];
+            } | null;
+        };
+        /** @description Public API pair patch. Pair identity comes from the PRNO route. */
+        CmdApiFxsPairPatch: {
+            Enabled?: boolean | null;
+            EnDcaGateBuy?: boolean | null;
+            EnDcaGateSell?: boolean | null;
+            SymbolSettings?: components["schemas"]["DtoEASymStg"];
+            TrPin?: string | null;
+            ExternalRef?: string | null;
+            Values?: components["schemas"]["DtoFtrdValues"];
+        };
+        /** @description Public trade preflight request. Account identity comes from the ACNO route. */
+        CmdApiFxsPreInfo: {
+            /** Format: int64 */
+            PRNO?: number | null;
+            SYM?: string | null;
+        };
+        /** @description Apply one of the member's strategies to the account in the route (preview or apply). */
+        CmdApiFxsStgApply: {
+            /** Format: int32 */
+            ISNO?: number;
+        };
+        /** @description The key's webhook: the HTTPS address (port 443 only) FinCopy POSTs to when the key's accounts change. */
+        CmdApiWebhookSet: {
+            Url?: string | null;
+        };
+        /**
+         * @description AskMake: send an ask. With a PreviewId the ask sends that preview's pairs and pays its charge; without one it is
+         *                 priced now. Returns at once with the ask (QUEUED); the runner answers it.
+         */
+        CmdFadvAskMake: {
+            /** Format: int64 */
+            ACNO?: number;
+            Kind?: string | null;
+            PreviewId?: string | null;
+            /** @description The ticked pairs; null: the scheduled selection. Must match the preview's when a PreviewId is given. */
+            Syms?: string[] | null;
+            /** @description Keep this selection for scheduled asks (stored as Fadv.ExcludedSymbols, the pairs left out). */
+            SaveSelection?: boolean;
+        };
+        /**
+         * @description AskPtch: decide an answer pair by pair and its account block (Q848-A), or cancel a QUEUED ask. Anything accepted
+         *                 needs the Trading PIN (the member routes); a pair left out of Pairs stays as it is.
+         */
+        CmdFadvAskPtch: {
+            /** Format: int64 */
+            ACNO?: number;
+            AskId?: string | null;
+            /** @description Cancel the ask while it is QUEUED (refunded). Pairs and Account are ignored. */
+            Cancel?: boolean;
+            Pairs?: components["schemas"]["DtoFadvPairDecision"][] | null;
+            Account?: components["schemas"]["FadvDecision"];
+            TrPin?: string | null;
+        };
+        /** @description AskRset: undo the last applied answer (FxsAcct.Fadv.UndoAskId). */
+        CmdFadvAskRset: {
+            /** Format: int64 */
+            ACNO?: number;
+            TrPin?: string | null;
+        };
+        /** @description StgEdit: save the account's Fadv settings. */
+        CmdFadvStgEdit: {
+            /** Format: int64 */
+            ACNO?: number;
+            Settings?: components["schemas"]["DtoFadvStg"];
+        };
+        CmdFtrdAutoSettings: {
             HedgeOn?: boolean | null;
-            Values?: components["schemas"]["DtoAIBotValues"];
+            Values?: components["schemas"]["DtoFtrdValues"];
             ResetDrawdown?: boolean;
             /** Format: int64 */
             ACNO?: number;
@@ -1359,7 +1479,7 @@ export interface components {
             DdMeasure?: string | null;
             /**
              * Format: int32
-             * @description T709 (Q375-A): most AIBot trades open on one side at once.
+             * @description T709 (Q375-A): most Ftrd trades open on one side at once.
              */
             OpenPerSide?: number;
             /**
@@ -1386,14 +1506,14 @@ export interface components {
              */
             DCACooloffMins?: number | null;
             /**
-             * @description T709: the methods AIBot may choose per side (never COPY), the account template's and every one of its pairs'
+             * @description T709: the methods Ftrd may choose per side (never COPY), the account template's and every one of its pairs'
              *                 (SYMSTG.BALLOWED / SALLOWED); null leaves them.
              */
             BALLOWED?: components["schemas"]["AMode"][] | null;
             SALLOWED?: components["schemas"]["AMode"][] | null;
             BAMODE?: components["schemas"]["AMode"];
             SAMODE?: components["schemas"]["AMode"];
-            AIBotPairDefaults?: components["schemas"]["FxsAIBotStgPair"];
+            FtrdPairDefaults?: components["schemas"]["FxsFtrdStgPair"];
             /**
              * Format: double
              * @description Q446-A: the opening lot per side (lots).
@@ -1470,7 +1590,7 @@ export interface components {
             SFRATIO?: number | null;
             /**
              * Format: double
-             * @description Q446-A: the SL a new trade starts with per side (%); 0 is off (AIBot's fallback SL applies).
+             * @description Q446-A: the SL a new trade starts with per side (%); 0 is off (Ftrd's fallback SL applies).
              */
             BSLP?: number | null;
             /** Format: double */
@@ -1509,14 +1629,14 @@ export interface components {
             DYSIDE?: components["schemas"]["DynSide"];
             TrPin?: string | null;
         };
-        CmdAIBotFullAutoState: {
+        CmdFtrdAutoState: {
             /** Format: int64 */
             ACNO?: number;
             State?: string | null;
             TrPin?: string | null;
         };
-        /** @description T701 (Q2-B): set one pair's AIBot mode. */
-        CmdAIBotPairMode: {
+        /** @description T701 (Q2-B): set one pair's Ftrd mode. */
+        CmdFtrdPairMode: {
             /** Format: int64 */
             ACNO?: number;
             Symbol?: string | null;
@@ -1528,163 +1648,21 @@ export interface components {
          *                 trailing and hard SL, and its EntMode / AvgMode) are sent as a partial SYMSTG, checked as the pair's settings are; the entry
          *                 rules keep only the FinNews filter.
          */
-        CmdAIBotPairRules: {
-            Values?: components["schemas"]["DtoAIBotValues"];
+        CmdFtrdPairRules: {
+            Values?: components["schemas"]["DtoFtrdValues"];
             /** Format: int64 */
             ACNO?: number;
             Symbol?: string | null;
             SYMSTG?: components["schemas"]["DtoEASymStg"];
-            Entry?: components["schemas"]["FxsAIBotEntryRules"];
+            Entry?: components["schemas"]["FxsFtrdEntryRules"];
             TrPin?: string | null;
             /** @description T709 incident (Q459-A): the member saw the trades this save's SL would close now and confirms it. */
             ConfirmClose?: boolean;
         };
-        CmdAIBotRetune: {
+        CmdFtrdRetune: {
             /** Format: int64 */
             ACNO?: number;
             TrPin?: string | null;
-        };
-        /**
-         * @description AskMake: send an ask. With a PreviewId the ask sends that preview's pairs and pays its charge; without one it is
-         *                 priced now. Returns at once with the ask (QUEUED); the runner answers it.
-         */
-        CmdAdvAskMake: {
-            /** Format: int64 */
-            ACNO?: number;
-            Kind?: string | null;
-            PreviewId?: string | null;
-            /** @description The ticked pairs; null: the scheduled selection. Must match the preview's when a PreviewId is given. */
-            Syms?: string[] | null;
-            /** @description Keep this selection for scheduled asks (stored as Advisor.ExcludedSymbols, the pairs left out). */
-            SaveSelection?: boolean;
-        };
-        /**
-         * @description AskPtch: decide an answer pair by pair and its account block (Q848-A), or cancel a QUEUED ask. Anything accepted
-         *                 needs the Trading PIN (the member routes); a pair left out of Pairs stays as it is.
-         */
-        CmdAdvAskPtch: {
-            /** Format: int64 */
-            ACNO?: number;
-            AskId?: string | null;
-            /** @description Cancel the ask while it is QUEUED (refunded). Pairs and Account are ignored. */
-            Cancel?: boolean;
-            Pairs?: components["schemas"]["DtoAdvPairDecision"][] | null;
-            Account?: components["schemas"]["AdvDecision"];
-            TrPin?: string | null;
-        };
-        /** @description AskRset: undo the last applied answer (FxsAcct.Advisor.UndoAskId). */
-        CmdAdvAskRset: {
-            /** Format: int64 */
-            ACNO?: number;
-            TrPin?: string | null;
-        };
-        /** @description StgEdit: save the account's Advisor settings. */
-        CmdAdvStgEdit: {
-            /** Format: int64 */
-            ACNO?: number;
-            Settings?: components["schemas"]["DtoAdvStg"];
-        };
-        /**
-         * @description Public API settings patch. Account identity comes from the ACNO route. Every field is optional: absent leaves it as
-         *                 stored. SigCold, SigWarm and SigHot are the account's own signal sets (COLD, WARM and HOT), each replaced whole: per side the
-         *                 weakest signal (any step of the scale: BUY VSS-VSB, SELL mirrored VSB-VSS) and trend (any step of the scale, or null for Any)
-         *                 accepted, the lowest confidence, and on COLD and WARM a minimum score 0-10 (HOT has none). Each is checked as the member's own
-         *                 AIBot settings are, and a change is written to the account log. A member session (the member's screens) that sends any of the
-         *                 three sets gives its Trading PIN in TrPin, as the member's own AIBot settings do; an API key does not.
-         */
-        CmdApiFxsAcctPatch: {
-            Enabled?: boolean | null;
-            /** Format: int32 */
-            ISNO?: number | null;
-            SigMode?: components["schemas"]["TMode"];
-            /** Format: int32 */
-            DCACooloffMins?: number | null;
-            AccStg?: components["schemas"]["DtoEAAccStg"];
-            SymbolDefaults?: components["schemas"]["DtoFxsStgSymStg"];
-            CascadeSymbolDefaults?: boolean;
-            SigCold?: components["schemas"]["SigMins"];
-            SigWarm?: components["schemas"]["SigMins"];
-            SigHot?: components["schemas"]["SigMins"];
-            TrPin?: string | null;
-            Values?: components["schemas"]["DtoAIBotValues"];
-        };
-        /**
-         * @description T709 (Q257-A): press "Adopt open trades" for the account in the route. Preview returns what would happen and writes
-         *                 nothing. Send an Idempotency-Key: a second press with the same key returns the first answer.
-         */
-        CmdApiFxsAdopt: {
-            Preview?: boolean;
-        };
-        /** @description Public paired hedge request. Account identity comes from the ACNO route. */
-        CmdApiFxsHedgeMake: {
-            SYM?: string | null;
-            BUY?: components["schemas"]["CmdFxsHedgeLeg"];
-            SELL?: components["schemas"]["CmdFxsHedgeLeg"];
-            TrPin?: string | null;
-            RequestId?: string | null;
-            RouteId?: string | null;
-            ChannelId?: string | null;
-            AIBotAdviceId?: string | null;
-            AIBotAcceptedSettings?: {
-                [key: string]: string[];
-            } | null;
-        };
-        /** @description Public trade request. Account identity comes from the ACNO route. */
-        CmdApiFxsOrdrMake: {
-            SYM?: string | null;
-            ACT?: components["schemas"]["FxsOrderAction"];
-            OTY?: components["schemas"]["FxsOrderType"];
-            /** Format: double */
-            LOT?: number | null;
-            /** Format: double */
-            PRC?: number | null;
-            /** Format: int64 */
-            TID?: number | null;
-            /** Format: int64 */
-            OID?: number | null;
-            /** Format: double */
-            SLP?: number | null;
-            SYMSTG?: components["schemas"]["DtoEASymStg"];
-            /** Format: date-time */
-            Expiry?: string | null;
-            ExitsByPrice?: boolean;
-            /** Format: double */
-            TP?: number | null;
-            /** Format: double */
-            SL?: number | null;
-            TrPin?: string | null;
-            RequestId?: string | null;
-            RouteId?: string | null;
-            ChannelId?: string | null;
-            AIBotAdviceId?: string | null;
-            AIBotAcceptedSettings?: {
-                [key: string]: string[];
-            } | null;
-        };
-        /** @description Public API pair patch. Pair identity comes from the PRNO route. */
-        CmdApiFxsPairPatch: {
-            Enabled?: boolean | null;
-            EnDcaGateBuy?: boolean | null;
-            EnDcaGateSell?: boolean | null;
-            SymbolSettings?: components["schemas"]["DtoEASymStg"];
-            TrPin?: string | null;
-            ExternalRef?: string | null;
-            Values?: components["schemas"]["DtoAIBotValues"];
-        };
-        /** @description Public trade preflight request. Account identity comes from the ACNO route. */
-        CmdApiFxsPreInfo: {
-            /** Format: int64 */
-            PRNO?: number | null;
-            SYM?: string | null;
-        };
-        /** @description Apply one of the member's strategies to the account in the route (preview or apply). */
-        CmdApiFxsStgApply: {
-            /** Format: int32 */
-            ISNO?: number;
-        };
-        /** @description The key's webhook: the HTTPS address (port 443 only) FinCopy POSTs to when the key's accounts change. */
-        CmdApiWebhookSet: {
-            Url?: string | null;
         };
         CmdFxsCancelWaiting: {
             /** Format: int64 */
@@ -1734,13 +1712,13 @@ export interface components {
             PreviewOnly?: boolean | null;
         };
         /**
-         * @description TP496 Q285-A: a strategy's AIBot settings as a save sends them. Sent, its two parts replace the strategy's limits and
+         * @description TP496 Q285-A: a strategy's Ftrd settings as a save sends them. Sent, its two parts replace the strategy's limits and
          *                 pair defaults (a null part or a null field is then not part of the strategy and never travels); not sent, both stay as they are.
          *                 T709: Protection (SL or DCA, the ladder) is the strategy's preference; null leaves it.
          */
-        CmdFxsStgAIBot: {
-            Limits?: components["schemas"]["FxsAIBotStgLimits"];
-            PairDefaults?: components["schemas"]["FxsAIBotStgPair"];
+        CmdFxsStgFtrd: {
+            Limits?: components["schemas"]["FxsFtrdStgLimits"];
+            PairDefaults?: components["schemas"]["FxsFtrdStgPair"];
             Camp?: components["schemas"]["FxsCamp"];
         };
         CmdFxsStgMake: {
@@ -1753,7 +1731,7 @@ export interface components {
             DCACooloffMins?: components["schemas"]["DecRng"];
             ACCSTG?: components["schemas"]["DtoFxsStgAccStg"];
             SYMSTG?: components["schemas"]["DtoFxsStgSymRng"];
-            AIBot?: components["schemas"]["CmdFxsStgAIBot"];
+            Ftrd?: components["schemas"]["CmdFxsStgFtrd"];
             /** Format: int32 */
             CopyFrom?: number | null;
             SigCold?: components["schemas"]["SigMinsRng"];
@@ -1776,7 +1754,7 @@ export interface components {
             DCACooloffMins?: components["schemas"]["DecRng"];
             ACCSTG?: components["schemas"]["DtoFxsStgAccStg"];
             SYMSTG?: components["schemas"]["DtoFxsStgSymRng"];
-            AIBot?: components["schemas"]["CmdFxsStgAIBot"];
+            Ftrd?: components["schemas"]["CmdFxsStgFtrd"];
             SigCold?: components["schemas"]["SigMinsRng"];
             SigWarm?: components["schemas"]["SigMinsRng"];
             SigHot?: components["schemas"]["SigMinsRng"];
@@ -1846,612 +1824,6 @@ export interface components {
         DeployStatus: "Running" | "Done" | "Failed" | "RolledBack";
         /** @enum {string} */
         DesiredTermState: "Running" | "Stopped" | "Removed";
-        /** @description TP545: the next DYNM step's size, per side the side rule (DYSIDE) allows, BUY first. */
-        DtoAIBotDynNext: {
-            SideRule?: components["schemas"]["DynSide"];
-            Sides?: components["schemas"]["DtoAIBotDynNextSide"][] | null;
-        };
-        /** @description TP545: one side's next DYNM step as FxsDynm.SizeStep sizes it now. */
-        DtoAIBotDynNextSide: {
-            /** @description BUY or SELL. */
-            Side?: string | null;
-            /**
-             * Format: double
-             * @description The lot, rounded to the broker's lot step; 0 when it cannot be sized now (Why says why).
-             */
-            Lot?: number;
-            /**
-             * Format: double
-             * @description The step's own loss at its SL, in the account's currency.
-             */
-            StepLoss?: number;
-            /** @description Cut to DYSTEP, the ledger cap or the broker's largest lot: a win wins back only part of the ledger. */
-            Partial?: boolean;
-            End?: components["schemas"]["DynEnd"];
-            /** @description How the lot was reached, or why it cannot be sized now. */
-            Why?: string | null;
-        };
-        DtoAIBotFullAuto: {
-            Values?: components["schemas"]["DtoAIBotValues"];
-            StrategyChanges?: string[] | null;
-            /** Format: date-time */
-            StrategyChangedAt?: string | null;
-            RetuneValues?: components["schemas"]["DtoAIBotValues"];
-            Platform?: string | null;
-            /** Format: int64 */
-            ACNO?: number;
-            /** Format: int32 */
-            ISNO?: number;
-            StrategyName?: string | null;
-            Granted?: boolean;
-            State?: string | null;
-            BreakerTripped?: boolean;
-            BreakerReason?: string | null;
-            /** Format: date-time */
-            BreakerTrippedAt?: string | null;
-            TradingHours?: string | null;
-            /** Format: double */
-            MaximumHoldHours?: number;
-            /** Format: double */
-            DayFirmPct?: number;
-            /** Format: double */
-            DayClosePct?: number;
-            /** Format: double */
-            DdFirmPct?: number;
-            /** Format: double */
-            DdClosePct?: number;
-            DdMeasure?: string | null;
-            /**
-             * Format: int32
-             * @description T709 (Q375-A): most AIBot trades open on one side at once (GRID).
-             */
-            OpenPerSide?: number;
-            /**
-             * Format: double
-             * @description T709 (Q396-A): the account's daily loss (ACCSTG.DAYSL): AIBot's Stop new trades at stage; 0 or empty is off.
-             */
-            DAYSL?: number | null;
-            /** Format: double */
-            MAXDDFRC?: number | null;
-            SigCold?: components["schemas"]["SigMins"];
-            SigWarm?: components["schemas"]["SigMins"];
-            SigHot?: components["schemas"]["SigMins"];
-            SigMode?: components["schemas"]["TMode"];
-            EntMode?: components["schemas"]["TMode"];
-            AvgMode?: components["schemas"]["TMode"];
-            /**
-             * Format: int32
-             * @description Minutes between the terminal's DCA requests or adds on one side (sent as DCATGMINS).
-             */
-            DCACooloffMins?: number;
-            SYMSTG?: components["schemas"]["DtoFxsStgSymStg"];
-            AIBotPairDefaults?: components["schemas"]["FxsAIBotStgPair"];
-            AdvisorLine?: components["schemas"]["DtoAdvLine"];
-            Posture?: string | null;
-            PostureWhy?: string | null;
-            /**
-             * @description TP545 (Q936-A, TP538 Q859-B): why this account may not choose DYNM (not a demo account while DYNM on real accounts
-             *                 is off, or a terminal below EA 2.43), or null when it may.
-             */
-            DynmRefusal?: string | null;
-            /**
-             * Format: double
-             * @description TP545 (Q932-A): what the account's running DYNM ledgers owe in all (the sum of its pairs' Dyn.Owed): a read model,
-             *                 each pair keeps its own ledger.
-             */
-            DynmOwed?: number;
-            HedgeOn?: boolean;
-            HourlyRecords?: components["schemas"]["DtoAIBotFullAutoDecision"][] | null;
-            Strategy?: components["schemas"]["DtoFxsStg"];
-            Pairs?: components["schemas"]["DtoAIBotFullAutoPair"][] | null;
-            Decisions?: components["schemas"]["DtoAIBotFullAutoDecision"][] | null;
-            Outcomes?: components["schemas"]["DtoAIBotFullAutoOutcome"][] | null;
-            Lessons?: components["schemas"]["DtoAIBotFullAutoLesson"][] | null;
-            Playbooks?: components["schemas"]["DtoAIBotFullAutoPlaybook"][] | null;
-        };
-        DtoAIBotFullAutoDecision: {
-            Id?: string | null;
-            /** Format: int64 */
-            ACNO?: number;
-            /** Format: date-time */
-            LookAt?: string;
-            Trigger?: string | null;
-            Model?: string | null;
-            /** @description The rule checks behind the decision, per pair and side (no model call). */
-            RulesJson?: string | null;
-            /** Format: int32 */
-            InputTokens?: number;
-            /** Format: int32 */
-            OutputTokens?: number;
-            /** Format: double */
-            CostUsd?: number;
-            GuardVerdict?: string | null;
-            AnswerJson?: string | null;
-            OrdersWritten?: components["schemas"]["FxsAIBotOrderLink"][] | null;
-        };
-        DtoAIBotFullAutoDecisionListResPonse: {
-            data?: components["schemas"]["DtoAIBotFullAutoDecision"][] | null;
-            /** Format: int32 */
-            code?: number;
-            readonly isOk?: boolean;
-            message?: string | null;
-            errors?: string[] | null;
-            chksum?: string | null;
-        };
-        DtoAIBotFullAutoLesson: {
-            SYM?: string | null;
-            Cause?: string | null;
-            SetupTags?: string[] | null;
-            SuggestedRule?: string | null;
-            MemberAdvice?: string | null;
-            /** Format: date-time */
-            ReviewedAt?: string;
-        };
-        DtoAIBotFullAutoOutcome: {
-            Id?: string | null;
-            SYM?: string | null;
-            Side?: string | null;
-            /** Format: date-time */
-            OpenedAt?: string | null;
-            /** Format: date-time */
-            ClosedAt?: string;
-            /** Format: double */
-            Pnl?: number;
-            /** Format: double */
-            Swap?: number;
-            /** Format: double */
-            Commission?: number;
-            /** Format: int64 */
-            DurationSeconds?: number;
-            CloseReason?: string | null;
-            /** Format: double */
-            Mae?: number;
-            /** Format: double */
-            Mfe?: number;
-            SetupTags?: string[] | null;
-            Lesson?: string | null;
-            /** @description T701 (Q7-A): OPENED or MANAGED. */
-            Role?: string | null;
-            /**
-             * Format: int32
-             * @description TP545: the DYNM step this trade was; null for every other method.
-             */
-            DynStep?: number | null;
-        };
-        DtoAIBotFullAutoPair: {
-            PendingStance?: string | null;
-            /** Format: int32 */
-            PendingStanceReadings?: number;
-            OwnStance?: string | null;
-            StanceSource?: string | null;
-            BuyCanUndoTune?: boolean;
-            SellCanUndoTune?: boolean;
-            DeferredAccountValueKeys?: string[] | null;
-            Values?: components["schemas"]["DtoAIBotValues"];
-            BuyEntryWait?: string | null;
-            SellEntryWait?: string | null;
-            SYM?: string | null;
-            SYM6?: string | null;
-            EN?: boolean;
-            /** Format: double */
-            BuyOpenLots?: number;
-            /** Format: double */
-            SellOpenLots?: number;
-            /**
-             * @description T709 Q446-A: nothing open on either side (the pair's counts, FxsPairDefaults.NothingOpen), so a settings save
-             *                 carries the pair defaults it sends to this pair; a pair holding trades keeps its own.
-             */
-            Flat?: boolean;
-            /** @description T701 (Q2-B): OFF, WATCH (Watch, TP523 Q556-A: recorded only), EXITS (Exits only) or FULL (Full auto). */
-            Mode?: string | null;
-            Entry?: components["schemas"]["FxsAIBotEntryRules"];
-            SYMSTG?: components["schemas"]["DtoEASymStg"];
-            /** @description AIBot's own stance, overridden by live enabled Advisor advice for a selected pair. */
-            Stance?: string | null;
-            /** Format: date-time */
-            StanceUntil?: string | null;
-            StanceWhy?: string | null;
-            Condition?: string | null;
-            ConditionWhy?: string | null;
-            /**
-             * @description TP538: the pair's fields Advisor set that still hold Advisor's value (the AIBot page marks them "Set by Advisor"),
-             *                 with the answer that set them.
-             */
-            Advised?: components["schemas"]["FxsAIBotAdvised"][] | null;
-            /**
-             * Format: double
-             * @description The pair's starting lot (NLOT).
-             */
-            NLOT?: number | null;
-            /**
-             * Format: double
-             * @description The broker maximum from the existing symbol spec, not a clamp on saved settings.
-             */
-            BrokerMaxLot?: number | null;
-            Tickets?: components["schemas"]["DtoAIBotTicket"][] | null;
-            /**
-             * @description T709 incident (Q459-A): the SL changes FinCopy holds back on this pair because they would close open trades at once,
-             *                 one per side, each with the trades it would close and their P/L now; Confirm (Trading PIN) sends one, Discard puts the side's
-             *                 settings back to what the EA has.
-             */
-            SlHolds?: components["schemas"]["FxsSlHold"][] | null;
-            /**
-             * Format: int32
-             * @description T709 incident (Q460-C): the open trades on each side AIBot does not own (trades FinCopy does not own, adopted ones not
-             *                 handed over, Telegram copies, tickets taken back). While a side holds any, it takes no SL; Hand to AIBot hands them over.
-             */
-            BuySlOff?: number;
-            /** Format: int32 */
-            SellSlOff?: number;
-            Dyn?: components["schemas"]["FxsAIBotDynLedger"];
-            DynLine?: string | null;
-            DynNext?: components["schemas"]["DtoAIBotDynNext"];
-        };
-        DtoAIBotFullAutoPlaybook: {
-            Id?: string | null;
-            Version?: string | null;
-            State?: string | null;
-            /** Format: int64 */
-            Trades?: number;
-            /** Format: double */
-            Expectancy?: number;
-            /** Format: double */
-            ProfitFactor?: number;
-            /** Format: double */
-            DrawdownPct?: number;
-            Rules?: string | null;
-            AdviceToLoosen?: string | null;
-            /** Format: date-time */
-            CreatedAt?: string;
-        };
-        DtoAIBotFullAutoResPonse: {
-            data?: components["schemas"]["DtoAIBotFullAuto"];
-            /** Format: int32 */
-            code?: number;
-            readonly isOk?: boolean;
-            message?: string | null;
-            errors?: string[] | null;
-            chksum?: string | null;
-        };
-        DtoAIBotPairModeRow: {
-            SYM?: string | null;
-            Mode?: string | null;
-        };
-        /** @description T701 (Q5-B, Q6-A): an open ticket and who manages its exits. */
-        DtoAIBotTicket: {
-            /** Format: int64 */
-            TID?: number;
-            SYM?: string | null;
-            Side?: string | null;
-            /** Format: double */
-            Lot?: number;
-            /** Format: double */
-            OpenPrice?: number;
-            /** Format: double */
-            TakeProfitPrice?: number;
-            /** Format: double */
-            StopLossPrice?: number;
-            /** Format: double */
-            TrailPercent?: number;
-            /** @description AIBOT, MEMBER (the member took it back), SIGNAL (a Telegram copy, never managed) or OFF (the pair is Off). */
-            Manager?: string | null;
-            /** @description OPENED when AIBot opened it, MANAGED when AIBot set its exits. */
-            Role?: string | null;
-            ExitsSet?: boolean;
-            ExitError?: string | null;
-            /** @description T709: FinCopy adopted this trade from outside; true until Let AIBot manage hands it over. */
-            Adopted?: boolean;
-            AdoptedHanded?: boolean;
-        };
-        /** @description T701: the account's pairs with their AIBot mode and the open tickets, for the trade lists and trade window. */
-        DtoAIBotTicketsView: {
-            /** Format: int64 */
-            ACNO?: number;
-            Pairs?: components["schemas"]["DtoAIBotPairModeRow"][] | null;
-            Tickets?: components["schemas"]["DtoAIBotTicket"][] | null;
-        };
-        DtoAIBotTicketsViewResPonse: {
-            data?: components["schemas"]["DtoAIBotTicketsView"];
-            /** Format: int32 */
-            code?: number;
-            readonly isOk?: boolean;
-            message?: string | null;
-            errors?: string[] | null;
-            chksum?: string | null;
-        };
-        DtoAIBotValueCounts: {
-            /** Format: int32 */
-            Fixed?: number;
-            /** Format: int32 */
-            Range?: number;
-            /** Format: int32 */
-            Strategy?: number;
-        };
-        /** @description Ordinary per-value edits. There is no account-wide stored switch. */
-        DtoAIBotValues: {
-            Numbers?: {
-                [key: string]: components["schemas"]["BotDec"];
-            } | null;
-            Signals?: {
-                [key: string]: components["schemas"]["SignalBotStep"];
-            } | null;
-            Trends?: {
-                [key: string]: components["schemas"]["TrendBotStep"];
-            } | null;
-            Confidence?: {
-                [key: string]: components["schemas"]["ConfidenceBotStep"];
-            } | null;
-            Methods?: {
-                [key: string]: components["schemas"]["AModeBotPick"];
-            } | null;
-            NewsFilter?: components["schemas"]["BooleanBotPick"];
-            TrendGuard?: components["schemas"]["TrendGuardBotPick"];
-            TaGuard?: components["schemas"]["TaGuardBotPick"];
-            /**
-             * @description TP545 (Q930-A): on / off values with a state, by field path: SYMSTG.BTRAIL and SYMSTG.STRAIL, each side's TP / TS
-             *                 switch (on: the TP arms a TS, no broker TP; off: a hard TP). Fixed: only the member; My range (Opts) or Strategy: Advisor
-             *                 and AIBot (by the camp or the posture) may flip it.
-             */
-            Switches?: {
-                [key: string]: components["schemas"]["BooleanBotPick"];
-            } | null;
-            Camp?: components["schemas"]["FxsCampBotPick"];
-            DYGATE?: components["schemas"]["DynGateBotPick"];
-            DYSIDE?: components["schemas"]["DynSideBotPick"];
-        };
-        /**
-         * @description The Review step: the sections and their sizes, the exact text, the charge, and the staff estimate when the viewer
-         *                 may see it. Send with its PreviewId within 15 minutes; the charge Send takes is this preview's, never more.
-         */
-        DtoAdvAskPreview: {
-            PreviewId?: string | null;
-            /** Format: date-time */
-            BuiltAt?: string;
-            /** Format: date-time */
-            ExpiresAt?: string;
-            /** Format: int64 */
-            ACNO?: number;
-            Kind?: string | null;
-            Syms?: string[] | null;
-            /**
-             * Format: int32
-             * @description Characters of the exact text.
-             */
-            Chars?: number;
-            /**
-             * @description What Advisor reads, section by section, in order. Each names where its readable view is: a key of ContextJson
-             *                 (Ask, Account, MarketClimate, Readings, News, MayChange), one pair (Account.Pairs[SYM]), or the instructions (the text of
-             *                 Input around ContextJson).
-             */
-            Sections?: components["schemas"]["DtoAdvSection"][] | null;
-            /** @description The exact text Advisor reads. */
-            Input?: string | null;
-            /** @description The readable context inside Input. */
-            ContextJson?: string | null;
-            Charge?: components["schemas"]["DtoAdvCharge"];
-            Estimate?: components["schemas"]["DtoAdvEstimate"];
-            ShowCost?: boolean;
-        };
-        DtoAdvAskPreviewResPonse: {
-            data?: components["schemas"]["DtoAdvAskPreview"];
-            /** Format: int32 */
-            code?: number;
-            readonly isOk?: boolean;
-            message?: string | null;
-            errors?: string[] | null;
-            chksum?: string | null;
-        };
-        /**
-         * @description What an ask costs the member (Q849-B): the day's included ask is free; an extra ask is priced by size; a Let AI
-         *                 choose plan keeps its credit action's price.
-         */
-        DtoAdvCharge: {
-            Basis?: components["schemas"]["AdvChargeBasis"];
-            /** Format: double */
-            Credits?: number;
-            Included?: boolean;
-            /** @description Staff are never charged. */
-            Staff?: boolean;
-            /**
-             * Format: double
-             * @description The member's Advisor credits now.
-             */
-            Balance?: number;
-            /** Format: int32 */
-            AsksToday?: number;
-            /** Format: int32 */
-            Ceiling?: number;
-            /**
-             * Format: date-time
-             * @description When today's included ask was used; null while it is still free.
-             */
-            IncludedAt?: string | null;
-            /** @description One line for the member: "Included: the first ask of the day", "25 Advisor credits". */
-            Words?: string | null;
-        };
-        /**
-         * @description The staff panel's estimate (Q849-B, Q850-C): input tokens = characters ÷ 4; expected output = the average output of
-         *                 this account's last 10 completed asks (2,500 when there are none); the prompt's model prices from FinCopy's key price list;
-         *                 plus the research cap. Credits = ceil(TotalUsd × Markup ÷ CreditUsd).
-         */
-        DtoAdvEstimate: {
-            PromptKey?: string | null;
-            /** Format: int32 */
-            PromptVer?: number;
-            ExtCall?: boolean;
-            Route?: string | null;
-            Provider?: string | null;
-            Model?: string | null;
-            /** Format: int32 */
-            MaxOutTok?: number;
-            /** Format: int32 */
-            Chars?: number;
-            /** Format: int32 */
-            EstInTok?: number;
-            /** Format: int32 */
-            EstOutTok?: number;
-            /**
-             * Format: int32
-             * @description How many completed asks the output estimate averaged (0: the 2,500 default).
-             */
-            OutSample?: number;
-            /** Format: double */
-            InUsdPerM?: number;
-            /** Format: double */
-            OutUsdPerM?: number;
-            /** Format: double */
-            InUsd?: number;
-            /** Format: double */
-            OutUsd?: number;
-            /**
-             * Format: double
-             * @description The model cost, input and output.
-             */
-            EstUsd?: number;
-            /** Format: double */
-            ResearchUsd?: number;
-            /** Format: double */
-            TotalUsd?: number;
-            /** Format: double */
-            Markup?: number;
-            /** Format: double */
-            CreditUsd?: number;
-            /** Format: double */
-            RawCredits?: number;
-            /** Format: int32 */
-            SizeCredits?: number;
-            /**
-             * Format: int32
-             * @description Bytes the request takes on the wire to FinApi, and FinApi's body limit.
-             */
-            WireBytes?: number;
-            /** Format: int32 */
-            BodyLimit?: number;
-        };
-        /** @description The AIBot page's one Advisor line (TP538 §2.1): mode, newest status, waiting count, last applied time. */
-        DtoAdvLine: {
-            /** @description Advisor is enabled and the account's plan allows it. */
-            On?: boolean;
-            /** @description ASK (Ask-First) or APPLY (Auto-Apply). */
-            Mode?: string | null;
-            Manual?: boolean;
-            Status?: components["schemas"]["AdvAskStatus"];
-            NewestAskId?: string | null;
-            /** Format: date-time */
-            NewestAt?: string | null;
-            /** Format: int32 */
-            Waiting?: number;
-            /** Format: date-time */
-            LastAppliedAt?: string | null;
-        };
-        DtoAdvPairDecision: {
-            SYM?: string | null;
-            Decision?: components["schemas"]["AdvDecision"];
-        };
-        /** @description Step 1's row: one pair AIBot trades on the account. */
-        DtoAdvPairRow: {
-            SYM?: string | null;
-            SYM6?: string | null;
-            /** @description AIBot's mode on the pair: OFF, WATCH, EXITS or FULL. */
-            Mode?: string | null;
-            BuyMethod?: string | null;
-            SellMethod?: string | null;
-            Stance?: string | null;
-            /** Format: date-time */
-            StanceUntil?: string | null;
-            Condition?: string | null;
-            /** @description The reading the pair's stance came from: BUY, SELL or NONE, and its confidence band. */
-            SignalSide?: string | null;
-            ConfidenceBand?: string | null;
-            /** Format: int32 */
-            OpenTrades?: number;
-            /** @description AIBot's last refusal or action on the pair, when it has one. */
-            LastAction?: string | null;
-            /** @description The pair is in the scheduled selection (not in Advisor.ExcludedSymbols). */
-            Scheduled?: boolean;
-            /** @description Advisor can send this pair (AIBot is Watch, Exits only or Full auto on it). */
-            Sendable?: boolean;
-        };
-        /** @description One section of an ask. Key: ask, account, climate, readings, news, pair, may, instructions. */
-        DtoAdvSection: {
-            Key?: string | null;
-            Title?: string | null;
-            /** Format: int32 */
-            Chars?: number;
-            /** @description The pair of a "pair" section; null otherwise. */
-            SYM?: string | null;
-        };
-        /**
-         * @description StgView: what the Advisor page needs about one account before an ask: the settings, the entitlement, the credits and
-         *                 the day's count, the pairs to tick, the running task and the newest answer.
-         */
-        DtoAdvState: {
-            /** Format: int64 */
-            ACNO?: number;
-            Login?: string | null;
-            /** @description The account's plan allows Advisor (Ultra), or the viewer is staff. */
-            Allowed?: boolean;
-            Staff?: boolean;
-            /** @description Why Advisor cannot run on this account; null when it can. */
-            OffReason?: string | null;
-            Settings?: components["schemas"]["DtoAdvStg"];
-            /** Format: double */
-            Balance?: number;
-            /** Format: int32 */
-            AsksToday?: number;
-            /** Format: int32 */
-            Ceiling?: number;
-            IncludedUsed?: boolean;
-            /** Format: date-time */
-            IncludedAt?: string | null;
-            /** Format: date-time */
-            LastAdviceAt?: string | null;
-            /**
-             * Format: date-time
-             * @description When the next scheduled ask is due (UTC); null when Manual or off.
-             */
-            NextScheduledAt?: string | null;
-            UndoAskId?: string | null;
-            ShowCost?: boolean;
-            /**
-             * Format: double
-             * @description Q849-B: the size price's parts, for the page's "about N credits" lines.
-             */
-            CostMarkup?: number;
-            /** Format: double */
-            CreditUsd?: number;
-            Pairs?: components["schemas"]["DtoAdvPairRow"][] | null;
-            Running?: components["schemas"]["DtoFxsAdvAsk"];
-            Newest?: components["schemas"]["DtoFxsAdvAsk"];
-            /** Format: int32 */
-            Waiting?: number;
-        };
-        DtoAdvStateResPonse: {
-            data?: components["schemas"]["DtoAdvState"];
-            /** Format: int32 */
-            code?: number;
-            readonly isOk?: boolean;
-            message?: string | null;
-            errors?: string[] | null;
-            chksum?: string | null;
-        };
-        /** @description The member's Advisor settings (FxsAcct.Advisor): what StgEdit writes. Counters and times are never taken from it. */
-        DtoAdvStg: {
-            Enabled?: boolean;
-            /** @description When the day's included ask runs, UTC, HH:mm. */
-            AdviceTime?: string | null;
-            /** @description ASK (Ask-First) or APPLY (Auto-Apply). */
-            AdviceMode?: string | null;
-            EveryFourHours?: boolean;
-            PaidReasks?: boolean;
-            Manual?: boolean;
-            /** @description The pairs left out of scheduled asks. */
-            ExcludedSymbols?: string[] | null;
-            /** @description Q851-A: email the member when an answer is ready, applied or failed. */
-            NotifyEmail?: boolean;
-            /** @description Q851-A: tell the member on the FinCopy bot (Telegram). */
-            NotifyBot?: boolean;
-        };
         /**
          * @description One record FinCopy wrote. `Entity` is Account, Terminal, Pair, Order or History; the ids say which record to
          *                 re-read. Order and History rows carry the order's state; Account rows the money; Terminal rows the terminal's state.
@@ -2845,7 +2217,284 @@ export interface components {
             DYSIDE?: components["schemas"]["DynSide"];
         };
         /**
-         * @description One ask in the member's AIBot history. Refunded: its credits came back (a failed run, or a plan the check refused);
+         * @description The Review step: the sections and their sizes, the exact text, the charge, and the staff estimate when the viewer
+         *                 may see it. Send with its PreviewId within 15 minutes; the charge Send takes is this preview's, never more.
+         */
+        DtoFadvAskPreview: {
+            Payload?: components["schemas"]["DtoFadvPairPayload"][] | null;
+            /**
+             * Format: int32
+             * @description Estimated input token count (characters / 4); not a provider tokenizer count.
+             */
+            EstInTok?: number;
+            PreviewId?: string | null;
+            /** Format: date-time */
+            BuiltAt?: string;
+            /** Format: date-time */
+            ExpiresAt?: string;
+            /** Format: int64 */
+            ACNO?: number;
+            Kind?: string | null;
+            Syms?: string[] | null;
+            /**
+             * Format: int32
+             * @description Characters of the exact text.
+             */
+            Chars?: number;
+            /**
+             * @description What Fadv reads, section by section, in order. Each names where its readable view is: a key of ContextJson
+             *                 (Ask, Account, MarketClimate, Readings, News, MayChange), one pair (Account.Pairs[SYM]), or the instructions (the text of
+             *                 Input around ContextJson).
+             */
+            Sections?: components["schemas"]["DtoFadvSection"][] | null;
+            /** @description The exact text Fadv reads. */
+            Input?: string | null;
+            /** @description The readable context inside Input. */
+            ContextJson?: string | null;
+            Charge?: components["schemas"]["DtoFadvCharge"];
+            Estimate?: components["schemas"]["DtoFadvEstimate"];
+            ShowCost?: boolean;
+        };
+        DtoFadvAskPreviewResPonse: {
+            data?: components["schemas"]["DtoFadvAskPreview"];
+            /** Format: int32 */
+            code?: number;
+            readonly isOk?: boolean;
+            message?: string | null;
+            errors?: string[] | null;
+            chksum?: string | null;
+        };
+        /**
+         * @description What an ask costs the member (Q849-B): the day's included ask is free; an extra ask is priced by size; a Let AI
+         *                 choose plan keeps its credit action's price.
+         */
+        DtoFadvCharge: {
+            Basis?: components["schemas"]["FadvChargeBasis"];
+            /** Format: double */
+            Credits?: number;
+            Included?: boolean;
+            /** @description Staff are never charged. */
+            Staff?: boolean;
+            /**
+             * Format: double
+             * @description The member's Fadv credits now.
+             */
+            Balance?: number;
+            /** Format: int32 */
+            AsksToday?: number;
+            /** Format: int32 */
+            Ceiling?: number;
+            /**
+             * Format: date-time
+             * @description When today's included ask was used; null while it is still free.
+             */
+            IncludedAt?: string | null;
+            /** @description One line for the member: "Included: the first ask of the day", "25 Fadv credits". */
+            Words?: string | null;
+        };
+        /**
+         * @description The staff panel's estimate (Q849-B, Q850-C): input tokens = characters ÷ 4; expected output = the average output of
+         *                 this account's last 10 completed asks (2,500 when there are none); the prompt's model prices from FinCopy's key price list;
+         *                 plus the research cap. Credits = ceil(TotalUsd × Markup ÷ CreditUsd).
+         */
+        DtoFadvEstimate: {
+            PromptKey?: string | null;
+            /** Format: int32 */
+            PromptVer?: number;
+            ExtCall?: boolean;
+            Route?: string | null;
+            Provider?: string | null;
+            Model?: string | null;
+            /** Format: int32 */
+            MaxOutTok?: number;
+            /** Format: int32 */
+            Chars?: number;
+            /** Format: int32 */
+            EstInTok?: number;
+            /** Format: int32 */
+            EstOutTok?: number;
+            /**
+             * Format: int32
+             * @description How many completed asks the output estimate averaged (0: the 2,500 default).
+             */
+            OutSample?: number;
+            /** Format: double */
+            InUsdPerM?: number;
+            /** Format: double */
+            OutUsdPerM?: number;
+            /** Format: double */
+            InUsd?: number;
+            /** Format: double */
+            OutUsd?: number;
+            /**
+             * Format: double
+             * @description The model cost, input and output.
+             */
+            EstUsd?: number;
+            /** Format: double */
+            ResearchUsd?: number;
+            /** Format: double */
+            TotalUsd?: number;
+            /** Format: double */
+            Markup?: number;
+            /** Format: double */
+            CreditUsd?: number;
+            /** Format: double */
+            RawCredits?: number;
+            /** Format: int32 */
+            SizeCredits?: number;
+            /**
+             * Format: int32
+             * @description Bytes the request takes on the wire to FinApi, and FinApi's body limit.
+             */
+            WireBytes?: number;
+            /** Format: int32 */
+            BodyLimit?: number;
+        };
+        /** @description The Ftrd page's one Fadv line (TP538 §2.1): mode, newest status, waiting count, last applied time. */
+        DtoFadvLine: {
+            /** @description Fadv is enabled and the account's plan allows it. */
+            On?: boolean;
+            /** @description ASK (Ask-First) or APPLY (Auto-Apply). */
+            Mode?: string | null;
+            Manual?: boolean;
+            Status?: components["schemas"]["FadvAskStatus"];
+            NewestAskId?: string | null;
+            /** Format: date-time */
+            NewestAt?: string | null;
+            /** Format: int32 */
+            Waiting?: number;
+            /** Format: date-time */
+            LastAppliedAt?: string | null;
+        };
+        DtoFadvPairDecision: {
+            SYM?: string | null;
+            Decision?: components["schemas"]["FadvDecision"];
+        };
+        /** @description A pair's view of the exact reviewed context, retaining every value and the source timestamps. */
+        DtoFadvPairPayload: {
+            Symbol?: string | null;
+            Blocks?: components["schemas"]["DtoFadvPayloadBlock"][] | null;
+        };
+        /** @description Step 1's row: one pair Ftrd trades on the account. */
+        DtoFadvPairRow: {
+            SYM?: string | null;
+            SYM6?: string | null;
+            /** @description Ftrd's mode on the pair: OFF, WATCH, EXITS or FULL. */
+            Mode?: string | null;
+            BuyMethod?: string | null;
+            SellMethod?: string | null;
+            Stance?: string | null;
+            /** Format: date-time */
+            StanceUntil?: string | null;
+            Condition?: string | null;
+            /** @description The reading the pair's stance came from: BUY, SELL or NONE, and its confidence band. */
+            SignalSide?: string | null;
+            ConfidenceBand?: string | null;
+            /** Format: int32 */
+            OpenTrades?: number;
+            /** @description Ftrd's last refusal or action on the pair, when it has one. */
+            LastAction?: string | null;
+            /** @description The pair is in the scheduled selection (not in Fadv.ExcludedSymbols). */
+            Scheduled?: boolean;
+            /** @description Fadv can send this pair (Ftrd is Watch, Exits only or FinTrader on it). */
+            Sendable?: boolean;
+        };
+        DtoFadvPayloadBlock: {
+            Key?: string | null;
+            /** Format: date-time */
+            AsOf?: string | null;
+            /**
+             * Format: date-time
+             * @description Time the context was assembled, distinct from a source's AsOf.
+             */
+            ObservedAt?: string | null;
+            /** @description Shared news is matched to the selected currency terms, not attributed to this pair alone. */
+            Shared?: boolean;
+            Values?: unknown;
+        };
+        /** @description One section of an ask. Key: ask, account, climate, readings, news, pair, may, instructions. */
+        DtoFadvSection: {
+            Key?: string | null;
+            Title?: string | null;
+            /** Format: int32 */
+            Chars?: number;
+            /** @description The pair of a "pair" section; null otherwise. */
+            SYM?: string | null;
+        };
+        /**
+         * @description StgView: what the Fadv page needs about one account before an ask: the settings, the entitlement, the credits and
+         *                 the day's count, the pairs to tick, the running task and the newest answer.
+         */
+        DtoFadvState: {
+            /** Format: int64 */
+            ACNO?: number;
+            Login?: string | null;
+            /** @description The account's plan allows Fadv (Ultra), or the viewer is staff. */
+            Allowed?: boolean;
+            Staff?: boolean;
+            /** @description Why Fadv cannot run on this account; null when it can. */
+            OffReason?: string | null;
+            Settings?: components["schemas"]["DtoFadvStg"];
+            /** Format: double */
+            Balance?: number;
+            /** Format: int32 */
+            AsksToday?: number;
+            /** Format: int32 */
+            Ceiling?: number;
+            IncludedUsed?: boolean;
+            /** Format: date-time */
+            IncludedAt?: string | null;
+            /** Format: date-time */
+            LastAdviceAt?: string | null;
+            /**
+             * Format: date-time
+             * @description When the next scheduled ask is due (UTC); null when Manual or off.
+             */
+            NextScheduledAt?: string | null;
+            UndoAskId?: string | null;
+            ShowCost?: boolean;
+            /**
+             * Format: double
+             * @description Q849-B: the size price's parts, for the page's "about N credits" lines.
+             */
+            CostMarkup?: number;
+            /** Format: double */
+            CreditUsd?: number;
+            Pairs?: components["schemas"]["DtoFadvPairRow"][] | null;
+            Running?: components["schemas"]["DtoFxsFadvAsk"];
+            Newest?: components["schemas"]["DtoFxsFadvAsk"];
+            /** Format: int32 */
+            Waiting?: number;
+        };
+        DtoFadvStateResPonse: {
+            data?: components["schemas"]["DtoFadvState"];
+            /** Format: int32 */
+            code?: number;
+            readonly isOk?: boolean;
+            message?: string | null;
+            errors?: string[] | null;
+            chksum?: string | null;
+        };
+        /** @description The member's Fadv settings (FxsAcct.Fadv): what StgEdit writes. Counters and times are never taken from it. */
+        DtoFadvStg: {
+            Enabled?: boolean;
+            /** @description When the day's included ask runs, UTC, HH:mm. */
+            AdviceTime?: string | null;
+            /** @description ASK (Ask-First) or APPLY (Auto-Apply). */
+            AdviceMode?: string | null;
+            EveryFourHours?: boolean;
+            PaidReasks?: boolean;
+            Manual?: boolean;
+            /** @description The pairs left out of scheduled asks. */
+            ExcludedSymbols?: string[] | null;
+            /** @description Q851-A: email the member when an answer is ready, applied or failed. */
+            NotifyEmail?: boolean;
+            /** @description Q851-A: tell the member on the FinCopy bot (Telegram). */
+            NotifyBot?: boolean;
+        };
+        /**
+         * @description One ask in the member's Ftrd history. Refunded: its credits came back (a failed run, or a plan the check refused);
          *                 ApiCredits and AiCredits still say what it was charged. Staff: asked by a staff member, so nothing was charged (T703 Q48-B).
          */
         DtoFcAdviceSummary: {
@@ -2866,7 +2515,7 @@ export interface components {
             CreatedAt?: string;
             /** Format: double */
             Confidence?: number | null;
-            AIBotMode?: string | null;
+            FtrdMode?: string | null;
             ValidationNote?: string | null;
             Refunded?: boolean;
             Staff?: boolean;
@@ -2920,6 +2569,359 @@ export interface components {
             errors?: string[] | null;
             chksum?: string | null;
         };
+        DtoFtrdAuto: {
+            Values?: components["schemas"]["DtoFtrdValues"];
+            StrategyChanges?: string[] | null;
+            /** Format: date-time */
+            StrategyChangedAt?: string | null;
+            RetuneValues?: components["schemas"]["DtoFtrdValues"];
+            Platform?: string | null;
+            /** Format: int64 */
+            ACNO?: number;
+            /** Format: int32 */
+            ISNO?: number;
+            StrategyName?: string | null;
+            Granted?: boolean;
+            State?: string | null;
+            BreakerTripped?: boolean;
+            BreakerReason?: string | null;
+            /** Format: date-time */
+            BreakerTrippedAt?: string | null;
+            TradingHours?: string | null;
+            /** Format: double */
+            MaximumHoldHours?: number;
+            /** Format: double */
+            DayFirmPct?: number;
+            /** Format: double */
+            DayClosePct?: number;
+            /** Format: double */
+            DdFirmPct?: number;
+            /** Format: double */
+            DdClosePct?: number;
+            DdMeasure?: string | null;
+            /**
+             * Format: int32
+             * @description T709 (Q375-A): most Ftrd trades open on one side at once (GRID).
+             */
+            OpenPerSide?: number;
+            /**
+             * Format: double
+             * @description T709 (Q396-A): the account's daily loss (ACCSTG.DAYSL): Ftrd's Stop new trades at stage; 0 or empty is off.
+             */
+            DAYSL?: number | null;
+            /** Format: double */
+            MAXDDFRC?: number | null;
+            SigCold?: components["schemas"]["SigMins"];
+            SigWarm?: components["schemas"]["SigMins"];
+            SigHot?: components["schemas"]["SigMins"];
+            SigMode?: components["schemas"]["TMode"];
+            EntMode?: components["schemas"]["TMode"];
+            AvgMode?: components["schemas"]["TMode"];
+            /**
+             * Format: int32
+             * @description Minutes between the terminal's DCA requests or adds on one side (sent as DCATGMINS).
+             */
+            DCACooloffMins?: number;
+            SYMSTG?: components["schemas"]["DtoFxsStgSymStg"];
+            FtrdPairDefaults?: components["schemas"]["FxsFtrdStgPair"];
+            FadvLine?: components["schemas"]["DtoFadvLine"];
+            Posture?: string | null;
+            PostureWhy?: string | null;
+            /**
+             * @description TP545 (Q936-A, TP538 Q859-B): why this account may not choose DYNM (not a demo account while DYNM on real accounts
+             *                 is off, or a terminal below EA 2.43), or null when it may.
+             */
+            DynmRefusal?: string | null;
+            /**
+             * Format: double
+             * @description TP545 (Q932-A): what the account's running DYNM ledgers owe in all (the sum of its pairs' Dyn.Owed): a read model,
+             *                 each pair keeps its own ledger.
+             */
+            DynmOwed?: number;
+            HedgeOn?: boolean;
+            HourlyRecords?: components["schemas"]["DtoFtrdAutoDecision"][] | null;
+            Strategy?: components["schemas"]["DtoFxsStg"];
+            Pairs?: components["schemas"]["DtoFtrdAutoPair"][] | null;
+            Decisions?: components["schemas"]["DtoFtrdAutoDecision"][] | null;
+            Outcomes?: components["schemas"]["DtoFtrdAutoOutcome"][] | null;
+            Lessons?: components["schemas"]["DtoFtrdAutoLesson"][] | null;
+            Playbooks?: components["schemas"]["DtoFtrdAutoPlaybook"][] | null;
+        };
+        DtoFtrdAutoDecision: {
+            Id?: string | null;
+            /** Format: int64 */
+            ACNO?: number;
+            /** Format: date-time */
+            LookAt?: string;
+            Trigger?: string | null;
+            Model?: string | null;
+            /** @description The rule checks behind the decision, per pair and side (no model call). */
+            RulesJson?: string | null;
+            /** Format: int32 */
+            InputTokens?: number;
+            /** Format: int32 */
+            OutputTokens?: number;
+            /** Format: double */
+            CostUsd?: number;
+            GuardVerdict?: string | null;
+            AnswerJson?: string | null;
+            OrdersWritten?: components["schemas"]["FxsFtrdOrderLink"][] | null;
+        };
+        DtoFtrdAutoDecisionListResPonse: {
+            data?: components["schemas"]["DtoFtrdAutoDecision"][] | null;
+            /** Format: int32 */
+            code?: number;
+            readonly isOk?: boolean;
+            message?: string | null;
+            errors?: string[] | null;
+            chksum?: string | null;
+        };
+        DtoFtrdAutoLesson: {
+            SYM?: string | null;
+            Cause?: string | null;
+            SetupTags?: string[] | null;
+            SuggestedRule?: string | null;
+            MemberAdvice?: string | null;
+            /** Format: date-time */
+            ReviewedAt?: string;
+        };
+        DtoFtrdAutoOutcome: {
+            Id?: string | null;
+            SYM?: string | null;
+            Side?: string | null;
+            /** Format: date-time */
+            OpenedAt?: string | null;
+            /** Format: date-time */
+            ClosedAt?: string;
+            /** Format: double */
+            Pnl?: number;
+            /** Format: double */
+            Swap?: number;
+            /** Format: double */
+            Commission?: number;
+            /** Format: int64 */
+            DurationSeconds?: number;
+            CloseReason?: string | null;
+            /** Format: double */
+            Mae?: number;
+            /** Format: double */
+            Mfe?: number;
+            SetupTags?: string[] | null;
+            Lesson?: string | null;
+            /** @description T701 (Q7-A): OPENED or MANAGED. */
+            Role?: string | null;
+            /**
+             * Format: int32
+             * @description TP545: the DYNM step this trade was; null for every other method.
+             */
+            DynStep?: number | null;
+        };
+        DtoFtrdAutoPair: {
+            PendingStance?: string | null;
+            /** Format: int32 */
+            PendingStanceReadings?: number;
+            OwnStance?: string | null;
+            StanceSource?: string | null;
+            BuyCanUndoTune?: boolean;
+            SellCanUndoTune?: boolean;
+            DeferredAccountValueKeys?: string[] | null;
+            Values?: components["schemas"]["DtoFtrdValues"];
+            BuyEntryWait?: string | null;
+            SellEntryWait?: string | null;
+            SYM?: string | null;
+            SYM6?: string | null;
+            EN?: boolean;
+            /** Format: double */
+            BuyOpenLots?: number;
+            /** Format: double */
+            SellOpenLots?: number;
+            /**
+             * @description T709 Q446-A: nothing open on either side (the pair's counts, FxsPairDefaults.NothingOpen), so a settings save
+             *                 carries the pair defaults it sends to this pair; a pair holding trades keeps its own.
+             */
+            Flat?: boolean;
+            /** @description T701 (Q2-B): OFF, WATCH (Watch, TP523 Q556-A: recorded only), EXITS (Exits only) or FULL (FinTrader). */
+            Mode?: string | null;
+            Entry?: components["schemas"]["FxsFtrdEntryRules"];
+            SYMSTG?: components["schemas"]["DtoEASymStg"];
+            /** @description Ftrd's own stance, overridden by live enabled Fadv advice for a selected pair. */
+            Stance?: string | null;
+            /** Format: date-time */
+            StanceUntil?: string | null;
+            StanceWhy?: string | null;
+            Condition?: string | null;
+            ConditionWhy?: string | null;
+            /**
+             * @description TP538: the pair's fields Fadv set that still hold Fadv's value (the Ftrd page marks them "Set by Fadv"),
+             *                 with the answer that set them.
+             */
+            Advised?: components["schemas"]["FxsFtrdAdvised"][] | null;
+            /**
+             * Format: double
+             * @description The pair's starting lot (NLOT).
+             */
+            NLOT?: number | null;
+            /**
+             * Format: double
+             * @description The broker maximum from the existing symbol spec, not a clamp on saved settings.
+             */
+            BrokerMaxLot?: number | null;
+            Tickets?: components["schemas"]["DtoFtrdTicket"][] | null;
+            /**
+             * @description T709 incident (Q459-A): the SL changes FinCopy holds back on this pair because they would close open trades at once,
+             *                 one per side, each with the trades it would close and their P/L now; Confirm (Trading PIN) sends one, Discard puts the side's
+             *                 settings back to what the EA has.
+             */
+            SlHolds?: components["schemas"]["FxsSlHold"][] | null;
+            /**
+             * Format: int32
+             * @description T709 incident (Q460-C): the open trades on each side Ftrd does not own (trades FinCopy does not own, adopted ones not
+             *                 handed over, Telegram copies, tickets taken back). While a side holds any, it takes no SL; Hand to Ftrd hands them over.
+             */
+            BuySlOff?: number;
+            /** Format: int32 */
+            SellSlOff?: number;
+            Dyn?: components["schemas"]["FxsFtrdDynLedger"];
+            DynLine?: string | null;
+            DynNext?: components["schemas"]["DtoFtrdDynNext"];
+        };
+        DtoFtrdAutoPlaybook: {
+            Id?: string | null;
+            Version?: string | null;
+            State?: string | null;
+            /** Format: int64 */
+            Trades?: number;
+            /** Format: double */
+            Expectancy?: number;
+            /** Format: double */
+            ProfitFactor?: number;
+            /** Format: double */
+            DrawdownPct?: number;
+            Rules?: string | null;
+            AdviceToLoosen?: string | null;
+            /** Format: date-time */
+            CreatedAt?: string;
+        };
+        DtoFtrdAutoResPonse: {
+            data?: components["schemas"]["DtoFtrdAuto"];
+            /** Format: int32 */
+            code?: number;
+            readonly isOk?: boolean;
+            message?: string | null;
+            errors?: string[] | null;
+            chksum?: string | null;
+        };
+        /** @description TP545: the next DYNM step's size, per side the side rule (DYSIDE) allows, BUY first. */
+        DtoFtrdDynNext: {
+            SideRule?: components["schemas"]["DynSide"];
+            Sides?: components["schemas"]["DtoFtrdDynNextSide"][] | null;
+        };
+        /** @description TP545: one side's next DYNM step as FxsDynm.SizeStep sizes it now. */
+        DtoFtrdDynNextSide: {
+            /** @description BUY or SELL. */
+            Side?: string | null;
+            /**
+             * Format: double
+             * @description The lot, rounded to the broker's lot step; 0 when it cannot be sized now (Why says why).
+             */
+            Lot?: number;
+            /**
+             * Format: double
+             * @description The step's own loss at its SL, in the account's currency.
+             */
+            StepLoss?: number;
+            /** @description Cut to DYSTEP, the ledger cap or the broker's largest lot: a win wins back only part of the ledger. */
+            Partial?: boolean;
+            End?: components["schemas"]["DynEnd"];
+            /** @description How the lot was reached, or why it cannot be sized now. */
+            Why?: string | null;
+        };
+        DtoFtrdPairModeRow: {
+            SYM?: string | null;
+            Mode?: string | null;
+        };
+        /** @description T701 (Q5-B, Q6-A): an open ticket and who manages its exits. */
+        DtoFtrdTicket: {
+            /** Format: int64 */
+            TID?: number;
+            SYM?: string | null;
+            Side?: string | null;
+            /** Format: double */
+            Lot?: number;
+            /** Format: double */
+            OpenPrice?: number;
+            /** Format: double */
+            TakeProfitPrice?: number;
+            /** Format: double */
+            StopLossPrice?: number;
+            /** Format: double */
+            TrailPercent?: number;
+            /** @description FTRD, MEMBER (the member took it back), SIGNAL (a Telegram copy, never managed) or OFF (the pair is Off). */
+            Manager?: string | null;
+            /** @description OPENED when Ftrd opened it, MANAGED when Ftrd set its exits. */
+            Role?: string | null;
+            ExitsSet?: boolean;
+            ExitError?: string | null;
+            /** @description T709: FinCopy adopted this trade from outside; true until Let Ftrd manage hands it over. */
+            Adopted?: boolean;
+            AdoptedHanded?: boolean;
+        };
+        /** @description T701: the account's pairs with their Ftrd mode and the open tickets, for the trade lists and trade window. */
+        DtoFtrdTicketsView: {
+            /** Format: int64 */
+            ACNO?: number;
+            Pairs?: components["schemas"]["DtoFtrdPairModeRow"][] | null;
+            Tickets?: components["schemas"]["DtoFtrdTicket"][] | null;
+        };
+        DtoFtrdTicketsViewResPonse: {
+            data?: components["schemas"]["DtoFtrdTicketsView"];
+            /** Format: int32 */
+            code?: number;
+            readonly isOk?: boolean;
+            message?: string | null;
+            errors?: string[] | null;
+            chksum?: string | null;
+        };
+        DtoFtrdValueCounts: {
+            /** Format: int32 */
+            Fixed?: number;
+            /** Format: int32 */
+            Range?: number;
+            /** Format: int32 */
+            Strategy?: number;
+        };
+        /** @description Ordinary per-value edits. There is no account-wide stored switch. */
+        DtoFtrdValues: {
+            Numbers?: {
+                [key: string]: components["schemas"]["BotDec"];
+            } | null;
+            Signals?: {
+                [key: string]: components["schemas"]["SignalBotStep"];
+            } | null;
+            Trends?: {
+                [key: string]: components["schemas"]["TrendBotStep"];
+            } | null;
+            Confidence?: {
+                [key: string]: components["schemas"]["ConfidenceBotStep"];
+            } | null;
+            Methods?: {
+                [key: string]: components["schemas"]["AModeBotPick"];
+            } | null;
+            NewsFilter?: components["schemas"]["BooleanBotPick"];
+            TrendGuard?: components["schemas"]["TrendGuardBotPick"];
+            TaGuard?: components["schemas"]["TaGuardBotPick"];
+            /**
+             * @description TP545 (Q930-A): on / off values with a state, by field path: SYMSTG.BTRAIL and SYMSTG.STRAIL, each side's TP / TS
+             *                 switch (on: the TP arms a TS, no broker TP; off: a hard TP). Fixed: only the member; My range (Opts) or Strategy: Fadv
+             *                 and Ftrd (by the camp or the posture) may flip it.
+             */
+            Switches?: {
+                [key: string]: components["schemas"]["BooleanBotPick"];
+            } | null;
+            Camp?: components["schemas"]["FxsCampBotPick"];
+            DYGATE?: components["schemas"]["DynGateBotPick"];
+            DYSIDE?: components["schemas"]["DynSideBotPick"];
+        };
         DtoFxsAccountState: {
             TerminalId?: string | null;
             TERMID?: string | null;
@@ -2961,7 +2963,7 @@ export interface components {
              *                 seat's plan); null until the account has synced. The symbols editor refuses a pair over it before saving.
              */
             PairLimit?: number | null;
-            /** @description Enabled symbols on a short AIBot preview: they are quoted but do not count toward PairLimit. */
+            /** @description Enabled symbols on a short Ftrd preview: they are quoted but do not count toward PairLimit. */
             PairPreviews?: string[] | null;
             AccountType?: components["schemas"]["DtoFxsAccountType"];
             Symbols?: components["schemas"]["DtoFxsSymbolSpec"][] | null;
@@ -2981,15 +2983,15 @@ export interface components {
             FifoClose?: boolean;
         };
         DtoFxsAcct: {
-            AIBotHedgeOn?: boolean;
-            AIBotPosture?: string | null;
-            AIBotPostureWhy?: string | null;
+            FtrdHedgeOn?: boolean;
+            FtrdPosture?: string | null;
+            FtrdPostureWhy?: string | null;
             /** Format: date-time */
-            AIBotPostureHour?: string | null;
-            Values?: components["schemas"]["DtoAIBotValues"];
+            FtrdPostureHour?: string | null;
+            Values?: components["schemas"]["DtoFtrdValues"];
             /** Format: int64 */
             Shared?: number;
-            Advisor?: components["schemas"]["FxsAdvisorSettings"];
+            Fadv?: components["schemas"]["FxsFadvSettings"];
             /** Format: int64 */
             ACNO?: number;
             /** Format: int64 */
@@ -3046,8 +3048,8 @@ export interface components {
             ACCTMGNSOMODE?: string | null;
             /** Format: double */
             STARTBAL?: number | null;
-            AIBotPropFirm?: boolean;
-            FullAuto?: components["schemas"]["FxsFullAutoSettings"];
+            FtrdPropFirm?: boolean;
+            FtrdAuto?: components["schemas"]["FxsFtrdAutoSettings"];
             /** Format: double */
             ABSPNLAMT?: number | null;
             /** Format: double */
@@ -3128,117 +3130,6 @@ export interface components {
             errors?: string[] | null;
             chksum?: string | null;
         };
-        /**
-         * @description TP538: one Advisor ask as the member and public APIs return it. The list never carries Input and ContextJson; the
-         *                 one-ask view carries them only on request. The model and cost fields are null unless the viewer may see the staff panel
-         *                 (Q850-C: staff always, members while FcStg.AdvShowModelCost is on); a null field is left off the wire.
-         */
-        DtoFxsAdvAsk: {
-            /** @description The ask's id. */
-            Id?: string | null;
-            /** Format: int64 */
-            USNO?: number;
-            /** Format: int64 */
-            ACNO?: number;
-            /** Format: int32 */
-            ISNO?: number;
-            Trigger?: string | null;
-            /** Format: date-time */
-            AskedAt?: string;
-            Status?: components["schemas"]["AdvAskStatus"];
-            Status_?: components["schemas"]["AdvAskStatus"];
-            /** Format: date-time */
-            QueuedAt?: string | null;
-            /** Format: date-time */
-            StartedAt?: string | null;
-            /** Format: date-time */
-            AnsweredAt?: string | null;
-            /** Format: date-time */
-            ExpiresAt?: string | null;
-            /** Format: date-time */
-            NotifiedAt?: string | null;
-            Notified?: string[] | null;
-            Error?: string | null;
-            FinApiJobId?: string | null;
-            Note?: string | null;
-            TriggerSym?: string | null;
-            /** Format: date-time */
-            DecidedAt?: string | null;
-            DecidedBy?: string | null;
-            Input?: string | null;
-            ContextJson?: string | null;
-            /** Format: date-time */
-            RevisitAt?: string | null;
-            SentSyms?: string[] | null;
-            PromptKey?: string | null;
-            /** Format: int32 */
-            PromptVer?: number | null;
-            /** Format: int32 */
-            EstChars?: number;
-            /** Format: int32 */
-            EstInTok?: number | null;
-            /** Format: int32 */
-            EstOutTok?: number | null;
-            /** Format: double */
-            EstUsd?: number | null;
-            /** Format: int32 */
-            WireBytes?: number | null;
-            /** Format: double */
-            ResearchUsd?: number | null;
-            Pairs?: components["schemas"]["FxsAdvAskPair"][] | null;
-            Changes?: components["schemas"]["FxsAdvChange"][] | null;
-            Tilt?: components["schemas"]["AdvTilt"];
-            Tilt_?: components["schemas"]["AdvTilt"];
-            Sources?: components["schemas"]["FxsAdvSource"][] | null;
-            /** Format: double */
-            Credits?: number;
-            Included?: boolean;
-            Refunded?: boolean;
-            CreditNote?: string | null;
-            ChargeBasis?: components["schemas"]["AdvChargeBasis"];
-            ChargeBasis_?: components["schemas"]["AdvChargeBasis"];
-            Model?: string | null;
-            /** Format: int32 */
-            InputTokens?: number | null;
-            /** Format: int32 */
-            OutputTokens?: number | null;
-            /** Format: double */
-            CostUsd?: number | null;
-            /** @description The viewer may see the model and cost panel (Q850-C). False: every model and cost field above is null. */
-            ShowCost?: boolean;
-            /** @description This is the account's newest READY answer, not expired: its pairs and account block can be accepted or declined. */
-            CanDecide?: boolean;
-            /** @description QUEUED: the member may still cancel it (refunded). */
-            CanCancel?: boolean;
-            /** @description This is the answer Undo reverts (FxsAcct.Advisor.UndoAskId). */
-            CanUndo?: boolean;
-            /**
-             * Format: int32
-             * @description Seconds from QueuedAt to AnsweredAt, for History's "answered in"; null while it runs.
-             */
-            AnswerSecs?: number | null;
-        };
-        DtoFxsAdvAskResPaged: {
-            data?: components["schemas"]["DtoFxsAdvAsk"][] | null;
-            paging?: components["schemas"]["ResPage"];
-            grps?: {
-                [key: string]: components["schemas"]["ResGrp"][];
-            } | null;
-            /** Format: int32 */
-            code?: number;
-            readonly isOk?: boolean;
-            message?: string | null;
-            errors?: string[] | null;
-        };
-        DtoFxsAdvAskResPonse: {
-            data?: components["schemas"]["DtoFxsAdvAsk"];
-            /** Format: int32 */
-            code?: number;
-            readonly isOk?: boolean;
-            message?: string | null;
-            errors?: string[] | null;
-            chksum?: string | null;
-        };
         DtoFxsBook: {
             /** Format: int32 */
             CNT?: number | null;
@@ -3279,6 +3170,118 @@ export interface components {
             /** Format: double */
             TSA?: number | null;
             AMODE?: components["schemas"]["AMode"];
+        };
+        /**
+         * @description TP538: one Fadv ask as the member and public APIs return it. The list never carries Input and ContextJson; the
+         *                 one-ask view carries them only on request. The model and cost fields are null unless the viewer may see the staff panel
+         *                 (Q850-C: staff always, members while FcStg.FadvShowModelCost is on); a null field is left off the wire.
+         */
+        DtoFxsFadvAsk: {
+            Payload?: components["schemas"]["DtoFadvPairPayload"][] | null;
+            /** @description The ask's id. */
+            Id?: string | null;
+            /** Format: int64 */
+            USNO?: number;
+            /** Format: int64 */
+            ACNO?: number;
+            /** Format: int32 */
+            ISNO?: number;
+            Trigger?: string | null;
+            /** Format: date-time */
+            AskedAt?: string;
+            Status?: components["schemas"]["FadvAskStatus"];
+            Status_?: components["schemas"]["FadvAskStatus"];
+            /** Format: date-time */
+            QueuedAt?: string | null;
+            /** Format: date-time */
+            StartedAt?: string | null;
+            /** Format: date-time */
+            AnsweredAt?: string | null;
+            /** Format: date-time */
+            ExpiresAt?: string | null;
+            /** Format: date-time */
+            NotifiedAt?: string | null;
+            Notified?: string[] | null;
+            Error?: string | null;
+            FinApiJobId?: string | null;
+            Note?: string | null;
+            TriggerSym?: string | null;
+            /** Format: date-time */
+            DecidedAt?: string | null;
+            DecidedBy?: string | null;
+            Input?: string | null;
+            ContextJson?: string | null;
+            /** Format: date-time */
+            RevisitAt?: string | null;
+            SentSyms?: string[] | null;
+            PromptKey?: string | null;
+            /** Format: int32 */
+            PromptVer?: number | null;
+            /** Format: int32 */
+            EstChars?: number;
+            /** Format: int32 */
+            EstInTok?: number | null;
+            /** Format: int32 */
+            EstOutTok?: number | null;
+            /** Format: double */
+            EstUsd?: number | null;
+            /** Format: int32 */
+            WireBytes?: number | null;
+            /** Format: double */
+            ResearchUsd?: number | null;
+            Pairs?: components["schemas"]["FxsFadvAskPair"][] | null;
+            Changes?: components["schemas"]["FxsFadvChange"][] | null;
+            Tilt?: components["schemas"]["FadvTilt"];
+            Tilt_?: components["schemas"]["FadvTilt"];
+            Sources?: components["schemas"]["FxsFadvSource"][] | null;
+            /** Format: double */
+            Credits?: number;
+            Included?: boolean;
+            Refunded?: boolean;
+            CreditNote?: string | null;
+            ChargeBasis?: components["schemas"]["FadvChargeBasis"];
+            ChargeBasis_?: components["schemas"]["FadvChargeBasis"];
+            Model?: string | null;
+            /** Format: int32 */
+            InputTokens?: number | null;
+            /** Format: int32 */
+            OutputTokens?: number | null;
+            /** Format: double */
+            CostUsd?: number | null;
+            /** @description The viewer may see the model and cost panel (Q850-C). False: every model and cost field above is null. */
+            ShowCost?: boolean;
+            /** @description This is the account's newest READY answer, not expired: its pairs and account block can be accepted or declined. */
+            CanDecide?: boolean;
+            /** @description QUEUED: the member may still cancel it (refunded). */
+            CanCancel?: boolean;
+            /** @description This is the answer Undo reverts (FxsAcct.Fadv.UndoAskId). */
+            CanUndo?: boolean;
+            /**
+             * Format: int32
+             * @description Seconds from QueuedAt to AnsweredAt, for History's "answered in"; null while it runs.
+             */
+            AnswerSecs?: number | null;
+        };
+        DtoFxsFadvAskResPaged: {
+            data?: components["schemas"]["DtoFxsFadvAsk"][] | null;
+            paging?: components["schemas"]["ResPage"];
+            grps?: {
+                [key: string]: components["schemas"]["ResGrp"][];
+            } | null;
+            /** Format: int32 */
+            code?: number;
+            readonly isOk?: boolean;
+            message?: string | null;
+            errors?: string[] | null;
+        };
+        DtoFxsFadvAskResPonse: {
+            data?: components["schemas"]["DtoFxsFadvAsk"];
+            /** Format: int32 */
+            code?: number;
+            readonly isOk?: boolean;
+            message?: string | null;
+            errors?: string[] | null;
+            chksum?: string | null;
         };
         DtoFxsOrdh: {
             Id?: string | null;
@@ -3382,8 +3385,8 @@ export interface components {
             HedgeId?: string | null;
             RebalId?: string | null;
             AutoDecisionId?: string | null;
-            AIBotAuto?: boolean;
-            AIBotRole?: string | null;
+            FtrdAuto?: boolean;
+            FtrdRole?: string | null;
             /** Format: int32 */
             PlannedHoldMins?: number | null;
             /** Format: int32 */
@@ -3513,8 +3516,8 @@ export interface components {
             HedgeId?: string | null;
             RebalId?: string | null;
             AutoDecisionId?: string | null;
-            AIBotAuto?: boolean;
-            AIBotRole?: string | null;
+            FtrdAuto?: boolean;
+            FtrdRole?: string | null;
             /** Format: int32 */
             PlannedHoldMins?: number | null;
             /** Format: int32 */
@@ -3558,7 +3561,7 @@ export interface components {
         };
         /** @description Wire DTO for a trading pair; it intentionally has no BSON attributes or extra-elements bag. */
         DtoFxsPair: {
-            Values?: components["schemas"]["DtoAIBotValues"];
+            Values?: components["schemas"]["DtoFtrdValues"];
             /** Format: int64 */
             PRNO?: number;
             /** Format: int64 */
@@ -3575,10 +3578,10 @@ export interface components {
             ExternalRef?: string | null;
             EN?: boolean;
             /**
-             * @description Read-only AIBot mode: OFF (Off), WATCH (Watch), EXITS (Exits only), FULL (Full auto). Set through AIBot, never /v1.
+             * @description Read-only Ftrd mode: OFF (Off), WATCH (Watch), EXITS (Exits only), FULL (FinTrader). Set through Ftrd, never /v1.
              * @enum {string|null}
              */
-            readonly AIBotMode?: "OFF" | "WATCH" | "EXITS" | "FULL" | null;
+            readonly FtrdMode?: "OFF" | "WATCH" | "EXITS" | "FULL" | null;
             Dyn?: components["schemas"]["DtoFxsPairDyn"];
             /** Format: double */
             BID?: number | null;
@@ -3770,7 +3773,7 @@ export interface components {
         };
         /**
          * @description TP545 (Q932-A, prototype round 54's Pairs list 2.3.2): a pair's running DYNM ledger in a few read-only facts, on the pair the
-         *     lists serve (DtoFxsPair.Dyn on /v1/fxs/pairs and the member's pair view). Built from FxsAIBotPair.Dyn by FxsDynm.PairSummary;
+         *     lists serve (DtoFxsPair.Dyn on /v1/fxs/pairs and the member's pair view). Built from FxsFtrdPair.Dyn by FxsDynm.PairSummary;
          *     null where no ledger is open (none has run, or it closed). It is a read model: nothing writes it back.
          */
         DtoFxsPairDyn: {
@@ -3794,7 +3797,7 @@ export interface components {
             /** @description A step is open now (its trade is at the broker or queued); false while the ledger waits for its next step. */
             StepOpen?: boolean;
             /**
-             * @description Why the next step waits, in the member's words: the cool-off until a time, the pair off Full auto (Q951-A), or the
+             * @description Why the next step waits, in the member's words: the cool-off until a time, the pair off FinTrader (Q951-A), or the
              *                 reason the last rules pass wrote (the posture, the Defensive camp, the record, the gate, the room ...). Null while a step is
              *                 open, or before any pass has said why.
              */
@@ -3984,6 +3987,7 @@ export interface components {
             OrderType?: string | null;
         };
         DtoFxsPreInfo: {
+            MarketReading?: components["schemas"]["FinRatingReading"];
             /** Format: int64 */
             ACNO?: number;
             /** Format: int64 */
@@ -4192,7 +4196,7 @@ export interface components {
             Virtual?: boolean;
             ACCSTG?: components["schemas"]["DtoFxsStgAccStg"];
             SYMSTG?: components["schemas"]["DtoFxsStgSymRng"];
-            AIBot?: components["schemas"]["FxsAIBotStrategy"];
+            Ftrd?: components["schemas"]["FxsFtrdStrategy"];
             DCACooloffMins?: components["schemas"]["DecRng"];
             StgLog?: string[] | null;
             /**
@@ -4251,11 +4255,11 @@ export interface components {
             /** Format: int32 */
             SellSidesHeld?: number;
             /** Format: int32 */
-            AIBotLimitsWritten?: number;
+            FtrdLimitsWritten?: number;
             /** Format: int32 */
-            AIBotPairModesChanged?: number;
+            FtrdPairModesChanged?: number;
             /** Format: int32 */
-            AIBotRefusals?: number;
+            FtrdRefusals?: number;
         };
         DtoFxsStgCascadeApplyResultResPonse: {
             data?: components["schemas"]["DtoFxsStgCascadeApplyResult"];
@@ -4273,9 +4277,9 @@ export interface components {
             To?: string | null;
         };
         /**
-         * @description One pair in a cascade preview. TP496 Q285-A: AIBot lists the AIBot mode, exit template and entry rule
-         *                 changes; AIBotRefused names why the pair's AIBot mode is not changed; ToFullAuto marks a pair
-         *                 the cascade puts on Full auto.
+         * @description One pair in a cascade preview. TP496 Q285-A: Ftrd lists the Ftrd mode, exit template and entry rule
+         *                 changes; FtrdRefused names why the pair's Ftrd mode is not changed; ToFtrdAuto marks a pair
+         *                 the cascade puts on FinTrader.
          */
         DtoFxsStgCascadePair: {
             SYM?: string | null;
@@ -4283,13 +4287,13 @@ export interface components {
             SellHeld?: boolean;
             FieldsToWrite?: string[] | null;
             FieldsHeld?: string[] | null;
-            AIBot?: components["schemas"]["DtoFxsStgCascadeChange"][] | null;
-            AIBotRefused?: string | null;
-            ToFullAuto?: boolean;
+            Ftrd?: components["schemas"]["DtoFxsStgCascadeChange"][] | null;
+            FtrdRefused?: string | null;
+            ToFtrdAuto?: boolean;
         };
         /**
-         * @description What a cascade would change on one account. TP496 Q285-A: AIBotLimits lists the AIBot limits it writes,
-         *                 AIBotLimitsRefused names why none are written. AI Advisor settings and advice time remain per account;
+         * @description What a cascade would change on one account. TP496 Q285-A: FtrdLimits lists the Ftrd limits it writes,
+         *                 FtrdLimitsRefused names why none are written. AI Fadv settings and advice time remain per account;
          *                 the cascade does not change them and AdviceTimeAlso is empty.
          */
         DtoFxsStgCascadePreview: {
@@ -4310,13 +4314,13 @@ export interface components {
             PairCountChanged?: number;
             Login?: string | null;
             SVRNAME?: string | null;
-            AIBotLimits?: components["schemas"]["DtoFxsStgCascadeChange"][] | null;
-            AIBotLimitsRefused?: string | null;
+            FtrdLimits?: components["schemas"]["DtoFxsStgCascadeChange"][] | null;
+            FtrdLimitsRefused?: string | null;
             AdviceTimeAlso?: number[] | null;
             /** Format: int32 */
-            FullAutoPairs?: number;
+            FtrdAutoPairs?: number;
             /** Format: int32 */
-            AIBotRefusals?: number;
+            FtrdRefusals?: number;
         };
         DtoFxsStgCascadePreviewResPonse: {
             data?: components["schemas"]["DtoFxsStgCascadePreview"];
@@ -4609,21 +4613,8 @@ export interface components {
             errors?: string[] | null;
             chksum?: string | null;
         };
-        /** @description Read-only AIBot and trade-mode summary projected onto a member account row. */
-        DtoMemberAIBotSummary: {
-            Posture?: string | null;
-            State?: string | null;
-            Granted?: boolean;
-            AdviceMode?: string | null;
-            BreakerTripped?: boolean;
-            BreakerReason?: string | null;
-            EntryMode?: string | null;
-            DcaMode?: string | null;
-            SignalMode?: string | null;
-            ValueCounts?: components["schemas"]["DtoAIBotValueCounts"];
-        };
         DtoMemberAccount: {
-            AIBot?: components["schemas"]["DtoMemberAIBotSummary"];
+            Ftrd?: components["schemas"]["DtoMemberFtrdSummary"];
             ShareRole?: components["schemas"]["FxsShareRole"];
             OwnerName?: string | null;
             /** @description Who has access to this account: filled only on a row the caller owns, empty on a row shared with the caller. */
@@ -4679,6 +4670,19 @@ export interface components {
             readonly isOk?: boolean;
             message?: string | null;
             errors?: string[] | null;
+        };
+        /** @description Read-only Ftrd and trade-mode summary projected onto a member account row. */
+        DtoMemberFtrdSummary: {
+            Posture?: string | null;
+            State?: string | null;
+            Granted?: boolean;
+            AdviceMode?: string | null;
+            BreakerTripped?: boolean;
+            BreakerReason?: string | null;
+            EntryMode?: string | null;
+            DcaMode?: string | null;
+            SignalMode?: string | null;
+            ValueCounts?: components["schemas"]["DtoFtrdValueCounts"];
         };
         DtoMemberShare: {
             Name?: string | null;
@@ -4903,10 +4907,10 @@ export interface components {
             chksum?: string | null;
         };
         /**
-         * @description TP545 (Q933-A): why a DYNM ledger closed (FxsAIBotPair.Dyn.EndReason). TP: step 1 reached its TP and nothing was owed;
+         * @description TP545 (Q933-A): why a DYNM ledger closed (FxsFtrdPair.Dyn.EndReason). TP: step 1 reached its TP and nothing was owed;
          *                 RECOVERED: the steps won back what the ledger owed; STEPS: written off at DYMAX steps; CAP: written off when the next step could
          *                 not fit DYCAP % of equity at step 1's lot; MAXLOT: written off when the broker's largest lot is below step 1's lot; RESET: the
-         *                 member reset it; MEMBER: the member changed the pair's method away from DYNM (the pair off Full auto only makes it wait). A written-off
+         *                 member reset it; MEMBER: the member changed the pair's method away from DYNM (the pair off FinTrader only makes it wait). A written-off
          *                 ledger (every end but TP and RECOVERED) leaves the symbol waiting 4 hours before its next step 1.
          * @enum {string}
          */
@@ -4938,21 +4942,219 @@ export interface components {
             Val?: components["schemas"]["DynSide"];
             Opts?: components["schemas"]["DynSide"][] | null;
         };
-        /** @description TP538: one value Advisor set on a pair (FxsAdvChange.Field and its New), and the answer that set it. */
-        FxsAIBotAdvised: {
+        /**
+         * @description TP538 §2.2: where one Fadv ask is. Stored as a number with its string twin (FxsFadvAsk.Status / Status_).
+         *                 QUEUED, RESEARCH and THINKING are the task; READY waits on the member (Ask-First); the rest are its end.
+         * @enum {string}
+         */
+        FadvAskStatus: "QUEUED" | "RESEARCH" | "THINKING" | "READY" | "APPLIED" | "ACCEPTED" | "PARTLY" | "DECLINED" | "EXPIRED" | "FAILED" | "CANCELLED" | "UNDONE" | "WATCH";
+        /**
+         * @description TP538 Q849-B: how an ask's charge was worked out. INCLUDED: the day's included ask (free). FLAT: a fixed price
+         *                 (Let AI choose keeps its credit action's price). SIZE: the estimate × FadvCostMarkup ÷ FadvCreditUsd, rounded up.
+         * @enum {string}
+         */
+        FadvChargeBasis: "INCLUDED" | "FLAT" | "SIZE";
+        /**
+         * @description TP538 Q848-A: what became of one pair's part of an answer, or of its account block. AUTO: applied by itself
+         *                 (Auto-Apply). NARROWED: a narrowing stance or a lower Ftrd mode applied at once under Ask-First, the rest still waiting.
+         *                 NONE: waiting, or a Watch pair.
+         * @enum {string}
+         */
+        FadvDecision: "NONE" | "ACCEPT" | "DECLINE" | "AUTO" | "NARROWED";
+        /**
+         * @description TP538 Q854-A: how an answer leans overall. A label, not a setting: nothing reads it but the page.
+         * @enum {string}
+         */
+        FadvTilt: "DEFENSIVE" | "BALANCED" | "OFFENSIVE";
+        FinRatingReading: {
+            Frames?: components["schemas"]["RatingFrame"][] | null;
+            Patterns?: components["schemas"]["RatingPatterns"];
+            News?: components["schemas"]["RatingNews"];
+            Calendar?: components["schemas"]["RatingCalendar"];
+            Symbol?: string | null;
+            /** Format: int32 */
+            Bull?: number;
+            /** Format: int32 */
+            Bear?: number;
+            BullBearWhy?: string | null;
+            /** Format: date-time */
+            AsOf?: string | null;
+            Levels?: components["schemas"]["RatingLevels"];
+            Swing?: components["schemas"]["RatingSwing"];
+            Exits?: components["schemas"]["RatingExits"];
+            Warnings?: string[] | null;
+        };
+        /** @enum {string} */
+        FrameStrength: "WEAK" | "MODERATE" | "STRONG";
+        /** @enum {string} */
+        FrameVerdict: "WITH" | "AGAINST" | "MIXED";
+        /**
+         * @description TP545 (Q928-C, Q929-A, Q948-A): the account's camp, a value with its state (Fixed or Strategy, never My range). Each moves the values
+         *                 its preset names (FxsCamps.Preset) that are not Fixed; Ftrd's posture (MANAGE, DEFEND) may only push it toward Defensive.
+         * @enum {string}
+         */
+        FxsCamp: "DEFENSIVE" | "AGGRESSIVE";
+        FxsCampBotPick: {
+            Mode?: components["schemas"]["BotValMode"];
+            Mode_?: components["schemas"]["BotValMode"];
+            Val?: components["schemas"]["FxsCamp"];
+            Opts?: components["schemas"]["FxsCamp"][] | null;
+        };
+        /**
+         * @description Why a leg closed, as the EA reports it (`CRSN`).
+         * @enum {string}
+         */
+        FxsCloseReason: "UNK" | "TP" | "SL" | "TS" | "GTP" | "API" | "EA" | "MAN" | "SO" | "RBL" | "DAY" | "ETRAIL";
+        /** @description TP538 (Q848-A): one pair's answer inside an ask (was FxsFtrdFadvPair). Its changes follow its Decision. */
+        FxsFadvAskPair: {
+            MarketReading?: components["schemas"]["FinRatingReading"];
+            SYM?: string | null;
+            SYM6?: string | null;
+            /** @description TRENDING_UP, TRENDING_DOWN, RANGING, VOLATILE or NEWS_RISK. */
+            Condition?: string | null;
+            ConditionWhy?: string | null;
+            /** @description The FinGraph reading in this ask's input, kept when Ask-First is accepted later. */
+            SignalSide?: string | null;
+            ConfidenceBand?: string | null;
+            /** @description TP523 Q556-A: the pair was on Watch: shown, never applied. */
+            Watch?: boolean;
+            /** @description The stance in force on the pair when the answer came (the folded card's "now -> proposed"). */
+            StanceBefore?: string | null;
+            /** @description Which new entries the stance allows: BOTH, BUY_ONLY, SELL_ONLY or STAY_OUT. */
+            Stance?: string | null;
+            StanceWhy?: string | null;
+            /**
+             * Format: date-time
+             * @description When the stance ends: 24 hours at most after the ask.
+             */
+            StanceUntil?: string | null;
+            Decision?: components["schemas"]["FadvDecision"];
+            Decision_?: components["schemas"]["FadvDecision"];
+            /** Format: date-time */
+            DecidedAt?: string | null;
+            /** @description The owner or a Trader (their sign-in), or Fadv itself (AUTO and NARROWED). */
+            DecidedBy?: string | null;
+            /**
+             * @description TP538 Q853-A: the pair's Ftrd mode Fadv proposes (WATCH, EXITS or FULL); null: no change. Lowering it applies
+             *                 at once like a narrowing stance; raising it waits for Accept, even under Auto-Apply.
+             */
+            ModeChange?: string | null;
+            /** @description The pair's mode when the ask was answered (what Undo and Decline put back). */
+            ModeBefore?: string | null;
+            ModeWhy?: string | null;
+            Changes?: components["schemas"]["FxsFadvChange"][] | null;
+        };
+        /**
+         * @description One value Fadv wants changed, old to new (was FxsFtrdFadvChange). FC.Com.Doms.FxsFadvChange.Refused holds the reason the
+         *                 code refused it.
+         */
+        FxsFadvChange: {
+            /**
+             * @description A pair's: BTPP, STPP, BSLP, SSLP, BTSP, STSP, ENTRY.NEWSFILTER, AMODE.BUY, AMODE.SELL, NLOT, LGP, GGP, LMAX, GMAX,
+             *                 LMUL, GMUL, a pair value (BRISK …) or (Q853-A) BADDCAP / SADDCAP, the per-side add cap. The account's: WARM.* and HOT.*,
+             *                 an account number, or (Q853-A) HEDGE, the account's hedge switch.
+             */
+            Field?: string | null;
+            Old?: string | null;
+            New?: string | null;
+            /** @description SHARPEN or LOOSEN. */
+            Direction?: string | null;
+            Why?: string | null;
+            Refused?: string | null;
+            Decision?: components["schemas"]["FadvDecision"];
+            Decision_?: components["schemas"]["FadvDecision"];
+        };
+        /**
+         * @description TP529: the account's L3 module, independent of the deterministic Ftrd settings. TP538: it also holds the member's
+         *                 notice switches (Q851-A) and the answer Undo reverts (moved from FtrdAuto.UndoAdviceId, so Ftrd's block keeps no Fadv
+         *                 field).
+         */
+        FxsFadvSettings: {
+            Enabled?: boolean;
+            AdviceTime?: string | null;
+            AdviceMode?: string | null;
+            EveryFourHours?: boolean;
+            PaidReasks?: boolean;
+            Manual?: boolean;
+            /** @description Only opt-outs are stored, so a pair added later starts included. */
+            ExcludedSymbols?: string[] | null;
+            /** Format: int32 */
+            AsksToday?: number;
+            /** Format: date-time */
+            DayKey?: string | null;
+            IncludedUsed?: boolean;
+            /** Format: date-time */
+            LastAdviceAt?: string | null;
+            /** @description TP538 Q851-A: email the member when an answer is ready, applied or failed. On by default. */
+            NotifyEmail?: boolean;
+            /** @description TP538 Q851-A: tell the member on the FinCopy bot (Telegram). On by default. */
+            NotifyBot?: boolean;
+            /** @description TP538: the applied answer Undo reverts (an fc_fadv_ask id); null when there is none. */
+            UndoAskId?: string | null;
+        };
+        /** @description TP538 Q852-A: one web page the ask's research read. */
+        FxsFadvSource: {
+            Title?: string | null;
+            Site?: string | null;
+            Url?: string | null;
+            /**
+             * Format: date-time
+             * @description When the page was published, when the research knows it.
+             */
+            At?: string | null;
+            /** @description The pair it was read for; null for the whole market. */
+            SYM?: string | null;
+        };
+        /** @description TP538: one value Fadv set on a pair (FxsFadvChange.Field and its New), and the answer that set it. */
+        FxsFtrdAdvised: {
             Field?: string | null;
             Value?: string | null;
             AskId?: string | null;
             /** Format: date-time */
             At?: string;
         };
+        FxsFtrdAutoSettings: {
+            /** Format: double */
+            DdStartBalance?: number;
+            /** Format: double */
+            DdPeakEquity?: number;
+            Granted?: boolean;
+            State?: string | null;
+            BreakerTripped?: boolean;
+            BreakerReason?: string | null;
+            /** Format: date-time */
+            BreakerTrippedAt?: string | null;
+            /**
+             * Format: date-time
+             * @description Broker-local day key used to reset the daily loss breaker across a date boundary.
+             */
+            BrokerDayKey?: string | null;
+            TradingHours?: string | null;
+            /** Format: double */
+            MaximumHoldHours?: number;
+            /** Format: double */
+            DayFirmPct?: number;
+            /** Format: double */
+            DayClosePct?: number;
+            /** Format: double */
+            DdFirmPct?: number;
+            /** Format: double */
+            DdClosePct?: number;
+            DdMeasure?: string | null;
+            /**
+             * Format: int32
+             * @description T709 (Q375-A): most Ftrd trades open on one side at once (the risk dial's "most open per side", standing on its
+             *                 own). It counts on a GRID side; every other method opens only on a flat side.
+             */
+            OpenPerSide?: number;
+        };
         /**
-         * @description TP545 (Q932-A): one DYNM ledger on a pair: the money its steps have lost and not won back. AIBot writes it when step 1
+         * @description TP545 (Q932-A): one DYNM ledger on a pair: the money its steps have lost and not won back. Ftrd writes it when step 1
          *                 opens, on each step's close, when it waits (once per reason) and when it closes; the rules pass, the pair's view and the hourly
-         *                 record read it. FC.Com.Doms.FxsAIBotDynLedger.Step is the step the ledger is on: the open step, or after a close that left it owing the next
-         *                 one, awaited while FC.Com.Doms.FxsAIBotDynLedger.NextAfter is set (its side is chosen when it opens, Q931-A).
+         *                 record read it. FC.Com.Doms.FxsFtrdDynLedger.Step is the step the ledger is on: the open step, or after a close that left it owing the next
+         *                 one, awaited while FC.Com.Doms.FxsFtrdDynLedger.NextAfter is set (its side is chosen when it opens, Q931-A).
          */
-        FxsAIBotDynLedger: {
+        FxsFtrdDynLedger: {
             /**
              * Format: int32
              * @description The step the ledger is on, 1 to DYMAX.
@@ -5021,23 +5223,23 @@ export interface components {
             EndReason_?: components["schemas"]["DynEnd"];
             /**
              * @description Q934-A: the reason the next step last waited for (the posture, the account, the pair's record, the gate ...), so
-             *                 AIBOT_DYN_WAIT is written once per reason, not on every pass; cleared when a step opens or closes.
+             *                 FTRD_DYN_WAIT is written once per reason, not on every pass; cleared when a step opens or closes.
              */
             WaitWhy?: string | null;
         };
         /**
-         * @description T701 (Q8-A): when Full auto opens a side on a FinGraph reading change. T709 (Q378-A, Q385-A): the signal, trend,
+         * @description T701 (Q8-A): when FinTrader opens a side on a FinGraph reading change. T709 (Q378-A, Q385-A): the signal, trend,
          *                 confidence and score minimums moved into the account's signal sets (FxsAcct.SigWarm, read through the shared SigMinsHlp.Passes);
          *                 the pair keeps only the FinNews filter.
          */
-        FxsAIBotEntryRules: {
+        FxsFtrdEntryRules: {
             /** @description Skip a side that FinNews of the last 24 hours on the pair's currencies leans against. */
             NewsFilter?: boolean;
             TrendGuard?: components["schemas"]["TrendGuard"];
             TaGuard?: components["schemas"]["TaGuard"];
         };
         /** @description Value fields copied into AI audit records without depending on the mutable live account document. */
-        FxsAIBotOrderLink: {
+        FxsFtrdOrderLink: {
             AutoDecisionId?: string | null;
             OrderId?: string | null;
             /** Format: int64 */
@@ -5045,191 +5247,40 @@ export interface components {
             Symbol?: string | null;
             Side?: string | null;
         };
-        /** @description The advisor horizon and allowed exit types. The side method alone decides SL versus ladder (Q461-A). */
-        FxsAIBotPreferences: {
+        /** @description The fadv horizon and allowed exit types. The side method alone decides SL versus ladder (Q461-A). */
+        FxsFtrdPreferences: {
             Horizon?: string | null;
             AllowedExitModes?: string[] | null;
         };
         /**
-         * @description TP496 Q285-A: the AIBot limits a strategy carries to the accounts on it, the fields of FC.Com.Doms.FxsFullAutoSettings
-         *                 a member edits on the AIBot page. Never the switch (State), the grant, the breaker's state or a counter: those stay each
+         * @description TP496 Q285-A: the Ftrd limits a strategy carries to the accounts on it, the fields of FC.Com.Doms.FxsFtrdAutoSettings
+         *                 a member edits on the Ftrd page. Never the switch (State), the grant, the breaker's state or a counter: those stay each
          *                 account's. A null field is not part of the strategy and never travels; a cascade writes only the fields the strategy holds.
          *                 T709: the numbers are ranges (Q387-A), a cascade sends each one's Def (Q389-A); the risk dial and its ceiling are gone (Q375-A);
-         *                 FC.Com.Doms.FxsAIBotStgLimits.OpenPerSide is the dial step's "most open per side" standing on its own. The daily loss is ACCSTG.DAYSL, the
+         *                 FC.Com.Doms.FxsFtrdStgLimits.OpenPerSide is the dial step's "most open per side" standing on its own. The daily loss is ACCSTG.DAYSL, the
          *                 field the EA reads (Q396-A).
          */
-        FxsAIBotStgLimits: {
+        FxsFtrdStgLimits: {
             OpenPerSide?: components["schemas"]["DecRng"];
             TradingHours?: string | null;
             MaximumHoldHours?: components["schemas"]["DecRng"];
         };
-        FxsAIBotStgPair: {
+        FxsFtrdStgPair: {
             Mode?: string | null;
-            Entry?: components["schemas"]["FxsAIBotEntryRules"];
+            Entry?: components["schemas"]["FxsFtrdEntryRules"];
         };
         /**
-         * @description A strategy's AIBot block. FC.Com.Doms.FxsAIBotStrategy.Preferences are the New bot wizard's policy boundaries for the model, not a
-         *                 trade plan. TP496 Q285-A: FC.Com.Doms.FxsAIBotStrategy.Limits and FC.Com.Doms.FxsAIBotStrategy.PairDefaults are the AIBot settings the strategy carries to
+         * @description A strategy's Ftrd block. FC.Com.Doms.FxsFtrdStrategy.Preferences are the New bot wizard's policy boundaries for the model, not a
+         *                 trade plan. TP496 Q285-A: FC.Com.Doms.FxsFtrdStrategy.Limits and FC.Com.Doms.FxsFtrdStrategy.PairDefaults are the Ftrd settings the strategy carries to
          *                 its accounts and their pairs through a cascade, as its ACCSTG and SYMSTG carry the EA settings.
          */
-        FxsAIBotStrategy: {
+        FxsFtrdStrategy: {
             Kind?: string | null;
-            Preferences?: components["schemas"]["FxsAIBotPreferences"];
+            Preferences?: components["schemas"]["FxsFtrdPreferences"];
             PlaybookVersionId?: string | null;
-            Limits?: components["schemas"]["FxsAIBotStgLimits"];
-            PairDefaults?: components["schemas"]["FxsAIBotStgPair"];
+            Limits?: components["schemas"]["FxsFtrdStgLimits"];
+            PairDefaults?: components["schemas"]["FxsFtrdStgPair"];
             Camp?: components["schemas"]["FxsCamp"];
-        };
-        /** @description TP538 (Q848-A): one pair's answer inside an ask (was FxsAIBotAdvisorPair). Its changes follow its Decision. */
-        FxsAdvAskPair: {
-            SYM?: string | null;
-            SYM6?: string | null;
-            /** @description TRENDING_UP, TRENDING_DOWN, RANGING, VOLATILE or NEWS_RISK. */
-            Condition?: string | null;
-            ConditionWhy?: string | null;
-            /** @description The FinGraph reading in this ask's input, kept when Ask-First is accepted later. */
-            SignalSide?: string | null;
-            ConfidenceBand?: string | null;
-            /** @description TP523 Q556-A: the pair was on Watch: shown, never applied. */
-            Watch?: boolean;
-            /** @description The stance in force on the pair when the answer came (the folded card's "now -> proposed"). */
-            StanceBefore?: string | null;
-            /** @description Which new entries the stance allows: BOTH, BUY_ONLY, SELL_ONLY or STAY_OUT. */
-            Stance?: string | null;
-            StanceWhy?: string | null;
-            /**
-             * Format: date-time
-             * @description When the stance ends: 24 hours at most after the ask.
-             */
-            StanceUntil?: string | null;
-            Decision?: components["schemas"]["AdvDecision"];
-            Decision_?: components["schemas"]["AdvDecision"];
-            /** Format: date-time */
-            DecidedAt?: string | null;
-            /** @description The owner or a Trader (their sign-in), or Advisor itself (AUTO and NARROWED). */
-            DecidedBy?: string | null;
-            /**
-             * @description TP538 Q853-A: the pair's AIBot mode Advisor proposes (WATCH, EXITS or FULL); null: no change. Lowering it applies
-             *                 at once like a narrowing stance; raising it waits for Accept, even under Auto-Apply.
-             */
-            ModeChange?: string | null;
-            /** @description The pair's mode when the ask was answered (what Undo and Decline put back). */
-            ModeBefore?: string | null;
-            ModeWhy?: string | null;
-            Changes?: components["schemas"]["FxsAdvChange"][] | null;
-        };
-        /**
-         * @description One value Advisor wants changed, old to new (was FxsAIBotAdvisorChange). FC.Com.Doms.FxsAdvChange.Refused holds the reason the
-         *                 code refused it.
-         */
-        FxsAdvChange: {
-            /**
-             * @description A pair's: BTPP, STPP, BSLP, SSLP, BTSP, STSP, ENTRY.NEWSFILTER, AMODE.BUY, AMODE.SELL, NLOT, LGP, GGP, LMAX, GMAX,
-             *                 LMUL, GMUL, a pair value (BRISK …) or (Q853-A) BADDCAP / SADDCAP, the per-side add cap. The account's: WARM.* and HOT.*,
-             *                 an account number, or (Q853-A) HEDGE, the account's hedge switch.
-             */
-            Field?: string | null;
-            Old?: string | null;
-            New?: string | null;
-            /** @description SHARPEN or LOOSEN. */
-            Direction?: string | null;
-            Why?: string | null;
-            Refused?: string | null;
-            Decision?: components["schemas"]["AdvDecision"];
-            Decision_?: components["schemas"]["AdvDecision"];
-        };
-        /** @description TP538 Q852-A: one web page the ask's research read. */
-        FxsAdvSource: {
-            Title?: string | null;
-            Site?: string | null;
-            Url?: string | null;
-            /**
-             * Format: date-time
-             * @description When the page was published, when the research knows it.
-             */
-            At?: string | null;
-            /** @description The pair it was read for; null for the whole market. */
-            SYM?: string | null;
-        };
-        /**
-         * @description TP529: the account's L3 module, independent of the deterministic AIBot settings. TP538: it also holds the member's
-         *                 notice switches (Q851-A) and the answer Undo reverts (moved from FullAuto.UndoAdviceId, so AIBot's block keeps no Advisor
-         *                 field).
-         */
-        FxsAdvisorSettings: {
-            Enabled?: boolean;
-            AdviceTime?: string | null;
-            AdviceMode?: string | null;
-            EveryFourHours?: boolean;
-            PaidReasks?: boolean;
-            Manual?: boolean;
-            /** @description Only opt-outs are stored, so a pair added later starts included. */
-            ExcludedSymbols?: string[] | null;
-            /** Format: int32 */
-            AsksToday?: number;
-            /** Format: date-time */
-            DayKey?: string | null;
-            IncludedUsed?: boolean;
-            /** Format: date-time */
-            LastAdviceAt?: string | null;
-            /** @description TP538 Q851-A: email the member when an answer is ready, applied or failed. On by default. */
-            NotifyEmail?: boolean;
-            /** @description TP538 Q851-A: tell the member on the FinCopy bot (Telegram). On by default. */
-            NotifyBot?: boolean;
-            /** @description TP538: the applied answer Undo reverts (an fc_adv_ask id); null when there is none. */
-            UndoAskId?: string | null;
-        };
-        /**
-         * @description TP545 (Q928-C, Q929-A, Q948-A): the account's camp, a value with its state (Fixed or Strategy, never My range). Each moves the values
-         *                 its preset names (FxsCamps.Preset) that are not Fixed; AIBot's posture (MANAGE, DEFEND) may only push it toward Defensive.
-         * @enum {string}
-         */
-        FxsCamp: "DEFENSIVE" | "AGGRESSIVE";
-        FxsCampBotPick: {
-            Mode?: components["schemas"]["BotValMode"];
-            Mode_?: components["schemas"]["BotValMode"];
-            Val?: components["schemas"]["FxsCamp"];
-            Opts?: components["schemas"]["FxsCamp"][] | null;
-        };
-        /**
-         * @description Why a leg closed, as the EA reports it (`CRSN`).
-         * @enum {string}
-         */
-        FxsCloseReason: "UNK" | "TP" | "SL" | "TS" | "GTP" | "API" | "EA" | "MAN" | "SO" | "RBL" | "DAY" | "ETRAIL";
-        FxsFullAutoSettings: {
-            /** Format: double */
-            DdStartBalance?: number;
-            /** Format: double */
-            DdPeakEquity?: number;
-            Granted?: boolean;
-            State?: string | null;
-            BreakerTripped?: boolean;
-            BreakerReason?: string | null;
-            /** Format: date-time */
-            BreakerTrippedAt?: string | null;
-            /**
-             * Format: date-time
-             * @description Broker-local day key used to reset the daily loss breaker across a date boundary.
-             */
-            BrokerDayKey?: string | null;
-            TradingHours?: string | null;
-            /** Format: double */
-            MaximumHoldHours?: number;
-            /** Format: double */
-            DayFirmPct?: number;
-            /** Format: double */
-            DayClosePct?: number;
-            /** Format: double */
-            DdFirmPct?: number;
-            /** Format: double */
-            DdClosePct?: number;
-            DdMeasure?: string | null;
-            /**
-             * Format: int32
-             * @description T709 (Q375-A): most AIBot trades open on one side at once (the risk dial's "most open per side", standing on its
-             *                 own). It counts on a GRID side; every other method opens only on a flat side.
-             */
-            OpenPerSide?: number;
         };
         /** @enum {string} */
         FxsOrderAction: "NEW" | "AVL" | "AVG" | "CLO" | "CLA" | "CLG" | "STP" | "CSL" | "MOD" | "RBL";
@@ -5269,7 +5320,7 @@ export interface components {
             /** Format: double */
             SentSLP?: number | null;
             SentHRSL?: boolean | null;
-            /** @description Who wrote the change (a name, AIBot, AIAdvisor, an admin, the EA) and when FinCopy held it. */
+            /** @description Who wrote the change (a name, Ftrd, Fadv, an admin, the EA) and when FinCopy held it. */
             By?: string | null;
             /** Format: date-time */
             At?: string;
@@ -5307,7 +5358,7 @@ export interface components {
              * @description Its P/L now.
              */
             PRO?: number;
-            /** @description Who opened it, as FinCopy records it (Outside, Adopted, AIBotAuto, Member ...). */
+            /** @description Who opened it, as FinCopy records it (Outside, Adopted, FtrdAuto, Member ...). */
             Source?: string | null;
         };
         /** @enum {string} */
@@ -5323,6 +5374,69 @@ export interface components {
         };
         /** @enum {string} */
         ObservedTermState: "Unknown" | "Starting" | "Running" | "Stopped" | "Faulted" | "Removed";
+        RatingCalendar: {
+            Next?: components["schemas"]["RatingCalendarEvent"][] | null;
+            Pause?: boolean;
+            Why?: string | null;
+        };
+        RatingCalendarEvent: {
+            Currency?: string | null;
+            Event?: string | null;
+            /** Format: date-time */
+            AtUtc?: string;
+        };
+        RatingExitSide: {
+            /** Format: double */
+            TP?: number | null;
+            /** Format: double */
+            SL?: number | null;
+        };
+        RatingExits: {
+            /** Format: double */
+            AsOf?: number;
+            Buy?: components["schemas"]["RatingExitSide"];
+            Sell?: components["schemas"]["RatingExitSide"];
+        };
+        RatingFrame: {
+            Tf?: string | null;
+            Verdict?: components["schemas"]["FrameVerdict"];
+            Strength?: components["schemas"]["FrameStrength"];
+            Why?: string | null;
+        };
+        RatingLevel: {
+            /** Format: double */
+            Px?: number;
+            Why?: string | null;
+        };
+        RatingLevels: {
+            /** Format: double */
+            AsOf?: number;
+            Support?: components["schemas"]["RatingLevel"][] | null;
+            Resistance?: components["schemas"]["RatingLevel"][] | null;
+        };
+        RatingNews: {
+            Verdict?: components["schemas"]["BlockVerdict"];
+            Breaking?: boolean;
+            Why?: string | null;
+        };
+        RatingPatterns: {
+            Completed?: components["schemas"]["BlockVerdict"];
+            Forming?: components["schemas"]["BlockVerdict"];
+            Why?: string | null;
+        };
+        RatingSwing: {
+            Bias?: string | null;
+            /** Format: double */
+            EntryLo?: number | null;
+            /** Format: double */
+            EntryHi?: number | null;
+            /** Format: double */
+            Target?: number | null;
+            /** Format: double */
+            Invalidation?: number | null;
+            Horizon?: string | null;
+            Why?: string | null;
+        };
         /** @enum {string} */
         RebalanceMode: "OFF" | "AUTO" | "MANUAL";
         ResGrp: {
@@ -5383,11 +5497,10 @@ export interface components {
         /**
          * @description TP545 (Q939-A): what the Trend guard reads beside FinGraph's medium and long trends (TA-Guard). TV: TradingView's
          *                 moving-average rating must agree too, where TradingView rates the pair (today's behaviour, and the default until a replay shows
-         *                 otherwise); TRENDS: FinGraph's trends only; FGRATE: FinGraph's own technical ratings must agree too, stored and validated but
-         *                 not available yet (FinGraph serves no ratings), so it reads as FinGraph's trends only until it does.
+         *                 otherwise); TRENDS: FinGraph's trends only. TP557 Q103-B: our TA is graded by Fadv, so the own-ratings choice is removed.
          * @enum {string}
          */
-        TaGuard: "TV" | "TRENDS" | "FGRATE";
+        TaGuard: "TV" | "TRENDS";
         TaGuardBotPick: {
             Mode?: components["schemas"]["BotValMode"];
             Mode_?: components["schemas"]["BotValMode"];
@@ -5408,7 +5521,7 @@ export interface components {
             Max?: components["schemas"]["Trend"] | null;
         };
         /**
-         * @description TP538 (Q873-A): the Trend guard, an AIBot entry rule for every method: a new entry opens only when FinGraph's medium
+         * @description TP538 (Q873-A): the Trend guard, an Ftrd entry rule for every method: a new entry opens only when FinGraph's medium
          *                 and long trends agree in the side's direction at High or above and TradingView's moving-average rating agrees (FinGraph alone
          *                 where there is no rating, Q874-A). METHOD: on for FIRR and DYNM, off for WDCA, GDCA, GRID and CONT (the default); ON: on for
          *                 every method; OFF: off for every method.
@@ -6076,7 +6189,7 @@ export interface operations {
             };
         };
     };
-    AdvisorAskSrch: {
+    FadvAskSrch: {
         parameters: {
             query?: {
                 kind?: string;
@@ -6096,7 +6209,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DtoAdvAskPreviewResPonse"];
+                    "application/json": components["schemas"]["DtoFadvAskPreviewResPonse"];
                 };
             };
             /** @description Bad Request */
@@ -6155,7 +6268,7 @@ export interface operations {
             };
         };
     };
-    AdvisorAskList: {
+    FadvAskList: {
         parameters: {
             query?: {
                 PageNo?: number;
@@ -6181,7 +6294,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DtoFxsAdvAskResPaged"];
+                    "application/json": components["schemas"]["DtoFxsFadvAskResPaged"];
                 };
             };
             /** @description Bad Request */
@@ -6240,7 +6353,7 @@ export interface operations {
             };
         };
     };
-    AdvisorAskMake: {
+    FadvAskMake: {
         parameters: {
             query?: never;
             header: {
@@ -6254,10 +6367,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json-patch+json": components["schemas"]["CmdAdvAskMake"];
-                "application/json": components["schemas"]["CmdAdvAskMake"];
-                "text/json": components["schemas"]["CmdAdvAskMake"];
-                "application/*+json": components["schemas"]["CmdAdvAskMake"];
+                "application/json-patch+json": components["schemas"]["CmdFadvAskMake"];
+                "application/json": components["schemas"]["CmdFadvAskMake"];
+                "text/json": components["schemas"]["CmdFadvAskMake"];
+                "application/*+json": components["schemas"]["CmdFadvAskMake"];
             };
         };
         responses: {
@@ -6267,7 +6380,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DtoFxsAdvAskResPonse"];
+                    "application/json": components["schemas"]["DtoFxsFadvAskResPonse"];
                 };
             };
             /** @description Bad Request */
@@ -6326,7 +6439,7 @@ export interface operations {
             };
         };
     };
-    AdvisorAskView: {
+    FadvAskView: {
         parameters: {
             query?: {
                 sent?: boolean;
@@ -6346,7 +6459,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DtoFxsAdvAskResPonse"];
+                    "application/json": components["schemas"]["DtoFxsFadvAskResPonse"];
                 };
             };
             /** @description Bad Request */
@@ -6405,7 +6518,7 @@ export interface operations {
             };
         };
     };
-    AdvisorAskPtch: {
+    FadvAskPtch: {
         parameters: {
             query?: never;
             header: {
@@ -6420,10 +6533,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json-patch+json": components["schemas"]["CmdAdvAskPtch"];
-                "application/json": components["schemas"]["CmdAdvAskPtch"];
-                "text/json": components["schemas"]["CmdAdvAskPtch"];
-                "application/*+json": components["schemas"]["CmdAdvAskPtch"];
+                "application/json-patch+json": components["schemas"]["CmdFadvAskPtch"];
+                "application/json": components["schemas"]["CmdFadvAskPtch"];
+                "text/json": components["schemas"]["CmdFadvAskPtch"];
+                "application/*+json": components["schemas"]["CmdFadvAskPtch"];
             };
         };
         responses: {
@@ -6433,7 +6546,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DtoFxsAdvAskResPonse"];
+                    "application/json": components["schemas"]["DtoFxsFadvAskResPonse"];
                 };
             };
             /** @description Bad Request */
@@ -6492,7 +6605,7 @@ export interface operations {
             };
         };
     };
-    AdvisorAskRset: {
+    FadvAskRset: {
         parameters: {
             query?: never;
             header: {
@@ -6506,10 +6619,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json-patch+json": components["schemas"]["CmdAdvAskRset"];
-                "application/json": components["schemas"]["CmdAdvAskRset"];
-                "text/json": components["schemas"]["CmdAdvAskRset"];
-                "application/*+json": components["schemas"]["CmdAdvAskRset"];
+                "application/json-patch+json": components["schemas"]["CmdFadvAskRset"];
+                "application/json": components["schemas"]["CmdFadvAskRset"];
+                "text/json": components["schemas"]["CmdFadvAskRset"];
+                "application/*+json": components["schemas"]["CmdFadvAskRset"];
             };
         };
         responses: {
@@ -6519,7 +6632,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DtoFxsAdvAskResPonse"];
+                    "application/json": components["schemas"]["DtoFxsFadvAskResPonse"];
                 };
             };
             /** @description Bad Request */
@@ -6578,7 +6691,7 @@ export interface operations {
             };
         };
     };
-    AdvisorStgView: {
+    FadvStgView: {
         parameters: {
             query?: never;
             header?: never;
@@ -6595,7 +6708,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DtoAdvStateResPonse"];
+                    "application/json": components["schemas"]["DtoFadvStateResPonse"];
                 };
             };
             /** @description Bad Request */
@@ -6654,7 +6767,7 @@ export interface operations {
             };
         };
     };
-    AdvisorStgEdit: {
+    FadvStgEdit: {
         parameters: {
             query?: never;
             header: {
@@ -6668,10 +6781,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json-patch+json": components["schemas"]["CmdAdvStgEdit"];
-                "application/json": components["schemas"]["CmdAdvStgEdit"];
-                "text/json": components["schemas"]["CmdAdvStgEdit"];
-                "application/*+json": components["schemas"]["CmdAdvStgEdit"];
+                "application/json-patch+json": components["schemas"]["CmdFadvStgEdit"];
+                "application/json": components["schemas"]["CmdFadvStgEdit"];
+                "text/json": components["schemas"]["CmdFadvStgEdit"];
+                "application/*+json": components["schemas"]["CmdFadvStgEdit"];
             };
         };
         responses: {
@@ -6681,7 +6794,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DtoAdvStateResPonse"];
+                    "application/json": components["schemas"]["DtoFadvStateResPonse"];
                 };
             };
             /** @description Bad Request */
@@ -7709,7 +7822,7 @@ export interface operations {
             };
         };
     };
-    AIBotView: {
+    FtrdView: {
         parameters: {
             query?: never;
             header?: never;
@@ -7726,7 +7839,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DtoAIBotFullAutoResPonse"];
+                    "application/json": components["schemas"]["DtoFtrdAutoResPonse"];
                 };
             };
             /** @description Bad Request */
@@ -7785,7 +7898,7 @@ export interface operations {
             };
         };
     };
-    AIBotState: {
+    FtrdState: {
         parameters: {
             query?: never;
             header: {
@@ -7799,10 +7912,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json-patch+json": components["schemas"]["CmdAIBotFullAutoState"];
-                "application/json": components["schemas"]["CmdAIBotFullAutoState"];
-                "text/json": components["schemas"]["CmdAIBotFullAutoState"];
-                "application/*+json": components["schemas"]["CmdAIBotFullAutoState"];
+                "application/json-patch+json": components["schemas"]["CmdFtrdAutoState"];
+                "application/json": components["schemas"]["CmdFtrdAutoState"];
+                "text/json": components["schemas"]["CmdFtrdAutoState"];
+                "application/*+json": components["schemas"]["CmdFtrdAutoState"];
             };
         };
         responses: {
@@ -7812,7 +7925,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DtoAIBotFullAutoResPonse"];
+                    "application/json": components["schemas"]["DtoFtrdAutoResPonse"];
                 };
             };
             /** @description Bad Request */
@@ -7871,7 +7984,7 @@ export interface operations {
             };
         };
     };
-    AIBotRetune: {
+    FtrdRetune: {
         parameters: {
             query?: never;
             header: {
@@ -7885,10 +7998,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json-patch+json": components["schemas"]["CmdAIBotRetune"];
-                "application/json": components["schemas"]["CmdAIBotRetune"];
-                "text/json": components["schemas"]["CmdAIBotRetune"];
-                "application/*+json": components["schemas"]["CmdAIBotRetune"];
+                "application/json-patch+json": components["schemas"]["CmdFtrdRetune"];
+                "application/json": components["schemas"]["CmdFtrdRetune"];
+                "text/json": components["schemas"]["CmdFtrdRetune"];
+                "application/*+json": components["schemas"]["CmdFtrdRetune"];
             };
         };
         responses: {
@@ -7898,7 +8011,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DtoAIBotFullAutoResPonse"];
+                    "application/json": components["schemas"]["DtoFtrdAutoResPonse"];
                 };
             };
             /** @description Bad Request */
@@ -7957,7 +8070,7 @@ export interface operations {
             };
         };
     };
-    AIBotSettings: {
+    FtrdSettings: {
         parameters: {
             query?: never;
             header: {
@@ -7971,10 +8084,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json-patch+json": components["schemas"]["CmdAIBotFullAutoSettings"];
-                "application/json": components["schemas"]["CmdAIBotFullAutoSettings"];
-                "text/json": components["schemas"]["CmdAIBotFullAutoSettings"];
-                "application/*+json": components["schemas"]["CmdAIBotFullAutoSettings"];
+                "application/json-patch+json": components["schemas"]["CmdFtrdAutoSettings"];
+                "application/json": components["schemas"]["CmdFtrdAutoSettings"];
+                "text/json": components["schemas"]["CmdFtrdAutoSettings"];
+                "application/*+json": components["schemas"]["CmdFtrdAutoSettings"];
             };
         };
         responses: {
@@ -7984,7 +8097,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DtoAIBotFullAutoResPonse"];
+                    "application/json": components["schemas"]["DtoFtrdAutoResPonse"];
                 };
             };
             /** @description Bad Request */
@@ -8043,7 +8156,7 @@ export interface operations {
             };
         };
     };
-    AIBotPairMode: {
+    FtrdPairMode: {
         parameters: {
             query?: never;
             header: {
@@ -8057,10 +8170,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json-patch+json": components["schemas"]["CmdAIBotPairMode"];
-                "application/json": components["schemas"]["CmdAIBotPairMode"];
-                "text/json": components["schemas"]["CmdAIBotPairMode"];
-                "application/*+json": components["schemas"]["CmdAIBotPairMode"];
+                "application/json-patch+json": components["schemas"]["CmdFtrdPairMode"];
+                "application/json": components["schemas"]["CmdFtrdPairMode"];
+                "text/json": components["schemas"]["CmdFtrdPairMode"];
+                "application/*+json": components["schemas"]["CmdFtrdPairMode"];
             };
         };
         responses: {
@@ -8070,7 +8183,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DtoAIBotFullAutoResPonse"];
+                    "application/json": components["schemas"]["DtoFtrdAutoResPonse"];
                 };
             };
             /** @description Bad Request */
@@ -8129,7 +8242,7 @@ export interface operations {
             };
         };
     };
-    AIBotPairRules: {
+    FtrdPairRules: {
         parameters: {
             query?: never;
             header: {
@@ -8143,10 +8256,10 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json-patch+json": components["schemas"]["CmdAIBotPairRules"];
-                "application/json": components["schemas"]["CmdAIBotPairRules"];
-                "text/json": components["schemas"]["CmdAIBotPairRules"];
-                "application/*+json": components["schemas"]["CmdAIBotPairRules"];
+                "application/json-patch+json": components["schemas"]["CmdFtrdPairRules"];
+                "application/json": components["schemas"]["CmdFtrdPairRules"];
+                "text/json": components["schemas"]["CmdFtrdPairRules"];
+                "application/*+json": components["schemas"]["CmdFtrdPairRules"];
             };
         };
         responses: {
@@ -8156,7 +8269,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DtoAIBotFullAutoResPonse"];
+                    "application/json": components["schemas"]["DtoFtrdAutoResPonse"];
                 };
             };
             /** @description Bad Request */
@@ -8215,7 +8328,7 @@ export interface operations {
             };
         };
     };
-    AIBotTickets: {
+    FtrdTickets: {
         parameters: {
             query?: never;
             header?: never;
@@ -8232,7 +8345,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DtoAIBotTicketsViewResPonse"];
+                    "application/json": components["schemas"]["DtoFtrdTicketsViewResPonse"];
                 };
             };
             /** @description Bad Request */
@@ -8291,7 +8404,7 @@ export interface operations {
             };
         };
     };
-    AIBotAdvice: {
+    FtrdAdvice: {
         parameters: {
             query?: never;
             header?: never;
@@ -8367,7 +8480,7 @@ export interface operations {
             };
         };
     };
-    AIBotDecisions: {
+    FtrdDecisions: {
         parameters: {
             query?: never;
             header?: never;
@@ -8384,7 +8497,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DtoAIBotFullAutoDecisionListResPonse"];
+                    "application/json": components["schemas"]["DtoFtrdAutoDecisionListResPonse"];
                 };
             };
             /** @description Bad Request */
