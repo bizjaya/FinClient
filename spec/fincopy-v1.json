@@ -1,13 +1,13 @@
 {
   "openapi": "3.0.4",
   "info": {
-    "title": "FinCopy API",
-    "description": "Your hosted MT4 and MT5 accounts: read balance, equity and positions, and place or close trades. Authenticate with a personal API key in the X-Api-Key header or with your signed-in member session; create keys in the member area under API, or have FinCopy issue one. First-party browser clients send the signed-in fincopy_member session cookie; keep API keys on trusted servers. A key reaches only its member's own accounts. Trades are asynchronous: a successful reply means the order is queued for your terminal, which picks it up within seconds; follow the change feed (or a webhook) to see it filled or rejected. Each key uses its configured requests-per-minute limit (default 60).",
+    "title": "TradePlex API",
+    "description": "Your hosted MT4 and MT5 accounts: read balance, equity and positions, and place or close trades. Authenticate with a personal API key in the X-Api-Key header or with your signed-in member session; create keys in the member area under API, or have TradePlex issue one. First-party browser clients send the signed-in fincopy_member session cookie; keep API keys on trusted servers. A key reaches only its member's own accounts. Trades are asynchronous: a successful reply means the order is queued for your terminal, which picks it up within seconds; follow the change feed (or a webhook) to see it filled or rejected. Each key uses its configured requests-per-minute limit (default 60).",
     "version": "v1"
   },
   "servers": [
     {
-      "url": "https://api.fincopy.io"
+      "url": "https://api.tradeplex.io"
     }
   ],
   "paths": {
@@ -292,7 +292,7 @@
         "tags": [
           "Accounts"
         ],
-        "summary": "Create a demo account.",
+        "summary": "Start your one free demo: a quick test of the API on one broker account, on any server. On a server that is\n            not a known demo server, send RiskAccepted true (use a demo account: on a real account the risk is yours). The demo ends\n            five minutes after its first trade opened through the API, or at its time limit; any trade still open stays at the broker.\n            One demo per member, ever.",
         "operationId": "DemoMake",
         "requestBody": {
           "content": {
@@ -918,7 +918,7 @@
         "tags": [
           "Fadv"
         ],
-        "summary": "Fadv's Review step for this account: what the next ask would send (its sections, sizes and exact text) and\n            what it costs. Kind is ON_DEMAND (Ask now) or PLAN (Let AI choose); Syms are the pairs to send (empty: the scheduled\n            selection). Nothing is sent or charged; FinCopy pays the preview's market research. The preview expires in fifteen\n            minutes. Ultra required.",
+        "summary": "Fadv's Review step for this account: what the next ask would send (its sections, sizes and exact text) and\n            what it costs. Kind is ON_DEMAND (Ask now) or PLAN (Let AI choose); Syms are the pairs to send (empty: the scheduled\n            selection). Nothing is sent or charged; TradePlex pays the preview's market research. The preview expires in fifteen\n            minutes. Every paid plan; depth is STANDARD or DEEP (Max and Ultra), empty: the account's default.",
         "operationId": "FadvAskSrch",
         "parameters": [
           {
@@ -944,6 +944,14 @@
               "items": {
                 "type": "string"
               }
+            }
+          },
+          {
+            "name": "depth",
+            "in": "query",
+            "description": "TP571 (Q142-A, Q143-A): how deep one review reads. STANDARD: a compact read of each pair's reading and stance, at a\n            flat price; every paid plan. DEEP: the whole account with web research, priced by its size; Max and Ultra\n            (PlanCatalog.DeepReviews). This text is published in the API docs, so it names no model or route (TP576, member copy rule);\n            where each depth runs is FadvService's.\n            Stored as a number with its string twin (FxsFadvAsk.Depth / Depth_, FxsFadvSettings.Depth / Depth_).",
+            "schema": {
+              "$ref": "#/components/schemas/FadvDepth"
             }
           }
         ],
@@ -1803,7 +1811,7 @@
         "tags": [
           "Fadv"
         ],
-        "summary": "Save the account's Fadv settings: on or off, the advice time (UTC) and mode (ASK or APPLY), the pairs left out\n            of scheduled asks, the every-4-hours and paid re-asks, and the email and FinCopy bot notices. ACNO must match the route.\n            Trade key and Idempotency-Key required; only the account owner's key may save.",
+        "summary": "Save the account's Fadv settings: on or off, the advice time (UTC) and mode (ASK or APPLY), the pairs left out\n            of scheduled asks, the every-4-hours and paid re-asks, and the email and TradePlex bot notices. ACNO must match the route.\n            Trade key and Idempotency-Key required; only the account owner's key may save.",
         "operationId": "FadvStgEdit",
         "parameters": [
           {
@@ -1934,7 +1942,7 @@
         "tags": [
           "Following changes"
         ],
-        "summary": "What changed on the key owner's accounts, oldest first: Account (each sync and each settings change),\n            Terminal, Pair, Order (queued, picked up, filled, refused, a HYBRID proposal and its answer) and History (settled, and\n            close details arriving later). Each row names the record and its ids; re-read it when you need all of it. Start without\n            a cursor: that returns no rows and a cursor at \"now\", so read the accounts once, then follow the feed. Keep the\n            returned cursor and call again while `More` is true. The feed runs about ten seconds behind FinCopy's writes, so a\n            write still finishing is read on a later call. `take` is 1 to 1000 (default 500).",
+        "summary": "What changed on the key owner's accounts, oldest first: Account (each sync and each settings change),\n            Terminal, Pair, Order (queued, picked up, filled, refused, a HYBRID proposal and its answer) and History (settled, and\n            close details arriving later). Each row names the record and its ids; re-read it when you need all of it. Start without\n            a cursor: that returns no rows and a cursor at \"now\", so read the accounts once, then follow the feed. Keep the\n            returned cursor and call again while `More` is true. The feed runs about ten seconds behind TradePlex's writes, so a\n            write still finishing is read on a later call. `take` is 1 to 1000 (default 500).",
         "operationId": "Changes",
         "parameters": [
           {
@@ -2117,7 +2125,7 @@
         "tags": [
           "Following changes"
         ],
-        "summary": "Set this key's webhook: an HTTPS address on port 443 that resolves to public addresses only. FinCopy then POSTs\n            the change feed to it (event \"changes\": Changes, Cursor, More), at least once and oldest first, retrying with back-off\n            and stopping after 20 failures in a row; a retry may repeat rows, and each row is safe to apply twice. Each POST carries X-FinCopy-Timestamp (Unix seconds) and X-FinCopy-Signature:\n            \"sha256=\" + lowercase hex of HMAC-SHA256(secret, timestamp + \".\" + raw body). The secret is in this reply only. Setting\n            the webhook again makes a new secret and restarts it from now. API key only, with the Trade permission.",
+        "summary": "Set this key's webhook: an HTTPS address on port 443 that resolves to public addresses only. TradePlex then POSTs\n            the change feed to it (event \"changes\": Changes, Cursor, More), at least once and oldest first, retrying with back-off\n            and stopping after 20 failures in a row; a retry may repeat rows, and each row is safe to apply twice. Each POST carries X-FinCopy-Timestamp (Unix seconds) and X-FinCopy-Signature:\n            \"sha256=\" + lowercase hex of HMAC-SHA256(secret, timestamp + \".\" + raw body). The secret is in this reply only. Setting\n            the webhook again makes a new secret and restarts it from now. API key only, with the Trade permission.",
         "operationId": "WebhookSet",
         "parameters": [
           {
@@ -3472,7 +3480,7 @@
         "tags": [
           "Other"
         ],
-        "summary": "Read the account's Ftrd and AI Fadv settings and state: advice time, apply mode, paid switches,\n            today's asks, included review, AI Fadv balance, latest advice, posture and hourly records.\n            The balance and all Fadv charging belong to FinCopy; no second wallet or Fadv is used.",
+        "summary": "Read the account's Ftrd and AI Fadv settings and state: advice time, apply mode, paid switches,\n            today's asks, included review, AI Fadv balance, latest advice, posture and hourly records.\n            The balance and all Fadv charging belong to TradePlex; no second wallet or Fadv is used.",
         "operationId": "FtrdView",
         "parameters": [
           {
@@ -7006,7 +7014,7 @@
         "tags": [
           "Strategies"
         ],
-        "summary": "What applying a strategy to this account would change, per symbol, without changing anything. The strategy is\n            one of your own or a FinCopy preset (list them with the strategies route). EA settings only: a strategy's Ftrd settings\n            never travel through this API. Needs the Trade permission on the account.",
+        "summary": "What applying a strategy to this account would change, per symbol, without changing anything. The strategy is\n            one of your own or a TradePlex preset (list them with the strategies route). EA settings only: a strategy's Ftrd settings\n            never travel through this API. Needs the Trade permission on the account.",
         "operationId": "AccountStrategyPreview",
         "parameters": [
           {
@@ -7121,7 +7129,7 @@
         "tags": [
           "Strategies"
         ],
-        "summary": "Apply a strategy (one of your own or a FinCopy preset) to this account: the account and its symbols take the strategy's settings, and a\n            side that holds orders keeps what it must keep. The reply counts what changed and what was held. A strategy's Ftrd\n            settings never travel this way: Ftrd is managed in FinCopy. Needs the Trade permission on the account.",
+        "summary": "Apply a strategy (one of your own or a TradePlex preset) to this account: the account and its symbols take the strategy's settings, and a\n            side that holds orders keeps what it must keep. The reply counts what changed and what was held. A strategy's Ftrd\n            settings never travel this way: Ftrd is managed in TradePlex. Needs the Trade permission on the account.",
         "operationId": "AccountStrategyApply",
         "parameters": [
           {
@@ -7236,7 +7244,7 @@
         "tags": [
           "Strategies"
         ],
-        "summary": "Lists the strategies the caller can apply: its own and FinCopy's presets.",
+        "summary": "Lists the strategies the caller can apply: its own and TradePlex's presets.",
         "operationId": "Strategies",
         "responses": {
           "400": {
@@ -7510,7 +7518,7 @@
         "tags": [
           "Strategies"
         ],
-        "summary": "Changes one of the caller's own strategies; omitted fields keep their values. FinCopy's presets cannot be\n            changed. Needs the Trade permission.",
+        "summary": "Changes one of the caller's own strategies; omitted fields keep their values. TradePlex's presets cannot be\n            changed. Needs the Trade permission.",
         "operationId": "StrategyPatch",
         "parameters": [
           {
@@ -7624,7 +7632,7 @@
         "tags": [
           "Strategies"
         ],
-        "summary": "Deletes one of the caller's own strategies. FinCopy's presets cannot be deleted. Needs the Trade permission.",
+        "summary": "Deletes one of the caller's own strategies. TradePlex's presets cannot be deleted. Needs the Trade permission.",
         "operationId": "StrategyVoid",
         "parameters": [
           {
@@ -8455,7 +8463,7 @@
         "tags": [
           "Trading"
         ],
-        "summary": "Adopt open trades: every market position on the account that was opened outside FinCopy becomes FinCopy's own, keeping\n            its ticket, lot, price and open time. FinCopy enables each trade's pair within the plan's pair limit (oldest trade first); a pair\n            that does not fit is refused whole and listed with its tickets. The broker TP and SL a trade holds are kept until its side gets\n            an add or the symbol's TP or SL settings change. Send Preview true to see what would happen without writing anything. Send an\n            Idempotency-Key: a retry returns the first answer. Needs the Trade permission and an EA of 2.38 or later.",
+        "summary": "Adopt open trades: every market position on the account that was opened outside TradePlex becomes TradePlex's own, keeping\n            its ticket, lot, price and open time. TradePlex enables each trade's pair within the plan's pair limit (oldest trade first); a pair\n            that does not fit is refused whole and listed with its tickets. The broker TP and SL a trade holds are kept until its side gets\n            an add or the symbol's TP or SL settings change. Send Preview true to see what would happen without writing anything. Send an\n            Idempotency-Key: a retry returns the first answer. Needs the Trade permission and an EA of 2.38 or later.",
         "operationId": "AdoptOpenTrades",
         "parameters": [
           {
@@ -8900,7 +8908,7 @@
         "tags": [
           "Trading"
         ],
-        "summary": "Make one FXS action (NEW, AVL, AVG, CLO, CLA, CLG, STP, CSL) on one side. The Idempotency-Key header is\n            required. Needs the Trade permission.",
+        "summary": "Make one FXS action (NEW, AVL, AVG, CLO, CLA, CLG, STP, CSL) on one side. The Idempotency-Key header is\n            required. Needs the Trade permission. A trade an API key opens (NEW, AVL, AVG) costs one API credit, charged as it is\n            queued and returned if the terminal never takes it; with too few API credits it is refused and nothing is sent. Closes,\n            TP / SL edits and settings are free. A signed-in member's own trades are free, at most a set number a minute and a day\n            per account.",
         "operationId": "AccountTradeMake",
         "parameters": [
           {
@@ -9022,7 +9030,7 @@
         "tags": [
           "Trading"
         ],
-        "summary": "Open a BUY and a SELL on one symbol together. The Idempotency-Key header is required. Needs the Trade permission.",
+        "summary": "Open a BUY and a SELL on one symbol together. The Idempotency-Key header is required. Needs the Trade permission.\n            Through an API key the two trades cost one API credit each, both paid before either is sent.",
         "operationId": "AccountTradeHedgeMake",
         "parameters": [
           {
@@ -9886,11 +9894,14 @@
           }
         },
         "additionalProperties": false,
-        "description": "The key's webhook: the HTTPS address (port 443 only) FinCopy POSTs to when the key's accounts change."
+        "description": "The key's webhook: the HTTPS address (port 443 only) TradePlex POSTs to when the key's accounts change."
       },
       "CmdFadvAskMake": {
         "type": "object",
         "properties": {
+          "SourceApp": {
+            "$ref": "#/components/schemas/FadvSourceApp"
+          },
           "ACNO": {
             "type": "integer",
             "format": "int64"
@@ -9914,6 +9925,9 @@
           "SaveSelection": {
             "type": "boolean",
             "description": "Keep this selection for scheduled asks (stored as Fadv.ExcludedSymbols, the pairs left out)."
+          },
+          "Depth": {
+            "$ref": "#/components/schemas/FadvDepth"
           }
         },
         "additionalProperties": false,
@@ -10261,7 +10275,7 @@
           },
           "USEPO": {
             "type": "boolean",
-            "description": "Q446-A: pending orders (USEPO), descending lots (USEDESC) and its multiple per side (BDMUL / SDMUL, × the opening\n            lot), and DCAEXP (FinCopy's DCA exponent).",
+            "description": "Q446-A: pending orders (USEPO), descending lots (USEDESC) and its multiple per side (BDMUL / SDMUL, × the opening\n            lot), and DCAEXP (TradePlex's DCA exponent).",
             "nullable": true
           },
           "USEDESC": {
@@ -10758,9 +10772,21 @@
           "BrokerPassword": {
             "type": "string",
             "nullable": true
+          },
+          "ServerName": {
+            "type": "string",
+            "nullable": true
+          },
+          "AccessPoint": {
+            "type": "string",
+            "nullable": true
+          },
+          "RiskAccepted": {
+            "type": "boolean"
           }
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "description": "TP571 Q144-A: start the member's one free demo. A listed server (BrokerServerId) or a typed one (ServerName and an\n            optional private AccessPoint), any environment. On a server that is not a known demo server RiskAccepted must be true: the\n            member ticked \"I accept the risk\" under the red warning, and the server records the tick and its time."
       },
       "CmdTermAccountExternalRef": {
         "type": "object",
@@ -10993,7 +11019,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "One record FinCopy wrote. `Entity` is Account, Terminal, Pair, Order or History; the ids say which record to\n            re-read. Order and History rows carry the order's state; Account rows the money; Terminal rows the terminal's state."
+        "description": "One record TradePlex wrote. `Entity` is Account, Terminal, Pair, Order or History; the ids say which record to\n            re-read. Order and History rows carry the order's state; Account rows the money; Terminal rows the terminal's state."
       },
       "DtoApiChangeFeed": {
         "type": "object",
@@ -11090,7 +11116,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "What an adoption did (or, in a preview, would do). Oids are the new FinCopy order ids of the adopted trades."
+        "description": "What an adoption did (or, in a preview, would do). Oids are the new TradePlex order ids of the adopted trades."
       },
       "DtoApiFxsAdoptPair": {
         "type": "object",
@@ -11118,7 +11144,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "One pair's share of an adoption: the buys and sells taken over, and whether FinCopy had to enable the pair."
+        "description": "One pair's share of an adoption: the buys and sells taken over, and whether TradePlex had to enable the pair."
       },
       "DtoApiFxsAdoptRefused": {
         "type": "object",
@@ -11141,7 +11167,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "A pair left out of an adoption, why, and the tickets still outside FinCopy."
+        "description": "A pair left out of an adoption, why, and the tickets still outside TradePlex."
       },
       "DtoApiFxsAdoptResPonse": {
         "type": "object",
@@ -11342,13 +11368,13 @@
           },
           "ParkedAt": {
             "type": "string",
-            "description": "Set when FinCopy stopped sending after 20 failures in a row. Set the webhook again to resume.",
+            "description": "Set when TradePlex stopped sending after 20 failures in a row. Set the webhook again to resume.",
             "format": "date-time",
             "nullable": true
           }
         },
         "additionalProperties": false,
-        "description": "The key's webhook. `Secret` is shown once, when the webhook is set: FinCopy signs every POST with it."
+        "description": "The key's webhook. `Secret` is shown once, when the webhook is set: TradePlex signs every POST with it."
       },
       "DtoApiWebhookPing": {
         "type": "object",
@@ -11549,6 +11575,10 @@
           "BrokerName": {
             "type": "string",
             "nullable": true
+          },
+          "KnownDemo": {
+            "type": "boolean",
+            "description": "TP571 Q144-A: a known demo server (DemoRules.IsKnownDemoServer); the demo needs no risk tick on it."
           }
         },
         "additionalProperties": false
@@ -11601,6 +11631,9 @@
             "format": "int32"
           },
           "MemberHasActive": {
+            "type": "boolean"
+          },
+          "MemberHasUsed": {
             "type": "boolean"
           }
         },
@@ -12006,7 +12039,7 @@
           },
           "DYMAX": {
             "type": "integer",
-            "description": "TP545: DYNM's ledger values (one per pair); FinCopy's own, never on the EA's wire.",
+            "description": "TP545: DYNM's ledger values (one per pair); TradePlex's own, never on the EA's wire.",
             "format": "int32",
             "nullable": true
           },
@@ -12074,6 +12107,9 @@
           "Kind": {
             "type": "string",
             "nullable": true
+          },
+          "Depth": {
+            "$ref": "#/components/schemas/FadvDepth"
           },
           "Syms": {
             "type": "array",
@@ -12153,6 +12189,9 @@
       "DtoFadvCharge": {
         "type": "object",
         "properties": {
+          "Depth": {
+            "$ref": "#/components/schemas/FadvDepth"
+          },
           "Basis": {
             "$ref": "#/components/schemas/FadvChargeBasis"
           },
@@ -12298,7 +12337,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "The staff panel's estimate (Q849-B, Q850-C): input tokens = characters ÷ 4; expected output = the average output of\n            this account's last 10 completed asks (2,500 when there are none); the prompt's model prices from FinCopy's key price list;\n            plus the research cap. Credits = ceil(TotalUsd × Markup ÷ CreditUsd)."
+        "description": "The staff panel's estimate (Q849-B, Q850-C): input tokens = characters ÷ 4; expected output = the average output of\n            this account's last 10 completed asks (2,500 when there are none); the prompt's model prices from TradePlex's key price list;\n            plus the research cap. Credits = ceil(TotalUsd × Markup ÷ CreditUsd)."
       },
       "DtoFadvLine": {
         "type": "object",
@@ -12432,7 +12471,7 @@
           },
           "Sendable": {
             "type": "boolean",
-            "description": "Fadv can send this pair (Ftrd is Watch, Exits only or FinTrader on it)."
+            "description": "Fadv can send this pair (Ftrd is Watch, Exits only or PlexTrader on it)."
           }
         },
         "additionalProperties": false,
@@ -12503,10 +12542,31 @@
           },
           "Allowed": {
             "type": "boolean",
-            "description": "The account's plan allows Fadv (Ultra), or the viewer is staff."
+            "description": "The account's plan allows Fadv (every paid plan), or the viewer is staff."
           },
           "Staff": {
             "type": "boolean"
+          },
+          "Plan": {
+            "type": "string",
+            "description": "TP571: the account's plan by name (Pro, Max, Ultra); empty without a paid seat.",
+            "nullable": true
+          },
+          "DeepAllowed": {
+            "type": "boolean",
+            "description": "TP571: the plan has deep reviews (Max, Ultra), or the account's owner is staff."
+          },
+          "IncludedDepth": {
+            "$ref": "#/components/schemas/FadvDepth"
+          },
+          "StandardCredits": {
+            "type": "number",
+            "description": "TP571: what a standard review costs, and how many pairs it reads at most.",
+            "format": "double"
+          },
+          "StandardMaxPairs": {
+            "type": "integer",
+            "format": "int32"
           },
           "OffReason": {
             "type": "string",
@@ -12655,7 +12715,10 @@
           },
           "NotifyBot": {
             "type": "boolean",
-            "description": "Q851-A: tell the member on the FinCopy bot (Telegram)."
+            "description": "Q851-A: tell the member on the TradePlex bot (Telegram)."
+          },
+          "Depth": {
+            "$ref": "#/components/schemas/FadvDepth"
           }
         },
         "additionalProperties": false,
@@ -13372,7 +13435,7 @@
           },
           "Mode": {
             "type": "string",
-            "description": "T701 (Q2-B): OFF, WATCH (Watch, TP523 Q556-A: recorded only), EXITS (Exits only) or FULL (FinTrader).",
+            "description": "T701 (Q2-B): OFF, WATCH (Watch, TP523 Q556-A: recorded only), EXITS (Exits only) or FULL (PlexTrader).",
             "nullable": true
           },
           "Entry": {
@@ -13435,12 +13498,12 @@
             "items": {
               "$ref": "#/components/schemas/FxsSlHold"
             },
-            "description": "T709 incident (Q459-A): the SL changes FinCopy holds back on this pair because they would close open trades at once,\n            one per side, each with the trades it would close and their P/L now; Confirm (Trading PIN) sends one, Discard puts the side's\n            settings back to what the EA has.",
+            "description": "T709 incident (Q459-A): the SL changes TradePlex holds back on this pair because they would close open trades at once,\n            one per side, each with the trades it would close and their P/L now; Confirm (Trading PIN) sends one, Discard puts the side's\n            settings back to what the EA has.",
             "nullable": true
           },
           "BuySlOff": {
             "type": "integer",
-            "description": "T709 incident (Q460-C): the open trades on each side Ftrd does not own (trades FinCopy does not own, adopted ones not\n            handed over, Telegram copies, tickets taken back). While a side holds any, it takes no SL; Hand to Ftrd hands them over.",
+            "description": "T709 incident (Q460-C): the open trades on each side Ftrd does not own (trades TradePlex does not own, adopted ones not\n            handed over, Telegram copies, tickets taken back). While a side holds any, it takes no SL; Hand to Ftrd hands them over.",
             "format": "int32"
           },
           "SellSlOff": {
@@ -13657,7 +13720,7 @@
           },
           "Adopted": {
             "type": "boolean",
-            "description": "T709: FinCopy adopted this trade from outside; true until Let Ftrd manage hands it over."
+            "description": "T709: TradePlex adopted this trade from outside; true until Let Ftrd manage hands it over."
           },
           "AdoptedHanded": {
             "type": "boolean"
@@ -14526,6 +14589,17 @@
       "DtoFxsFadvAsk": {
         "type": "object",
         "properties": {
+          "SourceApp": {
+            "$ref": "#/components/schemas/FadvSourceApp"
+          },
+          "SourceApp_": {
+            "$ref": "#/components/schemas/FadvSourceApp"
+          },
+          "Login": {
+            "type": "string",
+            "description": "The account's terminal login, alongside ACNO, so notices need no account fetch.",
+            "nullable": true
+          },
           "Payload": {
             "type": "array",
             "items": {
@@ -14553,6 +14627,12 @@
           "Trigger": {
             "type": "string",
             "nullable": true
+          },
+          "Depth": {
+            "$ref": "#/components/schemas/FadvDepth"
+          },
+          "Depth_": {
+            "$ref": "#/components/schemas/FadvDepth"
           },
           "AskedAt": {
             "type": "string",
@@ -15708,7 +15788,7 @@
               "FULL"
             ],
             "type": "string",
-            "description": "Read-only Ftrd mode: OFF (Off), WATCH (Watch), EXITS (Exits only), FULL (FinTrader). Set through Ftrd, never /v1.",
+            "description": "Read-only Ftrd mode: OFF (Off), WATCH (Watch), EXITS (Exits only), FULL (PlexTrader). Set through Ftrd, never /v1.",
             "nullable": true,
             "readOnly": true
           },
@@ -16231,7 +16311,7 @@
           },
           "Wait": {
             "type": "string",
-            "description": "Why the next step waits, in the member's words: the cool-off until a time, the pair off FinTrader (Q951-A), or the\n            reason the last rules pass wrote (the posture, the Defensive camp, the record, the gate, the room ...). Null while a step is\n            open, or before any pass has said why.",
+            "description": "Why the next step waits, in the member's words: the cool-off until a time, the pair off PlexTrader (Q951-A), or the\n            reason the last rules pass wrote (the posture, the Defensive camp, the record, the gate, the room ...). Null while a step is\n            open, or before any pass has said why.",
             "nullable": true
           }
         },
@@ -17409,12 +17489,16 @@
           },
           "PicFile": {
             "type": "string",
-            "description": "T709 Q412-A: the picture's file name in FinCopy's media folder (null: none, the screens show the initials).",
+            "description": "T709 Q412-A: the picture's file name in TradePlex's media folder (null: none, the screens show the initials).",
             "nullable": true
           },
           "PicUrl": {
             "type": "string",
             "description": "T709 Q412-A: the picture's path on the API's origin (`/media/stg/<file>`); null when there is none.",
+            "nullable": true
+          },
+          "PicGlyph": {
+            "type": "string",
             "nullable": true
           },
           "Rank": {
@@ -17618,7 +17702,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "One pair in a cascade preview. TP496 Q285-A: Ftrd lists the Ftrd mode, exit template and entry rule\n            changes; FtrdRefused names why the pair's Ftrd mode is not changed; ToFtrdAuto marks a pair\n            the cascade puts on FinTrader."
+        "description": "One pair in a cascade preview. TP496 Q285-A: Ftrd lists the Ftrd mode, exit template and entry rule\n            changes; FtrdRefused names why the pair's Ftrd mode is not changed; ToFtrdAuto marks a pair\n            the cascade puts on PlexTrader."
       },
       "DtoFxsStgCascadePreview": {
         "type": "object",
@@ -18310,7 +18394,7 @@
           },
           "DYMAX": {
             "type": "integer",
-            "description": "TP545: DYNM's ledger values (one per pair); FinCopy's own, never on the EA's wire.",
+            "description": "TP545: DYNM's ledger values (one per pair); TradePlex's own, never on the EA's wire.",
             "format": "int32",
             "nullable": true
           },
@@ -19445,7 +19529,7 @@
           "MEMBER"
         ],
         "type": "string",
-        "description": "TP545 (Q933-A): why a DYNM ledger closed (FxsFtrdPair.Dyn.EndReason). TP: step 1 reached its TP and nothing was owed;\n            RECOVERED: the steps won back what the ledger owed; STEPS: written off at DYMAX steps; CAP: written off when the next step could\n            not fit DYCAP % of equity at step 1's lot; MAXLOT: written off when the broker's largest lot is below step 1's lot; RESET: the\n            member reset it; MEMBER: the member changed the pair's method away from DYNM (the pair off FinTrader only makes it wait). A written-off\n            ledger (every end but TP and RECOVERED) leaves the symbol waiting 4 hours before its next step 1."
+        "description": "TP545 (Q933-A): why a DYNM ledger closed (FxsFtrdPair.Dyn.EndReason). TP: step 1 reached its TP and nothing was owed;\n            RECOVERED: the steps won back what the ledger owed; STEPS: written off at DYMAX steps; CAP: written off when the next step could\n            not fit DYCAP % of equity at step 1's lot; MAXLOT: written off when the broker's largest lot is below step 1's lot; RESET: the\n            member reset it; MEMBER: the member changed the pair's method away from DYNM (the pair off PlexTrader only makes it wait). A written-off\n            ledger (every end but TP and RECOVERED) leaves the symbol waiting 4 hours before its next step 1."
       },
       "DynGate": {
         "enum": [
@@ -19546,6 +19630,22 @@
         ],
         "type": "string",
         "description": "TP538 Q848-A: what became of one pair's part of an answer, or of its account block. AUTO: applied by itself\n            (Auto-Apply). NARROWED: a narrowing stance or a lower Ftrd mode applied at once under Ask-First, the rest still waiting.\n            NONE: waiting, or a Watch pair."
+      },
+      "FadvDepth": {
+        "enum": [
+          "STANDARD",
+          "DEEP"
+        ],
+        "type": "string",
+        "description": "TP571 (Q142-A, Q143-A): how deep one review reads. STANDARD: a compact read of each pair's reading and stance, at a\n            flat price; every paid plan. DEEP: the whole account with web research, priced by its size; Max and Ultra\n            (PlanCatalog.DeepReviews). This text is published in the API docs, so it names no model or route (TP576, member copy rule);\n            where each depth runs is FadvService's.\n            Stored as a number with its string twin (FxsFadvAsk.Depth / Depth_, FxsFadvSettings.Depth / Depth_)."
+      },
+      "FadvSourceApp": {
+        "enum": [
+          "TRADEPLEX",
+          "FINQUEST"
+        ],
+        "type": "string",
+        "description": "The app that sent a PlexAdvisor ask and owns its email and bot notices. Activity is always recorded.\n            Stored as a number with its string twin (FxsFadvAsk.SourceApp / SourceApp_); the wire uses the string key."
       },
       "FadvTilt": {
         "enum": [
@@ -19869,16 +19969,22 @@
           },
           "NotifyBot": {
             "type": "boolean",
-            "description": "TP538 Q851-A: tell the member on the FinCopy bot (Telegram). On by default."
+            "description": "TP538 Q851-A: tell the member on the TradePlex bot (Telegram). On by default."
           },
           "UndoAskId": {
             "type": "string",
             "description": "TP538: the applied answer Undo reverts (an fc_fadv_ask id); null when there is none.",
             "nullable": true
+          },
+          "Depth": {
+            "$ref": "#/components/schemas/FadvDepth"
+          },
+          "Depth_": {
+            "$ref": "#/components/schemas/FadvDepth"
           }
         },
         "additionalProperties": false,
-        "description": "TP529: the account's L3 module, independent of the deterministic Ftrd settings. TP538: it also holds the member's\n            notice switches (Q851-A) and the answer Undo reverts (moved from FtrdAuto.UndoAdviceId, so Ftrd's block keeps no Fadv\n            field)."
+        "description": "TP529: the account's L3 module, independent of the deterministic Ftrd settings. TP538: it also holds the member's\n            notice switches (Q851-A) and the answer Undo reverts (moved from FtrdAuto.UndoAdviceId, so Ftrd's block keeps no Fadv\n            field). TP571: the depth its scheduled reviews run at."
       },
       "FxsFadvSource": {
         "type": "object",
@@ -20107,7 +20213,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "T701 (Q8-A): when FinTrader opens a side on a FinGraph reading change. T709 (Q378-A, Q385-A): the signal, trend,\n            confidence and score minimums moved into the account's signal sets (FxsAcct.SigWarm, read through the shared SigMinsHlp.Passes);\n            the pair keeps only the FinNews filter."
+        "description": "T701 (Q8-A): when PlexTrader opens a side on a FinGraph reading change. T709 (Q378-A, Q385-A): the signal, trend,\n            confidence and score minimums moved into the account's signal sets (FxsAcct.SigWarm, read through the shared SigMinsHlp.Passes);\n            the pair keeps only the FinNews filter."
       },
       "FxsFtrdOrderLink": {
         "type": "object",
@@ -20333,7 +20439,7 @@
           },
           "By": {
             "type": "string",
-            "description": "Who wrote the change (a name, Ftrd, Fadv, an admin, the EA) and when FinCopy held it.",
+            "description": "Who wrote the change (a name, Ftrd, Fadv, an admin, the EA) and when TradePlex held it.",
             "nullable": true
           },
           "At": {
@@ -20376,7 +20482,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "T709 incident (Q459-A): a change of one side's SL that FinCopy holds back because it would close open trades at once. The pair's\nsettings (SYMSTG) keep the new values; the EA keeps getting what it has (the Sent fields) until the member confirms the change\nwith the Trading PIN, discards it (the side's settings go back to what the EA has), or the side holds no trade any more.\nA record with FC.Com.Doms.FxsSlHold.Confirmed set is the member's go-ahead for exactly these values: the next sync sends them."
+        "description": "T709 incident (Q459-A): a change of one side's SL that TradePlex holds back because it would close open trades at once. The pair's\nsettings (SYMSTG) keep the new values; the EA keeps getting what it has (the Sent fields) until the member confirms the change\nwith the Trading PIN, discards it (the side's settings go back to what the EA has), or the side holds no trade any more.\nA record with FC.Com.Doms.FxsSlHold.Confirmed set is the member's go-ahead for exactly these values: the next sync sends them."
       },
       "FxsSlHoldTrade": {
         "type": "object",
@@ -20405,7 +20511,7 @@
           },
           "Source": {
             "type": "string",
-            "description": "Who opened it, as FinCopy records it (Outside, Adopted, FtrdAuto, Member ...).",
+            "description": "Who opened it, as TradePlex records it (Outside, Adopted, FtrdAuto, Member ...).",
             "nullable": true
           }
         },
@@ -21041,11 +21147,11 @@
     },
     {
       "name": "Strategies",
-      "description": "Your strategies and FinCopy's presets: create, change and delete them, and preview or apply one to an account."
+      "description": "Your strategies and TradePlex's presets: create, change and delete them, and preview or apply one to an account."
     },
     {
       "name": "Fadv",
-      "description": "FinAdvisor reviews an account and proposes changes to FinTrader's settings: preview and send an ask, read its answer, accept or decline it pair by pair, undo it, and its settings."
+      "description": "PlexAdvisor reviews an account and proposes changes to PlexTrader's settings: preview and send an ask, read its answer, accept or decline it pair by pair, undo it, and its settings."
     },
     {
       "name": "Signals and alerts",

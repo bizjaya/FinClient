@@ -125,7 +125,7 @@ class CmdApiFxsStgApply(TypedDict, total=False):
     ISNO: int
 
 class CmdApiWebhookSet(TypedDict, total=False):
-    """The key's webhook: the HTTPS address (port 443 only) FinCopy POSTs to when the key's accounts
+    """The key's webhook: the HTTPS address (port 443 only) TradePlex POSTs to when the key's accounts
     change.
     """
     Url: Optional[str]
@@ -135,6 +135,7 @@ class CmdFadvAskMake(TypedDict, total=False):
     without one it is
     priced now. Returns at once with the ask (QUEUED); the runner answers it.
     """
+    SourceApp: "FadvSourceApp"
     ACNO: int
     Kind: Optional[str]
     PreviewId: Optional[str]
@@ -144,6 +145,7 @@ class CmdFadvAskMake(TypedDict, total=False):
     """
     SaveSelection: bool
     """Keep this selection for scheduled asks (stored as Fadv.ExcludedSymbols, the pairs left out)."""
+    Depth: "FadvDepth"
 
 class CmdFadvAskPtch(TypedDict, total=False):
     ACNO: int
@@ -367,6 +369,9 @@ class CmdMemberDemoMake(TypedDict, total=False):
     BrokerServerId: Optional[str]
     Login: Optional[str]
     BrokerPassword: Optional[str]
+    ServerName: Optional[str]
+    AccessPoint: Optional[str]
+    RiskAccepted: bool
 
 class CmdTermAccountExternalRef(TypedDict, total=False):
     """The managing system's own id for a hosted account; empty clears it."""
@@ -402,7 +407,7 @@ DeployStatus = Literal["Running", "Done", "Failed", "RolledBack"]
 DesiredTermState = Literal["Running", "Stopped", "Removed"]
 
 class DtoApiChange(TypedDict, total=False):
-    """One record FinCopy wrote. `Entity` is Account, Terminal, Pair, Order or History; the ids say
+    """One record TradePlex wrote. `Entity` is Account, Terminal, Pair, Order or History; the ids say
     which record to
     re-read. Order and History rows carry the order's state; Account rows the money; Terminal rows
     the terminal's state.
@@ -444,7 +449,7 @@ class DtoApiChangeFeedResPonse(TypedDict, total=False):
     chksum: Optional[str]
 
 class DtoApiFxsAdopt(TypedDict, total=False):
-    """What an adoption did (or, in a preview, would do). Oids are the new FinCopy order ids of the
+    """What an adoption did (or, in a preview, would do). Oids are the new TradePlex order ids of the
     adopted trades.
     """
     Adopted: int
@@ -456,7 +461,7 @@ class DtoApiFxsAdopt(TypedDict, total=False):
     OpenTradeLimit: int
 
 class DtoApiFxsAdoptPair(TypedDict, total=False):
-    """One pair's share of an adoption: the buys and sells taken over, and whether FinCopy had to
+    """One pair's share of an adoption: the buys and sells taken over, and whether TradePlex had to
     enable the pair.
     """
     Symbol: Optional[str]
@@ -467,7 +472,7 @@ class DtoApiFxsAdoptPair(TypedDict, total=False):
     SellSide: "DtoApiFxsAdoptSide"
 
 class DtoApiFxsAdoptRefused(TypedDict, total=False):
-    """A pair left out of an adoption, why, and the tickets still outside FinCopy."""
+    """A pair left out of an adoption, why, and the tickets still outside TradePlex."""
     Symbol: Optional[str]
     Reason: Optional[str]
     Tickets: Optional[List[int]]
@@ -521,7 +526,7 @@ class DtoApiTermOperationResPaged(TypedDict, total=False):
     errors: Optional[List[str]]
 
 class DtoApiWebhook(TypedDict, total=False):
-    """The key's webhook. `Secret` is shown once, when the webhook is set: FinCopy signs every POST
+    """The key's webhook. `Secret` is shown once, when the webhook is set: TradePlex signs every POST
     with it.
     """
     Url: Optional[str]
@@ -530,7 +535,7 @@ class DtoApiWebhook(TypedDict, total=False):
     Failures: int
     LastError: Optional[str]
     ParkedAt: Optional[str]
-    """Set when FinCopy stopped sending after 20 failures in a row. Set the webhook again to resume."""
+    """Set when TradePlex stopped sending after 20 failures in a row. Set the webhook again to resume."""
 
 class DtoApiWebhookPing(TypedDict, total=False):
     """A webhook test: whether the receiver answered 2xx, and its HTTP status."""
@@ -583,6 +588,7 @@ class DtoBrokerServerSearch(TypedDict, total=False):
     Environment: "BrokerServerEnvironment"
     Status: "BrokerServerStatus"
     BrokerName: Optional[str]
+    KnownDemo: bool
 
 class DtoBrokerServerSearchIReadOnlyListResPonse(TypedDict, total=False):
     data: Optional[List["DtoBrokerServerSearch"]]
@@ -600,6 +606,7 @@ class DtoDemoAvailability(TypedDict, total=False):
     FreePlaces: int
     Quota: int
     MemberHasActive: bool
+    MemberHasUsed: bool
 
 class DtoDemoAvailabilityResPonse(TypedDict, total=False):
     data: "DtoDemoAvailability"
@@ -717,6 +724,7 @@ class DtoFadvAskPreview(TypedDict, total=False):
     ExpiresAt: str
     ACNO: int
     Kind: Optional[str]
+    Depth: "FadvDepth"
     Syms: Optional[List[str]]
     Chars: int
     """Characters of the exact text."""
@@ -744,6 +752,7 @@ class DtoFadvAskPreviewResPonse(TypedDict, total=False):
     chksum: Optional[str]
 
 class DtoFadvCharge(TypedDict, total=False):
+    Depth: "FadvDepth"
     Basis: "FadvChargeBasis"
     Credits: float
     Included: bool
@@ -828,7 +837,7 @@ class DtoFadvPairRow(TypedDict, total=False):
     Scheduled: bool
     """The pair is in the scheduled selection (not in Fadv.ExcludedSymbols)."""
     Sendable: bool
-    """Fadv can send this pair (Ftrd is Watch, Exits only or FinTrader on it)."""
+    """Fadv can send this pair (Ftrd is Watch, Exits only or PlexTrader on it)."""
 
 class DtoFadvPayloadBlock(TypedDict, total=False):
     Key: Optional[str]
@@ -855,8 +864,13 @@ class DtoFadvState(TypedDict, total=False):
     ACNO: int
     Login: Optional[str]
     Allowed: bool
-    """The account's plan allows Fadv (Ultra), or the viewer is staff."""
+    """The account's plan allows Fadv (every paid plan), or the viewer is staff."""
     Staff: bool
+    Plan: Optional[str]
+    DeepAllowed: bool
+    IncludedDepth: "FadvDepth"
+    StandardCredits: float
+    StandardMaxPairs: int
     OffReason: Optional[str]
     """Why Fadv cannot run on this account; null when it can."""
     Settings: "DtoFadvStg"
@@ -901,6 +915,7 @@ class DtoFadvStg(TypedDict, total=False):
     """The pairs left out of scheduled asks."""
     NotifyEmail: bool
     NotifyBot: bool
+    Depth: "FadvDepth"
 
 class DtoFcAdviceSummary(TypedDict, total=False):
     Id: Optional[str]
@@ -1375,6 +1390,10 @@ class DtoFxsBook(TypedDict, total=False):
     AMODE: "AMode"
 
 class DtoFxsFadvAsk(TypedDict, total=False):
+    SourceApp: "FadvSourceApp"
+    SourceApp_: "FadvSourceApp"
+    Login: Optional[str]
+    """The account's terminal login, alongside ACNO, so notices need no account fetch."""
     Payload: Optional[List["DtoFadvPairPayload"]]
     Id: Optional[str]
     """The ask's id."""
@@ -1382,6 +1401,8 @@ class DtoFxsFadvAsk(TypedDict, total=False):
     ACNO: int
     ISNO: int
     Trigger: Optional[str]
+    Depth: "FadvDepth"
+    Depth_: "FadvDepth"
     AskedAt: str
     Status: "FadvAskStatus"
     Status_: "FadvAskStatus"
@@ -2069,6 +2090,7 @@ class DtoFxsStg(TypedDict, total=False):
     Platforms: Optional[str]
     PicFile: Optional[str]
     PicUrl: Optional[str]
+    PicGlyph: Optional[str]
     Rank: "DtoFxsStgRank"
 
 DtoFxsStgAccStg = TypedDict(
@@ -2610,6 +2632,14 @@ FadvChargeBasis = Literal["INCLUDED", "FLAT", "SIZE"]
 
 FadvDecision = Literal["NONE", "ACCEPT", "DECLINE", "AUTO", "NARROWED"]
 
+FadvDepth = Literal["STANDARD", "DEEP"]
+
+FadvSourceApp = Literal["TRADEPLEX", "FINQUEST"]
+"""The app that sent a PlexAdvisor ask and owns its email and bot notices. Activity is always recorded.
+Stored as a number with its string twin (FxsFadvAsk.SourceApp / SourceApp_); the wire uses the
+string key.
+"""
+
 FadvTilt = Literal["DEFENSIVE", "BALANCED", "OFFENSIVE"]
 
 class FinRatingReading(TypedDict, total=False):
@@ -2702,6 +2732,8 @@ class FxsFadvSettings(TypedDict, total=False):
     NotifyEmail: bool
     NotifyBot: bool
     UndoAskId: Optional[str]
+    Depth: "FadvDepth"
+    Depth_: "FadvDepth"
 
 class FxsFadvSource(TypedDict, total=False):
     Title: Optional[str]
@@ -2841,7 +2873,7 @@ class FxsSlHold(TypedDict, total=False):
     SentSLP: Optional[float]
     SentHRSL: Optional[bool]
     By: Optional[str]
-    """Who wrote the change (a name, Ftrd, Fadv, an admin, the EA) and when FinCopy held it."""
+    """Who wrote the change (a name, Ftrd, Fadv, an admin, the EA) and when TradePlex held it."""
     At: str
     RefreshedAt: Optional[str]
     """When the trades and P/L below were last worked out (null: at FC.Com.Doms.FxsSlHold.At)."""
@@ -2863,7 +2895,7 @@ class FxsSlHoldTrade(TypedDict, total=False):
     PRO: float
     """Its P/L now."""
     Source: Optional[str]
-    """Who opened it, as FinCopy records it (Outside, Adopted, FtrdAuto, Member ...)."""
+    """Who opened it, as TradePlex records it (Outside, Adopted, FtrdAuto, Member ...)."""
 
 FxsStatus = Literal["NONE", "READY", "ACTIVE", "PENDING", "OFFLINE", "PAUSED", "PROBLEM"]
 
