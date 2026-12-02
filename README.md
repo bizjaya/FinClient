@@ -126,9 +126,12 @@ changes it; Deep otherwise spends credits priced by size.
 
 In 0.18.0 the preview helpers accept depth: `.NET PreviewFadvAsync(acno, depth: FadvDepth.DEEP)`,
 TypeScript `previewFadv(acno, undefined, [], "DEEP")`, and Python `preview_fadv(acno, depth="DEEP")`.
-For an ask sent by FinQuest, set `CmdFadvAskMake.SourceApp` to `FINQUEST`: FinQuest owns email and bot delivery, while
+For an ask sent by FinQuest, set `CmdFadvAskMake.SourceApp` to `FadvSourceApp.FINQUEST` in .NET, or `"FINQUEST"` in
+TypeScript and Python: FinQuest owns email and bot delivery, while
 TradePlex still writes Activity. Omitted or `TRADEPLEX` keeps TradePlex delivery. Ask replies carry `SourceApp`, `Id`,
 `ACNO`, `Login`, status and lifecycle timestamps, including in history and state's `Running` / `Newest`.
+`FadvSourceApp` is an enum with `TRADEPLEX` and `FINQUEST`; both `SourceApp` and its stored twin `SourceApp_` use
+those string keys on the wire. Generated TypeScript uses their union and Python their `Literal` type.
 Cancel with the existing decide helper and `{ ACNO, Cancel: true }`; decide individual symbols with its `Pairs` array
 of `{ SYM, Decision }` (`ACCEPT` / `DECLINE`). Both use the existing PATCH route and require an idempotency key.
 See the [.NET account example](dotnet/README.md#account-finadvisor). These routes require an API key, including when other

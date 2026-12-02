@@ -135,10 +135,7 @@ class CmdFadvAskMake(TypedDict, total=False):
     without one it is
     priced now. Returns at once with the ask (QUEUED); the runner answers it.
     """
-    SourceApp: Optional[str]
-    """The app responsible for email and bot notices: TRADEPLEX (default) or FINQUEST. Activity is
-    always recorded.
-    """
+    SourceApp: "FadvSourceApp"
     ACNO: int
     Kind: Optional[str]
     PreviewId: Optional[str]
@@ -1393,7 +1390,8 @@ class DtoFxsBook(TypedDict, total=False):
     AMODE: "AMode"
 
 class DtoFxsFadvAsk(TypedDict, total=False):
-    SourceApp: Optional[str]
+    SourceApp: "FadvSourceApp"
+    SourceApp_: "FadvSourceApp"
     Login: Optional[str]
     """The account's terminal login, alongside ACNO, so notices need no account fetch."""
     Payload: Optional[List["DtoFadvPairPayload"]]
@@ -2635,6 +2633,12 @@ FadvChargeBasis = Literal["INCLUDED", "FLAT", "SIZE"]
 FadvDecision = Literal["NONE", "ACCEPT", "DECLINE", "AUTO", "NARROWED"]
 
 FadvDepth = Literal["STANDARD", "DEEP"]
+
+FadvSourceApp = Literal["TRADEPLEX", "FINQUEST"]
+"""The app that sent a PlexAdvisor ask and owns its email and bot notices. Activity is always recorded.
+Stored as a number with its string twin (FxsFadvAsk.SourceApp / SourceApp_); the wire uses the
+string key.
+"""
 
 FadvTilt = Literal["DEFENSIVE", "BALANCED", "OFFENSIVE"]
 

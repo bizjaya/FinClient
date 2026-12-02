@@ -456,11 +456,9 @@ namespace Fin.Copy
     public partial class CmdFadvAskMake
     {
 
-        /// <summary>
-        /// The app responsible for email and bot notices: TRADEPLEX (default) or FINQUEST. Activity is always recorded.
-        /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("SourceApp")]
-        public string? SourceApp { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvSourceApp>))]
+        public FadvSourceApp? SourceApp { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
         public long? ACNO { get; set; } = default!;
@@ -4368,7 +4366,12 @@ namespace Fin.Copy
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("SourceApp")]
-        public string? SourceApp { get; set; } = default!;
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvSourceApp>))]
+        public FadvSourceApp? SourceApp { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SourceApp_")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvSourceApp>))]
+        public FadvSourceApp? SourceApp_ { get; set; } = default!;
 
         /// <summary>
         /// The account's terminal login, alongside ACNO, so notices need no account fetch.
@@ -8284,6 +8287,22 @@ namespace Fin.Copy
 
         [System.Runtime.Serialization.EnumMember(Value = @"DEEP")]
         DEEP = 1,
+
+    }
+
+    /// <summary>
+    /// The app that sent a PlexAdvisor ask and owns its email and bot notices. Activity is always recorded.
+    /// <br/>            Stored as a number with its string twin (FxsFadvAsk.SourceApp / SourceApp_); the wire uses the string key.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public enum FadvSourceApp
+    {
+
+        [System.Runtime.Serialization.EnumMember(Value = @"TRADEPLEX")]
+        TRADEPLEX = 0,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"FINQUEST")]
+        FINQUEST = 1,
 
     }
 

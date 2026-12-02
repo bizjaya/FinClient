@@ -1435,8 +1435,7 @@ export interface components {
          *                 priced now. Returns at once with the ask (QUEUED); the runner answers it.
          */
         CmdFadvAskMake: {
-            /** @description The app responsible for email and bot notices: TRADEPLEX (default) or FINQUEST. Activity is always recorded. */
-            SourceApp?: string | null;
+            SourceApp?: components["schemas"]["FadvSourceApp"];
             /** Format: int64 */
             ACNO?: number;
             Kind?: string | null;
@@ -3217,7 +3216,8 @@ export interface components {
          *                 (Q850-C: staff always, members while FcStg.FadvShowModelCost is on); a null field is left off the wire.
          */
         DtoFxsFadvAsk: {
-            SourceApp?: string | null;
+            SourceApp?: components["schemas"]["FadvSourceApp"];
+            SourceApp_?: components["schemas"]["FadvSourceApp"];
             /** @description The account's terminal login, alongside ACNO, so notices need no account fetch. */
             Login?: string | null;
             Payload?: components["schemas"]["DtoFadvPairPayload"][] | null;
@@ -5016,6 +5016,12 @@ export interface components {
          * @enum {string}
          */
         FadvDepth: "STANDARD" | "DEEP";
+        /**
+         * @description The app that sent a PlexAdvisor ask and owns its email and bot notices. Activity is always recorded.
+         *                 Stored as a number with its string twin (FxsFadvAsk.SourceApp / SourceApp_); the wire uses the string key.
+         * @enum {string}
+         */
+        FadvSourceApp: "TRADEPLEX" | "FINQUEST";
         /**
          * @description TP538 Q854-A: how an answer leans overall. A label, not a setting: nothing reads it but the page.
          * @enum {string}

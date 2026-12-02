@@ -6,6 +6,7 @@
   IncludedDepth, StandardCredits and StandardMaxPairs. Preview helpers in all three languages accept depth.
 - Send `SourceApp: FINQUEST` for asks whose email and bot notices FinQuest delivers. TradePlex still records Activity;
   other asks keep TradePlex delivery. Ask replies include SourceApp and Login alongside ACNO and lifecycle fields.
+- `FadvSourceApp` is an enum (`TRADEPLEX`, `FINQUEST`) in all three SDKs; ask replies also carry its `SourceApp_` twin.
 - The existing decide helpers support queued cancellation (`Cancel`) and per-symbol decisions (`Pairs`) on the same route.
 - Refresh the full FinCopy snapshot from the branch API, also carrying its existing demo eligibility and risk fields
   (`KnownDemo`, `MemberHasUsed`, `ServerName`, `AccessPoint`, `RiskAccepted`) and strategy `PicGlyph`.

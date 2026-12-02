@@ -9900,9 +9900,7 @@
         "type": "object",
         "properties": {
           "SourceApp": {
-            "type": "string",
-            "description": "The app responsible for email and bot notices: TRADEPLEX (default) or FINQUEST. Activity is always recorded.",
-            "nullable": true
+            "$ref": "#/components/schemas/FadvSourceApp"
           },
           "ACNO": {
             "type": "integer",
@@ -14592,8 +14590,10 @@
         "type": "object",
         "properties": {
           "SourceApp": {
-            "type": "string",
-            "nullable": true
+            "$ref": "#/components/schemas/FadvSourceApp"
+          },
+          "SourceApp_": {
+            "$ref": "#/components/schemas/FadvSourceApp"
           },
           "Login": {
             "type": "string",
@@ -19638,6 +19638,14 @@
         ],
         "type": "string",
         "description": "TP571 (Q142-A, Q143-A): how deep one review reads. STANDARD: a compact read of each pair's reading and stance, at a\n            flat price; every paid plan. DEEP: the whole account with web research, priced by its size; Max and Ultra\n            (PlanCatalog.DeepReviews). This text is published in the API docs, so it names no model or route (TP576, member copy rule);\n            where each depth runs is FadvService's.\n            Stored as a number with its string twin (FxsFadvAsk.Depth / Depth_, FxsFadvSettings.Depth / Depth_)."
+      },
+      "FadvSourceApp": {
+        "enum": [
+          "TRADEPLEX",
+          "FINQUEST"
+        ],
+        "type": "string",
+        "description": "The app that sent a PlexAdvisor ask and owns its email and bot notices. Activity is always recorded.\n            Stored as a number with its string twin (FxsFadvAsk.SourceApp / SourceApp_); the wire uses the string key."
       },
       "FadvTilt": {
         "enum": [

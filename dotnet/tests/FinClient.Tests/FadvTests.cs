@@ -16,7 +16,7 @@ public sealed class FadvTests
         var accounts = fin.Copy.Accounts;
         var preview = await accounts.PreviewFadvAsync(42, "PLAN", ["EURUSD", "XAUUSD"], depth: FadvDepth.DEEP);
         Assert.Equal("preview", preview.PreviewId);
-        var ask = await accounts.SendFadvAsync(42, new CmdFadvAskMake { ACNO = 42, PreviewId = preview.PreviewId, Kind = "PLAN", Depth = FadvDepth.DEEP, SourceApp = "FINQUEST" }, "send-one");
+        var ask = await accounts.SendFadvAsync(42, new CmdFadvAskMake { ACNO = 42, PreviewId = preview.PreviewId, Kind = "PLAN", Depth = FadvDepth.DEEP, SourceApp = FadvSourceApp.FINQUEST }, "send-one");
         Assert.Equal(FadvAskStatus.QUEUED, ask.Status);
         var state = await accounts.GetFadvSettingsAsync(42);
         Assert.Equal(30, state.Balance);
@@ -79,7 +79,7 @@ public sealed class FadvTests
             {"ACNO":42,"Allowed":true,"Balance":30,"AsksToday":2,"IncludedUsed":true,"UndoAskId":"ask",
              "Plan":"Ultra","DeepAllowed":true,"IncludedDepth":"STANDARD","StandardCredits":1,"StandardMaxPairs":8,
              "Settings":{"Depth":"DEEP","Enabled":true,"AdviceTime":"22:00","AdviceMode":"ASK","ExcludedSymbols":["EURUSD"],"NotifyEmail":true},
-             "Newest":{"Id":"ask","Status":"READY","CanDecide":true,"Credits":10,"Refunded":false,
+             "Newest":{"Id":"ask","Status":"READY","SourceApp":"FINQUEST","SourceApp_":"FINQUEST","CanDecide":true,"Credits":10,"Refunded":false,
                        "Pairs":[{"SYM":"EURUSD","Stance":"BUY_ONLY","Decision":"NONE"}]}}
             """, FinHttpTransport.ReadOptions)!;
         Assert.Equal(30, state.Balance);
@@ -93,6 +93,8 @@ public sealed class FadvTests
         Assert.Equal("EURUSD", state.Settings!.ExcludedSymbols!.Single());
         Assert.True(state.Settings.NotifyEmail);
         Assert.Equal(FadvAskStatus.READY, state.Newest!.Status);
+        Assert.Equal(FadvSourceApp.FINQUEST, state.Newest.SourceApp);
+        Assert.Equal(FadvSourceApp.FINQUEST, state.Newest.SourceApp_);
         Assert.Equal("BUY_ONLY", state.Newest.Pairs!.Single().Stance);
         Assert.Equal(FadvDecision.NONE, state.Newest.Pairs!.Single().Decision);
     }
