@@ -14,9 +14,9 @@ public sealed class FadvTests
         var handler = new Handler();
         using var fin = new FinClient(new FinClientOptions("owner-key"), handler);
         var accounts = fin.Copy.Accounts;
-        var preview = await accounts.PreviewFadvAsync(42, "PLAN", ["EURUSD", "XAUUSD"]);
+        var preview = await accounts.PreviewFadvAsync(42, "PLAN", ["EURUSD", "XAUUSD"], depth: FadvDepth.DEEP);
         Assert.Equal("preview", preview.PreviewId);
-        var ask = await accounts.SendFadvAsync(42, new CmdFadvAskMake { ACNO = 42, PreviewId = preview.PreviewId, Kind = "PLAN" }, "send-one");
+        var ask = await accounts.SendFadvAsync(42, new CmdFadvAskMake { ACNO = 42, PreviewId = preview.PreviewId, Kind = "PLAN", Depth = FadvDepth.DEEP, SourceApp = "FINQUEST" }, "send-one");
         Assert.Equal(FadvAskStatus.QUEUED, ask.Status);
         var state = await accounts.GetFadvSettingsAsync(42);
         Assert.Equal(30, state.Balance);
@@ -38,7 +38,7 @@ public sealed class FadvTests
             "/v1/fxs/accounts/42/fadv/settings", "/v1/fxs/accounts/42/fadv/asks", "/v1/fxs/accounts/42/fadv/asks/ask%2Fone",
             "/v1/fxs/accounts/42/fadv/asks/ask%2Fone", "/v1/fxs/accounts/42/fadv/undo",
         }, handler.Calls.Select(x => x.Url.AbsolutePath));
-        Assert.Equal("?kind=PLAN&syms=EURUSD&syms=XAUUSD", handler.Calls[0].Url.Query);
+        Assert.Equal("?kind=PLAN&depth=DEEP&syms=EURUSD&syms=XAUUSD", handler.Calls[0].Url.Query);
         Assert.Equal("?PageNo=2&PageSize=10", handler.Calls[4].Url.Query);
         Assert.Equal("?sent=true", handler.Calls[5].Url.Query);
         Assert.Equal(new[] { "send-one", "save-one", "decide-one", "undo-one" }, handler.Calls.Where(x => x.Key is not null).Select(x => x.Key));
@@ -46,6 +46,8 @@ public sealed class FadvTests
         using var sent = JsonDocument.Parse(handler.Calls[1].Body);
         Assert.Equal(42, sent.RootElement.GetProperty("ACNO").GetInt64());
         Assert.Equal("preview", sent.RootElement.GetProperty("PreviewId").GetString());
+        Assert.Equal("DEEP", sent.RootElement.GetProperty("Depth").GetString());
+        Assert.Equal("FINQUEST", sent.RootElement.GetProperty("SourceApp").GetString());
         using var saved = JsonDocument.Parse(handler.Calls[3].Body);
         Assert.False(saved.RootElement.GetProperty("Settings").GetProperty("PaidReasks").GetBoolean());
         using var decided = JsonDocument.Parse(handler.Calls[6].Body);
@@ -64,6 +66,10 @@ public sealed class FadvTests
 
         Assert.Equal("", handler.Calls[0].Url.Query);
         Assert.Equal("", handler.Calls[1].Url.Query);
+        await fin.Copy.Accounts.DecideFadvAsync(42, "ask", new() { ACNO = 42, Cancel = true }, "cancel-one");
+        using var cancelled = JsonDocument.Parse(handler.Calls[2].Body);
+        Assert.True(cancelled.RootElement.GetProperty("Cancel").GetBoolean());
+        Assert.Equal("PATCH", handler.Calls[2].Method);
     }
 
     [Fact]
@@ -71,12 +77,19 @@ public sealed class FadvTests
     {
         var state = JsonSerializer.Deserialize<DtoFadvState>("""
             {"ACNO":42,"Allowed":true,"Balance":30,"AsksToday":2,"IncludedUsed":true,"UndoAskId":"ask",
-             "Settings":{"Enabled":true,"AdviceTime":"22:00","AdviceMode":"ASK","ExcludedSymbols":["EURUSD"],"NotifyEmail":true},
+             "Plan":"Ultra","DeepAllowed":true,"IncludedDepth":"STANDARD","StandardCredits":1,"StandardMaxPairs":8,
+             "Settings":{"Depth":"DEEP","Enabled":true,"AdviceTime":"22:00","AdviceMode":"ASK","ExcludedSymbols":["EURUSD"],"NotifyEmail":true},
              "Newest":{"Id":"ask","Status":"READY","CanDecide":true,"Credits":10,"Refunded":false,
                        "Pairs":[{"SYM":"EURUSD","Stance":"BUY_ONLY","Decision":"NONE"}]}}
             """, FinHttpTransport.ReadOptions)!;
         Assert.Equal(30, state.Balance);
         Assert.True(state.IncludedUsed);
+        Assert.Equal("Ultra", state.Plan);
+        Assert.True(state.DeepAllowed);
+        Assert.Equal(FadvDepth.STANDARD, state.IncludedDepth);
+        Assert.Equal(1, state.StandardCredits);
+        Assert.Equal(8, state.StandardMaxPairs);
+        Assert.Equal(FadvDepth.DEEP, state.Settings!.Depth);
         Assert.Equal("EURUSD", state.Settings!.ExcludedSymbols!.Single());
         Assert.True(state.Settings.NotifyEmail);
         Assert.Equal(FadvAskStatus.READY, state.Newest!.Status);

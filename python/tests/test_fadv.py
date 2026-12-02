@@ -17,13 +17,17 @@ def test_fadv_routes_preserve_owner_account_commands_and_idempotency(make_client
         envelope({"Id": "ask", "Status": "READY"}),
     )
     a = client.copy.accounts
-    assert a.preview_fadv(42, "PLAN", ["EURUSD", "XAUUSD"])["PreviewId"] == "preview"
+    assert a.preview_fadv(42, "PLAN", ["EURUSD", "XAUUSD"], depth="DEEP")["PreviewId"] == "preview"
     assert path_of(transport.last) == "/v1/fxs/accounts/42/fadv/preview"
-    assert query_of(transport.last) == {"kind": ["PLAN"], "syms": ["EURUSD", "XAUUSD"]}
-    ask = a.send_fadv(42, {"ACNO": 42, "PreviewId": "preview", "Kind": "PLAN"}, idempotency_key="send-one")
+    assert query_of(transport.last) == {"kind": ["PLAN"], "syms": ["EURUSD", "XAUUSD"], "depth": ["DEEP"]}
+    ask = a.send_fadv(42, {"ACNO": 42, "PreviewId": "preview", "Kind": "PLAN",
+                           "Depth": "DEEP", "SourceApp": "FINQUEST"},
+                      idempotency_key="send-one")
     assert ask["Status"] == "QUEUED"
     assert (transport.last.method, path_of(transport.last)) == ("POST", "/v1/fxs/accounts/42/fadv/asks")
     assert json.loads(transport.last.body)["PreviewId"] == "preview"
+    assert json.loads(transport.last.body)["Depth"] == "DEEP"
+    assert json.loads(transport.last.body)["SourceApp"] == "FINQUEST"
     assert transport.last.headers["Idempotency-Key"] == "send-one"
     assert a.get_fadv_settings(42)["Balance"] == 30
     assert (transport.last.method, path_of(transport.last)) == ("GET", "/v1/fxs/accounts/42/fadv/settings")
@@ -59,3 +63,7 @@ def test_fadv_preview_and_view_send_no_query_by_default(make_client: MakeClient)
     assert query_of(transport.last) == {}
     client.copy.accounts.fadv_history_view(42, "ask")
     assert query_of(transport.last) == {}
+
+    client.copy.accounts.decide_fadv(42, "ask", {"ACNO": 42, "Cancel": True}, idempotency_key="cancel-one")
+    assert transport.last.method == "PATCH"
+    assert json.loads(transport.last.body) == {"ACNO": 42, "Cancel": True}

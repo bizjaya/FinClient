@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.18.0 (2026-12-02)
+
+- FinAdvisor settings, previews and asks carry Standard / Deep depth; state includes the account's Plan, DeepAllowed,
+  IncludedDepth, StandardCredits and StandardMaxPairs. Preview helpers in all three languages accept depth.
+- Send `SourceApp: FINQUEST` for asks whose email and bot notices FinQuest delivers. TradePlex still records Activity;
+  other asks keep TradePlex delivery. Ask replies include SourceApp and Login alongside ACNO and lifecycle fields.
+- The existing decide helpers support queued cancellation (`Cancel`) and per-symbol decisions (`Pairs`) on the same route.
+- Refresh the full FinCopy snapshot from the branch API, also carrying its existing demo eligibility and risk fields
+  (`KnownDemo`, `MemberHasUsed`, `ServerName`, `AccessPoint`, `RiskAccepted`) and strategy `PicGlyph`.
+
 ## 0.17.0 (2026-11-30)
 
 This is a breaking rename of FinCopy's public API: FinTrader replaces AIBot and FinAdvisor replaces Advisor.

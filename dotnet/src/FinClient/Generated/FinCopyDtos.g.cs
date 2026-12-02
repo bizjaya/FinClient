@@ -437,7 +437,7 @@ namespace Fin.Copy
     }
 
     /// <summary>
-    /// The key's webhook: the HTTPS address (port 443 only) FinCopy POSTs to when the key's accounts change.
+    /// The key's webhook: the HTTPS address (port 443 only) TradePlex POSTs to when the key's accounts change.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
     public partial class CmdApiWebhookSet
@@ -455,6 +455,12 @@ namespace Fin.Copy
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
     public partial class CmdFadvAskMake
     {
+
+        /// <summary>
+        /// The app responsible for email and bot notices: TRADEPLEX (default) or FINQUEST. Activity is always recorded.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("SourceApp")]
+        public string? SourceApp { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("ACNO")]
         public long? ACNO { get; set; } = default!;
@@ -476,6 +482,10 @@ namespace Fin.Copy
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("SaveSelection")]
         public bool? SaveSelection { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Depth")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvDepth>))]
+        public FadvDepth? Depth { get; set; } = default!;
 
     }
 
@@ -769,7 +779,7 @@ namespace Fin.Copy
 
         /// <summary>
         /// Q446-A: pending orders (USEPO), descending lots (USEDESC) and its multiple per side (BDMUL / SDMUL, × the opening
-        /// <br/>            lot), and DCAEXP (FinCopy's DCA exponent).
+        /// <br/>            lot), and DCAEXP (TradePlex's DCA exponent).
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("USEPO")]
         public bool? USEPO { get; set; } = default!;
@@ -1201,6 +1211,11 @@ namespace Fin.Copy
 
     }
 
+    /// <summary>
+    /// TP571 Q144-A: start the member's one free demo. A listed server (BrokerServerId) or a typed one (ServerName and an
+    /// <br/>            optional private AccessPoint), any environment. On a server that is not a known demo server RiskAccepted must be true: the
+    /// <br/>            member ticked "I accept the risk" under the red warning, and the server records the tick and its time.
+    /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
     public partial class CmdMemberDemoMake
     {
@@ -1216,6 +1231,15 @@ namespace Fin.Copy
 
         [System.Text.Json.Serialization.JsonPropertyName("BrokerPassword")]
         public string? BrokerPassword { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ServerName")]
+        public string? ServerName { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("AccessPoint")]
+        public string? AccessPoint { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("RiskAccepted")]
+        public bool? RiskAccepted { get; set; } = default!;
 
     }
 
@@ -1384,7 +1408,7 @@ namespace Fin.Copy
     }
 
     /// <summary>
-    /// One record FinCopy wrote. `Entity` is Account, Terminal, Pair, Order or History; the ids say which record to
+    /// One record TradePlex wrote. `Entity` is Account, Terminal, Pair, Order or History; the ids say which record to
     /// <br/>            re-read. Order and History rows carry the order's state; Account rows the money; Terminal rows the terminal's state.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
@@ -1499,7 +1523,7 @@ namespace Fin.Copy
     }
 
     /// <summary>
-    /// What an adoption did (or, in a preview, would do). Oids are the new FinCopy order ids of the adopted trades.
+    /// What an adoption did (or, in a preview, would do). Oids are the new TradePlex order ids of the adopted trades.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
     public partial class DtoApiFxsAdopt
@@ -1529,7 +1553,7 @@ namespace Fin.Copy
     }
 
     /// <summary>
-    /// One pair's share of an adoption: the buys and sells taken over, and whether FinCopy had to enable the pair.
+    /// One pair's share of an adoption: the buys and sells taken over, and whether TradePlex had to enable the pair.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
     public partial class DtoApiFxsAdoptPair
@@ -1556,7 +1580,7 @@ namespace Fin.Copy
     }
 
     /// <summary>
-    /// A pair left out of an adoption, why, and the tickets still outside FinCopy.
+    /// A pair left out of an adoption, why, and the tickets still outside TradePlex.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
     public partial class DtoApiFxsAdoptRefused
@@ -1707,7 +1731,7 @@ namespace Fin.Copy
     }
 
     /// <summary>
-    /// The key's webhook. `Secret` is shown once, when the webhook is set: FinCopy signs every POST with it.
+    /// The key's webhook. `Secret` is shown once, when the webhook is set: TradePlex signs every POST with it.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
     public partial class DtoApiWebhook
@@ -1729,7 +1753,7 @@ namespace Fin.Copy
         public string? LastError { get; set; } = default!;
 
         /// <summary>
-        /// Set when FinCopy stopped sending after 20 failures in a row. Set the webhook again to resume.
+        /// Set when TradePlex stopped sending after 20 failures in a row. Set the webhook again to resume.
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("ParkedAt")]
         public System.DateTimeOffset? ParkedAt { get; set; } = default!;
@@ -1894,6 +1918,12 @@ namespace Fin.Copy
         [System.Text.Json.Serialization.JsonPropertyName("BrokerName")]
         public string? BrokerName { get; set; } = default!;
 
+        /// <summary>
+        /// TP571 Q144-A: a known demo server (DemoRules.IsKnownDemoServer); the demo needs no risk tick on it.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("KnownDemo")]
+        public bool? KnownDemo { get; set; } = default!;
+
     }
 
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
@@ -1936,6 +1966,9 @@ namespace Fin.Copy
 
         [System.Text.Json.Serialization.JsonPropertyName("MemberHasActive")]
         public bool? MemberHasActive { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("MemberHasUsed")]
+        public bool? MemberHasUsed { get; set; } = default!;
 
     }
 
@@ -2226,7 +2259,7 @@ namespace Fin.Copy
         public double? SDMUL { get; set; } = default!;
 
         /// <summary>
-        /// TP545: DYNM's ledger values (one per pair); FinCopy's own, never on the EA's wire.
+        /// TP545: DYNM's ledger values (one per pair); TradePlex's own, never on the EA's wire.
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("DYMAX")]
         public int? DYMAX { get; set; } = default!;
@@ -2284,6 +2317,10 @@ namespace Fin.Copy
 
         [System.Text.Json.Serialization.JsonPropertyName("Kind")]
         public string? Kind { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Depth")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvDepth>))]
+        public FadvDepth? Depth { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("Syms")]
         public System.Collections.Generic.ICollection<string>? Syms { get; set; } = default!;
@@ -2357,6 +2394,10 @@ namespace Fin.Copy
     public partial class DtoFadvCharge
     {
 
+        [System.Text.Json.Serialization.JsonPropertyName("Depth")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvDepth>))]
+        public FadvDepth? Depth { get; set; } = default!;
+
         [System.Text.Json.Serialization.JsonPropertyName("Basis")]
         [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvChargeBasis>))]
         public FadvChargeBasis? Basis { get; set; } = default!;
@@ -2401,7 +2442,7 @@ namespace Fin.Copy
 
     /// <summary>
     /// The staff panel's estimate (Q849-B, Q850-C): input tokens = characters ÷ 4; expected output = the average output of
-    /// <br/>            this account's last 10 completed asks (2,500 when there are none); the prompt's model prices from FinCopy's key price list;
+    /// <br/>            this account's last 10 completed asks (2,500 when there are none); the prompt's model prices from TradePlex's key price list;
     /// <br/>            plus the research cap. Credits = ceil(TotalUsd × Markup ÷ CreditUsd).
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
@@ -2618,7 +2659,7 @@ namespace Fin.Copy
         public bool? Scheduled { get; set; } = default!;
 
         /// <summary>
-        /// Fadv can send this pair (Ftrd is Watch, Exits only or FinTrader on it).
+        /// Fadv can send this pair (Ftrd is Watch, Exits only or PlexTrader on it).
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("Sendable")]
         public bool? Sendable { get; set; } = default!;
@@ -2691,13 +2732,38 @@ namespace Fin.Copy
         public string? Login { get; set; } = default!;
 
         /// <summary>
-        /// The account's plan allows Fadv (Ultra), or the viewer is staff.
+        /// The account's plan allows Fadv (every paid plan), or the viewer is staff.
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("Allowed")]
         public bool? Allowed { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("Staff")]
         public bool? Staff { get; set; } = default!;
+
+        /// <summary>
+        /// TP571: the account's plan by name (Pro, Max, Ultra); empty without a paid seat.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Plan")]
+        public string? Plan { get; set; } = default!;
+
+        /// <summary>
+        /// TP571: the plan has deep reviews (Max, Ultra), or the account's owner is staff.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("DeepAllowed")]
+        public bool? DeepAllowed { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("IncludedDepth")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvDepth>))]
+        public FadvDepth? IncludedDepth { get; set; } = default!;
+
+        /// <summary>
+        /// TP571: what a standard review costs, and how many pairs it reads at most.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("StandardCredits")]
+        public double? StandardCredits { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("StandardMaxPairs")]
+        public int? StandardMaxPairs { get; set; } = default!;
 
         /// <summary>
         /// Why Fadv cannot run on this account; null when it can.
@@ -2829,10 +2895,14 @@ namespace Fin.Copy
         public bool? NotifyEmail { get; set; } = default!;
 
         /// <summary>
-        /// Q851-A: tell the member on the FinCopy bot (Telegram).
+        /// Q851-A: tell the member on the TradePlex bot (Telegram).
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("NotifyBot")]
         public bool? NotifyBot { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Depth")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvDepth>))]
+        public FadvDepth? Depth { get; set; } = default!;
 
     }
 
@@ -3394,7 +3464,7 @@ namespace Fin.Copy
         public bool? Flat { get; set; } = default!;
 
         /// <summary>
-        /// T701 (Q2-B): OFF, WATCH (Watch, TP523 Q556-A: recorded only), EXITS (Exits only) or FULL (FinTrader).
+        /// T701 (Q2-B): OFF, WATCH (Watch, TP523 Q556-A: recorded only), EXITS (Exits only) or FULL (PlexTrader).
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("Mode")]
         public string? Mode { get; set; } = default!;
@@ -3446,7 +3516,7 @@ namespace Fin.Copy
         public System.Collections.Generic.ICollection<DtoFtrdTicket>? Tickets { get; set; } = default!;
 
         /// <summary>
-        /// T709 incident (Q459-A): the SL changes FinCopy holds back on this pair because they would close open trades at once,
+        /// T709 incident (Q459-A): the SL changes TradePlex holds back on this pair because they would close open trades at once,
         /// <br/>            one per side, each with the trades it would close and their P/L now; Confirm (Trading PIN) sends one, Discard puts the side's
         /// <br/>            settings back to what the EA has.
         /// </summary>
@@ -3454,7 +3524,7 @@ namespace Fin.Copy
         public System.Collections.Generic.ICollection<FxsSlHold>? SlHolds { get; set; } = default!;
 
         /// <summary>
-        /// T709 incident (Q460-C): the open trades on each side Ftrd does not own (trades FinCopy does not own, adopted ones not
+        /// T709 incident (Q460-C): the open trades on each side Ftrd does not own (trades TradePlex does not own, adopted ones not
         /// <br/>            handed over, Telegram copies, tickets taken back). While a side holds any, it takes no SL; Hand to Ftrd hands them over.
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("BuySlOff")]
@@ -3655,7 +3725,7 @@ namespace Fin.Copy
         public string? ExitError { get; set; } = default!;
 
         /// <summary>
-        /// T709: FinCopy adopted this trade from outside; true until Let Ftrd manage hands it over.
+        /// T709: TradePlex adopted this trade from outside; true until Let Ftrd manage hands it over.
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("Adopted")]
         public bool? Adopted { get; set; } = default!;
@@ -4297,6 +4367,15 @@ namespace Fin.Copy
     public partial class DtoFxsFadvAsk
     {
 
+        [System.Text.Json.Serialization.JsonPropertyName("SourceApp")]
+        public string? SourceApp { get; set; } = default!;
+
+        /// <summary>
+        /// The account's terminal login, alongside ACNO, so notices need no account fetch.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Login")]
+        public string? Login { get; set; } = default!;
+
         [System.Text.Json.Serialization.JsonPropertyName("Payload")]
         public System.Collections.Generic.ICollection<DtoFadvPairPayload>? Payload { get; set; } = default!;
 
@@ -4317,6 +4396,14 @@ namespace Fin.Copy
 
         [System.Text.Json.Serialization.JsonPropertyName("Trigger")]
         public string? Trigger { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Depth")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvDepth>))]
+        public FadvDepth? Depth { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Depth_")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvDepth>))]
+        public FadvDepth? Depth_ { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("AskedAt")]
         public System.DateTimeOffset? AskedAt { get; set; } = default!;
@@ -5176,7 +5263,7 @@ namespace Fin.Copy
         public bool? EN { get; set; } = default!;
 
         /// <summary>
-        /// Read-only Ftrd mode: OFF (Off), WATCH (Watch), EXITS (Exits only), FULL (FinTrader). Set through Ftrd, never /v1.
+        /// Read-only Ftrd mode: OFF (Off), WATCH (Watch), EXITS (Exits only), FULL (PlexTrader). Set through Ftrd, never /v1.
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("FtrdMode")]
         [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<DtoFxsPairFtrdMode>))]
@@ -5526,7 +5613,7 @@ namespace Fin.Copy
         public bool? StepOpen { get; set; } = default!;
 
         /// <summary>
-        /// Why the next step waits, in the member's words: the cool-off until a time, the pair off FinTrader (Q951-A), or the
+        /// Why the next step waits, in the member's words: the cool-off until a time, the pair off PlexTrader (Q951-A), or the
         /// <br/>            reason the last rules pass wrote (the posture, the Defensive camp, the record, the gate, the room ...). Null while a step is
         /// <br/>            open, or before any pass has said why.
         /// </summary>
@@ -6383,7 +6470,7 @@ namespace Fin.Copy
         public string? Platforms { get; set; } = default!;
 
         /// <summary>
-        /// T709 Q412-A: the picture's file name in FinCopy's media folder (null: none, the screens show the initials).
+        /// T709 Q412-A: the picture's file name in TradePlex's media folder (null: none, the screens show the initials).
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("PicFile")]
         public string? PicFile { get; set; } = default!;
@@ -6393,6 +6480,9 @@ namespace Fin.Copy
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("PicUrl")]
         public string? PicUrl { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("PicGlyph")]
+        public string? PicGlyph { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("Rank")]
         public DtoFxsStgRank? Rank { get; set; } = default!;
@@ -6538,7 +6628,7 @@ namespace Fin.Copy
     /// <summary>
     /// One pair in a cascade preview. TP496 Q285-A: Ftrd lists the Ftrd mode, exit template and entry rule
     /// <br/>            changes; FtrdRefused names why the pair's Ftrd mode is not changed; ToFtrdAuto marks a pair
-    /// <br/>            the cascade puts on FinTrader.
+    /// <br/>            the cascade puts on PlexTrader.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
     public partial class DtoFxsStgCascadePair
@@ -7109,7 +7199,7 @@ namespace Fin.Copy
         public double? SDMUL { get; set; } = default!;
 
         /// <summary>
-        /// TP545: DYNM's ledger values (one per pair); FinCopy's own, never on the EA's wire.
+        /// TP545: DYNM's ledger values (one per pair); TradePlex's own, never on the EA's wire.
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("DYMAX")]
         public int? DYMAX { get; set; } = default!;
@@ -7972,7 +8062,7 @@ namespace Fin.Copy
     /// TP545 (Q933-A): why a DYNM ledger closed (FxsFtrdPair.Dyn.EndReason). TP: step 1 reached its TP and nothing was owed;
     /// <br/>            RECOVERED: the steps won back what the ledger owed; STEPS: written off at DYMAX steps; CAP: written off when the next step could
     /// <br/>            not fit DYCAP % of equity at step 1's lot; MAXLOT: written off when the broker's largest lot is below step 1's lot; RESET: the
-    /// <br/>            member reset it; MEMBER: the member changed the pair's method away from DYNM (the pair off FinTrader only makes it wait). A written-off
+    /// <br/>            member reset it; MEMBER: the member changed the pair's method away from DYNM (the pair off PlexTrader only makes it wait). A written-off
     /// <br/>            ledger (every end but TP and RECOVERED) leaves the symbol waiting 4 hours before its next step 1.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
@@ -8175,6 +8265,25 @@ namespace Fin.Copy
 
         [System.Runtime.Serialization.EnumMember(Value = @"NARROWED")]
         NARROWED = 4,
+
+    }
+
+    /// <summary>
+    /// TP571 (Q142-A, Q143-A): how deep one review reads. STANDARD: a compact read of each pair's reading and stance, at a
+    /// <br/>            flat price; every paid plan. DEEP: the whole account with web research, priced by its size; Max and Ultra
+    /// <br/>            (PlanCatalog.DeepReviews). This text is published in the API docs, so it names no model or route (TP576, member copy rule);
+    /// <br/>            where each depth runs is FadvService's.
+    /// <br/>            Stored as a number with its string twin (FxsFadvAsk.Depth / Depth_, FxsFadvSettings.Depth / Depth_).
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public enum FadvDepth
+    {
+
+        [System.Runtime.Serialization.EnumMember(Value = @"STANDARD")]
+        STANDARD = 0,
+
+        [System.Runtime.Serialization.EnumMember(Value = @"DEEP")]
+        DEEP = 1,
 
     }
 
@@ -8500,7 +8609,7 @@ namespace Fin.Copy
     /// <summary>
     /// TP529: the account's L3 module, independent of the deterministic Ftrd settings. TP538: it also holds the member's
     /// <br/>            notice switches (Q851-A) and the answer Undo reverts (moved from FtrdAuto.UndoAdviceId, so Ftrd's block keeps no Fadv
-    /// <br/>            field).
+    /// <br/>            field). TP571: the depth its scheduled reviews run at.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
     public partial class FxsFadvSettings
@@ -8549,7 +8658,7 @@ namespace Fin.Copy
         public bool? NotifyEmail { get; set; } = default!;
 
         /// <summary>
-        /// TP538 Q851-A: tell the member on the FinCopy bot (Telegram). On by default.
+        /// TP538 Q851-A: tell the member on the TradePlex bot (Telegram). On by default.
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("NotifyBot")]
         public bool? NotifyBot { get; set; } = default!;
@@ -8559,6 +8668,14 @@ namespace Fin.Copy
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("UndoAskId")]
         public string? UndoAskId { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Depth")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvDepth>))]
+        public FadvDepth? Depth { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Depth_")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(global::Fin.FinTolerantEnumConverter<FadvDepth>))]
+        public FadvDepth? Depth_ { get; set; } = default!;
 
     }
 
@@ -8782,7 +8899,7 @@ namespace Fin.Copy
     }
 
     /// <summary>
-    /// T701 (Q8-A): when FinTrader opens a side on a FinGraph reading change. T709 (Q378-A, Q385-A): the signal, trend,
+    /// T701 (Q8-A): when PlexTrader opens a side on a FinGraph reading change. T709 (Q378-A, Q385-A): the signal, trend,
     /// <br/>            confidence and score minimums moved into the account's signal sets (FxsAcct.SigWarm, read through the shared SigMinsHlp.Passes);
     /// <br/>            the pair keeps only the FinNews filter.
     /// </summary>
@@ -9094,7 +9211,7 @@ namespace Fin.Copy
     }
 
     /// <summary>
-    /// T709 incident (Q459-A): a change of one side's SL that FinCopy holds back because it would close open trades at once. The pair's
+    /// T709 incident (Q459-A): a change of one side's SL that TradePlex holds back because it would close open trades at once. The pair's
     /// <br/>settings (SYMSTG) keep the new values; the EA keeps getting what it has (the Sent fields) until the member confirms the change
     /// <br/>with the Trading PIN, discards it (the side's settings go back to what the EA has), or the side holds no trade any more.
     /// <br/>A record with FC.Com.Doms.FxsSlHold.Confirmed set is the member's go-ahead for exactly these values: the next sync sends them.
@@ -9130,7 +9247,7 @@ namespace Fin.Copy
         public bool? SentHRSL { get; set; } = default!;
 
         /// <summary>
-        /// Who wrote the change (a name, Ftrd, Fadv, an admin, the EA) and when FinCopy held it.
+        /// Who wrote the change (a name, Ftrd, Fadv, an admin, the EA) and when TradePlex held it.
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("By")]
         public string? By { get; set; } = default!;
@@ -9196,7 +9313,7 @@ namespace Fin.Copy
         public double? PRO { get; set; } = default!;
 
         /// <summary>
-        /// Who opened it, as FinCopy records it (Outside, Adopted, FtrdAuto, Member ...).
+        /// Who opened it, as TradePlex records it (Outside, Adopted, FtrdAuto, Member ...).
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("Source")]
         public string? Source { get; set; } = default!;
