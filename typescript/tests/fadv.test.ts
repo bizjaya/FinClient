@@ -21,8 +21,8 @@ function fadvClient() {
 
 it("keeps FinAdvisor account routes, PascalCase commands, owner key and idempotency", async () => {
   const { calls, accounts: a } = fadvClient();
-  const preview = await a.previewFadv(42, "PLAN", ["EURUSD", "XAUUSD"]);
-  const ask = await a.sendFadv(42, { ACNO: 42, PreviewId: preview.PreviewId, Kind: "PLAN" }, { idempotencyKey: "send-one" });
+  const preview = await a.previewFadv(42, "PLAN", ["EURUSD", "XAUUSD"], "DEEP");
+  const ask = await a.sendFadv(42, { ACNO: 42, PreviewId: preview.PreviewId, Kind: "PLAN", Depth: "DEEP", SourceApp: "FINQUEST" }, { idempotencyKey: "send-one" });
   expect(ask.Status).toBe("QUEUED");
   const state = await a.getFadvSettings(42);
   expect(state.Balance).toBe(30);
@@ -41,10 +41,10 @@ it("keeps FinAdvisor account routes, PascalCase commands, owner key and idempote
     "/v1/fxs/accounts/42/fadv/settings", "/v1/fxs/accounts/42/fadv/asks", "/v1/fxs/accounts/42/fadv/asks/ask%2Fone",
     "/v1/fxs/accounts/42/fadv/asks/ask%2Fone", "/v1/fxs/accounts/42/fadv/undo",
   ]);
-  expect(calls[0]?.url.search).toBe("?kind=PLAN&syms=EURUSD&syms=XAUUSD");
+  expect(calls[0]?.url.search).toBe("?kind=PLAN&depth=DEEP&syms=EURUSD&syms=XAUUSD");
   expect(calls[4]?.url.searchParams.get("PageNo")).toBe("2");
   expect(calls[5]?.url.search).toBe("?sent=true");
-  expect(calls[1]?.body).toEqual({ ACNO: 42, PreviewId: "preview", Kind: "PLAN" });
+  expect(calls[1]?.body).toEqual({ ACNO: 42, PreviewId: "preview", Kind: "PLAN", Depth: "DEEP", SourceApp: "FINQUEST" });
   expect(calls[6]?.body).toEqual({ ACNO: 42, Account: "DECLINE", Pairs: [{ SYM: "EURUSD", Decision: "ACCEPT" }] });
   expect(calls.filter(x => x.headers.has("Idempotency-Key")).map(x => x.headers.get("Idempotency-Key")))
     .toEqual(["send-one", "save-one", "decide-one", "undo-one"]);
@@ -56,5 +56,8 @@ it("previews and reads an ask without query values when none are given", async (
   await a.previewFadv(42);
   await a.fadvHistoryView(42, "ask");
   expect(calls.map(x => x.url.search)).toEqual(["", ""]);
+  await a.decideFadv(42, "ask", { ACNO: 42, Cancel: true }, { idempotencyKey: "cancel-one" });
+  expect(calls[2]?.method).toBe("PATCH");
+  expect(calls[2]?.body).toEqual({ ACNO: 42, Cancel: true });
   expect(() => a.decideFadv(42, "", { ACNO: 42, Cancel: true })).toThrow(TypeError);
 });

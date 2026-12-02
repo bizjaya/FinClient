@@ -87,14 +87,16 @@ class AccountsResource(Group):
         return self._service.data("GET", f"{account_path(acno)}/ftrd")
 
     def preview_fadv(
-        self, acno: int, kind: Optional[str] = None, symbols: Optional[Sequence[str]] = None
+        self, acno: int, kind: Optional[str] = None, symbols: Optional[Sequence[str]] = None,
+        *, depth: Optional[t.FadvDepth] = None
     ) -> t.DtoFadvAskPreview:
         """FinAdvisor's Review step: what the next ask would send and what it costs.
 
         ``kind`` is ON_DEMAND (ask now, the server's default) or PLAN (let AI choose); ``symbols`` are the pairs to send
         (none: the scheduled selection). Nothing is sent or charged; the preview expires in fifteen minutes."""
         return self._service.data(
-            "GET", f"{account_path(acno)}/fadv/preview", query=[("kind", kind), ("syms", list(symbols or ()))])
+            "GET", f"{account_path(acno)}/fadv/preview",
+            query=[("kind", kind), ("syms", list(symbols or ())), ("depth", depth)])
 
     def send_fadv(
         self, acno: int, command: t.CmdFadvAskMake, *, idempotency_key: Optional[str] = None

@@ -105,9 +105,9 @@ public sealed class AccountsResource
     /// <paramref name="kind"/> is ON_DEMAND (ask now, the server's default) or PLAN (let AI choose); <paramref name="symbols"/>
     /// are the pairs to send (none: the scheduled selection). Nothing is sent or charged; the preview expires in fifteen minutes.</summary>
     public Task<DtoFadvAskPreview> PreviewFadvAsync(long acno, string? kind = null, IEnumerable<string>? symbols = null,
-        CancellationToken cancellationToken = default) =>
+        FadvDepth? depth = null, CancellationToken cancellationToken = default) =>
         _http.SendAsync<DtoFadvAskPreview>("GET", Query(Account(acno) + "/fadv/preview", null,
-            [("kind", kind), .. (symbols ?? []).Select(symbol => ("syms", (object?)symbol))]), cancellationToken: cancellationToken);
+            [("kind", kind), ("depth", depth?.ToString()), .. (symbols ?? []).Select(symbol => ("syms", (object?)symbol))]), cancellationToken: cancellationToken);
 
     /// <summary>Sends a FinAdvisor ask, with a PreviewId from <see cref="PreviewFadvAsync"/> or without one (priced now). It
     /// returns at once with the ask QUEUED; read it again with <see cref="FadvHistoryViewAsync"/> (or follow the change feed)

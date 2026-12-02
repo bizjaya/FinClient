@@ -102,9 +102,10 @@ export class AccountsResource {
    * ON_DEMAND (ask now, the server's default) or PLAN (let AI choose); `symbols` are the pairs to send (none: the scheduled
    * selection). Nothing is sent or charged; the preview expires in fifteen minutes.
    */
-  previewFadv(acno: number, kind?: "ON_DEMAND" | "PLAN", symbols: readonly string[] = [], options: FinRequestOptions = {}): Promise<D<"DtoFadvAskPreviewResPonse">> {
+  previewFadv(acno: number, kind?: "ON_DEMAND" | "PLAN", symbols: readonly string[] = [], depth?: CopyDto<"FadvDepth">, options: FinRequestOptions = {}): Promise<D<"DtoFadvAskPreviewResPonse">> {
     const params = new URLSearchParams();
     if (kind !== undefined) params.set("kind", kind);
+    if (depth !== undefined) params.set("depth", depth);
     for (const symbol of symbols) params.append("syms", symbol);
     const suffix = params.toString();
     return this.http.request("GET", `${accountPath(acno)}/fadv/preview${suffix ? `?${suffix}` : ""}`, undefined, options);
