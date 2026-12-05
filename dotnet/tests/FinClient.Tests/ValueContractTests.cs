@@ -31,10 +31,10 @@ public sealed class ValueContractTests
     {
         var order = JsonSerializer.Deserialize<DtoFxsOrdr>("""{"OID":9,"CRSN":"ETRAIL"}""", FinHttpTransport.ReadOptions)!;
         Assert.Equal(FxsCloseReason.ETRAIL, order.CRSN);
-        var symbol = JsonSerializer.Deserialize<DtoEASymStg>("""{"BAMODE":"DYNM","SAMODE":"DYNM","BALLOWED":["FIRR","DYNM"]}""", FinHttpTransport.ReadOptions)!;
+        var symbol = JsonSerializer.Deserialize<DtoEASymStg>("""{"BAMODE":"DYNM","SAMODE":"DYNM","BALLOWED":["FIXD","DYNM"]}""", FinHttpTransport.ReadOptions)!;
         Assert.Equal(AMode.DYNM, symbol.BAMODE);
         Assert.Equal(AMode.DYNM, symbol.SAMODE);
-        Assert.Equal([AMode.FIRR, AMode.DYNM], symbol.BALLOWED);
+        Assert.Equal([AMode.FIXD, AMode.DYNM], symbol.BALLOWED);
         Assert.Contains("\"BAMODE\":\"DYNM\"", JsonSerializer.Serialize(symbol, FinHttpTransport.WriteOptions));
     }
 

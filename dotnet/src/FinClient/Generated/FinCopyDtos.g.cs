@@ -29,7 +29,7 @@ namespace Fin.Copy
     
 
     /// <summary>
-    /// TP545: DYNM (the dynamic martingale) keeps REVM's number 7, so EA 2.43 and later run each of its steps as FIRR, per
+    /// TP545: DYNM (the dynamic martingale) keeps REVM's number 7, so EA 2.43 and later run each of its steps as FIXD, per
     /// <br/>            ticket, with no EA change.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
@@ -51,8 +51,8 @@ namespace Fin.Copy
         [System.Runtime.Serialization.EnumMember(Value = @"CONT")]
         CONT = 4,
 
-        [System.Runtime.Serialization.EnumMember(Value = @"FIRR")]
-        FIRR = 5,
+        [System.Runtime.Serialization.EnumMember(Value = @"FIXD")]
+        FIXD = 5,
 
         [System.Runtime.Serialization.EnumMember(Value = @"COPY")]
         COPY = 6,
@@ -749,7 +749,7 @@ namespace Fin.Copy
         public double? SETDP { get; set; } = default!;
 
         /// <summary>
-        /// Q446-A: FIRR's reward ratio per side (the TP as a multiple of the SL).
+        /// Q446-A: FIXD's reward ratio per side (the TP as a multiple of the SL).
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("BFRATIO")]
         public double? BFRATIO { get; set; } = default!;
@@ -8833,7 +8833,7 @@ namespace Fin.Copy
         public string? Side { get; set; } = default!;
 
         /// <summary>
-        /// Step 1's lot, sized like FIRR (equity × risk a trade at its SL): a step cut below it writes the ledger off.
+        /// Step 1's lot, sized like FIXD (equity × risk a trade at its SL): a step cut below it writes the ledger off.
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("BaseLot")]
         public double? BaseLot { get; set; } = default!;
@@ -9950,7 +9950,7 @@ namespace Fin.Copy
     /// <summary>
     /// TP538 (Q873-A): the Trend guard, an Ftrd entry rule for every method: a new entry opens only when FinGraph's medium
     /// <br/>            and long trends agree in the side's direction at High or above and TradingView's moving-average rating agrees (FinGraph alone
-    /// <br/>            where there is no rating, Q874-A). METHOD: on for FIRR and DYNM, off for WDCA, GDCA, GRID and CONT (the default); ON: on for
+    /// <br/>            where there is no rating, Q874-A). METHOD: on for FIXD and DYNM, off for WDCA, GDCA, GRID and CONT (the default); ON: on for
     /// <br/>            every method; OFF: off for every method.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]

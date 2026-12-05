@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.19.0 (unreleased)
+
+- Breaking enum rename: FinCopy AMode method 5 is FIXD (fixed risk/reward) in the specification and all three SDKs. Update callers from FIRR to FIXD; its numeric identity remains 5. No alias is retained.
+- Regenerated the .NET, TypeScript and Python clients from the renamed specification.
+
+
 ## 0.18.0 (2026-12-02)
 
 - FinAdvisor settings, previews and asks carry Standard / Deep depth; state includes the account's Plan, DeepAllowed,
