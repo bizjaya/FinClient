@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.19.0 (unreleased)
+## 0.19.0 (2026-12-05)
 
 - Breaking enum rename: FinCopy AMode method 5 is FIXD (fixed risk/reward) in the specification and all three SDKs. Update callers from FIRR to FIXD; its numeric identity remains 5. No alias is retained.
 - Regenerated the .NET, TypeScript and Python clients from the renamed specification.
