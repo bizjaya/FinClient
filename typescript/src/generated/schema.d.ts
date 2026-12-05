@@ -1284,11 +1284,11 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         /**
-         * @description TP545: DYNM (the dynamic martingale) keeps REVM's number 7, so EA 2.43 and later run each of its steps as FIRR, per
+         * @description TP545: DYNM (the dynamic martingale) keeps REVM's number 7, so EA 2.43 and later run each of its steps as FIXD, per
          *                 ticket, with no EA change.
          * @enum {string}
          */
-        AMode: "NONE" | "WDCA" | "GDCA" | "GRID" | "CONT" | "FIRR" | "COPY" | "DYNM";
+        AMode: "NONE" | "WDCA" | "GDCA" | "GRID" | "CONT" | "FIXD" | "COPY" | "DYNM";
         AModeBotPick: {
             Mode?: components["schemas"]["BotValMode"];
             Mode_?: components["schemas"]["BotValMode"];
@@ -1596,7 +1596,7 @@ export interface components {
             SETDP?: number | null;
             /**
              * Format: double
-             * @description Q446-A: FIRR's reward ratio per side (the TP as a multiple of the SL).
+             * @description Q446-A: FIXD's reward ratio per side (the TP as a multiple of the SL).
              */
             BFRATIO?: number | null;
             /** Format: double */
@@ -5227,7 +5227,7 @@ export interface components {
             Side?: string | null;
             /**
              * Format: double
-             * @description Step 1's lot, sized like FIRR (equity × risk a trade at its SL): a step cut below it writes the ledger off.
+             * @description Step 1's lot, sized like FIXD (equity × risk a trade at its SL): a step cut below it writes the ledger off.
              */
             BaseLot?: number;
             /**
@@ -5586,7 +5586,7 @@ export interface components {
         /**
          * @description TP538 (Q873-A): the Trend guard, an Ftrd entry rule for every method: a new entry opens only when FinGraph's medium
          *                 and long trends agree in the side's direction at High or above and TradingView's moving-average rating agrees (FinGraph alone
-         *                 where there is no rating, Q874-A). METHOD: on for FIRR and DYNM, off for WDCA, GDCA, GRID and CONT (the default); ON: on for
+         *                 where there is no rating, Q874-A). METHOD: on for FIXD and DYNM, off for WDCA, GDCA, GRID and CONT (the default); ON: on for
          *                 every method; OFF: off for every method.
          * @enum {string}
          */

@@ -9485,12 +9485,12 @@
           "GDCA",
           "GRID",
           "CONT",
-          "FIRR",
+          "FIXD",
           "COPY",
           "DYNM"
         ],
         "type": "string",
-        "description": "TP545: DYNM (the dynamic martingale) keeps REVM's number 7, so EA 2.43 and later run each of its steps as FIRR, per\n            ticket, with no EA change."
+        "description": "TP545: DYNM (the dynamic martingale) keeps REVM's number 7, so EA 2.43 and later run each of its steps as FIXD, per\n            ticket, with no EA change."
       },
       "AModeBotPick": {
         "type": "object",
@@ -10244,7 +10244,7 @@
           },
           "BFRATIO": {
             "type": "number",
-            "description": "Q446-A: FIRR's reward ratio per side (the TP as a multiple of the SL).",
+            "description": "Q446-A: FIXD's reward ratio per side (the TP as a multiple of the SL).",
             "format": "double",
             "nullable": true
           },
@@ -20126,7 +20126,7 @@
           },
           "BaseLot": {
             "type": "number",
-            "description": "Step 1's lot, sized like FIRR (equity × risk a trade at its SL): a step cut below it writes the ledger off.",
+            "description": "Step 1's lot, sized like FIXD (equity × risk a trade at its SL): a step cut below it writes the ledger off.",
             "format": "double"
           },
           "BaseRisk": {
@@ -21068,7 +21068,7 @@
           "OFF"
         ],
         "type": "string",
-        "description": "TP538 (Q873-A): the Trend guard, an Ftrd entry rule for every method: a new entry opens only when FinGraph's medium\n            and long trends agree in the side's direction at High or above and TradingView's moving-average rating agrees (FinGraph alone\n            where there is no rating, Q874-A). METHOD: on for FIRR and DYNM, off for WDCA, GDCA, GRID and CONT (the default); ON: on for\n            every method; OFF: off for every method."
+        "description": "TP538 (Q873-A): the Trend guard, an Ftrd entry rule for every method: a new entry opens only when FinGraph's medium\n            and long trends agree in the side's direction at High or above and TradingView's moving-average rating agrees (FinGraph alone\n            where there is no rating, Q874-A). METHOD: on for FIXD and DYNM, off for WDCA, GDCA, GRID and CONT (the default); ON: on for\n            every method; OFF: off for every method."
       },
       "TrendGuardBotPick": {
         "type": "object",

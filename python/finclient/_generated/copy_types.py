@@ -4,7 +4,7 @@ from __future__ import annotations
 from typing import Any, Dict, List, Literal, Optional, TypedDict, Union  # noqa: F401
 
 
-AMode = Literal["NONE", "WDCA", "GDCA", "GRID", "CONT", "FIRR", "COPY", "DYNM"]
+AMode = Literal["NONE", "WDCA", "GDCA", "GRID", "CONT", "FIXD", "COPY", "DYNM"]
 
 class AModeBotPick(TypedDict, total=False):
     Mode: "BotValMode"
@@ -2775,7 +2775,7 @@ class FxsFtrdDynLedger(TypedDict, total=False):
     Side: Optional[str]
     """The side of the open or last step: BUY or SELL."""
     BaseLot: float
-    """Step 1's lot, sized like FIRR (equity × risk a trade at its SL): a step cut below it writes the
+    """Step 1's lot, sized like FIXD (equity × risk a trade at its SL): a step cut below it writes the
     ledger off.
     """
     BaseRisk: float
