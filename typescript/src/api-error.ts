@@ -22,7 +22,7 @@ export interface FinApiErrorDetails {
 export class FinApiError extends Error {
   /** The HTTP status code returned by the API, or 0 when no response arrived (timeout or network failure). */
   readonly statusCode: number;
-  /** The FinCopy response code, when present. */
+  /** The API response code, when present. */
   readonly code: number | string | null;
   /** Validation and service errors returned by the API. */
   readonly errors: readonly string[];

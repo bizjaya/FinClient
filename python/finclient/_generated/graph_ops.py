@@ -534,76 +534,6 @@ class MarketsApi(rt.Group):
             syms=syms, sort=sort, page=page, size=size))
 
 
-class OhlcvApi(rt.Group):
-    """Ohlcv operations under ``/api``."""
-
-    def batch(self, *, symbols: Optional[str] = None, timeframe: Optional[str] = None) -> Any:
-        """Batch OHLCV
-
-        Coming soon: candles for several symbols in one call. This endpoint is not available yet and
-        answers 501 Not Implemented until it is built.
-
-        ``GET /api/ohlcv/batch``. Billed 1 credit per call.
-
-        Args:
-            symbols: Comma-separated trading symbols, for example BTCUSDT,ETHUSDT.
-            timeframe: Candle interval, for example 1d. Default 1d.
-
-        Returns: the result.
-        """
-        return self._service.data(
-            "GET", "/api/ohlcv/batch", auth="key",
-            query=[("symbols", symbols), ("timeframe", timeframe)],
-        )
-
-    def view(
-        self,
-        symbol: str,
-        *,
-        timeframe: Optional[str] = None,
-        from_: Optional[str] = None,
-        to: Optional[str] = None,
-        limit: Optional[int] = None,
-    ) -> Any:
-        """OHLCV candles
-
-        Coming soon: candles for one symbol over a time range. This endpoint is not available yet
-        and answers 501 Not Implemented until it is built.
-
-        ``GET /api/ohlcv/{symbol}``. Billed 1 credit per call.
-
-        Args:
-            symbol: Trading symbol, for example BTCUSDT.
-            timeframe: Candle interval, for example 1d. Default 1d.
-            from_: Start of the time range, ISO 8601 in UTC.
-            to: End of the time range, ISO 8601 in UTC.
-            limit: Maximum number of candles to return. Default 100.
-
-        Returns: the result.
-        """
-        return self._service.data(
-            "GET", f"/api/ohlcv/{rt.seg(symbol)}", auth="key",
-            query=[("timeframe", timeframe), ("from", from_), ("to", to), ("limit", limit)],
-        )
-
-    def realtime(self, symbol: str) -> Any:
-        """Realtime OHLCV
-
-        Coming soon: the latest candle for one symbol. This endpoint is not available yet and
-        answers 501 Not Implemented until it is built.
-
-        ``GET /api/ohlcv/{symbol}/realtime``. Billed 1 credit per call.
-
-        Args:
-            symbol: Trading symbol, for example BTCUSDT.
-
-        Returns: the result.
-        """
-        return self._service.data(
-            "GET", f"/api/ohlcv/{rt.seg(symbol)}/realtime", auth="key",
-        )
-
-
 class RecordApi(rt.Group):
     """Record operations under ``/api``."""
 
@@ -1134,8 +1064,8 @@ class TicksApi(rt.Group):
     def dax(self) -> t.DtoTickBatch:
         """Ticks: crypto pairs
 
-        Latest price of every crypto pair, one entry per exchange and symbol, with the time the
-        snapshot was taken.
+        Latest cached price of every crypto pair, one entry per exchange and symbol. AsofUnixMs is
+        when this cache was last written from its source, or 0 if unknown.
 
         ``GET /api/ticks/dax``. Billed 1 credit per call.
 
@@ -1148,8 +1078,8 @@ class TicksApi(rt.Group):
     def eqt_usa(self) -> t.DtoPxTickBatch:
         """Ticks: US stocks
 
-        Latest price of every US stock, one entry per symbol, as [price, time in Unix seconds], with
-        the time the snapshot was taken.
+        Latest cached price of every US stock, one entry per symbol, as [price, time in Unix
+        seconds]. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.
 
         ``GET /api/ticks/eqtusa``. Billed 1 credit per call.
 
@@ -1163,7 +1093,8 @@ class TicksApi(rt.Group):
         """Ticks: forex
 
         Latest bid and ask of every forex and CFD instrument the data terminals report, one entry
-        per symbol, with the time of each quote and of the snapshot.
+        per symbol, with each quote time. AsofUnixMs is when this cache was last written from its
+        source, or 0 if unknown.
 
         ``GET /api/ticks/fxs``. Billed 1 credit per call.
 
@@ -1701,81 +1632,6 @@ class MarketsV1(rt.Group):
             syms=syms, sort=sort, page=page, size=size))
 
 
-class OhlcvV1(rt.Group):
-    """Ohlcv operations under ``/v1``."""
-
-    def batch(
-        self,
-        *,
-        symbols: Optional[str] = None,
-        timeframe: Optional[str] = None,
-    ) -> Dict[str, Any]:
-        """Batch OHLCV
-
-        Coming soon: candles for several symbols in one call. This endpoint is not available yet and
-        answers 501 Not Implemented until it is built.
-
-        ``GET /v1/ohlcv/batch``. Included in paid plans (package tiers 2, 3, 4).
-
-        Args:
-            symbols: Comma-separated trading symbols, for example BTCUSDT,ETHUSDT.
-            timeframe: Candle interval, for example 1d. Default 1d.
-
-        Returns: the result.
-        """
-        return self._service.data(
-            "GET", "/v1/ohlcv/batch", auth="key",
-            query=[("symbols", symbols), ("timeframe", timeframe)],
-        )
-
-    def get(
-        self,
-        symbol: str,
-        *,
-        timeframe: Optional[str] = None,
-        from_: Optional[str] = None,
-        to: Optional[str] = None,
-        limit: Optional[int] = None,
-    ) -> Dict[str, Any]:
-        """OHLCV candles
-
-        Coming soon: candles for one symbol over a time range. This endpoint is not available yet
-        and answers 501 Not Implemented until it is built.
-
-        ``GET /v1/ohlcv/{symbol}``. Included in paid plans (package tiers 2, 3, 4).
-
-        Args:
-            symbol: Trading symbol, for example BTCUSDT.
-            timeframe: Candle interval, for example 1d. Default 1d.
-            from_: Start of the time range, ISO 8601 in UTC.
-            to: End of the time range, ISO 8601 in UTC.
-            limit: Maximum number of candles to return. Default 100.
-
-        Returns: the result.
-        """
-        return self._service.data(
-            "GET", f"/v1/ohlcv/{rt.seg(symbol)}", auth="key",
-            query=[("timeframe", timeframe), ("from", from_), ("to", to), ("limit", limit)],
-        )
-
-    def realtime(self, symbol: str) -> Dict[str, Any]:
-        """Realtime OHLCV
-
-        Coming soon: the latest candle for one symbol. This endpoint is not available yet and
-        answers 501 Not Implemented until it is built.
-
-        ``GET /v1/ohlcv/{symbol}/realtime``. Included in paid plans (package tiers 2, 3, 4).
-
-        Args:
-            symbol: Trading symbol, for example BTCUSDT.
-
-        Returns: the result.
-        """
-        return self._service.data(
-            "GET", f"/v1/ohlcv/{rt.seg(symbol)}/realtime", auth="key",
-        )
-
-
 class QuotesV1(rt.Group):
     """Quotes operations under ``/v1``."""
 
@@ -2147,6 +2003,151 @@ class SignalsV1(rt.Group):
             query=[("family", family), ("direction", direction), ("enabled", enabled)],
         )
 
+    def pattern_candles_list(self) -> List[t.DtoCdlPattern]:
+        """Candlestick rules
+
+        The candlestick patterns FinGraph recognises, each with what its shape requires, the trend
+        and level context it needs to count, and how its rule relates to TA-Lib's.
+
+        ``GET /v1/patterns/candles``. Included in paid plans (package tiers 1, 2, 3, 4).
+
+        Returns: the rows.
+        """
+        return self._service.data(
+            "GET", "/v1/patterns/candles", auth="key",
+        )
+
+    def chart_detections(
+        self,
+        *,
+        sym: Optional[str] = None,
+        lane: Optional[str] = None,
+        intv: Optional[str] = None,
+        pattern: Optional[str] = None,
+        since: Optional[Union[str, datetime]] = None,
+        limit: Optional[int] = None,
+    ) -> List[t.DtoSigPatDetection]:
+        """Chart-pattern detections
+
+        Completed chart-pattern detections on closed H1, H4 and daily candles, with the same
+        fixed-ATR outcome as candlesticks. Neutral shapes have no directional outcome.
+
+        ``GET /v1/patterns/charts/detections``. Included in paid plans (package tiers 1, 2, 3, 4).
+
+        Args:
+            sym: Series symbol, for example BTCUSDT, AAPL or broker symbol.
+            lane: CRY, EQT or FXS; omit for all lanes.
+            intv: H1, H4 or D1; omit for all intervals.
+            pattern: Chart pattern enum key, for example DOUBLE_BOTTOM.
+            since: Only completions at or after this UTC time.
+            limit: Maximum returned rows, 1 through 500.
+
+        Returns: the rows.
+        """
+        return self._service.data(
+            "GET", "/v1/patterns/charts/detections", auth="key",
+            query=[("sym", sym), ("lane", lane), ("intv", intv), ("pattern", pattern), ("since", since), ("limit", limit)],
+        )
+
+    def chart_stats(
+        self,
+        *,
+        lane: Optional[str] = None,
+        intv: Optional[str] = None,
+        live: Optional[bool] = None,
+    ) -> List[t.DtoSigPatStat]:
+        """Chart-pattern record
+
+        Chart-pattern cases, hit rate and direction-weighted all-bar base rate, by lane and
+        timeframe, separate history and forward records.
+
+        ``GET /v1/patterns/charts/stats``. Included in paid plans (package tiers 1, 2, 3, 4).
+
+        Args:
+            lane: CRY, EQT or FXS; omit for all lanes.
+            intv: H1, H4 or D1; omit for all intervals.
+            live: True for forward detections, false for stored history; omit for both.
+
+        Returns: the rows.
+        """
+        return self._service.data(
+            "GET", "/v1/patterns/charts/stats", auth="key",
+            query=[("lane", lane), ("intv", intv), ("live", live)],
+        )
+
+    def pattern_detections_list(
+        self,
+        *,
+        syms: Optional[str] = None,
+        lane: Optional[str] = None,
+        intv: Optional[str] = None,
+        pattern: Optional[str] = None,
+        dir: Optional[str] = None,
+        since: Optional[Union[str, datetime]] = None,
+        limit: Optional[int] = None,
+    ) -> List[t.DtoSigCdl]:
+        """Candlestick detections
+
+        Candlestick patterns FinGraph found on closed 1-hour, 4-hour and daily candles of the 100
+        largest crypto pairs, the 100 largest US stocks and broker forex and CFD symbols. A pattern
+        is stored only when the prior trend ran the other way and price stood at a support or
+        resistance level; each row carries that context and its outcome after 3, 6 and 12 bars.
+        Newest first; filter by symbol, asset class, timeframe, pattern, direction and time.
+
+        ``GET /v1/patterns/detections``. Included in paid plans (package tiers 1, 2, 3, 4).
+
+        Args:
+            syms: Symbols, comma separated, up to 50: a crypto pair (BTCUSDT), a US stock (AAPL), or
+                a CFD by its canonical name (EURUSD, XAUUSD) or the broker's own symbol. Omit for
+                every symbol.
+            lane: Asset class: CRY (crypto spot, the 100 largest Binance pairs), EQT (the 100
+                largest US stocks) or FXS (broker forex and CFDs). Omit for all.
+            intv: Timeframe: H1, H4 or D1. Omit for all.
+            pattern: Pattern keys, comma separated (BULL_ENGULFING, HAMMER, MORNING_STAR ...; the
+                list is /v1/patterns/candles). Omit for all.
+            dir: BULL or BEAR. Omit for both.
+            since: Only patterns whose last candle closed at or after this time (UTC, ISO 8601).
+            limit: Rows to return, newest first: 1 to 500, default 50.
+
+        Returns: the rows.
+        """
+        return self._service.data(
+            "GET", "/v1/patterns/detections", auth="key",
+            query=[("syms", syms), ("lane", lane), ("intv", intv), ("pattern", pattern), ("dir", dir), ("since", since), ("limit", limit)],
+        )
+
+    def pattern_stats_list(
+        self,
+        *,
+        lane: Optional[str] = None,
+        intv: Optional[str] = None,
+        pattern: Optional[str] = None,
+        live: Optional[bool] = None,
+    ) -> List[t.DtoSigCdlStat]:
+        """Candlestick record
+
+        Each candlestick pattern's record per asset class and timeframe: how many detections
+        counted, how often a 1 ATR move in the pattern's direction came before a 1 ATR move against
+        it within 12 bars (HitRate), and the average move after 3, 6 and 12 bars in ATR. Live rows
+        are the forward record; the others were found in the stored history.
+
+        ``GET /v1/patterns/stats``. Included in paid plans (package tiers 1, 2, 3, 4).
+
+        Args:
+            lane: Asset class: CRY (crypto spot, the 100 largest Binance pairs), EQT (the 100
+                largest US stocks) or FXS (broker forex and CFDs). Omit for all.
+            intv: Timeframe: H1, H4 or D1. Omit for all.
+            pattern: Pattern keys, comma separated (BULL_ENGULFING, HAMMER, MORNING_STAR ...; the
+                list is /v1/patterns/candles). Omit for all.
+            live: True for the forward record only, false for the history only. Omit for both.
+
+        Returns: the rows.
+        """
+        return self._service.data(
+            "GET", "/v1/patterns/stats", auth="key",
+            query=[("lane", lane), ("intv", intv), ("pattern", pattern), ("live", live)],
+        )
+
 
 class StatsV1(rt.Group):
     """Stats operations under ``/v1``."""
@@ -2162,6 +2163,149 @@ class StatsV1(rt.Group):
         """
         return self._service.data(
             "GET", "/v1/stats/aggregate", auth="key",
+        )
+
+
+class TaV1(rt.Group):
+    """Ta operations under ``/v1``."""
+
+    def indicators(
+        self,
+        *,
+        syms: Optional[str] = None,
+        intv: Optional[str] = None,
+        server: Optional[str] = None,
+    ) -> List[t.DtoTaFxs]:
+        """TA indicators
+
+        FinGraph's own focused indicators at the last closed bar: ATR and ATR %, ATR and
+        Bollinger-width percentiles with the volatility regime (Calm, Normal, Hot), ADX with +DI and
+        -DI, Donchian(20), the Chandelier stop, and DirStr (side and grade). An indicator is null
+        until the series has the bars it needs; Valid says when the core ones are settled.
+
+        ``GET /v1/indicators``. Included in paid plans (package tiers 1, 2, 3, 4).
+
+        Args:
+            syms: Symbols, comma separated, up to 50: a market symbol (BTCUSDT, AAPL), a canonical
+                broker name (EURUSD, XAUUSD), or a broker's own symbol.
+            intv: Timeframe: M15, H1, H4 or D1.
+            server: Broker server to read, for a symbol held by more than one; omit for each
+                symbol's primary server.
+
+        Returns: the rows.
+        """
+        return self._service.data(
+            "GET", "/v1/indicators", auth="key",
+            query=[("syms", syms), ("intv", intv), ("server", server)],
+        )
+
+    def levels(
+        self,
+        *,
+        syms: Optional[str] = None,
+        intv: Optional[str] = None,
+        server: Optional[str] = None,
+    ) -> List[t.PubTaLevels]:
+        """TA levels
+
+        A suggested stop and three targets for a buy and for a sell, in prices: the stop is 1.5 x
+        ATR from the last close, pulled just beyond a nearby 20-bar swing level; the targets are 1x,
+        2x and 3x the stop distance, with the second moved to the next swing level when one lies
+        between 1.5x and 3x.
+
+        ``GET /v1/levels``. Included in paid plans (package tiers 1, 2, 3, 4).
+
+        Args:
+            syms: Symbols, comma separated, up to 50: a market symbol (BTCUSDT, AAPL), a canonical
+                broker name (EURUSD, XAUUSD), or a broker's own symbol.
+            intv: Timeframe: M15, H1, H4 or D1.
+            server: Broker server to read, for a symbol held by more than one; omit for each
+                symbol's primary server.
+
+        Returns: the rows.
+        """
+        return self._service.data(
+            "GET", "/v1/levels", auth="key",
+            query=[("syms", syms), ("intv", intv), ("server", server)],
+        )
+
+    def ratings(
+        self,
+        *,
+        syms: Optional[str] = None,
+        intv: Optional[str] = None,
+        server: Optional[str] = None,
+    ) -> List[t.PubTaRatings]:
+        """TA ratings
+
+        FinGraph's own five-band technical ratings of crypto pairs, US stocks and broker
+        instruments: the moving-average rating, the oscillator rating and their summary (Strong
+        Sell, Sell, Neutral, Buy, Strong Buy), with the votes behind each. Computed from closed
+        candles only; Fresh and BarCloseTime say how current a row is.
+
+        ``GET /v1/ratings``. Included in paid plans (package tiers 1, 2, 3, 4).
+
+        Args:
+            syms: Symbols, comma separated, up to 50: a market symbol (BTCUSDT, AAPL), a canonical
+                broker name (EURUSD, XAUUSD), or a broker's own symbol.
+            intv: Timeframe: M15, H1, H4 or D1.
+            server: Broker server to read, for a symbol held by more than one; omit for each
+                symbol's primary server.
+
+        Returns: the rows.
+        """
+        return self._service.data(
+            "GET", "/v1/ratings", auth="key",
+            query=[("syms", syms), ("intv", intv), ("server", server)],
+        )
+
+    def ta_reading_list(
+        self,
+        *,
+        syms: Optional[str] = None,
+        lane: Optional[str] = None,
+        page: Optional[int] = None,
+        size: Optional[int] = None,
+    ) -> List[t.DtoTaSymbolReading]:
+        """TA readings
+
+        Stored full readings, up to 50 symbols per page: signal, own TA on H1/H4/D1, rating bands,
+        completed and forming patterns, and news. Each block has its own source time and freshness
+        window.
+
+        ``GET /v1/ta``. No credit charge.
+
+        Args:
+            syms: Symbols, comma separated, up to 50. Omit for a page of every stored reading.
+            lane: Optional storage lane to distinguish instruments sharing a symbol.
+            page: Page number, starting at 1.
+            size: Rows per page, from 1 to 50.
+
+        Returns: the rows.
+        """
+        return self._service.data(
+            "GET", "/v1/ta", auth="key",
+            query=[("syms", syms), ("lane", lane), ("page", page), ("size", size)],
+        )
+
+    def ta_reading_view(self, symbol: str, *, lane: Optional[str] = None) -> t.DtoTaSymbolReading:
+        """TA reading
+
+        One symbol's stored full reading. Signal, own TA frames with votes and levels per side, four
+        rating bands, completed and forming patterns with their measured record, and news with
+        breaking articles first. An old block stays stale regardless of the document update time.
+
+        ``GET /v1/ta/{symbol}``. No credit charge.
+
+        Args:
+            symbol: Exact symbol, for example BTCUSDT, AAPL or EURUSD.
+            lane: Optional storage lane to distinguish instruments sharing a symbol.
+
+        Returns: the result.
+        """
+        return self._service.data(
+            "GET", f"/v1/ta/{rt.seg(symbol)}", auth="key",
+            query=[("lane", lane)],
         )
 
 
@@ -2314,8 +2458,8 @@ class TicksV1(rt.Group):
     def dax(self) -> t.DtoTickBatch:
         """Ticks: crypto pairs
 
-        Latest price of every crypto pair, one entry per exchange and symbol, with the time the
-        snapshot was taken.
+        Latest cached price of every crypto pair, one entry per exchange and symbol. AsofUnixMs is
+        when this cache was last written from its source, or 0 if unknown.
 
         ``GET /v1/ticks/dax``. Included in paid plans (package tiers 1, 2, 3, 4).
 
@@ -2328,8 +2472,8 @@ class TicksV1(rt.Group):
     def eqt_usa(self) -> t.DtoPxTickBatch:
         """Ticks: US stocks
 
-        Latest price of every US stock, one entry per symbol, as [price, time in Unix seconds], with
-        the time the snapshot was taken.
+        Latest cached price of every US stock, one entry per symbol, as [price, time in Unix
+        seconds]. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.
 
         ``GET /v1/ticks/eqtusa``. Included in paid plans (package tiers 1, 2, 3, 4).
 
@@ -2343,7 +2487,8 @@ class TicksV1(rt.Group):
         """Ticks: forex
 
         Latest bid and ask of every forex and CFD instrument the data terminals report, one entry
-        per symbol, with the time of each quote and of the snapshot.
+        per symbol, with each quote time. AsofUnixMs is when this cache was last written from its
+        source, or 0 if unknown.
 
         ``GET /v1/ticks/fxs``. Included in paid plans (package tiers 1, 2, 3, 4).
 
@@ -2360,7 +2505,6 @@ class GraphApiGroups:
     def __init__(self, service: rt.Service) -> None:
         self.assets = AssetsApi(service)
         self.markets = MarketsApi(service)
-        self.ohlcv = OhlcvApi(service)
         self.record = RecordApi(service)
         self.screens = ScreensApi(service)
         self.signals = SignalsApi(service)
@@ -2375,12 +2519,12 @@ class GraphV1Groups:
     def __init__(self, service: rt.Service) -> None:
         self.assets = AssetsV1(service)
         self.markets = MarketsV1(service)
-        self.ohlcv = OhlcvV1(service)
         self.quotes = QuotesV1(service)
         self.record = RecordV1(service)
         self.screens = ScreensV1(service)
         self.signals = SignalsV1(service)
         self.stats = StatsV1(service)
+        self.ta = TaV1(service)
         self.tickers = TickersV1(service)
         self.ticks = TicksV1(service)
 

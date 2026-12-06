@@ -2,7 +2,6 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 # One DTO file per service, each in its own namespace.
 $services = @(
-    @{ Spec = 'spec/fincopy-v1.json';   Output = 'dotnet/src/FinClient/Generated/FinCopyDtos.g.cs';   Namespace = 'Fin.Copy' },
     @{ Spec = 'spec/fingraph-v1.json';  Output = 'dotnet/src/FinClient/Generated/FinGraphDtos.g.cs';  Namespace = 'Fin.Graph' },
     @{ Spec = 'spec/finnews-v1.json';   Output = 'dotnet/src/FinClient/Generated/FinNewsDtos.g.cs';   Namespace = 'Fin.News' },
     @{ Spec = 'spec/finsocial-v1.json'; Output = 'dotnet/src/FinClient/Generated/FinSocialDtos.g.cs'; Namespace = 'Fin.Social' }

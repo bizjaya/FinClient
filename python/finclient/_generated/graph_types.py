@@ -124,6 +124,20 @@ class ApiMktPageOfDtoScrPair(TypedDict, total=False):
     message: Optional[str]
     errors: Optional[List[str]]
 
+CUnit = Literal["NONE", "E5S", "E10S", "E15S", "E30S", "E1M", "E2M", "E3M", "E4M", "E5M", "E10M", "E15M", "E20M", "E30M", "E50M", "E1H", "E2H", "E3H", "E4H", "E6H", "E12H", "E1D", "E2D", "E3D", "E1W", "E2W", "E1MO", "E6W", "E2MO", "E3MO", "E6MO", "E9MO", "E1Y"]
+
+CdlDir = Literal["NONE", "BULL", "BEAR"]
+
+CdlLane = Literal["NONE", "CRY", "EQT", "FXS"]
+
+CdlLvl = Literal["NONE", "DONCHIAN", "SWING", "PIVOT"]
+
+CdlPat = Literal["NONE", "BULL_ENGULFING", "BEAR_ENGULFING", "HAMMER", "INVERTED_HAMMER", "HANGING_MAN", "SHOOTING_STAR", "DOJI", "DRAGONFLY_DOJI", "GRAVESTONE_DOJI", "MORNING_STAR", "EVENING_STAR", "BULL_HARAMI", "BEAR_HARAMI", "PIERCING_LINE", "DARK_CLOUD_COVER", "THREE_WHITE_SOLDIERS", "THREE_BLACK_CROWS", "TWEEZER_BOTTOM", "TWEEZER_TOP"]
+
+CdlRace = Literal["OPEN", "FAV", "ADV", "NEITHER"]
+
+Confidence = Literal["None", "VLow", "Low", "Med", "High", "VHigh"]
+
 class DtoApiAggregate(TypedDict, total=False):
     Exchange: Optional[str]
     TickerCount: int
@@ -200,6 +214,15 @@ class DtoApiTickerRealtime(TypedDict, total=False):
     QuotVol: Optional[float]
     Ts: Optional[str]
 
+class DtoCdlPattern(TypedDict, total=False):
+    Key: "CdlPat"
+    Name: Optional[str]
+    Dir: "CdlDir"
+    Bars: int
+    Shape: Optional[str]
+    Context: Optional[str]
+    TaLib: Optional[str]
+
 class DtoFxsTickBatch(TypedDict, total=False):
     Ticks: Optional[Dict[str, "TckBidAsk"]]
     AsofUnixMs: int
@@ -214,16 +237,10 @@ class DtoMktCfd(TypedDict, total=False):
     """Latest price."""
     SumSig: Optional[str]
     """Sum: the overall technical rating, as a signal: VSS, SS, S, NS, N, NB, B, SB or VSB."""
-    SumVal: Optional[float]
-    """Sum as a score from -1 to +1."""
     MavSig: Optional[str]
     """Mav: the moving-average rating, as a signal."""
-    MavVal: Optional[float]
-    """Mav as a score from -1 to +1."""
     OscSig: Optional[str]
     """Osc: the oscillator rating, as a signal."""
-    OscVal: Optional[float]
-    """Osc as a score from -1 to +1."""
     Chg1D: Optional[float]
     """Price change over 1 day, in percent."""
     Chg1W: Optional[float]
@@ -246,6 +263,16 @@ class DtoMktCfd(TypedDict, total=False):
     """FinGraph's own reading: S short, M mid or L long term. Empty when it has none."""
     Rank: Optional[int]
     """FinGraph's rank in this market: 1 is its strongest, 2 the next."""
+    Fresh: bool
+    """Whether this signal's source time is within its freshness window."""
+    TAStatus: Optional[str]
+    """Signal validity, including Stale when its source time exceeds its window."""
+    TATrendStatus: Optional[str]
+    """Why a trend is unavailable, for example ThinSeries."""
+    DataAsOf: Optional[str]
+    """Signal source time, UTC; separate from the document update time."""
+    WindowSeconds: int
+    """Maximum signal age, in seconds."""
     UpdatedAt: Optional[str]
     """When the row was last updated, UTC."""
 
@@ -260,16 +287,10 @@ class DtoMktCrypto(TypedDict, total=False):
     """Market value in USD."""
     SumSig: Optional[str]
     """Sum: the overall technical rating, as a signal: VSS, SS, S, NS, N, NB, B, SB or VSB."""
-    SumVal: Optional[float]
-    """Sum as a score from -1 to +1."""
     MavSig: Optional[str]
     """Mav: the moving-average rating, as a signal."""
-    MavVal: Optional[float]
-    """Mav as a score from -1 to +1."""
     OscSig: Optional[str]
     """Osc: the oscillator rating, as a signal."""
-    OscVal: Optional[float]
-    """Osc as a score from -1 to +1."""
     Chg1D: Optional[float]
     """Price change over 1 day, in percent."""
     Chg1W: Optional[float]
@@ -294,6 +315,16 @@ class DtoMktCrypto(TypedDict, total=False):
     """FinGraph's own reading: S short, M mid or L long term. Empty when it has none."""
     Rank: Optional[int]
     """FinGraph's rank in this market: 1 is its strongest, 2 the next."""
+    Fresh: bool
+    """Whether this signal's source time is within its freshness window."""
+    TAStatus: Optional[str]
+    """Signal validity, including Stale when its source time exceeds its window."""
+    TATrendStatus: Optional[str]
+    """Why a trend is unavailable, for example ThinSeries."""
+    DataAsOf: Optional[str]
+    """Signal source time, UTC; separate from the document update time."""
+    WindowSeconds: int
+    """Maximum signal age, in seconds."""
     UpdatedAt: Optional[str]
     """When the row was last updated, UTC."""
 
@@ -310,16 +341,10 @@ class DtoMktEqtUsa(TypedDict, total=False):
     """Latest price."""
     SumSig: Optional[str]
     """Sum: the overall technical rating, as a signal: VSS, SS, S, NS, N, NB, B, SB or VSB."""
-    SumVal: Optional[float]
-    """Sum as a score from -1 to +1."""
     MavSig: Optional[str]
     """Mav: the moving-average rating, as a signal."""
-    MavVal: Optional[float]
-    """Mav as a score from -1 to +1."""
     OscSig: Optional[str]
     """Osc: the oscillator rating, as a signal."""
-    OscVal: Optional[float]
-    """Osc as a score from -1 to +1."""
     Chg1D: Optional[float]
     """Price change over 1 day, in percent."""
     Chg1W: Optional[float]
@@ -346,6 +371,16 @@ class DtoMktEqtUsa(TypedDict, total=False):
     """FinGraph's own reading: S short, M mid or L long term. Empty when it has none."""
     Rank: Optional[int]
     """FinGraph's rank in this market: 1 is its strongest, 2 the next."""
+    Fresh: bool
+    """Whether this signal's source time is within its freshness window."""
+    TAStatus: Optional[str]
+    """Signal validity, including Stale when its source time exceeds its window."""
+    TATrendStatus: Optional[str]
+    """Why a trend is unavailable, for example ThinSeries."""
+    DataAsOf: Optional[str]
+    """Signal source time, UTC; separate from the document update time."""
+    WindowSeconds: int
+    """Maximum signal age, in seconds."""
     UpdatedAt: Optional[str]
     """When the row was last updated, UTC."""
 
@@ -378,6 +413,16 @@ class DtoMktPair(TypedDict, total=False):
     """FinGraph's own reading: S short, M mid or L long term. Empty when it has none."""
     Rank: Optional[int]
     """FinGraph's rank in this market: 1 is its strongest, 2 the next."""
+    Fresh: bool
+    """Whether this signal's source time is within its freshness window."""
+    TAStatus: Optional[str]
+    """Signal validity, including Stale when its source time exceeds its window."""
+    TATrendStatus: Optional[str]
+    """Why a trend is unavailable, for example ThinSeries."""
+    DataAsOf: Optional[str]
+    """Signal source time, UTC; separate from the document update time."""
+    WindowSeconds: int
+    """Maximum signal age, in seconds."""
     UpdatedAt: Optional[str]
     """When the row was last updated, UTC."""
 
@@ -423,16 +468,10 @@ class DtoScrCfd(TypedDict, total=False):
     """Latest price."""
     SumSig: Optional[str]
     """Sum: the overall technical rating, as a signal: VSS, SS, S, NS, N, NB, B, SB or VSB."""
-    SumVal: Optional[float]
-    """Sum as a score from -1 to +1."""
     MavSig: Optional[str]
     """Mav: the moving-average rating, as a signal."""
-    MavVal: Optional[float]
-    """Mav as a score from -1 to +1."""
     OscSig: Optional[str]
     """Osc: the oscillator rating, as a signal."""
-    OscVal: Optional[float]
-    """Osc as a score from -1 to +1."""
     Chg1D: Optional[float]
     """Price change over 1 day, in percent."""
     Chg1W: Optional[float]
@@ -455,6 +494,16 @@ class DtoScrCfd(TypedDict, total=False):
     """FinGraph's own reading: S short, M mid or L long term. Empty when it has none."""
     Rank: Optional[int]
     """FinGraph's rank in this market: 1 is its strongest, 2 the next."""
+    Fresh: bool
+    """Whether this signal's source time is within its freshness window."""
+    TAStatus: Optional[str]
+    """Signal validity, including Stale when its source time exceeds its window."""
+    TATrendStatus: Optional[str]
+    """Why a trend is unavailable, for example ThinSeries."""
+    DataAsOf: Optional[str]
+    """Signal source time, UTC; separate from the document update time."""
+    WindowSeconds: int
+    """Maximum signal age, in seconds."""
     UpdatedAt: Optional[str]
     """When the row was last updated, UTC."""
 
@@ -471,16 +520,10 @@ class DtoScrCrypto(TypedDict, total=False):
     """Market value in USD."""
     SumSig: Optional[str]
     """Sum: the overall technical rating, as a signal: VSS, SS, S, NS, N, NB, B, SB or VSB."""
-    SumVal: Optional[float]
-    """Sum as a score from -1 to +1."""
     MavSig: Optional[str]
     """Mav: the moving-average rating, as a signal."""
-    MavVal: Optional[float]
-    """Mav as a score from -1 to +1."""
     OscSig: Optional[str]
     """Osc: the oscillator rating, as a signal."""
-    OscVal: Optional[float]
-    """Osc as a score from -1 to +1."""
     Chg1D: Optional[float]
     """Price change over 1 day, in percent."""
     Chg1W: Optional[float]
@@ -505,6 +548,16 @@ class DtoScrCrypto(TypedDict, total=False):
     """FinGraph's own reading: S short, M mid or L long term. Empty when it has none."""
     Rank: Optional[int]
     """FinGraph's rank in this market: 1 is its strongest, 2 the next."""
+    Fresh: bool
+    """Whether this signal's source time is within its freshness window."""
+    TAStatus: Optional[str]
+    """Signal validity, including Stale when its source time exceeds its window."""
+    TATrendStatus: Optional[str]
+    """Why a trend is unavailable, for example ThinSeries."""
+    DataAsOf: Optional[str]
+    """Signal source time, UTC; separate from the document update time."""
+    WindowSeconds: int
+    """Maximum signal age, in seconds."""
     UpdatedAt: Optional[str]
     """When the row was last updated, UTC."""
 
@@ -523,16 +576,10 @@ class DtoScrEqtUsa(TypedDict, total=False):
     """Latest price."""
     SumSig: Optional[str]
     """Sum: the overall technical rating, as a signal: VSS, SS, S, NS, N, NB, B, SB or VSB."""
-    SumVal: Optional[float]
-    """Sum as a score from -1 to +1."""
     MavSig: Optional[str]
     """Mav: the moving-average rating, as a signal."""
-    MavVal: Optional[float]
-    """Mav as a score from -1 to +1."""
     OscSig: Optional[str]
     """Osc: the oscillator rating, as a signal."""
-    OscVal: Optional[float]
-    """Osc as a score from -1 to +1."""
     Chg1D: Optional[float]
     """Price change over 1 day, in percent."""
     Chg1W: Optional[float]
@@ -559,6 +606,16 @@ class DtoScrEqtUsa(TypedDict, total=False):
     """FinGraph's own reading: S short, M mid or L long term. Empty when it has none."""
     Rank: Optional[int]
     """FinGraph's rank in this market: 1 is its strongest, 2 the next."""
+    Fresh: bool
+    """Whether this signal's source time is within its freshness window."""
+    TAStatus: Optional[str]
+    """Signal validity, including Stale when its source time exceeds its window."""
+    TATrendStatus: Optional[str]
+    """Why a trend is unavailable, for example ThinSeries."""
+    DataAsOf: Optional[str]
+    """Signal source time, UTC; separate from the document update time."""
+    WindowSeconds: int
+    """Maximum signal age, in seconds."""
     UpdatedAt: Optional[str]
     """When the row was last updated, UTC."""
 
@@ -593,8 +650,238 @@ class DtoScrPair(TypedDict, total=False):
     """FinGraph's own reading: S short, M mid or L long term. Empty when it has none."""
     Rank: Optional[int]
     """FinGraph's rank in this market: 1 is its strongest, 2 the next."""
+    Fresh: bool
+    """Whether this signal's source time is within its freshness window."""
+    TAStatus: Optional[str]
+    """Signal validity, including Stale when its source time exceeds its window."""
+    TATrendStatus: Optional[str]
+    """Why a trend is unavailable, for example ThinSeries."""
+    DataAsOf: Optional[str]
+    """Signal source time, UTC; separate from the document update time."""
+    WindowSeconds: int
+    """Maximum signal age, in seconds."""
     UpdatedAt: Optional[str]
     """When the row was last updated, UTC."""
+
+class DtoSigCdl(TypedDict, total=False):
+    Lane: "CdlLane"
+    Grp: Optional[str]
+    Src: Optional[str]
+    Sym: Optional[str]
+    Intv: "CUnit"
+    Pat: "CdlPat"
+    Dir: "CdlDir"
+    Bars: int
+    BarOpen: str
+    BarClose: str
+    Close: float
+    Conf: float
+    Atr: float
+    SlopeAtr: float
+    Adx: Optional[float]
+    Pdi: Optional[float]
+    Mdi: Optional[float]
+    Lvl: float
+    LvlKind: "CdlLvl"
+    LvlAtr: float
+    VolRatio: Optional[float]
+    Live: bool
+    DetAt: str
+    Rev: Optional[str]
+    M3: Optional[float]
+    M6: Optional[float]
+    M12: Optional[float]
+    Race: "CdlRace"
+    RaceBars: Optional[int]
+    MaxFav: Optional[float]
+    MaxAdv: Optional[float]
+    BarsSeen: int
+    Done: bool
+
+class DtoSigCdlStat(TypedDict, total=False):
+    Lane: "CdlLane"
+    Intv: "CUnit"
+    Pat: "CdlPat"
+    Live: bool
+    N: int
+    Done: int
+    Fav: int
+    Adv: int
+    Neither: int
+    HitRate: Optional[float]
+    SameDayLiftPp: Optional[float]
+    SameDaySePp: Optional[float]
+    SameDayDays: int
+    SameDayN: int
+    LatestThirdLiftPp: Optional[float]
+    LatestThirdSePp: Optional[float]
+    LatestThirdDays: int
+    LatestThirdN: int
+    Named: bool
+    BaseRate: Optional[float]
+    BaseN: int
+    AvgM3: Optional[float]
+    AvgM6: Optional[float]
+    AvgM12: Optional[float]
+    AvgMaxFav: Optional[float]
+    AvgMaxAdv: Optional[float]
+    FirstBar: Optional[str]
+    LastBar: Optional[str]
+    UpAt: str
+    Rev: Optional[str]
+
+DtoSigPatDetection = TypedDict(
+    "DtoSigPatDetection",
+    {
+        "Lane": "CdlLane",
+        "Grp": Optional[str],
+        "Src": Optional[str],
+        "Sym": Optional[str],
+        "Intv": "CUnit",
+        "Pat": "Pat",
+        "Dir": "CdlDir",
+        "Bars": int,
+        "BarOpen": str,
+        "BarClose": str,
+        "Close": float,
+        "Conf": float,
+        "Atr": float,
+        "SlopeAtr": float,
+        "Adx": Optional[float],
+        "Pdi": Optional[float],
+        "Mdi": Optional[float],
+        "Lvl": float,
+        "LvlKind": "CdlLvl",
+        "LvlAtr": float,
+        "VolRatio": Optional[float],
+        "Live": bool,
+        "DetAt": str,
+        "Rev": Optional[str],
+        "M3": Optional[float],
+        "M6": Optional[float],
+        "M12": Optional[float],
+        "Race": "CdlRace",
+        "RaceBars": Optional[int],
+        "MaxFav": Optional[float],
+        "MaxAdv": Optional[float],
+        "BarsSeen": int,
+        "Done": bool,
+    },
+    total=False,
+)
+
+DtoSigPatStat = TypedDict(
+    "DtoSigPatStat",
+    {
+        "Lane": "CdlLane",
+        "Intv": "CUnit",
+        "Pat": "Pat",
+        "Live": bool,
+        "N": int,
+        "Done": int,
+        "Fav": int,
+        "Adv": int,
+        "Neither": int,
+        "HitRate": Optional[float],
+        "SameDayLiftPp": Optional[float],
+        "SameDaySePp": Optional[float],
+        "SameDayDays": int,
+        "SameDayN": int,
+        "LatestThirdLiftPp": Optional[float],
+        "LatestThirdSePp": Optional[float],
+        "LatestThirdDays": int,
+        "LatestThirdN": int,
+        "Named": bool,
+        "BaseRate": Optional[float],
+        "BaseN": int,
+        "AvgM3": Optional[float],
+        "AvgM6": Optional[float],
+        "AvgM12": Optional[float],
+        "AvgMaxFav": Optional[float],
+        "AvgMaxAdv": Optional[float],
+        "FirstBar": Optional[str],
+        "LastBar": Optional[str],
+        "UpAt": str,
+        "Rev": Optional[str],
+    },
+    total=False,
+)
+
+class DtoTaFxs(TypedDict, total=False):
+    SVRNAME: Optional[str]
+    SYM: Optional[str]
+    Intv: "CUnit"
+    BarOpenTime: str
+    BarCloseTime: str
+    Fresh: bool
+    ComputedAt: str
+    LibVer: Optional[str]
+    BarsUsed: int
+    Valid: bool
+    Close: float
+    Atr: Optional[float]
+    AtrPct: Optional[float]
+    AtrPctile: Optional[float]
+    BbWidth: Optional[float]
+    BbWidthPctile: Optional[float]
+    Regime: Optional[str]
+    Adx: Optional[float]
+    Pdi: Optional[float]
+    Mdi: Optional[float]
+    DcUp: Optional[float]
+    DcLo: Optional[float]
+    ChandLong: Optional[float]
+    ChandShort: Optional[float]
+    PivP: Optional[float]
+    PivR1: Optional[float]
+    PivS1: Optional[float]
+    PivR2: Optional[float]
+    PivS2: Optional[float]
+    VolRatio: Optional[float]
+    Ema20: Optional[float]
+    Ema50: Optional[float]
+    Ema20Slope: Optional[float]
+    Ema50Slope: Optional[float]
+    DirStr: Optional["TaDirStr"]
+    MaRating: Optional["TaRating"]
+    OscRating: Optional["TaRating"]
+    Summary: Optional["TaRating"]
+    MaVotes: Optional["TaVotes"]
+    OscVotes: Optional["TaVotes"]
+    LevelsBuy: Optional["TaLevels"]
+    LevelsSell: Optional["TaLevels"]
+
+class DtoTaMarketRatings(TypedDict, total=False):
+    SumSig: Optional["Signal"]
+    MavSig: Optional["Signal"]
+    OscSig: Optional["Signal"]
+    AnaSig: Optional["Signal"]
+    AsOf: Optional[str]
+    WindowSeconds: int
+    Fresh: bool
+    Status: Optional[str]
+    Reason: Optional[str]
+
+class DtoTaSymbolReading(TypedDict, total=False):
+    Lane: Optional[str]
+    Symbol: Optional[str]
+    Name: Optional[str]
+    SourceId: Optional[str]
+    Price: Optional[float]
+    Signal: Optional["TaSignal"]
+    PriceReading: Optional["TaSignal"]
+    TaByTimeframe: Optional[Dict[str, "TaFrame"]]
+    MarketRatings: Optional["DtoTaMarketRatings"]
+    Patterns: Optional["TaPatterns"]
+    News: Optional["TaNews"]
+    Id: Optional[str]
+    CkSm: Optional[str]
+    CrBy: Optional[str]
+    CrDt: Optional[str]
+    CrMk: Optional[int]
+    UpBy: Optional[str]
+    UpDt: Optional[str]
+    UpMk: Optional[int]
 
 class DtoTickBatch(TypedDict, total=False):
     Ticks: Optional[Dict[str, float]]
@@ -618,11 +905,43 @@ class FinApiError(_FinApiErrorRequired, total=False):
     tier: str
     """On per-category limits: the package tier of the caller."""
 
+Pat = Literal["NONE", "LINEAR_UP", "LINEAR_DOWN", "SIDEWAYS", "ZIGZAG", "SINE", "RANDOM_WALK", "BULL_FLAG", "BEAR_FLAG", "DOUBLE_TOP", "DOUBLE_BOTTOM", "HEAD_SHOULDERS", "INV_HEAD_SHOULDERS", "PUMP_DUMP", "V_BOTTOM", "V_TOP", "BREAKOUT_UP", "BREAKDOWN_DOWN", "ASC_TRIANGLE", "DESC_TRIANGLE", "WYCKOFF_ACCUM", "WYCKOFF_DISTRIB", "CAPITULATION", "PARABOLIC_UP", "PARABOLIC_DOWN", "ROUNDING_BOTTOM", "ROUNDING_TOP", "RANGE_EXPANSION", "RANGE_COMPRESSION", "SPIKE_REVERSAL", "ELLIOTT_IMPULSE_5", "ELLIOTT_ABC", "HIGHER_HIGH_HIGHER_LOW", "LOWER_HIGH_LOWER_LOW", "SUPPORT_BOUNCE", "RESISTANCE_REJECT", "DEAD_CAT_BOUNCE", "BULL_TRAP", "BEAR_TRAP", "GAP_UP_CONTINUATION", "CUP_HANDLE", "WEDGE_RISING", "WEDGE_FALLING", "CHANNEL_UP", "CHANNEL_DOWN", "CHANNEL_SIDEWAYS", "VOLUME_BREAKOUT", "VOLUME_DIVERGENCE_BEAR", "VOLUME_DIVERGENCE_BULL", "MCAP_PRICE_DIVERGENCE", "LIQUIDITY_DRY_UP"]
+
 PatDirection = Literal["BULLISH", "BEARISH", "NEUTRAL", "CONTEXT"]
 
 PatFamily = Literal["TREND", "REVERSAL", "CONTINUATION", "EVENT", "VOLUME", "STRUCTURE", "WAVE", "COMPOSITE", "GAP", "DATA"]
 
 PatTfBias = Literal["INTRADAY", "SWING", "MACRO"]
+
+class PubTaLevels(TypedDict, total=False):
+    SYM: Optional[str]
+    SVRNAME: Optional[str]
+    Intv: "CUnit"
+    BarOpenTime: str
+    BarCloseTime: str
+    Fresh: bool
+    Valid: bool
+    Close: float
+    Atr: Optional[float]
+    LevelsBuy: Optional["TaLevels"]
+    LevelsSell: Optional["TaLevels"]
+    LibVer: Optional[str]
+
+class PubTaRatings(TypedDict, total=False):
+    SYM: Optional[str]
+    SVRNAME: Optional[str]
+    Intv: "CUnit"
+    BarOpenTime: str
+    BarCloseTime: str
+    Fresh: bool
+    Valid: bool
+    BarsUsed: int
+    MaRating: Optional["TaRating"]
+    OscRating: Optional["TaRating"]
+    Summary: Optional["TaRating"]
+    MaVotes: Optional["TaVotes"]
+    OscVotes: Optional["TaVotes"]
+    LibVer: Optional[str]
 
 class PubV1Aggregate(TypedDict, total=False):
     exchange: Optional[str]
@@ -671,6 +990,60 @@ class PubV1ItemOfPubV1Quote(TypedDict, total=False):
 class PubV1ItemOfPubV1TickerDetail(TypedDict, total=False):
     data: Optional["PubV1TickerDetail"]
     """The returned object."""
+
+class PubV1ListOfDtoCdlPattern(TypedDict, total=False):
+    data: Optional[List["DtoCdlPattern"]]
+    """The returned rows."""
+    count: int
+    """Number of rows in data."""
+
+class PubV1ListOfDtoSigCdl(TypedDict, total=False):
+    data: Optional[List["DtoSigCdl"]]
+    """The returned rows."""
+    count: int
+    """Number of rows in data."""
+
+class PubV1ListOfDtoSigCdlStat(TypedDict, total=False):
+    data: Optional[List["DtoSigCdlStat"]]
+    """The returned rows."""
+    count: int
+    """Number of rows in data."""
+
+class PubV1ListOfDtoSigPatDetection(TypedDict, total=False):
+    data: Optional[List["DtoSigPatDetection"]]
+    """The returned rows."""
+    count: int
+    """Number of rows in data."""
+
+class PubV1ListOfDtoSigPatStat(TypedDict, total=False):
+    data: Optional[List["DtoSigPatStat"]]
+    """The returned rows."""
+    count: int
+    """Number of rows in data."""
+
+class PubV1ListOfDtoTaFxs(TypedDict, total=False):
+    data: Optional[List["DtoTaFxs"]]
+    """The returned rows."""
+    count: int
+    """Number of rows in data."""
+
+class PubV1ListOfDtoTaSymbolReading(TypedDict, total=False):
+    data: Optional[List["DtoTaSymbolReading"]]
+    """The returned rows."""
+    count: int
+    """Number of rows in data."""
+
+class PubV1ListOfPubTaLevels(TypedDict, total=False):
+    data: Optional[List["PubTaLevels"]]
+    """The returned rows."""
+    count: int
+    """Number of rows in data."""
+
+class PubV1ListOfPubTaRatings(TypedDict, total=False):
+    data: Optional[List["PubTaRatings"]]
+    """The returned rows."""
+    count: int
+    """Number of rows in data."""
 
 class PubV1ListOfPubV1Aggregate(TypedDict, total=False):
     data: Optional[List["PubV1Aggregate"]]
@@ -863,13 +1236,249 @@ class ResPonseOfDtoTickBatch(TypedDict, total=False):
     errors: Optional[List[str]]
     chksum: Optional[str]
 
-class ResPonseOfObject(TypedDict, total=False):
-    data: Any
-    code: int
-    isOk: bool
-    message: Optional[str]
-    errors: Optional[List[str]]
-    chksum: Optional[str]
+STerm = Literal["NONE", "SHORT", "MEDIUM", "LONG"]
+
+STy = Literal["NONE", "S", "M", "L"]
+
+Signal = Literal["N", "NB", "B", "SB", "VSB", "VSS", "SS", "S", "NS"]
+
+TAStatus = Literal["Valid", "NoData", "Warmup", "InsufficientHistory", "BelowCadence", "Stale", "MarketClosed"]
+
+TATrendStatus = Literal["Valid", "ThinSeries", "Stale", "NoData"]
+
+class TaArticle(TypedDict, total=False):
+    Id: Optional[str]
+    Title: Optional[str]
+    Source: Optional[str]
+    Url: Optional[str]
+    PublishedAt: Optional[str]
+    Sentiment: Optional[str]
+    Materiality: Optional[float]
+    Breaking: bool
+
+class TaDirStr(TypedDict, total=False):
+    Side: Optional[str]
+    Grade: Optional[str]
+
+class TaForming(TypedDict, total=False):
+    Id: Optional[str]
+    Pattern: Optional[str]
+    Timeframe: Optional[str]
+    Direction: Optional[str]
+    Source: Optional[str]
+    FeedSymbol: Optional[str]
+    State: Optional[str]
+    ShapeStart: Optional[str]
+    AsOf: Optional[str]
+    FirstSeen: Optional[str]
+    LastSeen: Optional[str]
+    ConfirmedAt: Optional[str]
+    TriggerInclusive: bool
+    TriggerLevel: float
+    Price: float
+    DistancePct: float
+    StepsInPlace: int
+    StepsToComplete: int
+    ProgressPct: float
+    Atr: Optional[float]
+    Race: Optional[str]
+    BarsSeen: int
+    M3: Optional[float]
+    M6: Optional[float]
+    M12: Optional[float]
+    MaxFav: Optional[float]
+    MaxAdv: Optional[float]
+    Done: bool
+    Named: Optional[bool]
+    HitRate: Optional[float]
+    RecordBasis: Optional[str]
+    RecordKeys: Optional[List[str]]
+
+class TaFrame(TypedDict, total=False):
+    Timeframe: Optional[str]
+    Source: Optional[str]
+    FeedSymbol: Optional[str]
+    BarOpenTime: Optional[str]
+    BarCloseTime: Optional[str]
+    ComputedAt: Optional[str]
+    LibVer: Optional[str]
+    BarsUsed: int
+    Valid: bool
+    Close: Optional[float]
+    NotComputed: Optional[Dict[str, str]]
+    Indicators: Optional["TaIndicators"]
+    Ratings: Optional["TaRatings"]
+    LevelsBuy: Optional["TaLevels"]
+    LevelsSell: Optional["TaLevels"]
+    AsOf: Optional[str]
+    WindowSeconds: int
+    Fresh: bool
+    Status: Optional[str]
+    Reason: Optional[str]
+
+class TaIndicators(TypedDict, total=False):
+    Atr: Optional[float]
+    AtrPct: Optional[float]
+    AtrPctile: Optional[float]
+    BbWidth: Optional[float]
+    BbWidthPctile: Optional[float]
+    Adx: Optional[float]
+    Pdi: Optional[float]
+    Mdi: Optional[float]
+    DcUp: Optional[float]
+    DcLo: Optional[float]
+    ChandLong: Optional[float]
+    ChandShort: Optional[float]
+    Ema20: Optional[float]
+    Ema50: Optional[float]
+    Ema20Slope: Optional[float]
+    Ema50Slope: Optional[float]
+    PivP: Optional[float]
+    PivR1: Optional[float]
+    PivS1: Optional[float]
+    PivR2: Optional[float]
+    PivS2: Optional[float]
+    VolRatio: Optional[float]
+    Regime: Optional[str]
+    DirStr: Optional["TaDirStr"]
+
+class TaLevels(TypedDict, total=False):
+    SlAtr: float
+    SlSnapped: float
+    Snapped: bool
+    Floored: bool
+    Tp1: float
+    Tp2: float
+    Tp2Snapped: bool
+    Tp3: float
+
+class TaMood(TypedDict, total=False):
+    Day: str
+    Articles: int
+    Bullish: int
+    Bearish: int
+    Neutral: int
+    Unscored: int
+    Value: Optional[float]
+
+class TaNews(TypedDict, total=False):
+    Symbol: Optional[str]
+    BreakingAvailable: bool
+    BreakingAsOf: Optional[str]
+    Breaking: Optional[List["TaArticle"]]
+    Articles: Optional[List["TaArticle"]]
+    DailyMood: Optional["TaMood"]
+    AsOf: Optional[str]
+    WindowSeconds: int
+    Fresh: bool
+    Status: Optional[str]
+    Reason: Optional[str]
+
+class TaPattern(TypedDict, total=False):
+    Kind: Optional[str]
+    Pattern: Optional[str]
+    Timeframe: Optional[str]
+    Direction: Optional[str]
+    Source: Optional[str]
+    FeedSymbol: Optional[str]
+    BarOpen: Optional[str]
+    BarClose: Optional[str]
+    DetectedAt: Optional[str]
+    Confidence: float
+    Live: bool
+    Done: bool
+    Race: Optional[str]
+    BarsSeen: int
+    M3: Optional[float]
+    M6: Optional[float]
+    M12: Optional[float]
+    MaxFav: Optional[float]
+    MaxAdv: Optional[float]
+    Named: Optional[bool]
+    RecordKeys: Optional[List[str]]
+
+class TaPatternRecord(TypedDict, total=False):
+    Lane: Optional[str]
+    Timeframe: Optional[str]
+    Pattern: Optional[str]
+    Live: bool
+    N: int
+    Done: int
+    Fav: int
+    Adv: int
+    Neither: int
+    HitRate: Optional[float]
+    BaseRate: Optional[float]
+    BaseN: int
+    Named: Optional[bool]
+    SameDayLiftPp: Optional[float]
+    SameDaySePp: Optional[float]
+    SameDayDays: int
+    SameDayN: int
+    LatestThirdLiftPp: Optional[float]
+    LatestThirdSePp: Optional[float]
+    LatestThirdDays: int
+    LatestThirdN: int
+    AvgM3: Optional[float]
+    AvgM6: Optional[float]
+    AvgM12: Optional[float]
+    AvgMaxFav: Optional[float]
+    AvgMaxAdv: Optional[float]
+    FirstBar: Optional[str]
+    LastBar: Optional[str]
+    AsOf: Optional[str]
+
+class TaPatterns(TypedDict, total=False):
+    Records: Optional[Dict[str, "TaPatternRecord"]]
+    Completed: Optional[List["TaPattern"]]
+    Forming: Optional[List["TaForming"]]
+    AsOf: Optional[str]
+    WindowSeconds: int
+    Fresh: bool
+    Status: Optional[str]
+    Reason: Optional[str]
+
+class TaRating(TypedDict, total=False):
+    Value: float
+    Band: Optional[str]
+
+class TaRatings(TypedDict, total=False):
+    MaRating: Optional["TaRating"]
+    OscRating: Optional["TaRating"]
+    Summary: Optional["TaRating"]
+    MaVotes: Optional["TaVotes"]
+    OscVotes: Optional["TaVotes"]
+
+TaSignal = TypedDict(
+    "TaSignal",
+    {
+        "Signal": Optional["Signal"],
+        "Trend": Optional["Trend"],
+        "Confidence": Optional["Confidence"],
+        "Score": Optional[float],
+        "ScoreMin": float,
+        "ScoreMax": float,
+        "Rank": Optional[int],
+        "STy": Optional["STy"],
+        "STerm": Optional["STerm"],
+        "TAStatus": Optional["TAStatus"],
+        "TATrendStatus": Optional["TATrendStatus"],
+        "ComputedAt": Optional[str],
+        "Source": Optional[str],
+        "AsOf": Optional[str],
+        "WindowSeconds": int,
+        "Fresh": bool,
+        "Status": Optional[str],
+        "Reason": Optional[str],
+    },
+    total=False,
+)
+
+class TaVotes(TypedDict, total=False):
+    Counted: int
+    Buy: int
+    Sell: int
+    Neutral: int
 
 class TckBidAsk(TypedDict, total=False):
     Bid: float
@@ -879,3 +1488,5 @@ class TckBidAsk(TypedDict, total=False):
 class TckPx(TypedDict, total=False):
     Px: float
     Ts: int
+
+Trend = Literal["N", "NU", "U", "SU", "VSU", "VSD", "SD", "D", "ND"]

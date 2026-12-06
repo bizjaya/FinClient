@@ -357,47 +357,6 @@ public sealed class MarketsResource
 }
 
 /// <summary>
-/// FinGraph Ohlcv: the credit-charged /api operations.
-/// </summary>
-public sealed class OhlcvResource
-{
-    private readonly FinHttpTransport _http;
-    internal OhlcvResource(FinHttpTransport http) => _http = http;
-
-    /// <summary>
-    /// Batch OHLCV. Coming soon: candles for several symbols in one call. This endpoint is not available yet and
-    /// answers 501 Not Implemented until it is built. GET /api/ohlcv/batch. Charged 1 credit per call.
-    /// </summary>
-    /// <param name="symbols">Comma-separated trading symbols, for example BTCUSDT,ETHUSDT.</param>
-    /// <param name="timeframe">Candle interval, for example 1d. Default 1d.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    public Task<ResPonseOfObject> BatchAsync(string? symbols = null, string? timeframe = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ResPonseOfObject>("GET", FinQuery.Path("api/ohlcv/batch", ("symbols", symbols), ("timeframe", timeframe)), null, null, cancellationToken);
-
-    /// <summary>
-    /// OHLCV candles. Coming soon: candles for one symbol over a time range. This endpoint is not available yet and
-    /// answers 501 Not Implemented until it is built. GET /api/ohlcv/{symbol}. Charged 1 credit per call.
-    /// </summary>
-    /// <param name="symbol">Trading symbol, for example BTCUSDT.</param>
-    /// <param name="timeframe">Candle interval, for example 1d. Default 1d.</param>
-    /// <param name="from">Start of the time range, ISO 8601 in UTC.</param>
-    /// <param name="to">End of the time range, ISO 8601 in UTC.</param>
-    /// <param name="limit">Maximum number of candles to return. Default 100.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    public Task<ResPonseOfObject> ViewAsync(string symbol, string? timeframe = null, string? @from = null, string? @to = null, int? limit = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ResPonseOfObject>("GET", FinQuery.Path($"api/ohlcv/{FinQuery.Segment(symbol)}", ("timeframe", timeframe), ("from", @from), ("to", @to), ("limit", limit)), null, null, cancellationToken);
-
-    /// <summary>
-    /// Realtime OHLCV. Coming soon: the latest candle for one symbol. This endpoint is not available yet and answers
-    /// 501 Not Implemented until it is built. GET /api/ohlcv/{symbol}/realtime. Charged 1 credit per call.
-    /// </summary>
-    /// <param name="symbol">Trading symbol, for example BTCUSDT.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    public Task<ResPonseOfObject> RealtimeAsync(string symbol, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ResPonseOfObject>("GET", FinQuery.Path($"api/ohlcv/{FinQuery.Segment(symbol)}/realtime"), null, null, cancellationToken);
-}
-
-/// <summary>
 /// FinGraph Record: the credit-charged /api operations.
 /// </summary>
 public sealed class RecordResource
@@ -772,16 +731,18 @@ public sealed class TicksResource
     internal TicksResource(FinHttpTransport http) => _http = http;
 
     /// <summary>
-    /// Ticks: crypto pairs. Latest price of every crypto pair, one entry per exchange and symbol, with the time the
-    /// snapshot was taken. GET /api/ticks/dax. Charged 1 credit per call.
+    /// Ticks: crypto pairs. Latest cached price of every crypto pair, one entry per exchange and symbol. AsofUnixMs is
+    /// when this cache was last written from its source, or 0 if unknown. GET /api/ticks/dax. Charged 1 credit per
+    /// call.
     /// </summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ResPonseOfDtoTickBatch> DaxAsync(CancellationToken cancellationToken = default)
         => _http.SendApiAsync<ResPonseOfDtoTickBatch>("GET", FinQuery.Path("api/ticks/dax"), null, null, cancellationToken);
 
     /// <summary>
-    /// Ticks: US stocks. Latest price of every US stock, one entry per symbol, as [price, time in Unix seconds], with
-    /// the time the snapshot was taken. GET /api/ticks/eqtusa. Charged 1 credit per call.
+    /// Ticks: US stocks. Latest cached price of every US stock, one entry per symbol, as [price, time in Unix seconds].
+    /// AsofUnixMs is when this cache was last written from its source, or 0 if unknown. GET /api/ticks/eqtusa. Charged
+    /// 1 credit per call.
     /// </summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ResPonseOfDtoPxTickBatch> EqtUsaAsync(CancellationToken cancellationToken = default)
@@ -789,7 +750,8 @@ public sealed class TicksResource
 
     /// <summary>
     /// Ticks: forex. Latest bid and ask of every forex and CFD instrument the data terminals report, one entry per
-    /// symbol, with the time of each quote and of the snapshot. GET /api/ticks/fxs. Charged 1 credit per call.
+    /// symbol, with each quote time. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.
+    /// GET /api/ticks/fxs. Charged 1 credit per call.
     /// </summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ResPonseOfDtoFxsTickBatch> FxsAsync(CancellationToken cancellationToken = default)
@@ -1151,50 +1113,6 @@ public sealed class V1MarketsResource
 }
 
 /// <summary>
-/// FinGraph Ohlcv: the plan-included /v1 operations.
-/// </summary>
-public sealed class V1OhlcvResource
-{
-    private readonly FinHttpTransport _http;
-    internal V1OhlcvResource(FinHttpTransport http) => _http = http;
-
-    /// <summary>
-    /// Batch OHLCV. Coming soon: candles for several symbols in one call. This endpoint is not available yet and
-    /// answers 501 Not Implemented until it is built. GET /v1/ohlcv/batch. Included in paid plans, for package tiers 2,
-    /// 3, 4.
-    /// </summary>
-    /// <param name="symbols">Comma-separated trading symbols, for example BTCUSDT,ETHUSDT.</param>
-    /// <param name="timeframe">Candle interval, for example 1d. Default 1d.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    public Task<JsonElement> BatchAsync(string? symbols = null, string? timeframe = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<JsonElement>("GET", FinQuery.Path("v1/ohlcv/batch", ("symbols", symbols), ("timeframe", timeframe)), null, null, cancellationToken);
-
-    /// <summary>
-    /// OHLCV candles. Coming soon: candles for one symbol over a time range. This endpoint is not available yet and
-    /// answers 501 Not Implemented until it is built. GET /v1/ohlcv/{symbol}. Included in paid plans, for package tiers
-    /// 2, 3, 4.
-    /// </summary>
-    /// <param name="symbol">Trading symbol, for example BTCUSDT.</param>
-    /// <param name="timeframe">Candle interval, for example 1d. Default 1d.</param>
-    /// <param name="from">Start of the time range, ISO 8601 in UTC.</param>
-    /// <param name="to">End of the time range, ISO 8601 in UTC.</param>
-    /// <param name="limit">Maximum number of candles to return. Default 100.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    public Task<JsonElement> GetAsync(string symbol, string? timeframe = null, string? @from = null, string? @to = null, int? limit = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<JsonElement>("GET", FinQuery.Path($"v1/ohlcv/{FinQuery.Segment(symbol)}", ("timeframe", timeframe), ("from", @from), ("to", @to), ("limit", limit)), null, null, cancellationToken);
-
-    /// <summary>
-    /// Realtime OHLCV. Coming soon: the latest candle for one symbol. This endpoint is not available yet and answers
-    /// 501 Not Implemented until it is built. GET /v1/ohlcv/{symbol}/realtime. Included in paid plans, for package
-    /// tiers 2, 3, 4.
-    /// </summary>
-    /// <param name="symbol">Trading symbol, for example BTCUSDT.</param>
-    /// <param name="cancellationToken">Cancels the call.</param>
-    public Task<JsonElement> RealtimeAsync(string symbol, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<JsonElement>("GET", FinQuery.Path($"v1/ohlcv/{FinQuery.Segment(symbol)}/realtime"), null, null, cancellationToken);
-}
-
-/// <summary>
 /// FinGraph Quotes: the plan-included /v1 operations.
 /// </summary>
 public sealed class V1QuotesResource
@@ -1453,6 +1371,74 @@ public sealed class V1SignalsResource
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<PubV1ListOfPubV1Pattern> PatternsAsync(string? family = null, string? direction = null, bool? enabled = null, CancellationToken cancellationToken = default)
         => _http.SendApiAsync<PubV1ListOfPubV1Pattern>("GET", FinQuery.Path("v1/patterns", ("family", family), ("direction", direction), ("enabled", enabled)), null, null, cancellationToken);
+
+    /// <summary>
+    /// Candlestick rules. The candlestick patterns FinGraph recognises, each with what its shape requires, the trend
+    /// and level context it needs to count, and how its rule relates to TA-Lib's. GET /v1/patterns/candles. Included in
+    /// paid plans, for package tiers 1, 2, 3, 4.
+    /// </summary>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    public Task<PubV1ListOfDtoCdlPattern> PatternCandlesListAsync(CancellationToken cancellationToken = default)
+        => _http.SendApiAsync<PubV1ListOfDtoCdlPattern>("GET", FinQuery.Path("v1/patterns/candles"), null, null, cancellationToken);
+
+    /// <summary>
+    /// Chart-pattern detections. Completed chart-pattern detections on closed H1, H4 and daily candles, with the same
+    /// fixed-ATR outcome as candlesticks. Neutral shapes have no directional outcome.
+    /// GET /v1/patterns/charts/detections. Included in paid plans, for package tiers 1, 2, 3, 4.
+    /// </summary>
+    /// <param name="sym">Series symbol, for example BTCUSDT, AAPL or broker symbol.</param>
+    /// <param name="lane">CRY, EQT or FXS; omit for all lanes.</param>
+    /// <param name="intv">H1, H4 or D1; omit for all intervals.</param>
+    /// <param name="pattern">Chart pattern enum key, for example DOUBLE_BOTTOM.</param>
+    /// <param name="since">Only completions at or after this UTC time.</param>
+    /// <param name="limit">Maximum returned rows, 1 through 500.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    public Task<PubV1ListOfDtoSigPatDetection> ChartDetectionsAsync(string? sym = null, string? lane = null, string? intv = null, string? pattern = null, DateTimeOffset? since = null, int? limit = null, CancellationToken cancellationToken = default)
+        => _http.SendApiAsync<PubV1ListOfDtoSigPatDetection>("GET", FinQuery.Path("v1/patterns/charts/detections", ("sym", sym), ("lane", lane), ("intv", intv), ("pattern", pattern), ("since", since), ("limit", limit)), null, null, cancellationToken);
+
+    /// <summary>
+    /// Chart-pattern record. Chart-pattern cases, hit rate and direction-weighted all-bar base rate, by lane and
+    /// timeframe, separate history and forward records. GET /v1/patterns/charts/stats. Included in paid plans, for
+    /// package tiers 1, 2, 3, 4.
+    /// </summary>
+    /// <param name="lane">CRY, EQT or FXS; omit for all lanes.</param>
+    /// <param name="intv">H1, H4 or D1; omit for all intervals.</param>
+    /// <param name="live">True for forward detections, false for stored history; omit for both.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    public Task<PubV1ListOfDtoSigPatStat> ChartStatsAsync(string? lane = null, string? intv = null, bool? live = null, CancellationToken cancellationToken = default)
+        => _http.SendApiAsync<PubV1ListOfDtoSigPatStat>("GET", FinQuery.Path("v1/patterns/charts/stats", ("lane", lane), ("intv", intv), ("live", live)), null, null, cancellationToken);
+
+    /// <summary>
+    /// Candlestick detections. Candlestick patterns FinGraph found on closed 1-hour, 4-hour and daily candles of the
+    /// 100 largest crypto pairs, the 100 largest US stocks and broker forex and CFD symbols. A pattern is stored only
+    /// when the prior trend ran the other way and price stood at a support or resistance level; each row carries that
+    /// context and its outcome after 3, 6 and 12 bars. Newest first; filter by symbol, asset class, timeframe, pattern,
+    /// direction and time. GET /v1/patterns/detections. Included in paid plans, for package tiers 1, 2, 3, 4.
+    /// </summary>
+    /// <param name="syms">Symbols, comma separated, up to 50: a crypto pair (BTCUSDT), a US stock (AAPL), or a CFD by its canonical name (EURUSD, XAUUSD) or the broker's own symbol. Omit for every symbol.</param>
+    /// <param name="lane">Asset class: CRY (crypto spot, the 100 largest Binance pairs), EQT (the 100 largest US stocks) or FXS (broker forex and CFDs). Omit for all.</param>
+    /// <param name="intv">Timeframe: H1, H4 or D1. Omit for all.</param>
+    /// <param name="pattern">Pattern keys, comma separated (BULL_ENGULFING, HAMMER, MORNING_STAR ...; the list is /v1/patterns/candles). Omit for all.</param>
+    /// <param name="dir">BULL or BEAR. Omit for both.</param>
+    /// <param name="since">Only patterns whose last candle closed at or after this time (UTC, ISO 8601).</param>
+    /// <param name="limit">Rows to return, newest first: 1 to 500, default 50.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    public Task<PubV1ListOfDtoSigCdl> PatternDetectionsListAsync(string? syms = null, string? lane = null, string? intv = null, string? pattern = null, string? dir = null, DateTimeOffset? since = null, int? limit = null, CancellationToken cancellationToken = default)
+        => _http.SendApiAsync<PubV1ListOfDtoSigCdl>("GET", FinQuery.Path("v1/patterns/detections", ("syms", syms), ("lane", lane), ("intv", intv), ("pattern", pattern), ("dir", dir), ("since", since), ("limit", limit)), null, null, cancellationToken);
+
+    /// <summary>
+    /// Candlestick record. Each candlestick pattern's record per asset class and timeframe: how many detections
+    /// counted, how often a 1 ATR move in the pattern's direction came before a 1 ATR move against it within 12 bars
+    /// (HitRate), and the average move after 3, 6 and 12 bars in ATR. Live rows are the forward record; the others were
+    /// found in the stored history. GET /v1/patterns/stats. Included in paid plans, for package tiers 1, 2, 3, 4.
+    /// </summary>
+    /// <param name="lane">Asset class: CRY (crypto spot, the 100 largest Binance pairs), EQT (the 100 largest US stocks) or FXS (broker forex and CFDs). Omit for all.</param>
+    /// <param name="intv">Timeframe: H1, H4 or D1. Omit for all.</param>
+    /// <param name="pattern">Pattern keys, comma separated (BULL_ENGULFING, HAMMER, MORNING_STAR ...; the list is /v1/patterns/candles). Omit for all.</param>
+    /// <param name="live">True for the forward record only, false for the history only. Omit for both.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    public Task<PubV1ListOfDtoSigCdlStat> PatternStatsListAsync(string? lane = null, string? intv = null, string? pattern = null, bool? live = null, CancellationToken cancellationToken = default)
+        => _http.SendApiAsync<PubV1ListOfDtoSigCdlStat>("GET", FinQuery.Path("v1/patterns/stats", ("lane", lane), ("intv", intv), ("pattern", pattern), ("live", live)), null, null, cancellationToken);
 }
 
 /// <summary>
@@ -1470,6 +1456,78 @@ public sealed class V1StatsResource
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<PubV1ListOfPubV1Aggregate> AggregateAsync(CancellationToken cancellationToken = default)
         => _http.SendApiAsync<PubV1ListOfPubV1Aggregate>("GET", FinQuery.Path("v1/stats/aggregate"), null, null, cancellationToken);
+}
+
+/// <summary>
+/// FinGraph Ta: the plan-included /v1 operations.
+/// </summary>
+public sealed class V1TaResource
+{
+    private readonly FinHttpTransport _http;
+    internal V1TaResource(FinHttpTransport http) => _http = http;
+
+    /// <summary>
+    /// TA indicators. FinGraph's own focused indicators at the last closed bar: ATR and ATR %, ATR and Bollinger-width
+    /// percentiles with the volatility regime (Calm, Normal, Hot), ADX with +DI and -DI, Donchian(20), the Chandelier
+    /// stop, and DirStr (side and grade). An indicator is null until the series has the bars it needs; Valid says when
+    /// the core ones are settled. GET /v1/indicators. Included in paid plans, for package tiers 1, 2, 3, 4.
+    /// </summary>
+    /// <param name="syms">Symbols, comma separated, up to 50: a market symbol (BTCUSDT, AAPL), a canonical broker name (EURUSD, XAUUSD), or a broker's own symbol.</param>
+    /// <param name="intv">Timeframe: M15, H1, H4 or D1.</param>
+    /// <param name="server">Broker server to read, for a symbol held by more than one; omit for each symbol's primary server.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    public Task<PubV1ListOfDtoTaFxs> IndicatorsAsync(string? syms = null, string? intv = null, string? server = null, CancellationToken cancellationToken = default)
+        => _http.SendApiAsync<PubV1ListOfDtoTaFxs>("GET", FinQuery.Path("v1/indicators", ("syms", syms), ("intv", intv), ("server", server)), null, null, cancellationToken);
+
+    /// <summary>
+    /// TA levels. A suggested stop and three targets for a buy and for a sell, in prices: the stop is 1.5 x ATR from
+    /// the last close, pulled just beyond a nearby 20-bar swing level; the targets are 1x, 2x and 3x the stop distance,
+    /// with the second moved to the next swing level when one lies between 1.5x and 3x. GET /v1/levels. Included in
+    /// paid plans, for package tiers 1, 2, 3, 4.
+    /// </summary>
+    /// <param name="syms">Symbols, comma separated, up to 50: a market symbol (BTCUSDT, AAPL), a canonical broker name (EURUSD, XAUUSD), or a broker's own symbol.</param>
+    /// <param name="intv">Timeframe: M15, H1, H4 or D1.</param>
+    /// <param name="server">Broker server to read, for a symbol held by more than one; omit for each symbol's primary server.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    public Task<PubV1ListOfPubTaLevels> LevelsAsync(string? syms = null, string? intv = null, string? server = null, CancellationToken cancellationToken = default)
+        => _http.SendApiAsync<PubV1ListOfPubTaLevels>("GET", FinQuery.Path("v1/levels", ("syms", syms), ("intv", intv), ("server", server)), null, null, cancellationToken);
+
+    /// <summary>
+    /// TA ratings. FinGraph's own five-band technical ratings of crypto pairs, US stocks and broker instruments: the
+    /// moving-average rating, the oscillator rating and their summary (Strong Sell, Sell, Neutral, Buy, Strong Buy),
+    /// with the votes behind each. Computed from closed candles only; Fresh and BarCloseTime say how current a row is.
+    /// GET /v1/ratings. Included in paid plans, for package tiers 1, 2, 3, 4.
+    /// </summary>
+    /// <param name="syms">Symbols, comma separated, up to 50: a market symbol (BTCUSDT, AAPL), a canonical broker name (EURUSD, XAUUSD), or a broker's own symbol.</param>
+    /// <param name="intv">Timeframe: M15, H1, H4 or D1.</param>
+    /// <param name="server">Broker server to read, for a symbol held by more than one; omit for each symbol's primary server.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    public Task<PubV1ListOfPubTaRatings> RatingsAsync(string? syms = null, string? intv = null, string? server = null, CancellationToken cancellationToken = default)
+        => _http.SendApiAsync<PubV1ListOfPubTaRatings>("GET", FinQuery.Path("v1/ratings", ("syms", syms), ("intv", intv), ("server", server)), null, null, cancellationToken);
+
+    /// <summary>
+    /// TA readings. Stored full readings, up to 50 symbols per page: signal, own TA on H1/H4/D1, rating bands,
+    /// completed and forming patterns, and news. Each block has its own source time and freshness window. GET /v1/ta.
+    /// Included in paid plans.
+    /// </summary>
+    /// <param name="syms">Symbols, comma separated, up to 50. Omit for a page of every stored reading.</param>
+    /// <param name="lane">Optional storage lane to distinguish instruments sharing a symbol.</param>
+    /// <param name="page">Page number, starting at 1.</param>
+    /// <param name="size">Rows per page, from 1 to 50.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    public Task<PubV1ListOfDtoTaSymbolReading> TaReadingListAsync(string? syms = null, string? lane = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
+        => _http.SendApiAsync<PubV1ListOfDtoTaSymbolReading>("GET", FinQuery.Path("v1/ta", ("syms", syms), ("lane", lane), ("page", page), ("size", size)), null, null, cancellationToken);
+
+    /// <summary>
+    /// TA reading. One symbol's stored full reading. Signal, own TA frames with votes and levels per side, four rating
+    /// bands, completed and forming patterns with their measured record, and news with breaking articles first. An old
+    /// block stays stale regardless of the document update time. GET /v1/ta/{symbol}. Included in paid plans.
+    /// </summary>
+    /// <param name="symbol">Exact symbol, for example BTCUSDT, AAPL or EURUSD.</param>
+    /// <param name="lane">Optional storage lane to distinguish instruments sharing a symbol.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    public Task<DtoTaSymbolReading> TaReadingViewAsync(string symbol, string? lane = null, CancellationToken cancellationToken = default)
+        => _http.SendApiAsync<DtoTaSymbolReading>("GET", FinQuery.Path($"v1/ta/{FinQuery.Segment(symbol)}", ("lane", lane)), null, null, cancellationToken);
 }
 
 /// <summary>
@@ -1580,16 +1638,18 @@ public sealed class V1TicksResource
     internal V1TicksResource(FinHttpTransport http) => _http = http;
 
     /// <summary>
-    /// Ticks: crypto pairs. Latest price of every crypto pair, one entry per exchange and symbol, with the time the
-    /// snapshot was taken. GET /v1/ticks/dax. Included in paid plans, for package tiers 1, 2, 3, 4.
+    /// Ticks: crypto pairs. Latest cached price of every crypto pair, one entry per exchange and symbol. AsofUnixMs is
+    /// when this cache was last written from its source, or 0 if unknown. GET /v1/ticks/dax. Included in paid plans,
+    /// for package tiers 1, 2, 3, 4.
     /// </summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ResPonseOfDtoTickBatch> DaxAsync(CancellationToken cancellationToken = default)
         => _http.SendApiAsync<ResPonseOfDtoTickBatch>("GET", FinQuery.Path("v1/ticks/dax"), null, null, cancellationToken);
 
     /// <summary>
-    /// Ticks: US stocks. Latest price of every US stock, one entry per symbol, as [price, time in Unix seconds], with
-    /// the time the snapshot was taken. GET /v1/ticks/eqtusa. Included in paid plans, for package tiers 1, 2, 3, 4.
+    /// Ticks: US stocks. Latest cached price of every US stock, one entry per symbol, as [price, time in Unix seconds].
+    /// AsofUnixMs is when this cache was last written from its source, or 0 if unknown. GET /v1/ticks/eqtusa. Included
+    /// in paid plans, for package tiers 1, 2, 3, 4.
     /// </summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ResPonseOfDtoPxTickBatch> EqtUsaAsync(CancellationToken cancellationToken = default)
@@ -1597,8 +1657,8 @@ public sealed class V1TicksResource
 
     /// <summary>
     /// Ticks: forex. Latest bid and ask of every forex and CFD instrument the data terminals report, one entry per
-    /// symbol, with the time of each quote and of the snapshot. GET /v1/ticks/fxs. Included in paid plans, for package
-    /// tiers 1, 2, 3, 4.
+    /// symbol, with each quote time. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.
+    /// GET /v1/ticks/fxs. Included in paid plans, for package tiers 1, 2, 3, 4.
     /// </summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ResPonseOfDtoFxsTickBatch> FxsAsync(CancellationToken cancellationToken = default)
@@ -1614,12 +1674,12 @@ public sealed class FinGraphV1Resource
     {
         Assets = new V1AssetsResource(http);
         Markets = new V1MarketsResource(http);
-        Ohlcv = new V1OhlcvResource(http);
         Quotes = new V1QuotesResource(http);
         Record = new V1RecordResource(http);
         Screens = new V1ScreensResource(http);
         Signals = new V1SignalsResource(http);
         Stats = new V1StatsResource(http);
+        Ta = new V1TaResource(http);
         Tickers = new V1TickersResource(http);
         Ticks = new V1TicksResource(http);
     }
@@ -1633,11 +1693,6 @@ public sealed class FinGraphV1Resource
     /// Markets.
     /// </summary>
     public V1MarketsResource Markets { get; }
-
-    /// <summary>
-    /// Ohlcv.
-    /// </summary>
-    public V1OhlcvResource Ohlcv { get; }
 
     /// <summary>
     /// Quotes.
@@ -1665,6 +1720,11 @@ public sealed class FinGraphV1Resource
     public V1StatsResource Stats { get; }
 
     /// <summary>
+    /// Ta.
+    /// </summary>
+    public V1TaResource Ta { get; }
+
+    /// <summary>
     /// Tickers.
     /// </summary>
     public V1TickersResource Tickers { get; }
@@ -1684,7 +1744,6 @@ public sealed class FinGraphResource
     {
         Assets = new AssetsResource(http);
         Markets = new MarketsResource(http);
-        Ohlcv = new OhlcvResource(http);
         Record = new RecordResource(http);
         Screens = new ScreensResource(http);
         Signals = new SignalsResource(http);
@@ -1703,11 +1762,6 @@ public sealed class FinGraphResource
     /// Markets.
     /// </summary>
     public MarketsResource Markets { get; }
-
-    /// <summary>
-    /// Ohlcv.
-    /// </summary>
-    public OhlcvResource Ohlcv { get; }
 
     /// <summary>
     /// Record.

@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 namespace Fin;
 
 /// <summary>
-/// Reads a FinCopy enum without failing on a value this version of the SDK does not know yet, so a new server value never
+/// Reads a API enum without failing on a value this version of the SDK does not know yet, so a new server value never
 /// breaks an older client. An unknown value becomes the enum's <c>Unknown</c> or <c>UNK</c> member when it has one;
 /// otherwise a nullable property reads it as null (never as an unrelated member) and a non-nullable one as the default.
 /// The generated types reference this converter on every enum property.

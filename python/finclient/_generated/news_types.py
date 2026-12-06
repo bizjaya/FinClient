@@ -98,6 +98,12 @@ class NewsDetail(TypedDict, total=False):
     """Importance rank score from 0 to 10, adjusted for how sure the reading is; null when not yet
     scored.
     """
+    Breaking: bool
+    """True when FinNews scoring marked this article as breaking for one or more tickers."""
+    BreakingAtUtc: Optional[str]
+    """UTC instant when this article became breaking; the trading bots treat it as active for one hour."""
+    BreakingSymbols: Optional[List[str]]
+    """Ticker symbols for which this article is breaking."""
     Summary: Optional[str]
     """Short summary written by FinNews when one exists."""
     Text: Optional[str]
@@ -140,6 +146,12 @@ class NewsItem(TypedDict, total=False):
     """Importance rank score from 0 to 10, adjusted for how sure the reading is; null when not yet
     scored.
     """
+    Breaking: bool
+    """True when FinNews scoring marked this article as breaking for one or more tickers."""
+    BreakingAtUtc: Optional[str]
+    """UTC instant when this article became breaking; the trading bots treat it as active for one hour."""
+    BreakingSymbols: Optional[List[str]]
+    """Ticker symbols for which this article is breaking."""
     Summary: Optional[str]
     """Short summary written by FinNews when one exists."""
 

@@ -1,7 +1,7 @@
 {
   "name": "@bizjaya/finclient",
-  "version": "0.19.0",
-  "description": "Official TypeScript SDK for the Fin APIs (FinCopy, FinGraph, FinNews, FinSocial)",
+  "version": "0.20.0",
+  "description": "Official API client for FinGraph, FinNews and FinSocial",
   "license": "MIT",
   "author": "BizJaya TechLab S/B",
   "homepage": "https://fincopy.io/docs",
@@ -25,17 +25,6 @@
         "default": "./dist/index.cjs"
       },
       "default": "./dist/index.js"
-    },
-    "./webhook": {
-      "import": {
-        "types": "./dist/webhook.d.ts",
-        "default": "./dist/webhook.js"
-      },
-      "require": {
-        "types": "./dist/webhook.d.cts",
-        "default": "./dist/webhook.cjs"
-      },
-      "default": "./dist/webhook.js"
     }
   },
   "files": [
@@ -48,9 +37,9 @@
     "node": ">=20"
   },
   "scripts": {
-    "generate:types": "openapi-typescript ../spec/fincopy-v1.json --output src/generated/schema.d.ts && openapi-typescript ../spec/fingraph-v1.json --output src/generated/graph-schema.d.ts && openapi-typescript ../spec/finnews-v1.json --output src/generated/news-schema.d.ts && openapi-typescript ../spec/finsocial-v1.json --output src/generated/social-schema.d.ts",
+    "generate:types": "openapi-typescript ../spec/fingraph-v1.json --output src/generated/graph-schema.d.ts && openapi-typescript ../spec/finnews-v1.json --output src/generated/news-schema.d.ts && openapi-typescript ../spec/finsocial-v1.json --output src/generated/social-schema.d.ts",
     "prepack": "node -e \"require('fs').copyFileSync('../LICENSE', 'LICENSE')\"",
-    "build": "tsup src/index.ts src/webhook.ts --format esm,cjs --dts --clean --target node20",
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean --target node20",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "generate:surface": "node ../scripts/generate-surface.mjs"

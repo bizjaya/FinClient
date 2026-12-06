@@ -23,7 +23,6 @@ OUT_DIR = ROOT / "python" / "finclient" / "_generated"
 
 # (service, spec file, types module, ops module or None)
 SERVICES = [
-    ("FinCopy", "fincopy-v1.json", "copy_types", None),
     ("FinGraph", "fingraph-v1.json", "graph_types", "graph_ops"),
     ("FinNews", "finnews-v1.json", "news_types", "news_ops"),
     ("FinSocial", "finsocial-v1.json", "social_types", "social_ops"),

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.20.0 (unreleased)
+
+- Breaking split: TradePlex accounts, orders, SSE, webhooks and DTOs moved to TradePlexClient (NuGet), @bizjaya/tradeplexclient (npm) and tradeplexclient (PyPI). No aliases or re-exports remain.
+- Top-level TradePlex key/host options removed. Configure Graph, News and Social separately.
+- Refreshed FinGraph, FinNews and FinSocial public specs and regenerated all three languages.
+
 ## 0.19.0 (2026-12-05)
 
 - Breaking enum rename: FinCopy AMode method 5 is FIXD (fixed risk/reward) in the specification and all three SDKs. Update callers from FIRR to FIXD; its numeric identity remains 5. No alias is retained.

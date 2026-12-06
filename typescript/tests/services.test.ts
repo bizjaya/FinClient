@@ -51,44 +51,9 @@ describe("service keys and addresses", () => {
     for (const s of seen) expect(s.headers.get("X-Api-Key")).toBeNull();
   });
 
-  it("uses a service block's own baseUrl and keeps FinCopy on X-Api-Key", async () => {
-    const { seen, fetch } = recorder(ok({ data: [], code: 200, isOk: true }));
-    const fin = new FinClient({
-      apiKey: "copy-key", graph: { apiKey: "g", baseUrl: "https://graph.example.test/" }, fetch, retryDelay: noWait,
-    });
-
-    await fin.graph.assets.exchanges();
-    await fin.copy.accounts.list();
-
-    expect(seen[0]!.url.href).toBe("https://graph.example.test/api/assets/exchanges");
-    expect(seen[0]!.headers.get("FinUsrKey")).toBe("g");
-    expect(seen[1]!.url.origin).toBe("https://api.fincopy.io");
-    expect(seen[1]!.headers.get("X-Api-Key")).toBe("copy-key");
-    expect(seen[1]!.headers.get("FinUsrKey")).toBeNull();
-  });
-
-  it("builds without FinCopy's key when a service block is given, and fails only when FinCopy is first used", async () => {
-    const { seen, fetch } = recorder(ok({ data: [], code: 200, isOk: true }));
-    // With no custom fetch, FinCopy has nothing to authenticate with.
-    vi.stubGlobal("fetch", fetch);
-    try {
-      const fin = new FinClient({ graph: { apiKey: "g" } });
-
-      await expect(fin.graph.assets.exchanges()).resolves.toBeDefined();
-      await expect(fin.copy.accounts.list()).rejects.toThrow(/FinCopy needs an API key/);
-      expect(seen).toHaveLength(1);
-    } finally {
-      vi.unstubAllGlobals();
-    }
-  });
-
-  it("still refuses a client with no key and no service block", () => {
-    expect(() => new FinClient({})).toThrow(/apiKey is required/);
-  });
-
   it("throws a clear error at first use of a part whose key is missing, without sending anything", async () => {
     const { seen, fetch } = recorder(ok({ data: [], code: 200, isOk: true }));
-    const fin = new FinClient({ apiKey: "copy-key", news: { apiKey: "n" }, fetch });
+    const fin = new FinClient({ news: { apiKey: "n" }, fetch });
 
     await expect(fin.graph.assets.exchanges()).rejects.toThrow(/FinGraph needs an API key.*graph: \{ apiKey \}/);
     await expect(fin.social.pulse.pulse()).rejects.toThrow(/FinSocial needs an API key/);
@@ -153,11 +118,11 @@ describe("the two surfaces", () => {
     const fin = clientFor(fetch);
 
     await fin.graph.assets.list({ exchange: "BINANCE", canTrade: false, size: 25, quote: undefined });
-    await fin.graph.ohlcv.view("BTCUSDT", { timeframe: "1d", from: "2026-11-01T00:00:00Z", limit: 10 });
+    await fin.graph.v1.quotes.realtime("BTCUSDT", { market: "crypto" });
     await fin.graph.markets.eqtUsa({ syms: "NVDA,MSFT", sort: "-chg1d" });
 
     expect(seen[0]!.url.search).toBe("?exchange=BINANCE&canTrade=false&size=25");
-    expect(seen[1]!.url.search).toBe("?timeframe=1d&from=2026-11-01T00%3A00%3A00Z&limit=10");
+    expect(seen[1]!.url.search).toBe("?market=crypto");
     expect(seen[2]!.url.pathname).toBe("/api/markets/eqtusa");
     expect(seen[2]!.url.searchParams.get("syms")).toBe("NVDA,MSFT");
     expect(seen[2]!.url.searchParams.get("sort")).toBe("-chg1d");

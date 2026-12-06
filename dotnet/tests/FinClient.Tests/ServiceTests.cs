@@ -33,48 +33,10 @@ public sealed class ServiceTests
     }
 
     [Fact]
-    public async Task AServiceBlockCanSetItsOwnBaseUrlWhileFinCopyKeepsXApiKey()
-    {
-        var handler = new Recorder(_ => Json(HttpStatusCode.OK, "{\"data\":[],\"code\":200,\"isOk\":true}"));
-        using var fin = NewClient(new FinClientOptions("copy-key")
-        {
-            Graph = new FinServiceOptions("g") { BaseUrl = "https://graph.example.test/" }
-        }, handler);
-
-        await fin.Graph.Assets.ExchangesAsync();
-        await fin.Copy.Accounts.ListAsync();
-
-        Assert.Equal("https://graph.example.test/api/assets/exchanges", handler.Requests[0].RequestUri!.AbsoluteUri);
-        Assert.Equal("g", handler.Requests[0].Headers.GetValues("FinUsrKey").Single());
-        Assert.Equal("https://api.fincopy.io", handler.Requests[1].RequestUri!.GetLeftPart(UriPartial.Authority));
-        Assert.Equal("copy-key", handler.Requests[1].Headers.GetValues("X-Api-Key").Single());
-        Assert.False(handler.Requests[1].Headers.Contains("FinUsrKey"));
-    }
-
-    [Fact]
-    public async Task ABlockLetsTheClientBuildWithoutFinCopysKeyAndFinCopyFailsOnlyWhenFirstUsed()
-    {
-        var handler = new Recorder(_ => Json(HttpStatusCode.OK, "{\"data\":[],\"code\":200,\"isOk\":true}"));
-        using var fin = NewClient(new FinClientOptions { Graph = new FinServiceOptions("g") }, handler);
-
-        await fin.Graph.Assets.ExchangesAsync();
-        var error = await Assert.ThrowsAsync<InvalidOperationException>(() => fin.Copy.Accounts.ListAsync());
-
-        Assert.Contains("FinCopy needs an API key", error.Message);
-        Assert.Single(handler.Requests);
-    }
-
-    [Fact]
-    public void AClientWithNoKeyAndNoServiceBlockIsStillRefused()
-    {
-        Assert.Throws<ArgumentException>(() => new FinClient(new FinClientOptions()));
-    }
-
-    [Fact]
     public async Task APartWhoseKeyIsMissingThrowsAClearErrorAtFirstUseAndSendsNothing()
     {
         var handler = new Recorder(_ => Json(HttpStatusCode.OK, "{\"data\":[],\"code\":200,\"isOk\":true}"));
-        using var fin = NewClient(new FinClientOptions("copy-key") { News = new FinServiceOptions("n") }, handler);
+        using var fin = NewClient(new FinClientOptions() { News = new FinServiceOptions("n") }, handler);
 
         var graph = await Assert.ThrowsAsync<InvalidOperationException>(() => fin.Graph.Assets.ExchangesAsync());
         var social = await Assert.ThrowsAsync<InvalidOperationException>(() => fin.Social.Pulse.PulseAsync());
@@ -181,12 +143,12 @@ public sealed class ServiceTests
         using var fin = NewClient(AllServices(), handler);
 
         await fin.Graph.Assets.ListAsync(exchange: "BINANCE", canTrade: false, size: 25);
-        await fin.Graph.Ohlcv.ViewAsync("BTCUSDT", timeframe: "1d", from: "2026-11-01T00:00:00Z", limit: 10);
+        await fin.Graph.V1.Quotes.RealtimeAsync("BTCUSDT", market: "crypto");
         await fin.News.News.ListAsync(since: new DateTimeOffset(2026, 11, 1, 8, 0, 0, TimeSpan.FromHours(8)));
         await fin.Graph.Markets.EqtUsaAsync(syms: "NVDA,MSFT", sort: "-chg1d");
 
         Assert.Equal("?exchange=BINANCE&canTrade=false&size=25", handler.Requests[0].RequestUri!.Query);
-        Assert.Equal("?timeframe=1d&from=2026-11-01T00%3A00%3A00Z&limit=10", handler.Requests[1].RequestUri!.Query);
+        Assert.Equal("?market=crypto", handler.Requests[1].RequestUri!.Query);
         Assert.Equal("?since=2026-11-01T00%3A00%3A00.0000000%2B00%3A00", handler.Requests[2].RequestUri!.Query);
         Assert.Equal("/api/markets/eqtusa", handler.Requests[3].RequestUri!.AbsolutePath);
         Assert.Equal("NVDA,MSFT", Query(handler.Requests[3], "syms"));
@@ -235,17 +197,6 @@ public sealed class ServiceTests
         Assert.Equal("A", reply.Data!.Single().Sym);
         Assert.Equal(["NOPE"], reply.NotFound);
         Assert.Equal(1, reply.Paging!.ResCount);
-    }
-
-    [Fact]
-    public async Task ARouteWhoseDocumentGivesNoUsableReplyTypeReturnsTheJson()
-    {
-        var handler = new Recorder(_ => Json(HttpStatusCode.OK, "{\"data\":{\"candles\":[1,2]}}"));
-        using var fin = NewClient(AllServices(), handler);
-
-        var reply = await fin.Graph.V1.Ohlcv.GetAsync("BTCUSDT");
-
-        Assert.Equal(2, reply.GetProperty("data").GetProperty("candles").GetArrayLength());
     }
 
     // ---- refusals
@@ -513,7 +464,7 @@ public sealed class ServiceTests
 
     // ---- helpers
 
-    private static FinClientOptions AllServices() => new("copy-key")
+    private static FinClientOptions AllServices() => new()
     {
         Graph = new FinServiceOptions("graph-key"),
         News = new FinServiceOptions("news-key"),

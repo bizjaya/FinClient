@@ -32,8 +32,6 @@ _MAX_BACKOFF = 30.0
 class Service:
     """The connection to one service: its base URL, key and header, and the retry policy.
 
-    ``strict`` is FinCopy's envelope contract: every reply carries ``isOk`` and a non-null ``data``, and every write
-    carries an ``Idempotency-Key``. The other services answer plainly and take neither.
     """
 
     def __init__(
@@ -48,7 +46,6 @@ class Service:
         max_retries: int,
         sleep: Callable[[float], None] = time.sleep,
         rand: Callable[[], float] = _random.random,
-        strict: bool = False,
         key_hint: str = "",
     ) -> None:
         self.name = name
@@ -58,7 +55,6 @@ class Service:
         self.transport = transport
         self.timeout = timeout
         self.max_retries = max_retries
-        self.strict = strict
         self.key_hint = key_hint
         self._sleep = sleep
         self._rand = rand
@@ -70,9 +66,6 @@ class Service:
         payload = self.request(method, path, **kwargs)
         if isinstance(payload, dict) and "data" in payload:
             result = payload["data"]
-            if result is None and self.strict:
-                raise ApiResponseError(
-                    f"The {self.name} API returned an empty response.", status_code=200, error_code="empty_response")
             return result
         return payload
 
@@ -114,7 +107,7 @@ class Service:
             payload = encode_body(body)
             headers["Content-Type"] = "application/json"
         repeatable = verb in _SAFE_METHODS
-        if self.strict and verb in _WRITE_METHODS:
+        if verb in _WRITE_METHODS and idempotency_key:
             headers["Idempotency-Key"] = _idempotency_key(idempotency_key)
             repeatable = True
         request = HttpRequest(verb, url, headers, payload, self.timeout)
@@ -194,10 +187,6 @@ class Service:
                 payload = None
         ok_flag = payload.get("isOk") if isinstance(payload, dict) else None
         if 200 <= status < 300 and ok_flag is not False:
-            if self.strict and ok_flag is not True:
-                raise ApiResponseError(
-                    f"The {self.name} API returned an unusable response.", status_code=status,
-                    error_code="empty_response" if payload is None and not raw.strip() else "invalid_response")
             if payload is None:
                 raise ApiResponseError(
                     f"The {self.name} API returned an unusable response.", status_code=status,

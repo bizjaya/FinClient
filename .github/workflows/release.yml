@@ -29,7 +29,7 @@ jobs:
           python-version: "3.12"
       - uses: actions/setup-node@v7
         with:
-          node-version: 22.14.0
+          node-version: 24
           # Writes an .npmrc that reads NODE_AUTH_TOKEN. npm tries trusted publishing (OIDC) first and uses the token only
           # when no trusted publisher is set up yet (the very first release).
           registry-url: https://registry.npmjs.org
@@ -61,7 +61,7 @@ jobs:
           heading="## $VERSION"
           line=$(awk -v h="$heading" 'index($0, h) == 1 && (length($0) == length(h) || substr($0, length(h) + 1, 1) == " ") { print; exit }' CHANGELOG.md)
           if [[ -z "$line" ]]; then echo "CHANGELOG.md has no '$heading' section." >&2; exit 1; fi
-          if [[ "${line,,}" == *unreleased* ]]; then echo "Date the '$heading' section in CHANGELOG.md before tagging." >&2; exit 1; fi
+          if [[ ! "$line" =~ \([0-9]{4}-[0-9]{2}-[0-9]{2}\)$ ]]; then echo "Date the '$heading' section in CHANGELOG.md before tagging." >&2; exit 1; fi
           awk -v h="$line" '$0 == h { found = 1; next } found && /^## / { exit } found { print }' CHANGELOG.md > "$RUNNER_TEMP/release-notes.md"
           test -s "$RUNNER_TEMP/release-notes.md"
 

@@ -6,33 +6,7 @@ from datetime import datetime
 import pytest
 
 from finclient import FinClient, MissingApiKeyError, ServiceOptions
-from tests.conftest import MakeClient, envelope, host_of, path_of, query_of
-
-
-def test_each_service_uses_its_base_url_and_key_header(make_client: MakeClient) -> None:
-    fin, transport = make_client(envelope([]))
-    fin.graph.tickers.list()
-    fin.news.categories.list()
-    fin.social.pulse.pulse()
-    fin.copy.accounts.list()
-    graph, news, social, copy = transport.requests
-    assert (host_of(graph), graph.headers["FinUsrKey"]) == ("https://x.fingraph.io", "graph-key")
-    assert (host_of(news), news.headers["FinUsrKey"]) == ("https://x.finnews.io", "news-key")
-    assert (host_of(social), social.headers["FinUsrKey"]) == ("https://x.finsocial.io", "social-key")
-    assert (host_of(copy), copy.headers["X-Api-Key"]) == ("https://api.fincopy.io", "copy-key")
-    assert "FinUsrKey" not in copy.headers and "X-Api-Key" not in graph.headers
-
-
-def test_base_urls_can_be_overridden_per_service(make_client: MakeClient) -> None:
-    fin, transport = make_client(
-        envelope([]),
-        base_url="https://copy.example.test/",
-        news=ServiceOptions(api_key="n", base_url="https://news.example.test"),
-    )
-    fin.news.categories.list()
-    fin.copy.accounts.list()
-    assert host_of(transport.requests[0]) == "https://news.example.test"
-    assert host_of(transport.requests[1]) == "https://copy.example.test"
+from tests.conftest import MakeClient, envelope, path_of, query_of
 
 
 def test_api_and_v1_operations_are_kept_apart(make_client: MakeClient) -> None:
@@ -104,11 +78,11 @@ def test_a_v1_operation_needs_a_key_too(make_client: MakeClient) -> None:
 
 def test_client_rejects_bad_options() -> None:
     with pytest.raises(ValueError):
-        FinClient(api_key="k", base_url="ftp://example.test")
+        FinClient(graph=ServiceOptions(api_key="k", base_url="ftp://example.test"))
     with pytest.raises(ValueError):
-        FinClient(api_key="k", max_retries=-1)
+        FinClient(max_retries=-1)
     with pytest.raises(ValueError):
-        FinClient(api_key="k", timeout=0)
+        FinClient(timeout=0)
 
 
 def test_keys_are_never_shown_in_reprs() -> None:
