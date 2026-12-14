@@ -8,14 +8,14 @@
     <LangVersion>latest</LangVersion>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageId>FinClient</PackageId>
-    <Version>0.19.0</Version>
+    <Version>0.20.0</Version>
     <Authors>BizJaya TechLab S/B</Authors>
     <Company>BizJaya TechLab S/B</Company>
     <Copyright>Copyright (c) 2026 BizJaya TechLab S/B</Copyright>
-    <Description>Official .NET SDK for the Fin APIs (FinCopy, FinGraph, FinNews, FinSocial): hosted MetaTrader accounts and trading, market data and signals, news and sentiment, social and prediction-market data.</Description>
-    <PackageTags>fincopy;fingraph;finnews;finsocial;metatrader;mt4;mt5;trading;copy-trading;forex;market-data;news;sentiment;sdk</PackageTags>
+    <Description>Official FinGraph, FinNews and FinSocial API client.</Description>
+    <PackageTags>fingraph;finnews;finsocial;metatrader;mt4;mt5;trading;copy-trading;forex;market-data;news;sentiment;sdk</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://fincopy.io/docs</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/bizjaya/FinClient</PackageProjectUrl>
     <RepositoryUrl>https://github.com/bizjaya/FinClient</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>

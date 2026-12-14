@@ -6,33 +6,7 @@ from datetime import datetime
 import pytest
 
 from finclient import FinClient, MissingApiKeyError, ServiceOptions
-from tests.conftest import MakeClient, envelope, host_of, path_of, query_of
-
-
-def test_each_service_uses_its_base_url_and_key_header(make_client: MakeClient) -> None:
-    fin, transport = make_client(envelope([]))
-    fin.graph.tickers.list()
-    fin.news.categories.list()
-    fin.social.pulse.pulse()
-    fin.copy.accounts.list()
-    graph, news, social, copy = transport.requests
-    assert (host_of(graph), graph.headers["FinUsrKey"]) == ("https://x.fingraph.io", "graph-key")
-    assert (host_of(news), news.headers["FinUsrKey"]) == ("https://x.finnews.io", "news-key")
-    assert (host_of(social), social.headers["FinUsrKey"]) == ("https://x.finsocial.io", "social-key")
-    assert (host_of(copy), copy.headers["X-Api-Key"]) == ("https://api.fincopy.io", "copy-key")
-    assert "FinUsrKey" not in copy.headers and "X-Api-Key" not in graph.headers
-
-
-def test_base_urls_can_be_overridden_per_service(make_client: MakeClient) -> None:
-    fin, transport = make_client(
-        envelope([]),
-        base_url="https://copy.example.test/",
-        news=ServiceOptions(api_key="n", base_url="https://news.example.test"),
-    )
-    fin.news.categories.list()
-    fin.copy.accounts.list()
-    assert host_of(transport.requests[0]) == "https://news.example.test"
-    assert host_of(transport.requests[1]) == "https://copy.example.test"
+from tests.conftest import MakeClient, envelope, path_of, query_of
 
 
 def test_api_and_v1_operations_are_kept_apart(make_client: MakeClient) -> None:
@@ -57,6 +31,28 @@ def test_query_parameters_are_snake_case_keywords_with_wire_names(make_client: M
     fin.graph.tickers.list(exchange="BINANCE", in_exchange=True, size=10, page=2)
     assert query_of(transport.last) == {
         "exchange": ["BINANCE"], "inExchange": ["true"], "size": ["10"], "page": ["2"]}
+
+
+def test_all_new_graph_routes_and_news_breaking_filter(make_client: MakeClient) -> None:
+    fin, transport = make_client(envelope([]))
+    fin.graph.v1.ta.indicators(syms="BTCUSDT", intv="1h")
+    assert path_of(transport.last) == "/v1/indicators"
+    fin.graph.v1.ta.levels(syms="BTCUSDT", intv="1h")
+    fin.graph.v1.ta.ratings(syms="BTCUSDT")
+    fin.graph.v1.ta.ta_reading_list(syms="BTCUSDT")
+    fin.graph.v1.ta.ta_reading_view("BTCUSDT")
+    fin.graph.v1.signals.pattern_candles_list()
+    fin.graph.v1.signals.chart_detections(sym="BTCUSDT")
+    fin.graph.v1.signals.chart_stats()
+    fin.graph.v1.signals.pattern_detections_list(syms="BTCUSDT")
+    fin.graph.v1.signals.pattern_stats_list()
+    fin.graph.v1.calendar.list(limit=10)
+    assert path_of(transport.last) == "/v1/calendar"
+    fin.graph.v1.calendar.view("event-1")
+    assert path_of(transport.last) == "/v1/calendar/event-1"
+    fin.news.news.list(syms="AAPL", breaking=True)
+    assert path_of(transport.last) == "/api/news"
+    assert query_of(transport.last) == {"syms": ["AAPL"], "breaking": ["true"]}
 
 
 def test_list_filters_are_plain_query_values_and_no_qry_parameter(make_client: MakeClient) -> None:
@@ -104,11 +100,11 @@ def test_a_v1_operation_needs_a_key_too(make_client: MakeClient) -> None:
 
 def test_client_rejects_bad_options() -> None:
     with pytest.raises(ValueError):
-        FinClient(api_key="k", base_url="ftp://example.test")
+        FinClient(graph=ServiceOptions(api_key="k", base_url="ftp://example.test"))
     with pytest.raises(ValueError):
-        FinClient(api_key="k", max_retries=-1)
+        FinClient(max_retries=-1)
     with pytest.raises(ValueError):
-        FinClient(api_key="k", timeout=0)
+        FinClient(timeout=0)
 
 
 def test_keys_are_never_shown_in_reprs() -> None:

@@ -49,16 +49,6 @@ def test_402_carries_the_limit_fields(make_client: MakeClient) -> None:
     assert (error.lane, error.limit, error.catag, error.tier) == ("FgDaily", 100, "ohlcv", "2")
 
 
-def test_nested_error_bodies_and_envelopes_are_read_too(make_client: MakeClient) -> None:
-    fin, _ = make_client(reply({"error": {"code": "bad_request", "message": "Bad symbol."}}, status=400))
-    with pytest.raises(FinApiError) as raised:
-        fin.graph.v1.tickers.get("??")
-    assert (raised.value.status_code, raised.value.code, raised.value.message) == (400, "bad_request", "Bad symbol.")
-
-    fin, _ = make_client(reply({"isOk": False, "code": 7, "message": "Refused.", "errors": ["a", "b"]}, status=400))
-    with pytest.raises(FinApiError) as raised:
-        fin.copy.accounts.get(1)
-    assert (raised.value.code, raised.value.errors) == (7, ("a", "b"))
 
 
 def test_429_waits_for_retry_after_then_succeeds(make_client: MakeClient, sleeps: Sleeps) -> None:

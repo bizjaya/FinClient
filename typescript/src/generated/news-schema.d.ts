@@ -53,7 +53,7 @@ export interface paths {
         };
         /**
          * List news
-         * @description Lists news articles, newest first, with tickers, categories, sentiment, importance and a summary when one exists. Filter by ticker, category, publisher, time, text, importance and sentiment; sort by time, rank or score; 50 rows a page.
+         * @description Lists news articles, newest first, with tickers, categories, sentiment, importance, Breaking and a summary when one exists. Filter by ticker, category, publisher, time, text, importance and sentiment; set breaking=true with syms to find Breaking articles published within the last hour; sort by time, rank or score; 50 rows a page.
          */
         get: operations["Api_News_List"];
         put?: never;
@@ -233,7 +233,7 @@ export interface paths {
         };
         /**
          * List news
-         * @description Lists news articles, newest first, with tickers, categories, sentiment, importance and a summary when one exists. Filter by ticker, category, publisher, time, text, importance and sentiment; sort by time, rank or score; 50 rows a page. Needs a Basic plan or above.
+         * @description Lists news articles, newest first, with tickers, categories, sentiment, importance, Breaking and a summary when one exists. Filter by ticker, category, publisher, time, text, importance and sentiment; set breaking=true with syms to find Breaking articles published within the last hour; sort by time, rank or score; 50 rows a page. Needs a Basic plan or above.
          */
         get: operations["Pub_News_List"];
         put?: never;
@@ -484,6 +484,15 @@ export interface components {
             Materiality?: number | null;
             /** @description Importance rank score from 0 to 10, adjusted for how sure the reading is; null when not yet scored. */
             Rank?: number | null;
+            /** @description True when FinNews scoring marked this article as breaking for one or more tickers. */
+            Breaking?: boolean;
+            /**
+             * Format: date-time
+             * @description UTC instant when this article became breaking; the trading bots treat it as active for one hour.
+             */
+            BreakingAtUtc?: string | null;
+            /** @description Ticker symbols for which this article is breaking. */
+            BreakingSymbols?: string[] | null;
             /** @description Short summary written by FinNews when one exists. */
             Summary?: string | null;
             /** @description Full article text as collected. */
@@ -530,6 +539,15 @@ export interface components {
             Materiality?: number | null;
             /** @description Importance rank score from 0 to 10, adjusted for how sure the reading is; null when not yet scored. */
             Rank?: number | null;
+            /** @description True when FinNews scoring marked this article as breaking for one or more tickers. */
+            Breaking?: boolean;
+            /**
+             * Format: date-time
+             * @description UTC instant when this article became breaking; the trading bots treat it as active for one hour.
+             */
+            BreakingAtUtc?: string | null;
+            /** @description Ticker symbols for which this article is breaking. */
+            BreakingSymbols?: string[] | null;
             /** @description Short summary written by FinNews when one exists. */
             Summary?: string | null;
         };
@@ -904,6 +922,8 @@ export interface operations {
                 q?: string;
                 /** @description Only articles that matter at least this much, 0 to 10. */
                 minScore?: number;
+                /** @description Return only articles FinNews marked breaking for syms within the last hour. Requires syms. */
+                breaking?: boolean;
                 /** @description Only articles with this reading: Bullish, Bearish, Neutral or Unscored. */
                 sentiment?: string;
                 /** @description Field to sort by: published (default), rank or score. A minus sign in front sorts high to low, and published is high to low unless you say otherwise. */
@@ -1475,6 +1495,8 @@ export interface operations {
                 q?: string;
                 /** @description Only articles that matter at least this much, 0 to 10. */
                 minScore?: number;
+                /** @description Return only articles FinNews marked breaking for syms within the last hour. Requires syms. */
+                breaking?: boolean;
                 /** @description Only articles with this reading: Bullish, Bearish, Neutral or Unscored. */
                 sentiment?: string;
                 /** @description Field to sort by: published (default), rank or score. A minus sign in front sorts high to low, and published is high to low unless you say otherwise. */

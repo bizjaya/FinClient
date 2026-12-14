@@ -204,66 +204,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/ohlcv/batch": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Batch OHLCV
-         * @description Coming soon: candles for several symbols in one call. This endpoint is not available yet and answers 501 Not Implemented until it is built.
-         */
-        get: operations["Api_OhlcvController_Batch"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/ohlcv/{symbol}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * OHLCV candles
-         * @description Coming soon: candles for one symbol over a time range. This endpoint is not available yet and answers 501 Not Implemented until it is built.
-         */
-        get: operations["Api_OhlcvController_View"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/ohlcv/{symbol}/realtime": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Realtime OHLCV
-         * @description Coming soon: the latest candle for one symbol. This endpoint is not available yet and answers 501 Not Implemented until it is built.
-         */
-        get: operations["Api_OhlcvController_Realtime"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/record/calls": {
         parameters: {
             query?: never;
@@ -493,7 +433,7 @@ export interface paths {
         };
         /**
          * Ticks: crypto pairs
-         * @description Latest price of every crypto pair, one entry per exchange and symbol, with the time the snapshot was taken.
+         * @description Latest cached price of every crypto pair, one entry per exchange and symbol. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.
          */
         get: operations["Api_TicksController_Dax"];
         put?: never;
@@ -513,7 +453,7 @@ export interface paths {
         };
         /**
          * Ticks: US stocks
-         * @description Latest price of every US stock, one entry per symbol, as [price, time in Unix seconds], with the time the snapshot was taken.
+         * @description Latest cached price of every US stock, one entry per symbol, as [price, time in Unix seconds]. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.
          */
         get: operations["Api_TicksController_EqtUsa"];
         put?: never;
@@ -533,7 +473,7 @@ export interface paths {
         };
         /**
          * Ticks: forex
-         * @description Latest bid and ask of every forex and CFD instrument the data terminals report, one entry per symbol, with the time of each quote and of the snapshot.
+         * @description Latest bid and ask of every forex and CFD instrument the data terminals report, one entry per symbol, with each quote time. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.
          */
         get: operations["Api_TicksController_Fxs"];
         put?: never;
@@ -596,6 +536,86 @@ export interface paths {
          * @description Returns one asset from the registry by its id: symbol, exchange, base and quote coin, status and what the exchange allows (trading, spot, margin).
          */
         get: operations["Pub_AssetsController_Get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Economic calendar
+         * @description Scheduled economic events with released figures, our impact and surprise band, observation times and affected forex symbols. Consensus and source labels are internal.
+         */
+        get: operations["Pub_CalendarController_List"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/calendar/{occurrenceKey}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Calendar event
+         * @description One economic calendar occurrence by its stable key, with released figures, our classifications and affected symbols.
+         */
+        get: operations["Pub_CalendarController_View"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/indicators": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * TA indicators
+         * @description FinGraph's own focused indicators at the last closed bar: ATR and ATR %, ATR and Bollinger-width percentiles with the volatility regime (Calm, Normal, Hot), ADX with +DI and -DI, Donchian(20), the Chandelier stop, and DirStr (side and grade). An indicator is null until the series has the bars it needs; Valid says when the core ones are settled.
+         */
+        get: operations["Pub_TaController_Indicators"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/levels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * TA levels
+         * @description A suggested stop and three targets for a buy and for a sell, in prices: the stop is 1.5 x ATR from the last close, pulled just beyond a nearby 20-bar swing level; the targets are 1x, 2x and 3x the stop distance, with the second moved to the next swing level when one lies between 1.5x and 3x.
+         */
+        get: operations["Pub_TaController_Levels"];
         put?: never;
         post?: never;
         delete?: never;
@@ -744,66 +764,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/ohlcv/batch": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Batch OHLCV
-         * @description Coming soon: candles for several symbols in one call. This endpoint is not available yet and answers 501 Not Implemented until it is built.
-         */
-        get: operations["Pub_OhlcvController_Batch"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/ohlcv/{symbol}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * OHLCV candles
-         * @description Coming soon: candles for one symbol over a time range. This endpoint is not available yet and answers 501 Not Implemented until it is built.
-         */
-        get: operations["Pub_OhlcvController_Get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/ohlcv/{symbol}/realtime": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Realtime OHLCV
-         * @description Coming soon: the latest candle for one symbol. This endpoint is not available yet and answers 501 Not Implemented until it is built.
-         */
-        get: operations["Pub_OhlcvController_Realtime"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/v1/patterns": {
         parameters: {
             query?: never;
@@ -824,6 +784,106 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/patterns/candles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Candlestick rules
+         * @description The candlestick patterns FinGraph recognises, each with what its shape requires, the trend and level context it needs to count, and how its rule relates to TA-Lib's.
+         */
+        get: operations["Pub_SignalsController_PatternCandlesList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/patterns/charts/detections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Chart-pattern detections
+         * @description Completed chart-pattern detections on closed H1, H4 and daily candles, with the same fixed-ATR outcome as candlesticks. Neutral shapes have no directional outcome.
+         */
+        get: operations["Pub_SignalsController_ChartDetections"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/patterns/charts/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Chart-pattern record
+         * @description Chart-pattern cases, hit rate and direction-weighted all-bar base rate, by lane and timeframe, separate history and forward records.
+         */
+        get: operations["Pub_SignalsController_ChartStats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/patterns/detections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Candlestick detections
+         * @description Candlestick patterns FinGraph found on closed 1-hour, 4-hour and daily candles of the 100 largest crypto pairs, the 100 largest US stocks and broker forex and CFD symbols. A pattern is stored only when the prior trend ran the other way and price stood at a support or resistance level; each row carries that context and its outcome after 3, 6 and 12 bars. Newest first; filter by symbol, asset class, timeframe, pattern, direction and time.
+         */
+        get: operations["Pub_SignalsController_PatternDetectionsList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/patterns/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Candlestick record
+         * @description Each candlestick pattern's record per asset class and timeframe: how many detections counted, how often a 1 ATR move in the pattern's direction came before a 1 ATR move against it within 12 bars (HitRate), and the average move after 3, 6 and 12 bars in ATR. Live rows are the forward record; the others were found in the stored history.
+         */
+        get: operations["Pub_SignalsController_PatternStatsList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/quotes/{symbol}/realtime": {
         parameters: {
             query?: never;
@@ -836,6 +896,26 @@ export interface paths {
          * @description Latest price, 1-day change and volume for a symbol in any market (for example BTC, NVDA, EURUSD or an exchange pair). Set market to search one market only.
          */
         get: operations["Pub_QuotesController_Realtime"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ratings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * TA ratings
+         * @description FinGraph's own five-band technical ratings of crypto pairs, US stocks and broker instruments: the moving-average rating, the oscillator rating and their summary (Strong Sell, Sell, Neutral, Buy, Strong Buy), with the votes behind each. Computed from closed candles only; Fresh and BarCloseTime say how current a row is.
+         */
+        get: operations["Pub_TaController_Ratings"];
         put?: never;
         post?: never;
         delete?: never;
@@ -964,6 +1044,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/ta": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * TA readings
+         * @description Stored full readings, up to 50 symbols per page: signal, own TA on H1/H4/D1, rating bands, completed and forming patterns, and news. Each block has its own source time and freshness window.
+         */
+        get: operations["Pub_TaController_TaReadingList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ta/{symbol}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * TA reading
+         * @description One symbol's stored full reading. Signal, own TA frames with votes and levels per side, four rating bands, completed and forming patterns with their measured record, and news with breaking articles first. An old block stays stale regardless of the document update time.
+         */
+        get: operations["Pub_TaController_TaReadingView"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/tickers": {
         parameters: {
             query?: never;
@@ -1033,7 +1153,7 @@ export interface paths {
         };
         /**
          * Ticks: crypto pairs
-         * @description Latest price of every crypto pair, one entry per exchange and symbol, with the time the snapshot was taken.
+         * @description Latest cached price of every crypto pair, one entry per exchange and symbol. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.
          */
         get: operations["Pub_TicksController_Dax"];
         put?: never;
@@ -1053,7 +1173,7 @@ export interface paths {
         };
         /**
          * Ticks: US stocks
-         * @description Latest price of every US stock, one entry per symbol, as [price, time in Unix seconds], with the time the snapshot was taken.
+         * @description Latest cached price of every US stock, one entry per symbol, as [price, time in Unix seconds]. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.
          */
         get: operations["Pub_TicksController_EqtUsa"];
         put?: never;
@@ -1073,7 +1193,7 @@ export interface paths {
         };
         /**
          * Ticks: forex
-         * @description Latest bid and ask of every forex and CFD instrument the data terminals report, one entry per symbol, with the time of each quote and of the snapshot.
+         * @description Latest bid and ask of every forex and CFD instrument the data terminals report, one entry per symbol, with each quote time. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.
          */
         get: operations["Pub_TicksController_Fxs"];
         put?: never;
@@ -1220,6 +1340,20 @@ export interface components {
             message?: string | null;
             errors?: string[] | null;
         };
+        /** @enum {string} */
+        CUnit: "NONE" | "E5S" | "E10S" | "E15S" | "E30S" | "E1M" | "E2M" | "E3M" | "E4M" | "E5M" | "E10M" | "E15M" | "E20M" | "E30M" | "E50M" | "E1H" | "E2H" | "E3H" | "E4H" | "E6H" | "E12H" | "E1D" | "E2D" | "E3D" | "E1W" | "E2W" | "E1MO" | "E6W" | "E2MO" | "E3MO" | "E6MO" | "E9MO" | "E1Y";
+        /** @enum {string} */
+        CdlDir: "NONE" | "BULL" | "BEAR";
+        /** @enum {string} */
+        CdlLane: "NONE" | "CRY" | "EQT" | "FXS";
+        /** @enum {string} */
+        CdlLvl: "NONE" | "DONCHIAN" | "SWING" | "PIVOT";
+        /** @enum {string} */
+        CdlPat: "NONE" | "BULL_ENGULFING" | "BEAR_ENGULFING" | "HAMMER" | "INVERTED_HAMMER" | "HANGING_MAN" | "SHOOTING_STAR" | "DOJI" | "DRAGONFLY_DOJI" | "GRAVESTONE_DOJI" | "MORNING_STAR" | "EVENING_STAR" | "BULL_HARAMI" | "BEAR_HARAMI" | "PIERCING_LINE" | "DARK_CLOUD_COVER" | "THREE_WHITE_SOLDIERS" | "THREE_BLACK_CROWS" | "TWEEZER_BOTTOM" | "TWEEZER_TOP";
+        /** @enum {string} */
+        CdlRace: "OPEN" | "FAV" | "ADV" | "NEITHER";
+        /** @enum {string} */
+        Confidence: "None" | "VLow" | "Low" | "Med" | "High" | "VHigh";
         DtoApiAggregate: {
             Exchange?: string | null;
             /** Format: int32 */
@@ -1305,6 +1439,16 @@ export interface components {
             /** Format: date-time */
             Ts?: string | null;
         };
+        DtoCdlPattern: {
+            Key?: components["schemas"]["CdlPat"];
+            Name?: string | null;
+            Dir?: components["schemas"]["CdlDir"];
+            /** Format: int32 */
+            Bars?: number;
+            Shape?: string | null;
+            Context?: string | null;
+            TaLib?: string | null;
+        };
         DtoFxsTickBatch: {
             Ticks?: {
                 [key: string]: components["schemas"]["TckBidAsk"];
@@ -1325,25 +1469,10 @@ export interface components {
             Price?: number | null;
             /** @description Sum: the overall technical rating, as a signal: VSS, SS, S, NS, N, NB, B, SB or VSB. */
             SumSig?: string | null;
-            /**
-             * Format: double
-             * @description Sum as a score from -1 to +1.
-             */
-            SumVal?: number | null;
             /** @description Mav: the moving-average rating, as a signal. */
             MavSig?: string | null;
-            /**
-             * Format: double
-             * @description Mav as a score from -1 to +1.
-             */
-            MavVal?: number | null;
             /** @description Osc: the oscillator rating, as a signal. */
             OscSig?: string | null;
-            /**
-             * Format: double
-             * @description Osc as a score from -1 to +1.
-             */
-            OscVal?: number | null;
             /**
              * Format: double
              * @description Price change over 1 day, in percent.
@@ -1382,6 +1511,22 @@ export interface components {
              * @description FinGraph's rank in this market: 1 is its strongest, 2 the next.
              */
             Rank?: number | null;
+            /** @description Whether this signal's source time is within its freshness window. */
+            Fresh?: boolean;
+            /** @description Signal validity, including Stale when its source time exceeds its window. */
+            TAStatus?: string | null;
+            /** @description Why a trend is unavailable, for example ThinSeries. */
+            TATrendStatus?: string | null;
+            /**
+             * Format: date-time
+             * @description Signal source time, UTC; separate from the document update time.
+             */
+            DataAsOf?: string | null;
+            /**
+             * Format: int32
+             * @description Maximum signal age, in seconds.
+             */
+            WindowSeconds?: number;
             /**
              * Format: date-time
              * @description When the row was last updated, UTC.
@@ -1405,25 +1550,10 @@ export interface components {
             MktCap?: number | null;
             /** @description Sum: the overall technical rating, as a signal: VSS, SS, S, NS, N, NB, B, SB or VSB. */
             SumSig?: string | null;
-            /**
-             * Format: double
-             * @description Sum as a score from -1 to +1.
-             */
-            SumVal?: number | null;
             /** @description Mav: the moving-average rating, as a signal. */
             MavSig?: string | null;
-            /**
-             * Format: double
-             * @description Mav as a score from -1 to +1.
-             */
-            MavVal?: number | null;
             /** @description Osc: the oscillator rating, as a signal. */
             OscSig?: string | null;
-            /**
-             * Format: double
-             * @description Osc as a score from -1 to +1.
-             */
-            OscVal?: number | null;
             /**
              * Format: double
              * @description Price change over 1 day, in percent.
@@ -1467,6 +1597,22 @@ export interface components {
              * @description FinGraph's rank in this market: 1 is its strongest, 2 the next.
              */
             Rank?: number | null;
+            /** @description Whether this signal's source time is within its freshness window. */
+            Fresh?: boolean;
+            /** @description Signal validity, including Stale when its source time exceeds its window. */
+            TAStatus?: string | null;
+            /** @description Why a trend is unavailable, for example ThinSeries. */
+            TATrendStatus?: string | null;
+            /**
+             * Format: date-time
+             * @description Signal source time, UTC; separate from the document update time.
+             */
+            DataAsOf?: string | null;
+            /**
+             * Format: int32
+             * @description Maximum signal age, in seconds.
+             */
+            WindowSeconds?: number;
             /**
              * Format: date-time
              * @description When the row was last updated, UTC.
@@ -1489,25 +1635,10 @@ export interface components {
             Price?: number | null;
             /** @description Sum: the overall technical rating, as a signal: VSS, SS, S, NS, N, NB, B, SB or VSB. */
             SumSig?: string | null;
-            /**
-             * Format: double
-             * @description Sum as a score from -1 to +1.
-             */
-            SumVal?: number | null;
             /** @description Mav: the moving-average rating, as a signal. */
             MavSig?: string | null;
-            /**
-             * Format: double
-             * @description Mav as a score from -1 to +1.
-             */
-            MavVal?: number | null;
             /** @description Osc: the oscillator rating, as a signal. */
             OscSig?: string | null;
-            /**
-             * Format: double
-             * @description Osc as a score from -1 to +1.
-             */
-            OscVal?: number | null;
             /**
              * Format: double
              * @description Price change over 1 day, in percent.
@@ -1553,6 +1684,22 @@ export interface components {
              * @description FinGraph's rank in this market: 1 is its strongest, 2 the next.
              */
             Rank?: number | null;
+            /** @description Whether this signal's source time is within its freshness window. */
+            Fresh?: boolean;
+            /** @description Signal validity, including Stale when its source time exceeds its window. */
+            TAStatus?: string | null;
+            /** @description Why a trend is unavailable, for example ThinSeries. */
+            TATrendStatus?: string | null;
+            /**
+             * Format: date-time
+             * @description Signal source time, UTC; separate from the document update time.
+             */
+            DataAsOf?: string | null;
+            /**
+             * Format: int32
+             * @description Maximum signal age, in seconds.
+             */
+            WindowSeconds?: number;
             /**
              * Format: date-time
              * @description When the row was last updated, UTC.
@@ -1601,6 +1748,22 @@ export interface components {
              * @description FinGraph's rank in this market: 1 is its strongest, 2 the next.
              */
             Rank?: number | null;
+            /** @description Whether this signal's source time is within its freshness window. */
+            Fresh?: boolean;
+            /** @description Signal validity, including Stale when its source time exceeds its window. */
+            TAStatus?: string | null;
+            /** @description Why a trend is unavailable, for example ThinSeries. */
+            TATrendStatus?: string | null;
+            /**
+             * Format: date-time
+             * @description Signal source time, UTC; separate from the document update time.
+             */
+            DataAsOf?: string | null;
+            /**
+             * Format: int32
+             * @description Maximum signal age, in seconds.
+             */
+            WindowSeconds?: number;
             /**
              * Format: date-time
              * @description When the row was last updated, UTC.
@@ -1671,25 +1834,10 @@ export interface components {
             Price?: number | null;
             /** @description Sum: the overall technical rating, as a signal: VSS, SS, S, NS, N, NB, B, SB or VSB. */
             SumSig?: string | null;
-            /**
-             * Format: double
-             * @description Sum as a score from -1 to +1.
-             */
-            SumVal?: number | null;
             /** @description Mav: the moving-average rating, as a signal. */
             MavSig?: string | null;
-            /**
-             * Format: double
-             * @description Mav as a score from -1 to +1.
-             */
-            MavVal?: number | null;
             /** @description Osc: the oscillator rating, as a signal. */
             OscSig?: string | null;
-            /**
-             * Format: double
-             * @description Osc as a score from -1 to +1.
-             */
-            OscVal?: number | null;
             /**
              * Format: double
              * @description Price change over 1 day, in percent.
@@ -1728,6 +1876,22 @@ export interface components {
              * @description FinGraph's rank in this market: 1 is its strongest, 2 the next.
              */
             Rank?: number | null;
+            /** @description Whether this signal's source time is within its freshness window. */
+            Fresh?: boolean;
+            /** @description Signal validity, including Stale when its source time exceeds its window. */
+            TAStatus?: string | null;
+            /** @description Why a trend is unavailable, for example ThinSeries. */
+            TATrendStatus?: string | null;
+            /**
+             * Format: date-time
+             * @description Signal source time, UTC; separate from the document update time.
+             */
+            DataAsOf?: string | null;
+            /**
+             * Format: int32
+             * @description Maximum signal age, in seconds.
+             */
+            WindowSeconds?: number;
             /**
              * Format: date-time
              * @description When the row was last updated, UTC.
@@ -1756,25 +1920,10 @@ export interface components {
             MktCap?: number | null;
             /** @description Sum: the overall technical rating, as a signal: VSS, SS, S, NS, N, NB, B, SB or VSB. */
             SumSig?: string | null;
-            /**
-             * Format: double
-             * @description Sum as a score from -1 to +1.
-             */
-            SumVal?: number | null;
             /** @description Mav: the moving-average rating, as a signal. */
             MavSig?: string | null;
-            /**
-             * Format: double
-             * @description Mav as a score from -1 to +1.
-             */
-            MavVal?: number | null;
             /** @description Osc: the oscillator rating, as a signal. */
             OscSig?: string | null;
-            /**
-             * Format: double
-             * @description Osc as a score from -1 to +1.
-             */
-            OscVal?: number | null;
             /**
              * Format: double
              * @description Price change over 1 day, in percent.
@@ -1818,6 +1967,22 @@ export interface components {
              * @description FinGraph's rank in this market: 1 is its strongest, 2 the next.
              */
             Rank?: number | null;
+            /** @description Whether this signal's source time is within its freshness window. */
+            Fresh?: boolean;
+            /** @description Signal validity, including Stale when its source time exceeds its window. */
+            TAStatus?: string | null;
+            /** @description Why a trend is unavailable, for example ThinSeries. */
+            TATrendStatus?: string | null;
+            /**
+             * Format: date-time
+             * @description Signal source time, UTC; separate from the document update time.
+             */
+            DataAsOf?: string | null;
+            /**
+             * Format: int32
+             * @description Maximum signal age, in seconds.
+             */
+            WindowSeconds?: number;
             /**
              * Format: date-time
              * @description When the row was last updated, UTC.
@@ -1845,25 +2010,10 @@ export interface components {
             Price?: number | null;
             /** @description Sum: the overall technical rating, as a signal: VSS, SS, S, NS, N, NB, B, SB or VSB. */
             SumSig?: string | null;
-            /**
-             * Format: double
-             * @description Sum as a score from -1 to +1.
-             */
-            SumVal?: number | null;
             /** @description Mav: the moving-average rating, as a signal. */
             MavSig?: string | null;
-            /**
-             * Format: double
-             * @description Mav as a score from -1 to +1.
-             */
-            MavVal?: number | null;
             /** @description Osc: the oscillator rating, as a signal. */
             OscSig?: string | null;
-            /**
-             * Format: double
-             * @description Osc as a score from -1 to +1.
-             */
-            OscVal?: number | null;
             /**
              * Format: double
              * @description Price change over 1 day, in percent.
@@ -1909,6 +2059,22 @@ export interface components {
              * @description FinGraph's rank in this market: 1 is its strongest, 2 the next.
              */
             Rank?: number | null;
+            /** @description Whether this signal's source time is within its freshness window. */
+            Fresh?: boolean;
+            /** @description Signal validity, including Stale when its source time exceeds its window. */
+            TAStatus?: string | null;
+            /** @description Why a trend is unavailable, for example ThinSeries. */
+            TATrendStatus?: string | null;
+            /**
+             * Format: date-time
+             * @description Signal source time, UTC; separate from the document update time.
+             */
+            DataAsOf?: string | null;
+            /**
+             * Format: int32
+             * @description Maximum signal age, in seconds.
+             */
+            WindowSeconds?: number;
             /**
              * Format: date-time
              * @description When the row was last updated, UTC.
@@ -1962,11 +2128,396 @@ export interface components {
              * @description FinGraph's rank in this market: 1 is its strongest, 2 the next.
              */
             Rank?: number | null;
+            /** @description Whether this signal's source time is within its freshness window. */
+            Fresh?: boolean;
+            /** @description Signal validity, including Stale when its source time exceeds its window. */
+            TAStatus?: string | null;
+            /** @description Why a trend is unavailable, for example ThinSeries. */
+            TATrendStatus?: string | null;
+            /**
+             * Format: date-time
+             * @description Signal source time, UTC; separate from the document update time.
+             */
+            DataAsOf?: string | null;
+            /**
+             * Format: int32
+             * @description Maximum signal age, in seconds.
+             */
+            WindowSeconds?: number;
             /**
              * Format: date-time
              * @description When the row was last updated, UTC.
              */
             UpdatedAt?: string | null;
+        };
+        DtoSigCdl: {
+            Lane?: components["schemas"]["CdlLane"];
+            Grp?: string | null;
+            Src?: string | null;
+            Sym?: string | null;
+            Intv?: components["schemas"]["CUnit"];
+            Pat?: components["schemas"]["CdlPat"];
+            Dir?: components["schemas"]["CdlDir"];
+            /** Format: int32 */
+            Bars?: number;
+            /** Format: date-time */
+            BarOpen?: string;
+            /** Format: date-time */
+            BarClose?: string;
+            /** Format: double */
+            Close?: number;
+            /** Format: double */
+            Conf?: number;
+            /** Format: double */
+            Atr?: number;
+            /** Format: double */
+            SlopeAtr?: number;
+            /** Format: double */
+            Adx?: number | null;
+            /** Format: double */
+            Pdi?: number | null;
+            /** Format: double */
+            Mdi?: number | null;
+            /** Format: double */
+            Lvl?: number;
+            LvlKind?: components["schemas"]["CdlLvl"];
+            /** Format: double */
+            LvlAtr?: number;
+            /** Format: double */
+            VolRatio?: number | null;
+            Live?: boolean;
+            /** Format: date-time */
+            DetAt?: string;
+            Rev?: string | null;
+            /** Format: double */
+            M3?: number | null;
+            /** Format: double */
+            M6?: number | null;
+            /** Format: double */
+            M12?: number | null;
+            Race?: components["schemas"]["CdlRace"];
+            /** Format: int32 */
+            RaceBars?: number | null;
+            /** Format: double */
+            MaxFav?: number | null;
+            /** Format: double */
+            MaxAdv?: number | null;
+            /** Format: int32 */
+            BarsSeen?: number;
+            Done?: boolean;
+        };
+        DtoSigCdlStat: {
+            Lane?: components["schemas"]["CdlLane"];
+            Intv?: components["schemas"]["CUnit"];
+            Pat?: components["schemas"]["CdlPat"];
+            Live?: boolean;
+            /** Format: int32 */
+            N?: number;
+            /** Format: int32 */
+            Done?: number;
+            /** Format: int32 */
+            Fav?: number;
+            /** Format: int32 */
+            Adv?: number;
+            /** Format: int32 */
+            Neither?: number;
+            /** Format: double */
+            HitRate?: number | null;
+            /** Format: double */
+            SameDayLiftPp?: number | null;
+            /** Format: double */
+            SameDaySePp?: number | null;
+            /** Format: int32 */
+            SameDayDays?: number;
+            /** Format: int32 */
+            SameDayN?: number;
+            /** Format: double */
+            LatestThirdLiftPp?: number | null;
+            /** Format: double */
+            LatestThirdSePp?: number | null;
+            /** Format: int32 */
+            LatestThirdDays?: number;
+            /** Format: int32 */
+            LatestThirdN?: number;
+            Named?: boolean;
+            /** Format: double */
+            BaseRate?: number | null;
+            /** Format: int32 */
+            BaseN?: number;
+            /** Format: double */
+            AvgM3?: number | null;
+            /** Format: double */
+            AvgM6?: number | null;
+            /** Format: double */
+            AvgM12?: number | null;
+            /** Format: double */
+            AvgMaxFav?: number | null;
+            /** Format: double */
+            AvgMaxAdv?: number | null;
+            /** Format: date-time */
+            FirstBar?: string | null;
+            /** Format: date-time */
+            LastBar?: string | null;
+            /** Format: date-time */
+            UpAt?: string;
+            Rev?: string | null;
+        };
+        DtoSigPatDetection: {
+            Lane?: components["schemas"]["CdlLane"];
+            Grp?: string | null;
+            Src?: string | null;
+            Sym?: string | null;
+            Intv?: components["schemas"]["CUnit"];
+            Pat?: components["schemas"]["Pat"];
+            Dir?: components["schemas"]["CdlDir"];
+            /** Format: int32 */
+            Bars?: number;
+            /** Format: date-time */
+            BarOpen?: string;
+            /** Format: date-time */
+            BarClose?: string;
+            /** Format: double */
+            Close?: number;
+            /** Format: double */
+            Conf?: number;
+            /** Format: double */
+            Atr?: number;
+            /** Format: double */
+            SlopeAtr?: number;
+            /** Format: double */
+            Adx?: number | null;
+            /** Format: double */
+            Pdi?: number | null;
+            /** Format: double */
+            Mdi?: number | null;
+            /** Format: double */
+            Lvl?: number;
+            LvlKind?: components["schemas"]["CdlLvl"];
+            /** Format: double */
+            LvlAtr?: number;
+            /** Format: double */
+            VolRatio?: number | null;
+            Live?: boolean;
+            /** Format: date-time */
+            DetAt?: string;
+            Rev?: string | null;
+            /** Format: double */
+            M3?: number | null;
+            /** Format: double */
+            M6?: number | null;
+            /** Format: double */
+            M12?: number | null;
+            Race?: components["schemas"]["CdlRace"];
+            /** Format: int32 */
+            RaceBars?: number | null;
+            /** Format: double */
+            MaxFav?: number | null;
+            /** Format: double */
+            MaxAdv?: number | null;
+            /** Format: int32 */
+            BarsSeen?: number;
+            Done?: boolean;
+        };
+        DtoSigPatStat: {
+            Lane?: components["schemas"]["CdlLane"];
+            Intv?: components["schemas"]["CUnit"];
+            Pat?: components["schemas"]["Pat"];
+            Live?: boolean;
+            /** Format: int32 */
+            N?: number;
+            /** Format: int32 */
+            Done?: number;
+            /** Format: int32 */
+            Fav?: number;
+            /** Format: int32 */
+            Adv?: number;
+            /** Format: int32 */
+            Neither?: number;
+            /** Format: double */
+            HitRate?: number | null;
+            /** Format: double */
+            SameDayLiftPp?: number | null;
+            /** Format: double */
+            SameDaySePp?: number | null;
+            /** Format: int32 */
+            SameDayDays?: number;
+            /** Format: int32 */
+            SameDayN?: number;
+            /** Format: double */
+            LatestThirdLiftPp?: number | null;
+            /** Format: double */
+            LatestThirdSePp?: number | null;
+            /** Format: int32 */
+            LatestThirdDays?: number;
+            /** Format: int32 */
+            LatestThirdN?: number;
+            Named?: boolean;
+            /** Format: double */
+            BaseRate?: number | null;
+            /** Format: int32 */
+            BaseN?: number;
+            /** Format: double */
+            AvgM3?: number | null;
+            /** Format: double */
+            AvgM6?: number | null;
+            /** Format: double */
+            AvgM12?: number | null;
+            /** Format: double */
+            AvgMaxFav?: number | null;
+            /** Format: double */
+            AvgMaxAdv?: number | null;
+            /** Format: date-time */
+            FirstBar?: string | null;
+            /** Format: date-time */
+            LastBar?: string | null;
+            /** Format: date-time */
+            UpAt?: string;
+            Rev?: string | null;
+        };
+        DtoTaFxs: {
+            SVRNAME?: string | null;
+            SYM?: string | null;
+            Intv?: components["schemas"]["CUnit"];
+            /** Format: date-time */
+            BarOpenTime?: string;
+            /** Format: date-time */
+            BarCloseTime?: string;
+            Fresh?: boolean;
+            /** Format: date-time */
+            ComputedAt?: string;
+            LibVer?: string | null;
+            /** Format: int32 */
+            BarsUsed?: number;
+            Valid?: boolean;
+            /** Format: double */
+            Close?: number;
+            /** Format: double */
+            Atr?: number | null;
+            /** Format: double */
+            AtrPct?: number | null;
+            /** Format: double */
+            AtrPctile?: number | null;
+            /** Format: double */
+            BbWidth?: number | null;
+            /** Format: double */
+            BbWidthPctile?: number | null;
+            Regime?: string | null;
+            /** Format: double */
+            Adx?: number | null;
+            /** Format: double */
+            Pdi?: number | null;
+            /** Format: double */
+            Mdi?: number | null;
+            /** Format: double */
+            DcUp?: number | null;
+            /** Format: double */
+            DcLo?: number | null;
+            /** Format: double */
+            ChandLong?: number | null;
+            /** Format: double */
+            ChandShort?: number | null;
+            /** Format: double */
+            PivP?: number | null;
+            /** Format: double */
+            PivR1?: number | null;
+            /** Format: double */
+            PivS1?: number | null;
+            /** Format: double */
+            PivR2?: number | null;
+            /** Format: double */
+            PivS2?: number | null;
+            /** Format: double */
+            VolRatio?: number | null;
+            /** Format: double */
+            Ema20?: number | null;
+            /** Format: double */
+            Ema50?: number | null;
+            /** Format: double */
+            Ema20Slope?: number | null;
+            /** Format: double */
+            Ema50Slope?: number | null;
+            DirStr?: components["schemas"]["TaDirStr"] | null;
+            MaRating?: components["schemas"]["TaRating"] | null;
+            OscRating?: components["schemas"]["TaRating"] | null;
+            Summary?: components["schemas"]["TaRating"] | null;
+            MaVotes?: components["schemas"]["TaVotes"] | null;
+            OscVotes?: components["schemas"]["TaVotes"] | null;
+            LevelsBuy?: components["schemas"]["TaLevels"] | null;
+            LevelsSell?: components["schemas"]["TaLevels"] | null;
+        };
+        DtoTaMarketRatings: {
+            SumSig?: components["schemas"]["Signal"] | null;
+            MavSig?: components["schemas"]["Signal"] | null;
+            OscSig?: components["schemas"]["Signal"] | null;
+            AnaSig?: components["schemas"]["Signal"] | null;
+            /** Format: date-time */
+            AsOf?: string | null;
+            /** Format: int32 */
+            WindowSeconds?: number;
+            Fresh?: boolean;
+            Status?: string | null;
+            Reason?: string | null;
+        };
+        DtoTaMarketState: {
+            Lane?: string | null;
+            Symbol?: string | null;
+            SourceId?: string | null;
+            Tf?: string | null;
+            Ver?: string | null;
+            State?: string | null;
+            /** Format: date-time */
+            StateSince?: string;
+            /** Format: int32 */
+            StateBars?: number;
+            ShockReason?: string | null;
+            /** Format: date-time */
+            BarCloseTime?: string;
+            /** Format: date-time */
+            ComputedAt?: string;
+            /** Format: date-time */
+            ValidUntil?: string;
+            /** Format: double */
+            Adx?: number | null;
+            /** Format: double */
+            Er?: number | null;
+            /** Format: double */
+            Atr?: number | null;
+            H4Dir?: string | null;
+            Support?: components["schemas"]["TaMarketZone"] | null;
+            Resistance?: components["schemas"]["TaMarketZone"] | null;
+            RangeValid?: boolean;
+            /** Format: double */
+            RangeWidth?: number | null;
+            RangeId?: string | null;
+        };
+        DtoTaSymbolReading: {
+            Lane?: string | null;
+            Symbol?: string | null;
+            Name?: string | null;
+            SourceId?: string | null;
+            /** Format: double */
+            Price?: number | null;
+            Signal?: components["schemas"]["TaSignal"] | null;
+            PriceReading?: components["schemas"]["TaSignal"] | null;
+            TaByTimeframe?: {
+                [key: string]: components["schemas"]["TaFrame"];
+            } | null;
+            MarketRatings?: components["schemas"]["DtoTaMarketRatings"] | null;
+            Patterns?: components["schemas"]["TaPatterns"] | null;
+            News?: components["schemas"]["TaNews"] | null;
+            MarketState?: components["schemas"]["DtoTaMarketState"] | null;
+            Id?: string | null;
+            CkSm?: string | null;
+            CrBy?: string | null;
+            /** Format: date-time */
+            CrDt?: string | null;
+            /** Format: int64 */
+            CrMk?: number | null;
+            UpBy?: string | null;
+            /** Format: date-time */
+            UpDt?: string | null;
+            /** Format: int64 */
+            UpMk?: number | null;
         };
         DtoTickBatch: {
             Ticks?: {
@@ -1991,11 +2542,97 @@ export interface components {
             tier?: string;
         };
         /** @enum {string} */
+        Pat: "NONE" | "LINEAR_UP" | "LINEAR_DOWN" | "SIDEWAYS" | "ZIGZAG" | "SINE" | "RANDOM_WALK" | "BULL_FLAG" | "BEAR_FLAG" | "DOUBLE_TOP" | "DOUBLE_BOTTOM" | "HEAD_SHOULDERS" | "INV_HEAD_SHOULDERS" | "PUMP_DUMP" | "V_BOTTOM" | "V_TOP" | "BREAKOUT_UP" | "BREAKDOWN_DOWN" | "ASC_TRIANGLE" | "DESC_TRIANGLE" | "WYCKOFF_ACCUM" | "WYCKOFF_DISTRIB" | "CAPITULATION" | "PARABOLIC_UP" | "PARABOLIC_DOWN" | "ROUNDING_BOTTOM" | "ROUNDING_TOP" | "RANGE_EXPANSION" | "RANGE_COMPRESSION" | "SPIKE_REVERSAL" | "ELLIOTT_IMPULSE_5" | "ELLIOTT_ABC" | "HIGHER_HIGH_HIGHER_LOW" | "LOWER_HIGH_LOWER_LOW" | "SUPPORT_BOUNCE" | "RESISTANCE_REJECT" | "DEAD_CAT_BOUNCE" | "BULL_TRAP" | "BEAR_TRAP" | "GAP_UP_CONTINUATION" | "CUP_HANDLE" | "WEDGE_RISING" | "WEDGE_FALLING" | "CHANNEL_UP" | "CHANNEL_DOWN" | "CHANNEL_SIDEWAYS" | "VOLUME_BREAKOUT" | "VOLUME_DIVERGENCE_BEAR" | "VOLUME_DIVERGENCE_BULL" | "MCAP_PRICE_DIVERGENCE" | "LIQUIDITY_DRY_UP";
+        /** @enum {string} */
         PatDirection: "BULLISH" | "BEARISH" | "NEUTRAL" | "CONTEXT";
         /** @enum {string} */
         PatFamily: "TREND" | "REVERSAL" | "CONTINUATION" | "EVENT" | "VOLUME" | "STRUCTURE" | "WAVE" | "COMPOSITE" | "GAP" | "DATA";
         /** @enum {string} */
         PatTfBias: "INTRADAY" | "SWING" | "MACRO";
+        PubCalEvent: {
+            /** @description Stable key of this occurrence; pass it to the calendar event call. */
+            occurrence_key?: string | null;
+            /** @description Event name as the source publishes it, for example Consumer Price Index (MoM). */
+            name?: string | null;
+            /**
+             * Format: date-time
+             * @description Scheduled release time, UTC. For an all-day event, the day at 00:00 UTC.
+             */
+            date_utc?: string | null;
+            /** @description ISO country code of the releasing country or area, for example US or EU. */
+            country_code?: string | null;
+            /** @description Currency the event moves, for example USD. */
+            currency_code?: string | null;
+            /** @description Period the figure covers, for example Nov. */
+            period?: string | null;
+            /** @description Unit of actual, previous and revised: %, count, or a currency code for an amount. */
+            unit?: string | null;
+            /** @description Released figure; null until it is released. */
+            actual?: number | null;
+            /** @description The previous release's figure. */
+            previous?: number | null;
+            /** @description The previous figure as revised with this release, when it was revised. */
+            revised?: number | null;
+            /** @description True when the event has a day but no time, such as a holiday. */
+            is_all_day?: boolean | null;
+            /** @description True when the time is not yet confirmed. */
+            is_tentative?: boolean | null;
+            /** @description True when the figure is a preliminary (flash) reading. */
+            is_preliminary?: boolean | null;
+            /**
+             * Format: date-time
+             * @description When FinGraph first saw this occurrence, UTC.
+             */
+            first_seen_at?: string;
+            /**
+             * Format: date-time
+             * @description When FinGraph first saw the released figure, UTC.
+             */
+            actual_seen_at?: string | null;
+            /** @description Our impact: LOW, MEDIUM or HIGH; null when not yet classified. */
+            impact?: string | null;
+            /** @description How the figure compares with what was expected, for the currency: BIG_MISS, MISS, IN_LINE, BEAT or BIG_BEAT; null before the release or for an event with no side. */
+            surprise_band?: string | null;
+            /** @description Forex pairs that carry this currency, for example EURUSD and USDJPY for USD. */
+            affected_symbols?: string[] | null;
+        };
+        PubTaLevels: {
+            SYM?: string | null;
+            SVRNAME?: string | null;
+            Intv?: components["schemas"]["CUnit"];
+            /** Format: date-time */
+            BarOpenTime?: string;
+            /** Format: date-time */
+            BarCloseTime?: string;
+            Fresh?: boolean;
+            Valid?: boolean;
+            /** Format: double */
+            Close?: number;
+            /** Format: double */
+            Atr?: number | null;
+            LevelsBuy?: components["schemas"]["TaLevels"] | null;
+            LevelsSell?: components["schemas"]["TaLevels"] | null;
+            LibVer?: string | null;
+        };
+        PubTaRatings: {
+            SYM?: string | null;
+            SVRNAME?: string | null;
+            Intv?: components["schemas"]["CUnit"];
+            /** Format: date-time */
+            BarOpenTime?: string;
+            /** Format: date-time */
+            BarCloseTime?: string;
+            Fresh?: boolean;
+            Valid?: boolean;
+            /** Format: int32 */
+            BarsUsed?: number;
+            MaRating?: components["schemas"]["TaRating"] | null;
+            OscRating?: components["schemas"]["TaRating"] | null;
+            Summary?: components["schemas"]["TaRating"] | null;
+            MaVotes?: components["schemas"]["TaVotes"] | null;
+            OscVotes?: components["schemas"]["TaVotes"] | null;
+            LibVer?: string | null;
+        };
         PubV1Aggregate: {
             /** @description Exchange name, for example BINANCE. */
             exchange?: string | null;
@@ -2044,6 +2681,10 @@ export interface components {
              */
             value?: number;
         };
+        PubV1ItemOfPubCalEvent: {
+            /** @description The returned object. */
+            data?: components["schemas"]["PubCalEvent"] | null;
+        };
         PubV1ItemOfPubV1Asset: {
             /** @description The returned object. */
             data?: components["schemas"]["PubV1Asset"] | null;
@@ -2055,6 +2696,87 @@ export interface components {
         PubV1ItemOfPubV1TickerDetail: {
             /** @description The returned object. */
             data?: components["schemas"]["PubV1TickerDetail"] | null;
+        };
+        PubV1ListOfDtoCdlPattern: {
+            /** @description The returned rows. */
+            data?: components["schemas"]["DtoCdlPattern"][] | null;
+            /**
+             * Format: int32
+             * @description Number of rows in data.
+             */
+            count?: number;
+        };
+        PubV1ListOfDtoSigCdl: {
+            /** @description The returned rows. */
+            data?: components["schemas"]["DtoSigCdl"][] | null;
+            /**
+             * Format: int32
+             * @description Number of rows in data.
+             */
+            count?: number;
+        };
+        PubV1ListOfDtoSigCdlStat: {
+            /** @description The returned rows. */
+            data?: components["schemas"]["DtoSigCdlStat"][] | null;
+            /**
+             * Format: int32
+             * @description Number of rows in data.
+             */
+            count?: number;
+        };
+        PubV1ListOfDtoSigPatDetection: {
+            /** @description The returned rows. */
+            data?: components["schemas"]["DtoSigPatDetection"][] | null;
+            /**
+             * Format: int32
+             * @description Number of rows in data.
+             */
+            count?: number;
+        };
+        PubV1ListOfDtoSigPatStat: {
+            /** @description The returned rows. */
+            data?: components["schemas"]["DtoSigPatStat"][] | null;
+            /**
+             * Format: int32
+             * @description Number of rows in data.
+             */
+            count?: number;
+        };
+        PubV1ListOfDtoTaFxs: {
+            /** @description The returned rows. */
+            data?: components["schemas"]["DtoTaFxs"][] | null;
+            /**
+             * Format: int32
+             * @description Number of rows in data.
+             */
+            count?: number;
+        };
+        PubV1ListOfDtoTaSymbolReading: {
+            /** @description The returned rows. */
+            data?: components["schemas"]["DtoTaSymbolReading"][] | null;
+            /**
+             * Format: int32
+             * @description Number of rows in data.
+             */
+            count?: number;
+        };
+        PubV1ListOfPubTaLevels: {
+            /** @description The returned rows. */
+            data?: components["schemas"]["PubTaLevels"][] | null;
+            /**
+             * Format: int32
+             * @description Number of rows in data.
+             */
+            count?: number;
+        };
+        PubV1ListOfPubTaRatings: {
+            /** @description The returned rows. */
+            data?: components["schemas"]["PubTaRatings"][] | null;
+            /**
+             * Format: int32
+             * @description Number of rows in data.
+             */
+            count?: number;
         };
         PubV1ListOfPubV1Aggregate: {
             /** @description The returned rows. */
@@ -2077,6 +2799,25 @@ export interface components {
         PubV1ListOfPubV1Pattern: {
             /** @description The returned rows. */
             data?: components["schemas"]["PubV1Pattern"][] | null;
+            /**
+             * Format: int32
+             * @description Number of rows in data.
+             */
+            count?: number;
+        };
+        PubV1PageOfPubCalEvent: {
+            /**
+             * Format: int32
+             * @description Rows skipped before this page.
+             */
+            offset?: number;
+            /**
+             * Format: int32
+             * @description Maximum rows per page that was applied.
+             */
+            limit?: number;
+            /** @description The returned rows. */
+            data?: components["schemas"]["PubCalEvent"][] | null;
             /**
              * Format: int32
              * @description Number of rows in data.
@@ -2300,14 +3041,375 @@ export interface components {
             errors?: string[] | null;
             chksum?: string | null;
         };
-        ResPonseOfObject: {
-            data?: unknown;
+        /** @enum {string} */
+        STerm: "NONE" | "SHORT" | "MEDIUM" | "LONG";
+        /** @enum {string} */
+        STy: "NONE" | "S" | "M" | "L";
+        /** @enum {string} */
+        Signal: "N" | "NB" | "B" | "SB" | "VSB" | "VSS" | "SS" | "S" | "NS";
+        /** @enum {string} */
+        TAStatus: "Valid" | "NoData" | "Warmup" | "InsufficientHistory" | "BelowCadence" | "Stale" | "MarketClosed";
+        /** @enum {string} */
+        TATrendStatus: "Valid" | "ThinSeries" | "Stale" | "NoData";
+        TaArticle: {
+            Id?: string | null;
+            Title?: string | null;
+            Source?: string | null;
+            Url?: string | null;
+            /** Format: date-time */
+            PublishedAt?: string | null;
+            Sentiment?: string | null;
+            /** Format: double */
+            Materiality?: number | null;
+            Breaking?: boolean;
+        };
+        TaDirStr: {
+            Side?: string | null;
+            Grade?: string | null;
+        };
+        TaForming: {
+            Id?: string | null;
+            Pattern?: string | null;
+            Timeframe?: string | null;
+            Direction?: string | null;
+            Source?: string | null;
+            FeedSymbol?: string | null;
+            State?: string | null;
+            /** Format: date-time */
+            ShapeStart?: string | null;
+            /** Format: date-time */
+            AsOf?: string | null;
+            /** Format: date-time */
+            FirstSeen?: string | null;
+            /** Format: date-time */
+            LastSeen?: string | null;
+            /** Format: date-time */
+            ConfirmedAt?: string | null;
+            TriggerInclusive?: boolean;
+            /** Format: double */
+            TriggerLevel?: number;
+            /** Format: double */
+            Price?: number;
+            /** Format: double */
+            DistancePct?: number;
             /** Format: int32 */
-            code?: number;
-            isOk?: boolean;
-            message?: string | null;
-            errors?: string[] | null;
-            chksum?: string | null;
+            StepsInPlace?: number;
+            /** Format: int32 */
+            StepsToComplete?: number;
+            /** Format: double */
+            ProgressPct?: number;
+            /** Format: double */
+            Atr?: number | null;
+            Race?: string | null;
+            /** Format: int32 */
+            BarsSeen?: number;
+            /** Format: double */
+            M3?: number | null;
+            /** Format: double */
+            M6?: number | null;
+            /** Format: double */
+            M12?: number | null;
+            /** Format: double */
+            MaxFav?: number | null;
+            /** Format: double */
+            MaxAdv?: number | null;
+            Done?: boolean;
+            Named?: boolean | null;
+            /** Format: double */
+            HitRate?: number | null;
+            RecordBasis?: string | null;
+            RecordKeys?: string[] | null;
+        };
+        TaFrame: {
+            Timeframe?: string | null;
+            Source?: string | null;
+            FeedSymbol?: string | null;
+            /** Format: date-time */
+            BarOpenTime?: string | null;
+            /** Format: date-time */
+            BarCloseTime?: string | null;
+            /** Format: date-time */
+            ComputedAt?: string | null;
+            LibVer?: string | null;
+            /** Format: int32 */
+            BarsUsed?: number;
+            Valid?: boolean;
+            /** Format: double */
+            Close?: number | null;
+            NotComputed?: {
+                [key: string]: string;
+            } | null;
+            Indicators?: components["schemas"]["TaIndicators"] | null;
+            Ratings?: components["schemas"]["TaRatings"] | null;
+            LevelsBuy?: components["schemas"]["TaLevels"] | null;
+            LevelsSell?: components["schemas"]["TaLevels"] | null;
+            /** Format: date-time */
+            AsOf?: string | null;
+            /** Format: int32 */
+            WindowSeconds?: number;
+            Fresh?: boolean;
+            Status?: string | null;
+            Reason?: string | null;
+        };
+        TaIndicators: {
+            /** Format: double */
+            Atr?: number | null;
+            /** Format: double */
+            AtrPct?: number | null;
+            /** Format: double */
+            AtrPctile?: number | null;
+            /** Format: double */
+            BbWidth?: number | null;
+            /** Format: double */
+            BbWidthPctile?: number | null;
+            /** Format: double */
+            Adx?: number | null;
+            /** Format: double */
+            Pdi?: number | null;
+            /** Format: double */
+            Mdi?: number | null;
+            /** Format: double */
+            DcUp?: number | null;
+            /** Format: double */
+            DcLo?: number | null;
+            /** Format: double */
+            ChandLong?: number | null;
+            /** Format: double */
+            ChandShort?: number | null;
+            /** Format: double */
+            Ema20?: number | null;
+            /** Format: double */
+            Ema50?: number | null;
+            /** Format: double */
+            Ema20Slope?: number | null;
+            /** Format: double */
+            Ema50Slope?: number | null;
+            /** Format: double */
+            PivP?: number | null;
+            /** Format: double */
+            PivR1?: number | null;
+            /** Format: double */
+            PivS1?: number | null;
+            /** Format: double */
+            PivR2?: number | null;
+            /** Format: double */
+            PivS2?: number | null;
+            /** Format: double */
+            VolRatio?: number | null;
+            Regime?: string | null;
+            DirStr?: components["schemas"]["TaDirStr"] | null;
+        };
+        TaLevels: {
+            /** Format: double */
+            SlAtr?: number;
+            /** Format: double */
+            SlSnapped?: number;
+            Snapped?: boolean;
+            Floored?: boolean;
+            /** Format: double */
+            Tp1?: number;
+            /** Format: double */
+            Tp2?: number;
+            Tp2Snapped?: boolean;
+            /** Format: double */
+            Tp3?: number;
+        };
+        TaMarketZone: {
+            /** Format: double */
+            Lo?: number;
+            /** Format: double */
+            Hi?: number;
+            /** Format: int32 */
+            Swings?: number;
+            /** Format: date-time */
+            FirstAt?: string;
+            /** Format: date-time */
+            LastAt?: string;
+            /** Format: date-time */
+            KnownAt?: string;
+        };
+        TaMood: {
+            /** Format: date-time */
+            Day?: string;
+            /** Format: int32 */
+            Articles?: number;
+            /** Format: int32 */
+            Bullish?: number;
+            /** Format: int32 */
+            Bearish?: number;
+            /** Format: int32 */
+            Neutral?: number;
+            /** Format: int32 */
+            Unscored?: number;
+            /** Format: double */
+            Value?: number | null;
+        };
+        TaNews: {
+            Symbol?: string | null;
+            BreakingAvailable?: boolean;
+            /** Format: date-time */
+            BreakingAsOf?: string | null;
+            Breaking?: components["schemas"]["TaArticle"][] | null;
+            Articles?: components["schemas"]["TaArticle"][] | null;
+            DailyMood?: components["schemas"]["TaMood"] | null;
+            /** Format: date-time */
+            AsOf?: string | null;
+            /** Format: int32 */
+            WindowSeconds?: number;
+            Fresh?: boolean;
+            Status?: string | null;
+            Reason?: string | null;
+        };
+        TaPattern: {
+            Kind?: string | null;
+            Pattern?: string | null;
+            Timeframe?: string | null;
+            Direction?: string | null;
+            Source?: string | null;
+            FeedSymbol?: string | null;
+            /** Format: date-time */
+            BarOpen?: string | null;
+            /** Format: date-time */
+            BarClose?: string | null;
+            /** Format: date-time */
+            DetectedAt?: string | null;
+            /** Format: double */
+            Confidence?: number;
+            Live?: boolean;
+            Done?: boolean;
+            Race?: string | null;
+            /** Format: int32 */
+            BarsSeen?: number;
+            /** Format: double */
+            M3?: number | null;
+            /** Format: double */
+            M6?: number | null;
+            /** Format: double */
+            M12?: number | null;
+            /** Format: double */
+            MaxFav?: number | null;
+            /** Format: double */
+            MaxAdv?: number | null;
+            Named?: boolean | null;
+            RecordKeys?: string[] | null;
+        };
+        TaPatternRecord: {
+            Lane?: string | null;
+            Timeframe?: string | null;
+            Pattern?: string | null;
+            Live?: boolean;
+            /** Format: int32 */
+            N?: number;
+            /** Format: int32 */
+            Done?: number;
+            /** Format: int32 */
+            Fav?: number;
+            /** Format: int32 */
+            Adv?: number;
+            /** Format: int32 */
+            Neither?: number;
+            /** Format: double */
+            HitRate?: number | null;
+            /** Format: double */
+            BaseRate?: number | null;
+            /** Format: int32 */
+            BaseN?: number;
+            Named?: boolean | null;
+            /** Format: double */
+            SameDayLiftPp?: number | null;
+            /** Format: double */
+            SameDaySePp?: number | null;
+            /** Format: int32 */
+            SameDayDays?: number;
+            /** Format: int32 */
+            SameDayN?: number;
+            /** Format: double */
+            LatestThirdLiftPp?: number | null;
+            /** Format: double */
+            LatestThirdSePp?: number | null;
+            /** Format: int32 */
+            LatestThirdDays?: number;
+            /** Format: int32 */
+            LatestThirdN?: number;
+            /** Format: double */
+            AvgM3?: number | null;
+            /** Format: double */
+            AvgM6?: number | null;
+            /** Format: double */
+            AvgM12?: number | null;
+            /** Format: double */
+            AvgMaxFav?: number | null;
+            /** Format: double */
+            AvgMaxAdv?: number | null;
+            /** Format: date-time */
+            FirstBar?: string | null;
+            /** Format: date-time */
+            LastBar?: string | null;
+            /** Format: date-time */
+            AsOf?: string | null;
+        };
+        TaPatterns: {
+            Records?: {
+                [key: string]: components["schemas"]["TaPatternRecord"];
+            } | null;
+            Completed?: components["schemas"]["TaPattern"][] | null;
+            Forming?: components["schemas"]["TaForming"][] | null;
+            /** Format: date-time */
+            AsOf?: string | null;
+            /** Format: int32 */
+            WindowSeconds?: number;
+            Fresh?: boolean;
+            Status?: string | null;
+            Reason?: string | null;
+        };
+        TaRating: {
+            /** Format: double */
+            Value?: number;
+            Band?: string | null;
+        };
+        TaRatings: {
+            MaRating?: components["schemas"]["TaRating"] | null;
+            OscRating?: components["schemas"]["TaRating"] | null;
+            Summary?: components["schemas"]["TaRating"] | null;
+            MaVotes?: components["schemas"]["TaVotes"] | null;
+            OscVotes?: components["schemas"]["TaVotes"] | null;
+        };
+        TaSignal: {
+            Signal?: components["schemas"]["Signal"] | null;
+            Trend?: components["schemas"]["Trend"] | null;
+            Confidence?: components["schemas"]["Confidence"] | null;
+            /** Format: double */
+            Score?: number | null;
+            /** Format: double */
+            ScoreMin?: number;
+            /** Format: double */
+            ScoreMax?: number;
+            /** Format: int64 */
+            Rank?: number | null;
+            STy?: components["schemas"]["STy"] | null;
+            STerm?: components["schemas"]["STerm"] | null;
+            TAStatus?: components["schemas"]["TAStatus"] | null;
+            TATrendStatus?: components["schemas"]["TATrendStatus"] | null;
+            /** Format: date-time */
+            ComputedAt?: string | null;
+            Source?: string | null;
+            /** Format: date-time */
+            AsOf?: string | null;
+            /** Format: int32 */
+            WindowSeconds?: number;
+            Fresh?: boolean;
+            Status?: string | null;
+            Reason?: string | null;
+        };
+        TaVotes: {
+            /** Format: int32 */
+            Counted?: number;
+            /** Format: int32 */
+            Buy?: number;
+            /** Format: int32 */
+            Sell?: number;
+            /** Format: int32 */
+            Neutral?: number;
         };
         TckBidAsk: {
             Bid?: number;
@@ -2320,6 +3422,8 @@ export interface components {
             /** Format: int64 */
             Ts?: number;
         };
+        /** @enum {string} */
+        Trend: "N" | "NU" | "U" | "SU" | "VSU" | "VSD" | "SD" | "D" | "ND";
     };
     responses: never;
     parameters: never;
@@ -2932,194 +4036,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ApiMktPageOfDtoMktCfd"];
-                };
-            };
-            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
-            402: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-        };
-    };
-    Api_OhlcvController_Batch: {
-        parameters: {
-            query?: {
-                /** @description Comma-separated trading symbols, for example BTCUSDT,ETHUSDT. */
-                symbols?: string;
-                /** @description Candle interval, for example 1d. Default 1d. */
-                timeframe?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ResPonseOfObject"];
-                };
-            };
-            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
-            402: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-        };
-    };
-    Api_OhlcvController_View: {
-        parameters: {
-            query?: {
-                /** @description Candle interval, for example 1d. Default 1d. */
-                timeframe?: string;
-                /** @description Start of the time range, ISO 8601 in UTC. */
-                from?: string;
-                /** @description End of the time range, ISO 8601 in UTC. */
-                to?: string;
-                /** @description Maximum number of candles to return. Default 100. */
-                limit?: number;
-            };
-            header?: never;
-            path: {
-                /** @description Trading symbol, for example BTCUSDT. */
-                symbol: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ResPonseOfObject"];
-                };
-            };
-            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
-            402: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-        };
-    };
-    Api_OhlcvController_Realtime: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Trading symbol, for example BTCUSDT. */
-                symbol: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ResPonseOfObject"];
                 };
             };
             /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
@@ -4220,6 +5136,260 @@ export interface operations {
             };
         };
     };
+    Pub_CalendarController_List: {
+        parameters: {
+            query?: {
+                /** @description Inclusive ISO UTC date or timestamp. Defaults to today at 00:00 UTC. */
+                from?: string;
+                /** @description Exclusive ISO UTC date or timestamp. Defaults to seven days after from; the range is at most 31 days. */
+                to?: string;
+                /** @description Comma-separated currency codes, for example USD,EUR. Omit for all currencies. */
+                currencies?: string;
+                /** @description Minimum impact: LOW, MEDIUM or HIGH. Omit for every classification, including unknown. */
+                impact?: string;
+                /** @description Rows skipped, starting at 0. */
+                offset?: number;
+                /** @description Rows per page, from 1 to 200. Defaults to 100. */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PubV1PageOfPubCalEvent"];
+                };
+            };
+            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+        };
+    };
+    Pub_CalendarController_View: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Exact stable occurrence key supplied by the calendar list. */
+                occurrenceKey: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PubV1ItemOfPubCalEvent"];
+                };
+            };
+            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+        };
+    };
+    Pub_TaController_Indicators: {
+        parameters: {
+            query?: {
+                /** @description Symbols, comma separated, up to 50: a market symbol (BTCUSDT, AAPL), a canonical broker name (EURUSD, XAUUSD), or a broker's own symbol. */
+                syms?: string;
+                /** @description Timeframe: M15, H1, H4 or D1. */
+                intv?: string;
+                /** @description Broker server to read, for a symbol held by more than one; omit for each symbol's primary server. */
+                server?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PubV1ListOfDtoTaFxs"];
+                };
+            };
+            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+        };
+    };
+    Pub_TaController_Levels: {
+        parameters: {
+            query?: {
+                /** @description Symbols, comma separated, up to 50: a market symbol (BTCUSDT, AAPL), a canonical broker name (EURUSD, XAUUSD), or a broker's own symbol. */
+                syms?: string;
+                /** @description Timeframe: M15, H1, H4 or D1. */
+                intv?: string;
+                /** @description Broker server to read, for a symbol held by more than one; omit for each symbol's primary server. */
+                server?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PubV1ListOfPubTaLevels"];
+                };
+            };
+            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+        };
+    };
     Pub_MarketsController_Crypto: {
         parameters: {
             query?: {
@@ -4679,200 +5849,6 @@ export interface operations {
             };
         };
     };
-    Pub_OhlcvController_Batch: {
-        parameters: {
-            query?: {
-                /** @description Comma-separated trading symbols, for example BTCUSDT,ETHUSDT. */
-                symbols?: string;
-                /** @description Candle interval, for example 1d. Default 1d. */
-                timeframe?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
-            402: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-        };
-    };
-    Pub_OhlcvController_Get: {
-        parameters: {
-            query?: {
-                /** @description Candle interval, for example 1d. Default 1d. */
-                timeframe?: string;
-                /** @description Start of the time range, ISO 8601 in UTC. */
-                from?: string;
-                /** @description End of the time range, ISO 8601 in UTC. */
-                to?: string;
-                /** @description Maximum number of candles to return. Default 100. */
-                limit?: number;
-            };
-            header?: never;
-            path: {
-                /** @description Trading symbol, for example BTCUSDT. */
-                symbol: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
-            402: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-        };
-    };
-    Pub_OhlcvController_Realtime: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Trading symbol, for example BTCUSDT. */
-                symbol: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
-                };
-            };
-            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
-            402: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-        };
-    };
     Pub_SignalsController_Patterns: {
         parameters: {
             query?: {
@@ -4936,6 +5912,330 @@ export interface operations {
             };
         };
     };
+    Pub_SignalsController_PatternCandlesList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PubV1ListOfDtoCdlPattern"];
+                };
+            };
+            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+        };
+    };
+    Pub_SignalsController_ChartDetections: {
+        parameters: {
+            query?: {
+                /** @description Series symbol, for example BTCUSDT, AAPL or broker symbol. */
+                sym?: string;
+                /** @description CRY, EQT or FXS; omit for all lanes. */
+                lane?: string;
+                /** @description H1, H4 or D1; omit for all intervals. */
+                intv?: string;
+                /** @description Chart pattern enum key, for example DOUBLE_BOTTOM. */
+                pattern?: string;
+                /** @description Only completions at or after this UTC time. */
+                since?: string;
+                /** @description Maximum returned rows, 1 through 500. */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PubV1ListOfDtoSigPatDetection"];
+                };
+            };
+            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+        };
+    };
+    Pub_SignalsController_ChartStats: {
+        parameters: {
+            query?: {
+                /** @description CRY, EQT or FXS; omit for all lanes. */
+                lane?: string;
+                /** @description H1, H4 or D1; omit for all intervals. */
+                intv?: string;
+                /** @description True for forward detections, false for stored history; omit for both. */
+                live?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PubV1ListOfDtoSigPatStat"];
+                };
+            };
+            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+        };
+    };
+    Pub_SignalsController_PatternDetectionsList: {
+        parameters: {
+            query?: {
+                /** @description Symbols, comma separated, up to 50: a crypto pair (BTCUSDT), a US stock (AAPL), or a CFD by its canonical name (EURUSD, XAUUSD) or the broker's own symbol. Omit for every symbol. */
+                syms?: string;
+                /** @description Asset class: CRY (crypto spot, the 100 largest Binance pairs), EQT (the 100 largest US stocks) or FXS (broker forex and CFDs). Omit for all. */
+                lane?: string;
+                /** @description Timeframe: H1, H4 or D1. Omit for all. */
+                intv?: string;
+                /** @description Pattern keys, comma separated (BULL_ENGULFING, HAMMER, MORNING_STAR ...; the list is /v1/patterns/candles). Omit for all. */
+                pattern?: string;
+                /** @description BULL or BEAR. Omit for both. */
+                dir?: string;
+                /** @description Only patterns whose last candle closed at or after this time (UTC, ISO 8601). */
+                since?: string;
+                /** @description Rows to return, newest first: 1 to 500, default 50. */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PubV1ListOfDtoSigCdl"];
+                };
+            };
+            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+        };
+    };
+    Pub_SignalsController_PatternStatsList: {
+        parameters: {
+            query?: {
+                /** @description Asset class: CRY (crypto spot, the 100 largest Binance pairs), EQT (the 100 largest US stocks) or FXS (broker forex and CFDs). Omit for all. */
+                lane?: string;
+                /** @description Timeframe: H1, H4 or D1. Omit for all. */
+                intv?: string;
+                /** @description Pattern keys, comma separated (BULL_ENGULFING, HAMMER, MORNING_STAR ...; the list is /v1/patterns/candles). Omit for all. */
+                pattern?: string;
+                /** @description True for the forward record only, false for the history only. Omit for both. */
+                live?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PubV1ListOfDtoSigCdlStat"];
+                };
+            };
+            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+        };
+    };
     Pub_QuotesController_Realtime: {
         parameters: {
             query?: {
@@ -4958,6 +6258,69 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PubV1ItemOfPubV1Quote"];
+                };
+            };
+            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+        };
+    };
+    Pub_TaController_Ratings: {
+        parameters: {
+            query?: {
+                /** @description Symbols, comma separated, up to 50: a market symbol (BTCUSDT, AAPL), a canonical broker name (EURUSD, XAUUSD), or a broker's own symbol. */
+                syms?: string;
+                /** @description Timeframe: M15, H1, H4 or D1. */
+                intv?: string;
+                /** @description Broker server to read, for a symbol held by more than one; omit for each symbol's primary server. */
+                server?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PubV1ListOfPubTaRatings"];
                 };
             };
             /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
@@ -5351,6 +6714,133 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PubV1ListOfPubV1Aggregate"];
+                };
+            };
+            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+        };
+    };
+    Pub_TaController_TaReadingList: {
+        parameters: {
+            query?: {
+                /** @description Symbols, comma separated, up to 50. Omit for a page of every stored reading. */
+                syms?: string;
+                /** @description Optional storage lane to distinguish instruments sharing a symbol. */
+                lane?: string;
+                /** @description Page number, starting at 1. */
+                page?: number;
+                /** @description Rows per page, from 1 to 50. */
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PubV1ListOfDtoTaSymbolReading"];
+                };
+            };
+            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+        };
+    };
+    Pub_TaController_TaReadingView: {
+        parameters: {
+            query?: {
+                /** @description Optional storage lane to distinguish instruments sharing a symbol. */
+                lane?: string;
+            };
+            header?: never;
+            path: {
+                /** @description Exact symbol, for example BTCUSDT, AAPL or EURUSD. */
+                symbol: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DtoTaSymbolReading"];
                 };
             };
             /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */

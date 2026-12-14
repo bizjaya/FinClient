@@ -4,8 +4,6 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using System.Runtime.CompilerServices;
-using Fin.Copy;
 
 namespace Fin;
 
@@ -49,18 +47,6 @@ internal sealed class FinHttpTransport
     private readonly FinServiceConfig _service;
     private readonly Uri _baseUri;
 
-    /// <summary>Creates the transport for FinCopy.</summary>
-    public FinHttpTransport(HttpClient http, FinClientOptions options, bool allowSession = false)
-    {
-        _http = http ?? throw new ArgumentNullException(nameof(http));
-        if (options is null) throw new ArgumentNullException(nameof(options));
-        _options = options.Snapshot();
-        _baseUri = _options.ValidatedBaseUri(requireApiKey: !allowSession);
-        // With a service block given FinCopy's key may be absent: using FinCopy then fails at its first call.
-        _service = new FinServiceConfig("FinCopy", "X-Api-Key", _options.ApiKey, _baseUri,
-            keyRequiredAtUse: !allowSession, keyHint: "FinClientOptions.ApiKey");
-    }
-
     /// <summary>Creates the transport for FinGraph, FinNews or FinSocial: the shared timeout and retry settings, that service's key and address.</summary>
     public FinHttpTransport(HttpClient http, FinClientOptions shared, FinServiceConfig service)
     {
@@ -73,112 +59,6 @@ internal sealed class FinHttpTransport
     /// <summary>Waits between attempts. Replaceable so tests run without real delays.</summary>
     internal Func<TimeSpan, CancellationToken, Task> Delay { get; set; } = (delay, token) => Task.Delay(delay, token);
 
-    public async Task<T> SendAsync<T>(string method, string path, object? body = null, string? idempotencyKey = null,
-        CancellationToken cancellationToken = default)
-    {
-        var reply = await SendTextAsync(method, path, body, idempotencyKey, cancellationToken).ConfigureAwait(false);
-        if (!reply.HasData)
-            throw new FinApiException(reply.Status, "The FinCopy API returned an empty response.", errorCode: "empty_response");
-        FinApiEnvelope<T>? envelope;
-        try { envelope = JsonSerializer.Deserialize<FinApiEnvelope<T>>(reply.Raw, ReadOptions); }
-        catch (JsonException ex)
-        {
-            throw new FinApiException(reply.Status, "The FinCopy API returned an invalid response.", innerException: ex,
-                errorCode: "invalid_response");
-        }
-        if (envelope is null || envelope.Data is null)
-            throw new FinApiException(reply.Status, "The FinCopy API returned an empty response.", errorCode: "empty_response");
-        return envelope.Data;
-    }
-
-    public async Task<FinPage<T>> SendPageAsync<T>(string method, string path, object? body = null,
-        string? idempotencyKey = null, CancellationToken cancellationToken = default)
-    {
-        var reply = await SendTextAsync(method, path, body, idempotencyKey, cancellationToken).ConfigureAwait(false);
-        FinApiPagedEnvelope<T>? envelope;
-        try { envelope = JsonSerializer.Deserialize<FinApiPagedEnvelope<T>>(reply.Raw, ReadOptions); }
-        catch (JsonException ex)
-        {
-            throw new FinApiException(reply.Status, "The FinCopy API returned an invalid response.", innerException: ex,
-                errorCode: "invalid_response");
-        }
-        if (envelope is null)
-            throw new FinApiException(reply.Status, "The FinCopy API returned an empty response.", errorCode: "empty_response");
-        return new FinPage<T>(envelope.Data, envelope.Paging, envelope.Code, envelope.IsOk,
-            envelope.Message, ErrorStrings(envelope.Errors), envelope.Chksum);
-    }
-
-    /// <summary>
-    /// Reads the server-sent event stream until the server closes it or the caller cancels. It does not reconnect: a closed
-    /// or broken stream ends the enumeration (broken: a <see cref="FinApiException"/> with <c>ErrorCode</c> "network").
-    /// </summary>
-    public async IAsyncEnumerable<FinStreamEvent> ReadServerSentEventsAsync(string path,
-        [EnumeratorCancellation] CancellationToken cancellationToken = default)
-    {
-        using var response = await OpenStreamAsync(path, cancellationToken).ConfigureAwait(false);
-        if (!response.IsSuccessStatusCode)
-            throw ToException((int)response.StatusCode, await response.Content.ReadAsStringAsync().ConfigureAwait(false),
-                RetryAfterOf(response.Headers.RetryAfter));
-        using var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-        using var reader = new StreamReader(stream);
-        // netstandard2.0's ReadLineAsync takes no token: closing the stream is what ends a read that is waiting.
-        using var abort = cancellationToken.Register(() => stream.Dispose());
-        var parser = new FinSseParser();
-        while (true)
-        {
-            var line = await ReadEventLineAsync(reader, cancellationToken).ConfigureAwait(false);
-            if (line is null)
-            {
-                if (parser.Complete() is { } last) yield return last;
-                yield break;
-            }
-            if (parser.Add(line) is { } item) yield return item;
-        }
-    }
-
-    private async Task<HttpResponseMessage> OpenStreamAsync(string path, CancellationToken cancellationToken)
-    {
-        using var request = new HttpRequestMessage(HttpMethod.Get, new Uri(_baseUri, path.TrimStart('/')));
-        request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("text/event-stream"));
-        if (!string.IsNullOrWhiteSpace(_service.ApiKey))
-            request.Headers.TryAddWithoutValidation(_service.KeyHeader, _service.ApiKey);
-        try
-        {
-            return await _http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
-        }
-        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { throw; }
-        catch (Exception ex) when (ex is HttpRequestException or IOException)
-        {
-            throw new FinApiException(0, "The FinCopy event stream could not be opened.", innerException: ex, errorCode: "network");
-        }
-    }
-
-    private static async Task<string?> ReadEventLineAsync(StreamReader reader, CancellationToken cancellationToken)
-    {
-        try
-        {
-#if NET8_0_OR_GREATER
-            return await reader.ReadLineAsync(cancellationToken).ConfigureAwait(false);
-#else
-            cancellationToken.ThrowIfCancellationRequested();
-            return await reader.ReadLineAsync().ConfigureAwait(false);
-#endif
-        }
-        catch (Exception ex) when (cancellationToken.IsCancellationRequested
-            && ex is IOException or ObjectDisposedException or HttpRequestException)
-        {
-            throw new OperationCanceledException("The FinCopy event stream was cancelled.", ex, cancellationToken);
-        }
-        catch (Exception ex) when (ex is IOException or HttpRequestException)
-        {
-            throw new FinApiException(0, "The FinCopy event stream was interrupted.", innerException: ex, errorCode: "network");
-        }
-    }
-
-    /// <summary>
-    /// Sends one request to FinGraph, FinNews or FinSocial and returns the reply read as the operation's documented 200
-    /// response. Refusals (401, 402, 403, 429 and the rest) become a <see cref="FinApiException"/>.
-    /// </summary>
     public async Task<T> SendApiAsync<T>(string method, string pathAndQuery, object? body, string? idempotencyKey,
         CancellationToken cancellationToken)
     {
@@ -207,24 +87,6 @@ internal sealed class FinHttpTransport
         }
     }
 
-    private async Task<Reply> SendTextAsync(string method, string path, object? body, string? idempotencyKey,
-        CancellationToken cancellationToken)
-    {
-        var reply = await ExchangeAsync(method, path, body, idempotencyKey, cancellationToken).ConfigureAwait(false);
-        var status = reply.Status;
-        var raw = reply.Raw;
-        if (reply.Retryable) throw ToException(status, raw, reply.RetryAfter);
-        if (!TryInspect(raw, out var isOk, out var hasData))
-        {
-            throw new FinApiException(status,
-                reply.Ok ? $"The {_service.Label} API returned an invalid response." : SafeFallbackMessage(reply.StatusCode),
-                errorCode: reply.Ok ? "invalid_response" : null);
-        }
-        if (!reply.Ok || !isOk) throw ToException(status, raw, null);
-        return new Reply(status, raw, hasData);
-    }
-
-    /// <summary>Sends one request with the retry rules shared by every service and returns the last reply.</summary>
     private async Task<Exchange> ExchangeAsync(string method, string path, object? body, string? idempotencyKey,
         CancellationToken cancellationToken)
     {
@@ -324,14 +186,6 @@ internal sealed class FinHttpTransport
         public bool Retryable { get; }
     }
 
-    private readonly struct Reply
-    {
-        public Reply(int status, string raw, bool hasData) { Status = status; Raw = raw; HasData = hasData; }
-        public int Status { get; }
-        public string Raw { get; }
-        public bool HasData { get; }
-    }
-
     private static string ValidIdempotencyKey(string key)
     {
         if (key.Length is < 1 or > 120 || string.IsNullOrWhiteSpace(key) || key.Any(char.IsControl))
@@ -373,45 +227,6 @@ internal sealed class FinHttpTransport
     private static double NextJitter()
     {
         lock (RandomGate) return 0.75 + Jitter.NextDouble() * 0.5;
-    }
-
-    private static bool TryInspect(string raw, out bool isOk, out bool hasData)
-    {
-        isOk = false;
-        hasData = false;
-        try
-        {
-            using var document = JsonDocument.Parse(raw);
-            var root = document.RootElement;
-            if (root.ValueKind != JsonValueKind.Object) return false;
-            isOk = root.TryGetProperty("isOk", out var ok) && ok.ValueKind == JsonValueKind.True;
-            hasData = root.TryGetProperty("data", out var data) && data.ValueKind != JsonValueKind.Null;
-            return true;
-        }
-        catch (JsonException) { return false; }
-    }
-
-    private FinApiException ToException(int statusCode, string raw, TimeSpan? retryAfter)
-    {
-        int? code = null;
-        string? message = null;
-        IReadOnlyList<string>? errors = null;
-        try
-        {
-            using var document = JsonDocument.Parse(raw);
-            var root = document.RootElement;
-            if (root.ValueKind == JsonValueKind.Object)
-            {
-                if (root.TryGetProperty("code", out var codeElement) && codeElement.ValueKind == JsonValueKind.Number
-                    && codeElement.TryGetInt32(out var parsedCode)) code = parsedCode;
-                if (root.TryGetProperty("message", out var messageElement) && messageElement.ValueKind == JsonValueKind.String)
-                    message = messageElement.GetString();
-                if (root.TryGetProperty("errors", out var errorsElement)) errors = ErrorStrings(errorsElement);
-            }
-        }
-        catch (JsonException) { }
-        return new FinApiException(statusCode, message ?? SafeFallbackMessage((HttpStatusCode)statusCode), code, errors,
-            errorCode: statusCode == 429 ? "rate_limited" : null, retryAfter: retryAfter);
     }
 
     private static IReadOnlyList<string> ErrorStrings(JsonElement errors) =>

@@ -1423,408 +1423,6 @@
         ]
       }
     },
-    "/api/ohlcv/batch": {
-      "get": {
-        "operationId": "Api_OhlcvController_Batch",
-        "summary": "Batch OHLCV",
-        "description": "Coming soon: candles for several symbols in one call. This endpoint is not available yet and answers 501 Not Implemented until it is built.",
-        "tags": [
-          "Ohlcv"
-        ],
-        "security": [
-          {
-            "FinUsrKey": []
-          }
-        ],
-        "x-fin-auth": "key",
-        "x-fin-cost": 1,
-        "x-fin-configured-cost": 1,
-        "x-fin-tiers": [],
-        "x-fin-configured-tiers": [],
-        "x-fin-status": "ComingSoon",
-        "x-fin-examples": {
-          "request": {
-            "symbols": "BTCUSDT,ETHUSDT",
-            "timeframe": "1d"
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ResPonseOfObject"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "symbols",
-            "in": "query",
-            "description": "Comma-separated trading symbols, for example BTCUSDT,ETHUSDT.",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "examples": {
-              "request": {
-                "value": "BTCUSDT,ETHUSDT"
-              }
-            }
-          },
-          {
-            "name": "timeframe",
-            "in": "query",
-            "description": "Candle interval, for example 1d. Default 1d.",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "examples": {
-              "request": {
-                "value": "1d"
-              }
-            }
-          }
-        ]
-      }
-    },
-    "/api/ohlcv/{symbol}": {
-      "get": {
-        "operationId": "Api_OhlcvController_View",
-        "summary": "OHLCV candles",
-        "description": "Coming soon: candles for one symbol over a time range. This endpoint is not available yet and answers 501 Not Implemented until it is built.",
-        "tags": [
-          "Ohlcv"
-        ],
-        "security": [
-          {
-            "FinUsrKey": []
-          }
-        ],
-        "x-fin-auth": "key",
-        "x-fin-cost": 1,
-        "x-fin-configured-cost": 1,
-        "x-fin-tiers": [],
-        "x-fin-configured-tiers": [],
-        "x-fin-status": "ComingSoon",
-        "x-fin-examples": {
-          "request": {
-            "symbol": "BTCUSDT",
-            "timeframe": "1d",
-            "from": "2026-11-01T00:00:00Z",
-            "to": "2026-11-20T00:00:00Z",
-            "limit": 10
-          },
-          "paging": {
-            "symbol": "BTCUSDT",
-            "timeframe": "1d",
-            "from": "2026-11-01T00:00:00Z",
-            "to": "2026-11-20T00:00:00Z",
-            "limit": 10
-          },
-          "filtering": {
-            "symbol": "BTCUSDT",
-            "timeframe": "1d",
-            "from": "2026-11-01T00:00:00Z",
-            "to": "2026-11-20T00:00:00Z",
-            "limit": 10
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ResPonseOfObject"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "symbol",
-            "in": "path",
-            "description": "Trading symbol, for example BTCUSDT.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "examples": {
-              "request": {
-                "value": "BTCUSDT"
-              },
-              "paging": {
-                "value": "BTCUSDT"
-              },
-              "filtering": {
-                "value": "BTCUSDT"
-              }
-            }
-          },
-          {
-            "name": "timeframe",
-            "in": "query",
-            "description": "Candle interval, for example 1d. Default 1d.",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "examples": {
-              "request": {
-                "value": "1d"
-              },
-              "paging": {
-                "value": "1d"
-              },
-              "filtering": {
-                "value": "1d"
-              }
-            }
-          },
-          {
-            "name": "from",
-            "in": "query",
-            "description": "Start of the time range, ISO 8601 in UTC.",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "examples": {
-              "request": {
-                "value": "2026-11-01T00:00:00Z"
-              },
-              "paging": {
-                "value": "2026-11-01T00:00:00Z"
-              },
-              "filtering": {
-                "value": "2026-11-01T00:00:00Z"
-              }
-            }
-          },
-          {
-            "name": "to",
-            "in": "query",
-            "description": "End of the time range, ISO 8601 in UTC.",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "examples": {
-              "request": {
-                "value": "2026-11-20T00:00:00Z"
-              },
-              "paging": {
-                "value": "2026-11-20T00:00:00Z"
-              },
-              "filtering": {
-                "value": "2026-11-20T00:00:00Z"
-              }
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "description": "Maximum number of candles to return. Default 100.",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            },
-            "examples": {
-              "request": {
-                "value": 10
-              },
-              "paging": {
-                "value": 10
-              },
-              "filtering": {
-                "value": 10
-              }
-            }
-          }
-        ]
-      }
-    },
-    "/api/ohlcv/{symbol}/realtime": {
-      "get": {
-        "operationId": "Api_OhlcvController_Realtime",
-        "summary": "Realtime OHLCV",
-        "description": "Coming soon: the latest candle for one symbol. This endpoint is not available yet and answers 501 Not Implemented until it is built.",
-        "tags": [
-          "Ohlcv"
-        ],
-        "security": [
-          {
-            "FinUsrKey": []
-          }
-        ],
-        "x-fin-auth": "key",
-        "x-fin-cost": 1,
-        "x-fin-configured-cost": 1,
-        "x-fin-tiers": [],
-        "x-fin-configured-tiers": [],
-        "x-fin-status": "ComingSoon",
-        "x-fin-examples": {
-          "request": {
-            "symbol": "BTCUSDT"
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ResPonseOfObject"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "symbol",
-            "in": "path",
-            "description": "Trading symbol, for example BTCUSDT.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "examples": {
-              "request": {
-                "value": "BTCUSDT"
-              }
-            }
-          }
-        ]
-      }
-    },
     "/api/record/calls": {
       "get": {
         "operationId": "Api_RecordController_Calls",
@@ -3347,7 +2945,7 @@
       "get": {
         "operationId": "Api_TicksController_Dax",
         "summary": "Ticks: crypto pairs",
-        "description": "Latest price of every crypto pair, one entry per exchange and symbol, with the time the snapshot was taken.",
+        "description": "Latest cached price of every crypto pair, one entry per exchange and symbol. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.",
         "tags": [
           "Ticks"
         ],
@@ -3424,7 +3022,7 @@
       "get": {
         "operationId": "Api_TicksController_EqtUsa",
         "summary": "Ticks: US stocks",
-        "description": "Latest price of every US stock, one entry per symbol, as [price, time in Unix seconds], with the time the snapshot was taken.",
+        "description": "Latest cached price of every US stock, one entry per symbol, as [price, time in Unix seconds]. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.",
         "tags": [
           "Ticks"
         ],
@@ -3501,7 +3099,7 @@
       "get": {
         "operationId": "Api_TicksController_Fxs",
         "summary": "Ticks: forex",
-        "description": "Latest bid and ask of every forex and CFD instrument the data terminals report, one entry per symbol, with the time of each quote and of the snapshot.",
+        "description": "Latest bid and ask of every forex and CFD instrument the data terminals report, one entry per symbol, with each quote time. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.",
         "tags": [
           "Ticks"
         ],
@@ -3955,6 +3553,539 @@
                 "value": "BTCUSDT"
               }
             }
+          }
+        ]
+      }
+    },
+    "/v1/calendar": {
+      "get": {
+        "operationId": "Pub_CalendarController_List",
+        "summary": "Economic calendar",
+        "description": "Scheduled economic events with released figures, our impact and surprise band, observation times and affected forex symbols. Consensus and source labels are internal.",
+        "tags": [
+          "Calendar"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 0.5,
+        "x-fin-configured-cost": 0.5,
+        "x-fin-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-configured-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "currencies": "USD,EUR",
+            "impact": "MEDIUM",
+            "offset": 0,
+            "limit": 100
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PubV1PageOfPubCalEvent"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "description": "Inclusive ISO UTC date or timestamp. Defaults to today at 00:00 UTC.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "Exclusive ISO UTC date or timestamp. Defaults to seven days after from; the range is at most 31 days.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "currencies",
+            "in": "query",
+            "description": "Comma-separated currency codes, for example USD,EUR. Omit for all currencies.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "USD,EUR"
+              }
+            }
+          },
+          {
+            "name": "impact",
+            "in": "query",
+            "description": "Minimum impact: LOW, MEDIUM or HIGH. Omit for every classification, including unknown.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "MEDIUM"
+              }
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Rows skipped, starting at 0.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "examples": {
+              "request": {
+                "value": 0
+              }
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Rows per page, from 1 to 200. Defaults to 100.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "examples": {
+              "request": {
+                "value": 100
+              }
+            }
+          }
+        ]
+      }
+    },
+    "/v1/calendar/{occurrenceKey}": {
+      "get": {
+        "operationId": "Pub_CalendarController_View",
+        "summary": "Calendar event",
+        "description": "One economic calendar occurrence by its stable key, with released figures, our classifications and affected symbols.",
+        "tags": [
+          "Calendar"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 0.5,
+        "x-fin-configured-cost": 0.5,
+        "x-fin-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-configured-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "occurrenceKey": "9e8d20be-cbaa-43f4-a4c0-dde8fcdd403a"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PubV1ItemOfPubCalEvent"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "occurrenceKey",
+            "in": "path",
+            "description": "Exact stable occurrence key supplied by the calendar list.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "9e8d20be-cbaa-43f4-a4c0-dde8fcdd403a"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "/v1/indicators": {
+      "get": {
+        "operationId": "Pub_TaController_Indicators",
+        "summary": "TA indicators",
+        "description": "FinGraph's own focused indicators at the last closed bar: ATR and ATR %, ATR and Bollinger-width percentiles with the volatility regime (Calm, Normal, Hot), ADX with +DI and -DI, Donchian(20), the Chandelier stop, and DirStr (side and grade). An indicator is null until the series has the bars it needs; Valid says when the core ones are settled.",
+        "tags": [
+          "Ta"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
+        "x-fin-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-configured-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "syms": "EURUSD",
+            "intv": "H4"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PubV1ListOfDtoTaFxs"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "syms",
+            "in": "query",
+            "description": "Symbols, comma separated, up to 50: a market symbol (BTCUSDT, AAPL), a canonical broker name (EURUSD, XAUUSD), or a broker's own symbol.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "EURUSD"
+              }
+            }
+          },
+          {
+            "name": "intv",
+            "in": "query",
+            "description": "Timeframe: M15, H1, H4 or D1.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "H4"
+              }
+            }
+          },
+          {
+            "name": "server",
+            "in": "query",
+            "description": "Broker server to read, for a symbol held by more than one; omit for each symbol's primary server.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          }
+        ]
+      }
+    },
+    "/v1/levels": {
+      "get": {
+        "operationId": "Pub_TaController_Levels",
+        "summary": "TA levels",
+        "description": "A suggested stop and three targets for a buy and for a sell, in prices: the stop is 1.5 x ATR from the last close, pulled just beyond a nearby 20-bar swing level; the targets are 1x, 2x and 3x the stop distance, with the second moved to the next swing level when one lies between 1.5x and 3x.",
+        "tags": [
+          "Ta"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
+        "x-fin-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-configured-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "syms": "EURUSD",
+            "intv": "H4"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PubV1ListOfPubTaLevels"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "syms",
+            "in": "query",
+            "description": "Symbols, comma separated, up to 50: a market symbol (BTCUSDT, AAPL), a canonical broker name (EURUSD, XAUUSD), or a broker's own symbol.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "EURUSD"
+              }
+            }
+          },
+          {
+            "name": "intv",
+            "in": "query",
+            "description": "Timeframe: M15, H1, H4 or D1.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "H4"
+              }
+            }
+          },
+          {
+            "name": "server",
+            "in": "query",
+            "description": "Broker server to read, for a symbol held by more than one; omit for each symbol's primary server.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
           }
         ]
       }
@@ -5082,435 +5213,6 @@
         ]
       }
     },
-    "/v1/ohlcv/batch": {
-      "get": {
-        "operationId": "Pub_OhlcvController_Batch",
-        "summary": "Batch OHLCV",
-        "description": "Coming soon: candles for several symbols in one call. This endpoint is not available yet and answers 501 Not Implemented until it is built.",
-        "tags": [
-          "Ohlcv"
-        ],
-        "security": [
-          {
-            "FinUsrKey": []
-          }
-        ],
-        "x-fin-auth": "key",
-        "x-fin-cost": 1,
-        "x-fin-configured-cost": 1,
-        "x-fin-tiers": [
-          2,
-          3,
-          4
-        ],
-        "x-fin-configured-tiers": [
-          2,
-          3,
-          4
-        ],
-        "x-fin-status": "ComingSoon",
-        "x-fin-examples": {
-          "request": {
-            "symbols": "BTCUSDT,ETHUSDT",
-            "timeframe": "1d"
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": {}
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "symbols",
-            "in": "query",
-            "description": "Comma-separated trading symbols, for example BTCUSDT,ETHUSDT.",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "examples": {
-              "request": {
-                "value": "BTCUSDT,ETHUSDT"
-              }
-            }
-          },
-          {
-            "name": "timeframe",
-            "in": "query",
-            "description": "Candle interval, for example 1d. Default 1d.",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "examples": {
-              "request": {
-                "value": "1d"
-              }
-            }
-          }
-        ]
-      }
-    },
-    "/v1/ohlcv/{symbol}": {
-      "get": {
-        "operationId": "Pub_OhlcvController_Get",
-        "summary": "OHLCV candles",
-        "description": "Coming soon: candles for one symbol over a time range. This endpoint is not available yet and answers 501 Not Implemented until it is built.",
-        "tags": [
-          "Ohlcv"
-        ],
-        "security": [
-          {
-            "FinUsrKey": []
-          }
-        ],
-        "x-fin-auth": "key",
-        "x-fin-cost": 1,
-        "x-fin-configured-cost": 1,
-        "x-fin-tiers": [
-          2,
-          3,
-          4
-        ],
-        "x-fin-configured-tiers": [
-          2,
-          3,
-          4
-        ],
-        "x-fin-status": "ComingSoon",
-        "x-fin-examples": {
-          "request": {
-            "symbol": "BTCUSDT",
-            "timeframe": "1d",
-            "from": "2026-11-01T00:00:00Z",
-            "to": "2026-11-20T00:00:00Z",
-            "limit": 10
-          },
-          "paging": {
-            "symbol": "BTCUSDT",
-            "timeframe": "1d",
-            "from": "2026-11-01T00:00:00Z",
-            "to": "2026-11-20T00:00:00Z",
-            "limit": 10
-          },
-          "filtering": {
-            "symbol": "BTCUSDT",
-            "timeframe": "1d",
-            "from": "2026-11-01T00:00:00Z",
-            "to": "2026-11-20T00:00:00Z",
-            "limit": 10
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": {}
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "symbol",
-            "in": "path",
-            "description": "Trading symbol, for example BTCUSDT.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "examples": {
-              "request": {
-                "value": "BTCUSDT"
-              },
-              "paging": {
-                "value": "BTCUSDT"
-              },
-              "filtering": {
-                "value": "BTCUSDT"
-              }
-            }
-          },
-          {
-            "name": "timeframe",
-            "in": "query",
-            "description": "Candle interval, for example 1d. Default 1d.",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "examples": {
-              "request": {
-                "value": "1d"
-              },
-              "paging": {
-                "value": "1d"
-              },
-              "filtering": {
-                "value": "1d"
-              }
-            }
-          },
-          {
-            "name": "from",
-            "in": "query",
-            "description": "Start of the time range, ISO 8601 in UTC.",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "examples": {
-              "request": {
-                "value": "2026-11-01T00:00:00Z"
-              },
-              "paging": {
-                "value": "2026-11-01T00:00:00Z"
-              },
-              "filtering": {
-                "value": "2026-11-01T00:00:00Z"
-              }
-            }
-          },
-          {
-            "name": "to",
-            "in": "query",
-            "description": "End of the time range, ISO 8601 in UTC.",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "examples": {
-              "request": {
-                "value": "2026-11-20T00:00:00Z"
-              },
-              "paging": {
-                "value": "2026-11-20T00:00:00Z"
-              },
-              "filtering": {
-                "value": "2026-11-20T00:00:00Z"
-              }
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "description": "Maximum number of candles to return. Default 100.",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            },
-            "examples": {
-              "request": {
-                "value": 10
-              },
-              "paging": {
-                "value": 10
-              },
-              "filtering": {
-                "value": 10
-              }
-            }
-          }
-        ]
-      }
-    },
-    "/v1/ohlcv/{symbol}/realtime": {
-      "get": {
-        "operationId": "Pub_OhlcvController_Realtime",
-        "summary": "Realtime OHLCV",
-        "description": "Coming soon: the latest candle for one symbol. This endpoint is not available yet and answers 501 Not Implemented until it is built.",
-        "tags": [
-          "Ohlcv"
-        ],
-        "security": [
-          {
-            "FinUsrKey": []
-          }
-        ],
-        "x-fin-auth": "key",
-        "x-fin-cost": 1,
-        "x-fin-configured-cost": 1,
-        "x-fin-tiers": [
-          2,
-          3,
-          4
-        ],
-        "x-fin-configured-tiers": [
-          2,
-          3,
-          4
-        ],
-        "x-fin-status": "ComingSoon",
-        "x-fin-examples": {
-          "request": {
-            "symbol": "BTCUSDT"
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": {}
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "symbol",
-            "in": "path",
-            "description": "Trading symbol, for example BTCUSDT.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "examples": {
-              "request": {
-                "value": "BTCUSDT"
-              }
-            }
-          }
-        ]
-      }
-    },
     "/v1/patterns": {
       "get": {
         "operationId": "Pub_SignalsController_Patterns",
@@ -5645,6 +5347,708 @@
         ]
       }
     },
+    "/v1/patterns/candles": {
+      "get": {
+        "operationId": "Pub_SignalsController_PatternCandlesList",
+        "summary": "Candlestick rules",
+        "description": "The candlestick patterns FinGraph recognises, each with what its shape requires, the trend and level context it needs to count, and how its rule relates to TA-Lib's.",
+        "tags": [
+          "Signals"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 0.5,
+        "x-fin-configured-cost": 0.5,
+        "x-fin-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-configured-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {}
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PubV1ListOfDtoCdlPattern"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/v1/patterns/charts/detections": {
+      "get": {
+        "operationId": "Pub_SignalsController_ChartDetections",
+        "summary": "Chart-pattern detections",
+        "description": "Completed chart-pattern detections on closed H1, H4 and daily candles, with the same fixed-ATR outcome as candlesticks. Neutral shapes have no directional outcome.",
+        "tags": [
+          "Signals"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 0.5,
+        "x-fin-configured-cost": 0.5,
+        "x-fin-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-configured-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "sym": "BTCUSDT",
+            "intv": "H4",
+            "limit": 20
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PubV1ListOfDtoSigPatDetection"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "sym",
+            "in": "query",
+            "description": "Series symbol, for example BTCUSDT, AAPL or broker symbol.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "BTCUSDT"
+              }
+            }
+          },
+          {
+            "name": "lane",
+            "in": "query",
+            "description": "CRY, EQT or FXS; omit for all lanes.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "intv",
+            "in": "query",
+            "description": "H1, H4 or D1; omit for all intervals.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "H4"
+              }
+            }
+          },
+          {
+            "name": "pattern",
+            "in": "query",
+            "description": "Chart pattern enum key, for example DOUBLE_BOTTOM.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "description": "Only completions at or after this UTC time.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum returned rows, 1 through 500.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "examples": {
+              "request": {
+                "value": 20
+              }
+            }
+          }
+        ]
+      }
+    },
+    "/v1/patterns/charts/stats": {
+      "get": {
+        "operationId": "Pub_SignalsController_ChartStats",
+        "summary": "Chart-pattern record",
+        "description": "Chart-pattern cases, hit rate and direction-weighted all-bar base rate, by lane and timeframe, separate history and forward records.",
+        "tags": [
+          "Signals"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
+        "x-fin-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-configured-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "lane": "CRY",
+            "intv": "H4",
+            "live": false
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PubV1ListOfDtoSigPatStat"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "lane",
+            "in": "query",
+            "description": "CRY, EQT or FXS; omit for all lanes.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "CRY"
+              }
+            }
+          },
+          {
+            "name": "intv",
+            "in": "query",
+            "description": "H1, H4 or D1; omit for all intervals.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "H4"
+              }
+            }
+          },
+          {
+            "name": "live",
+            "in": "query",
+            "description": "True for forward detections, false for stored history; omit for both.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "examples": {
+              "request": {
+                "value": false
+              }
+            }
+          }
+        ]
+      }
+    },
+    "/v1/patterns/detections": {
+      "get": {
+        "operationId": "Pub_SignalsController_PatternDetectionsList",
+        "summary": "Candlestick detections",
+        "description": "Candlestick patterns FinGraph found on closed 1-hour, 4-hour and daily candles of the 100 largest crypto pairs, the 100 largest US stocks and broker forex and CFD symbols. A pattern is stored only when the prior trend ran the other way and price stood at a support or resistance level; each row carries that context and its outcome after 3, 6 and 12 bars. Newest first; filter by symbol, asset class, timeframe, pattern, direction and time.",
+        "tags": [
+          "Signals"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 0.5,
+        "x-fin-configured-cost": 0.5,
+        "x-fin-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-configured-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "syms": "BTCUSDT",
+            "intv": "H4",
+            "limit": 20
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PubV1ListOfDtoSigCdl"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "syms",
+            "in": "query",
+            "description": "Symbols, comma separated, up to 50: a crypto pair (BTCUSDT), a US stock (AAPL), or a CFD by its canonical name (EURUSD, XAUUSD) or the broker's own symbol. Omit for every symbol.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "BTCUSDT"
+              }
+            }
+          },
+          {
+            "name": "lane",
+            "in": "query",
+            "description": "Asset class: CRY (crypto spot, the 100 largest Binance pairs), EQT (the 100 largest US stocks) or FXS (broker forex and CFDs). Omit for all.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "intv",
+            "in": "query",
+            "description": "Timeframe: H1, H4 or D1. Omit for all.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "H4"
+              }
+            }
+          },
+          {
+            "name": "pattern",
+            "in": "query",
+            "description": "Pattern keys, comma separated (BULL_ENGULFING, HAMMER, MORNING_STAR ...; the list is /v1/patterns/candles). Omit for all.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "dir",
+            "in": "query",
+            "description": "BULL or BEAR. Omit for both.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "description": "Only patterns whose last candle closed at or after this time (UTC, ISO 8601).",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Rows to return, newest first: 1 to 500, default 50.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "examples": {
+              "request": {
+                "value": 20
+              }
+            }
+          }
+        ]
+      }
+    },
+    "/v1/patterns/stats": {
+      "get": {
+        "operationId": "Pub_SignalsController_PatternStatsList",
+        "summary": "Candlestick record",
+        "description": "Each candlestick pattern's record per asset class and timeframe: how many detections counted, how often a 1 ATR move in the pattern's direction came before a 1 ATR move against it within 12 bars (HitRate), and the average move after 3, 6 and 12 bars in ATR. Live rows are the forward record; the others were found in the stored history.",
+        "tags": [
+          "Signals"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
+        "x-fin-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-configured-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "lane": "CRY",
+            "intv": "H4"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PubV1ListOfDtoSigCdlStat"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "lane",
+            "in": "query",
+            "description": "Asset class: CRY (crypto spot, the 100 largest Binance pairs), EQT (the 100 largest US stocks) or FXS (broker forex and CFDs). Omit for all.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "CRY"
+              }
+            }
+          },
+          {
+            "name": "intv",
+            "in": "query",
+            "description": "Timeframe: H1, H4 or D1. Omit for all.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "H4"
+              }
+            }
+          },
+          {
+            "name": "pattern",
+            "in": "query",
+            "description": "Pattern keys, comma separated (BULL_ENGULFING, HAMMER, MORNING_STAR ...; the list is /v1/patterns/candles). Omit for all.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "live",
+            "in": "query",
+            "description": "True for the forward record only, false for the history only. Omit for both.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "examples": {}
+          }
+        ]
+      }
+    },
     "/v1/quotes/{symbol}/realtime": {
       "get": {
         "operationId": "Pub_QuotesController_Realtime",
@@ -5760,6 +6164,135 @@
                 "value": "crypto"
               }
             }
+          }
+        ]
+      }
+    },
+    "/v1/ratings": {
+      "get": {
+        "operationId": "Pub_TaController_Ratings",
+        "summary": "TA ratings",
+        "description": "FinGraph's own five-band technical ratings of crypto pairs, US stocks and broker instruments: the moving-average rating, the oscillator rating and their summary (Strong Sell, Sell, Neutral, Buy, Strong Buy), with the votes behind each. Computed from closed candles only; Fresh and BarCloseTime say how current a row is.",
+        "tags": [
+          "Ta"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
+        "x-fin-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-configured-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "syms": "EURUSD,XAUUSD",
+            "intv": "D1"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PubV1ListOfPubTaRatings"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "syms",
+            "in": "query",
+            "description": "Symbols, comma separated, up to 50: a market symbol (BTCUSDT, AAPL), a canonical broker name (EURUSD, XAUUSD), or a broker's own symbol.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "EURUSD,XAUUSD"
+              }
+            }
+          },
+          {
+            "name": "intv",
+            "in": "query",
+            "description": "Timeframe: M15, H1, H4 or D1.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "D1"
+              }
+            }
+          },
+          {
+            "name": "server",
+            "in": "query",
+            "description": "Broker server to read, for a symbol held by more than one; omit for each symbol's primary server.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
           }
         ]
       }
@@ -6668,6 +7201,246 @@
         "parameters": []
       }
     },
+    "/v1/ta": {
+      "get": {
+        "operationId": "Pub_TaController_TaReadingList",
+        "summary": "TA readings",
+        "description": "Stored full readings, up to 50 symbols per page: signal, own TA on H1/H4/D1, rating bands, completed and forming patterns, and news. Each block has its own source time and freshness window.",
+        "tags": [
+          "Ta"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 0,
+        "x-fin-configured-cost": 0,
+        "x-fin-tiers": [],
+        "x-fin-configured-tiers": [],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "syms": "BTCUSDT,AAPL,EURUSD",
+            "page": 1,
+            "size": 50
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PubV1ListOfDtoTaSymbolReading"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "syms",
+            "in": "query",
+            "description": "Symbols, comma separated, up to 50. Omit for a page of every stored reading.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "BTCUSDT,AAPL,EURUSD"
+              }
+            }
+          },
+          {
+            "name": "lane",
+            "in": "query",
+            "description": "Optional storage lane to distinguish instruments sharing a symbol.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number, starting at 1.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "examples": {
+              "request": {
+                "value": 1
+              }
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "Rows per page, from 1 to 50.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "examples": {
+              "request": {
+                "value": 50
+              }
+            }
+          }
+        ]
+      }
+    },
+    "/v1/ta/{symbol}": {
+      "get": {
+        "operationId": "Pub_TaController_TaReadingView",
+        "summary": "TA reading",
+        "description": "One symbol's stored full reading. Signal, own TA frames with votes and levels per side, four rating bands, completed and forming patterns with their measured record, and news with breaking articles first. An old block stays stale regardless of the document update time.",
+        "tags": [
+          "Ta"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 0,
+        "x-fin-configured-cost": 0,
+        "x-fin-tiers": [],
+        "x-fin-configured-tiers": [],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "symbol": "BTCUSDT"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DtoTaSymbolReading"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "path",
+            "description": "Exact symbol, for example BTCUSDT, AAPL or EURUSD.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "BTCUSDT"
+              }
+            }
+          },
+          {
+            "name": "lane",
+            "in": "query",
+            "description": "Optional storage lane to distinguish instruments sharing a symbol.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          }
+        ]
+      }
+    },
     "/v1/tickers": {
       "get": {
         "operationId": "Pub_TickersController_List",
@@ -7148,7 +7921,7 @@
       "get": {
         "operationId": "Pub_TicksController_Dax",
         "summary": "Ticks: crypto pairs",
-        "description": "Latest price of every crypto pair, one entry per exchange and symbol, with the time the snapshot was taken.",
+        "description": "Latest cached price of every crypto pair, one entry per exchange and symbol. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.",
         "tags": [
           "Ticks"
         ],
@@ -7235,7 +8008,7 @@
       "get": {
         "operationId": "Pub_TicksController_EqtUsa",
         "summary": "Ticks: US stocks",
-        "description": "Latest price of every US stock, one entry per symbol, as [price, time in Unix seconds], with the time the snapshot was taken.",
+        "description": "Latest cached price of every US stock, one entry per symbol, as [price, time in Unix seconds]. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.",
         "tags": [
           "Ticks"
         ],
@@ -7322,7 +8095,7 @@
       "get": {
         "operationId": "Pub_TicksController_Fxs",
         "summary": "Ticks: forex",
-        "description": "Latest bid and ask of every forex and CFD instrument the data terminals report, one entry per symbol, with the time of each quote and of the snapshot.",
+        "description": "Latest bid and ask of every forex and CFD instrument the data terminals report, one entry per symbol, with each quote time. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.",
         "tags": [
           "Ticks"
         ],
@@ -7960,6 +8733,115 @@
           }
         }
       },
+      "CUnit": {
+        "type": "string",
+        "enum": [
+          "NONE",
+          "E5S",
+          "E10S",
+          "E15S",
+          "E30S",
+          "E1M",
+          "E2M",
+          "E3M",
+          "E4M",
+          "E5M",
+          "E10M",
+          "E15M",
+          "E20M",
+          "E30M",
+          "E50M",
+          "E1H",
+          "E2H",
+          "E3H",
+          "E4H",
+          "E6H",
+          "E12H",
+          "E1D",
+          "E2D",
+          "E3D",
+          "E1W",
+          "E2W",
+          "E1MO",
+          "E6W",
+          "E2MO",
+          "E3MO",
+          "E6MO",
+          "E9MO",
+          "E1Y"
+        ]
+      },
+      "CdlDir": {
+        "type": "string",
+        "enum": [
+          "NONE",
+          "BULL",
+          "BEAR"
+        ]
+      },
+      "CdlLane": {
+        "type": "string",
+        "enum": [
+          "NONE",
+          "CRY",
+          "EQT",
+          "FXS"
+        ]
+      },
+      "CdlLvl": {
+        "type": "string",
+        "enum": [
+          "NONE",
+          "DONCHIAN",
+          "SWING",
+          "PIVOT"
+        ]
+      },
+      "CdlPat": {
+        "type": "string",
+        "enum": [
+          "NONE",
+          "BULL_ENGULFING",
+          "BEAR_ENGULFING",
+          "HAMMER",
+          "INVERTED_HAMMER",
+          "HANGING_MAN",
+          "SHOOTING_STAR",
+          "DOJI",
+          "DRAGONFLY_DOJI",
+          "GRAVESTONE_DOJI",
+          "MORNING_STAR",
+          "EVENING_STAR",
+          "BULL_HARAMI",
+          "BEAR_HARAMI",
+          "PIERCING_LINE",
+          "DARK_CLOUD_COVER",
+          "THREE_WHITE_SOLDIERS",
+          "THREE_BLACK_CROWS",
+          "TWEEZER_BOTTOM",
+          "TWEEZER_TOP"
+        ]
+      },
+      "CdlRace": {
+        "type": "string",
+        "enum": [
+          "OPEN",
+          "FAV",
+          "ADV",
+          "NEITHER"
+        ]
+      },
+      "Confidence": {
+        "type": "string",
+        "enum": [
+          "None",
+          "VLow",
+          "Low",
+          "Med",
+          "High",
+          "VHigh"
+        ]
+      },
       "DtoApiAggregate": {
         "type": "object",
         "properties": {
@@ -8238,6 +9120,37 @@
           }
         }
       },
+      "DtoCdlPattern": {
+        "type": "object",
+        "properties": {
+          "Key": {
+            "$ref": "#/components/schemas/CdlPat"
+          },
+          "Name": {
+            "type": "string",
+            "nullable": true
+          },
+          "Dir": {
+            "$ref": "#/components/schemas/CdlDir"
+          },
+          "Bars": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Shape": {
+            "type": "string",
+            "nullable": true
+          },
+          "Context": {
+            "type": "string",
+            "nullable": true
+          },
+          "TaLib": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
       "DtoFxsTickBatch": {
         "type": "object",
         "properties": {
@@ -8281,33 +9194,15 @@
             "nullable": true,
             "description": "Sum: the overall technical rating, as a signal: VSS, SS, S, NS, N, NB, B, SB or VSB."
           },
-          "SumVal": {
-            "type": "number",
-            "format": "double",
-            "nullable": true,
-            "description": "Sum as a score from -1 to +1."
-          },
           "MavSig": {
             "type": "string",
             "nullable": true,
             "description": "Mav: the moving-average rating, as a signal."
           },
-          "MavVal": {
-            "type": "number",
-            "format": "double",
-            "nullable": true,
-            "description": "Mav as a score from -1 to +1."
-          },
           "OscSig": {
             "type": "string",
             "nullable": true,
             "description": "Osc: the oscillator rating, as a signal."
-          },
-          "OscVal": {
-            "type": "number",
-            "format": "double",
-            "nullable": true,
-            "description": "Osc as a score from -1 to +1."
           },
           "Chg1D": {
             "type": "number",
@@ -8365,6 +9260,31 @@
             "nullable": true,
             "description": "FinGraph's rank in this market: 1 is its strongest, 2 the next."
           },
+          "Fresh": {
+            "type": "boolean",
+            "description": "Whether this signal's source time is within its freshness window."
+          },
+          "TAStatus": {
+            "type": "string",
+            "nullable": true,
+            "description": "Signal validity, including Stale when its source time exceeds its window."
+          },
+          "TATrendStatus": {
+            "type": "string",
+            "nullable": true,
+            "description": "Why a trend is unavailable, for example ThinSeries."
+          },
+          "DataAsOf": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Signal source time, UTC; separate from the document update time."
+          },
+          "WindowSeconds": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Maximum signal age, in seconds."
+          },
           "UpdatedAt": {
             "type": "string",
             "format": "date-time",
@@ -8403,33 +9323,15 @@
             "nullable": true,
             "description": "Sum: the overall technical rating, as a signal: VSS, SS, S, NS, N, NB, B, SB or VSB."
           },
-          "SumVal": {
-            "type": "number",
-            "format": "double",
-            "nullable": true,
-            "description": "Sum as a score from -1 to +1."
-          },
           "MavSig": {
             "type": "string",
             "nullable": true,
             "description": "Mav: the moving-average rating, as a signal."
           },
-          "MavVal": {
-            "type": "number",
-            "format": "double",
-            "nullable": true,
-            "description": "Mav as a score from -1 to +1."
-          },
           "OscSig": {
             "type": "string",
             "nullable": true,
             "description": "Osc: the oscillator rating, as a signal."
-          },
-          "OscVal": {
-            "type": "number",
-            "format": "double",
-            "nullable": true,
-            "description": "Osc as a score from -1 to +1."
           },
           "Chg1D": {
             "type": "number",
@@ -8493,6 +9395,31 @@
             "nullable": true,
             "description": "FinGraph's rank in this market: 1 is its strongest, 2 the next."
           },
+          "Fresh": {
+            "type": "boolean",
+            "description": "Whether this signal's source time is within its freshness window."
+          },
+          "TAStatus": {
+            "type": "string",
+            "nullable": true,
+            "description": "Signal validity, including Stale when its source time exceeds its window."
+          },
+          "TATrendStatus": {
+            "type": "string",
+            "nullable": true,
+            "description": "Why a trend is unavailable, for example ThinSeries."
+          },
+          "DataAsOf": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Signal source time, UTC; separate from the document update time."
+          },
+          "WindowSeconds": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Maximum signal age, in seconds."
+          },
           "UpdatedAt": {
             "type": "string",
             "format": "date-time",
@@ -8535,33 +9462,15 @@
             "nullable": true,
             "description": "Sum: the overall technical rating, as a signal: VSS, SS, S, NS, N, NB, B, SB or VSB."
           },
-          "SumVal": {
-            "type": "number",
-            "format": "double",
-            "nullable": true,
-            "description": "Sum as a score from -1 to +1."
-          },
           "MavSig": {
             "type": "string",
             "nullable": true,
             "description": "Mav: the moving-average rating, as a signal."
           },
-          "MavVal": {
-            "type": "number",
-            "format": "double",
-            "nullable": true,
-            "description": "Mav as a score from -1 to +1."
-          },
           "OscSig": {
             "type": "string",
             "nullable": true,
             "description": "Osc: the oscillator rating, as a signal."
-          },
-          "OscVal": {
-            "type": "number",
-            "format": "double",
-            "nullable": true,
-            "description": "Osc as a score from -1 to +1."
           },
           "Chg1D": {
             "type": "number",
@@ -8629,6 +9538,31 @@
             "format": "int64",
             "nullable": true,
             "description": "FinGraph's rank in this market: 1 is its strongest, 2 the next."
+          },
+          "Fresh": {
+            "type": "boolean",
+            "description": "Whether this signal's source time is within its freshness window."
+          },
+          "TAStatus": {
+            "type": "string",
+            "nullable": true,
+            "description": "Signal validity, including Stale when its source time exceeds its window."
+          },
+          "TATrendStatus": {
+            "type": "string",
+            "nullable": true,
+            "description": "Why a trend is unavailable, for example ThinSeries."
+          },
+          "DataAsOf": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Signal source time, UTC; separate from the document update time."
+          },
+          "WindowSeconds": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Maximum signal age, in seconds."
           },
           "UpdatedAt": {
             "type": "string",
@@ -8710,6 +9644,31 @@
             "format": "int64",
             "nullable": true,
             "description": "FinGraph's rank in this market: 1 is its strongest, 2 the next."
+          },
+          "Fresh": {
+            "type": "boolean",
+            "description": "Whether this signal's source time is within its freshness window."
+          },
+          "TAStatus": {
+            "type": "string",
+            "nullable": true,
+            "description": "Signal validity, including Stale when its source time exceeds its window."
+          },
+          "TATrendStatus": {
+            "type": "string",
+            "nullable": true,
+            "description": "Why a trend is unavailable, for example ThinSeries."
+          },
+          "DataAsOf": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Signal source time, UTC; separate from the document update time."
+          },
+          "WindowSeconds": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Maximum signal age, in seconds."
           },
           "UpdatedAt": {
             "type": "string",
@@ -8829,33 +9788,15 @@
             "nullable": true,
             "description": "Sum: the overall technical rating, as a signal: VSS, SS, S, NS, N, NB, B, SB or VSB."
           },
-          "SumVal": {
-            "type": "number",
-            "format": "double",
-            "nullable": true,
-            "description": "Sum as a score from -1 to +1."
-          },
           "MavSig": {
             "type": "string",
             "nullable": true,
             "description": "Mav: the moving-average rating, as a signal."
           },
-          "MavVal": {
-            "type": "number",
-            "format": "double",
-            "nullable": true,
-            "description": "Mav as a score from -1 to +1."
-          },
           "OscSig": {
             "type": "string",
             "nullable": true,
             "description": "Osc: the oscillator rating, as a signal."
-          },
-          "OscVal": {
-            "type": "number",
-            "format": "double",
-            "nullable": true,
-            "description": "Osc as a score from -1 to +1."
           },
           "Chg1D": {
             "type": "number",
@@ -8913,6 +9854,31 @@
             "nullable": true,
             "description": "FinGraph's rank in this market: 1 is its strongest, 2 the next."
           },
+          "Fresh": {
+            "type": "boolean",
+            "description": "Whether this signal's source time is within its freshness window."
+          },
+          "TAStatus": {
+            "type": "string",
+            "nullable": true,
+            "description": "Signal validity, including Stale when its source time exceeds its window."
+          },
+          "TATrendStatus": {
+            "type": "string",
+            "nullable": true,
+            "description": "Why a trend is unavailable, for example ThinSeries."
+          },
+          "DataAsOf": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Signal source time, UTC; separate from the document update time."
+          },
+          "WindowSeconds": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Maximum signal age, in seconds."
+          },
           "UpdatedAt": {
             "type": "string",
             "format": "date-time",
@@ -8956,33 +9922,15 @@
             "nullable": true,
             "description": "Sum: the overall technical rating, as a signal: VSS, SS, S, NS, N, NB, B, SB or VSB."
           },
-          "SumVal": {
-            "type": "number",
-            "format": "double",
-            "nullable": true,
-            "description": "Sum as a score from -1 to +1."
-          },
           "MavSig": {
             "type": "string",
             "nullable": true,
             "description": "Mav: the moving-average rating, as a signal."
           },
-          "MavVal": {
-            "type": "number",
-            "format": "double",
-            "nullable": true,
-            "description": "Mav as a score from -1 to +1."
-          },
           "OscSig": {
             "type": "string",
             "nullable": true,
             "description": "Osc: the oscillator rating, as a signal."
-          },
-          "OscVal": {
-            "type": "number",
-            "format": "double",
-            "nullable": true,
-            "description": "Osc as a score from -1 to +1."
           },
           "Chg1D": {
             "type": "number",
@@ -9046,6 +9994,31 @@
             "nullable": true,
             "description": "FinGraph's rank in this market: 1 is its strongest, 2 the next."
           },
+          "Fresh": {
+            "type": "boolean",
+            "description": "Whether this signal's source time is within its freshness window."
+          },
+          "TAStatus": {
+            "type": "string",
+            "nullable": true,
+            "description": "Signal validity, including Stale when its source time exceeds its window."
+          },
+          "TATrendStatus": {
+            "type": "string",
+            "nullable": true,
+            "description": "Why a trend is unavailable, for example ThinSeries."
+          },
+          "DataAsOf": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Signal source time, UTC; separate from the document update time."
+          },
+          "WindowSeconds": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Maximum signal age, in seconds."
+          },
           "UpdatedAt": {
             "type": "string",
             "format": "date-time",
@@ -9093,33 +10066,15 @@
             "nullable": true,
             "description": "Sum: the overall technical rating, as a signal: VSS, SS, S, NS, N, NB, B, SB or VSB."
           },
-          "SumVal": {
-            "type": "number",
-            "format": "double",
-            "nullable": true,
-            "description": "Sum as a score from -1 to +1."
-          },
           "MavSig": {
             "type": "string",
             "nullable": true,
             "description": "Mav: the moving-average rating, as a signal."
           },
-          "MavVal": {
-            "type": "number",
-            "format": "double",
-            "nullable": true,
-            "description": "Mav as a score from -1 to +1."
-          },
           "OscSig": {
             "type": "string",
             "nullable": true,
             "description": "Osc: the oscillator rating, as a signal."
-          },
-          "OscVal": {
-            "type": "number",
-            "format": "double",
-            "nullable": true,
-            "description": "Osc as a score from -1 to +1."
           },
           "Chg1D": {
             "type": "number",
@@ -9187,6 +10142,31 @@
             "format": "int64",
             "nullable": true,
             "description": "FinGraph's rank in this market: 1 is its strongest, 2 the next."
+          },
+          "Fresh": {
+            "type": "boolean",
+            "description": "Whether this signal's source time is within its freshness window."
+          },
+          "TAStatus": {
+            "type": "string",
+            "nullable": true,
+            "description": "Signal validity, including Stale when its source time exceeds its window."
+          },
+          "TATrendStatus": {
+            "type": "string",
+            "nullable": true,
+            "description": "Why a trend is unavailable, for example ThinSeries."
+          },
+          "DataAsOf": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Signal source time, UTC; separate from the document update time."
+          },
+          "WindowSeconds": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Maximum signal age, in seconds."
           },
           "UpdatedAt": {
             "type": "string",
@@ -9274,11 +10254,1078 @@
             "nullable": true,
             "description": "FinGraph's rank in this market: 1 is its strongest, 2 the next."
           },
+          "Fresh": {
+            "type": "boolean",
+            "description": "Whether this signal's source time is within its freshness window."
+          },
+          "TAStatus": {
+            "type": "string",
+            "nullable": true,
+            "description": "Signal validity, including Stale when its source time exceeds its window."
+          },
+          "TATrendStatus": {
+            "type": "string",
+            "nullable": true,
+            "description": "Why a trend is unavailable, for example ThinSeries."
+          },
+          "DataAsOf": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Signal source time, UTC; separate from the document update time."
+          },
+          "WindowSeconds": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Maximum signal age, in seconds."
+          },
           "UpdatedAt": {
             "type": "string",
             "format": "date-time",
             "nullable": true,
             "description": "When the row was last updated, UTC."
+          }
+        }
+      },
+      "DtoSigCdl": {
+        "type": "object",
+        "properties": {
+          "Lane": {
+            "$ref": "#/components/schemas/CdlLane"
+          },
+          "Grp": {
+            "type": "string",
+            "nullable": true
+          },
+          "Src": {
+            "type": "string",
+            "nullable": true
+          },
+          "Sym": {
+            "type": "string",
+            "nullable": true
+          },
+          "Intv": {
+            "$ref": "#/components/schemas/CUnit"
+          },
+          "Pat": {
+            "$ref": "#/components/schemas/CdlPat"
+          },
+          "Dir": {
+            "$ref": "#/components/schemas/CdlDir"
+          },
+          "Bars": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "BarOpen": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "BarClose": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "Close": {
+            "type": "number",
+            "format": "double"
+          },
+          "Conf": {
+            "type": "number",
+            "format": "double"
+          },
+          "Atr": {
+            "type": "number",
+            "format": "double"
+          },
+          "SlopeAtr": {
+            "type": "number",
+            "format": "double"
+          },
+          "Adx": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Pdi": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Mdi": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Lvl": {
+            "type": "number",
+            "format": "double"
+          },
+          "LvlKind": {
+            "$ref": "#/components/schemas/CdlLvl"
+          },
+          "LvlAtr": {
+            "type": "number",
+            "format": "double"
+          },
+          "VolRatio": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Live": {
+            "type": "boolean"
+          },
+          "DetAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "Rev": {
+            "type": "string",
+            "nullable": true
+          },
+          "M3": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "M6": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "M12": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Race": {
+            "$ref": "#/components/schemas/CdlRace"
+          },
+          "RaceBars": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "MaxFav": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "MaxAdv": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "BarsSeen": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Done": {
+            "type": "boolean"
+          }
+        }
+      },
+      "DtoSigCdlStat": {
+        "type": "object",
+        "properties": {
+          "Lane": {
+            "$ref": "#/components/schemas/CdlLane"
+          },
+          "Intv": {
+            "$ref": "#/components/schemas/CUnit"
+          },
+          "Pat": {
+            "$ref": "#/components/schemas/CdlPat"
+          },
+          "Live": {
+            "type": "boolean"
+          },
+          "N": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Done": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Fav": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Adv": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Neither": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "HitRate": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "SameDayLiftPp": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "SameDaySePp": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "SameDayDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "SameDayN": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "LatestThirdLiftPp": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "LatestThirdSePp": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "LatestThirdDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "LatestThirdN": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Named": {
+            "type": "boolean"
+          },
+          "BaseRate": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "BaseN": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "AvgM3": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "AvgM6": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "AvgM12": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "AvgMaxFav": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "AvgMaxAdv": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "FirstBar": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "LastBar": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "UpAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "Rev": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "DtoSigPatDetection": {
+        "type": "object",
+        "properties": {
+          "Lane": {
+            "$ref": "#/components/schemas/CdlLane"
+          },
+          "Grp": {
+            "type": "string",
+            "nullable": true
+          },
+          "Src": {
+            "type": "string",
+            "nullable": true
+          },
+          "Sym": {
+            "type": "string",
+            "nullable": true
+          },
+          "Intv": {
+            "$ref": "#/components/schemas/CUnit"
+          },
+          "Pat": {
+            "$ref": "#/components/schemas/Pat"
+          },
+          "Dir": {
+            "$ref": "#/components/schemas/CdlDir"
+          },
+          "Bars": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "BarOpen": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "BarClose": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "Close": {
+            "type": "number",
+            "format": "double"
+          },
+          "Conf": {
+            "type": "number",
+            "format": "double"
+          },
+          "Atr": {
+            "type": "number",
+            "format": "double"
+          },
+          "SlopeAtr": {
+            "type": "number",
+            "format": "double"
+          },
+          "Adx": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Pdi": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Mdi": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Lvl": {
+            "type": "number",
+            "format": "double"
+          },
+          "LvlKind": {
+            "$ref": "#/components/schemas/CdlLvl"
+          },
+          "LvlAtr": {
+            "type": "number",
+            "format": "double"
+          },
+          "VolRatio": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Live": {
+            "type": "boolean"
+          },
+          "DetAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "Rev": {
+            "type": "string",
+            "nullable": true
+          },
+          "M3": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "M6": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "M12": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Race": {
+            "$ref": "#/components/schemas/CdlRace"
+          },
+          "RaceBars": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "MaxFav": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "MaxAdv": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "BarsSeen": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Done": {
+            "type": "boolean"
+          }
+        }
+      },
+      "DtoSigPatStat": {
+        "type": "object",
+        "properties": {
+          "Lane": {
+            "$ref": "#/components/schemas/CdlLane"
+          },
+          "Intv": {
+            "$ref": "#/components/schemas/CUnit"
+          },
+          "Pat": {
+            "$ref": "#/components/schemas/Pat"
+          },
+          "Live": {
+            "type": "boolean"
+          },
+          "N": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Done": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Fav": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Adv": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Neither": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "HitRate": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "SameDayLiftPp": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "SameDaySePp": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "SameDayDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "SameDayN": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "LatestThirdLiftPp": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "LatestThirdSePp": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "LatestThirdDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "LatestThirdN": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Named": {
+            "type": "boolean"
+          },
+          "BaseRate": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "BaseN": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "AvgM3": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "AvgM6": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "AvgM12": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "AvgMaxFav": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "AvgMaxAdv": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "FirstBar": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "LastBar": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "UpAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "Rev": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "DtoTaFxs": {
+        "type": "object",
+        "properties": {
+          "SVRNAME": {
+            "type": "string",
+            "nullable": true
+          },
+          "SYM": {
+            "type": "string",
+            "nullable": true
+          },
+          "Intv": {
+            "$ref": "#/components/schemas/CUnit"
+          },
+          "BarOpenTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "BarCloseTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "Fresh": {
+            "type": "boolean"
+          },
+          "ComputedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "LibVer": {
+            "type": "string",
+            "nullable": true
+          },
+          "BarsUsed": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Valid": {
+            "type": "boolean"
+          },
+          "Close": {
+            "type": "number",
+            "format": "double"
+          },
+          "Atr": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "AtrPct": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "AtrPctile": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "BbWidth": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "BbWidthPctile": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Regime": {
+            "type": "string",
+            "nullable": true
+          },
+          "Adx": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Pdi": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Mdi": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "DcUp": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "DcLo": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "ChandLong": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "ChandShort": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "PivP": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "PivR1": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "PivS1": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "PivR2": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "PivS2": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "VolRatio": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Ema20": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Ema50": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Ema20Slope": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Ema50Slope": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "DirStr": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaDirStr"
+              }
+            ],
+            "nullable": true
+          },
+          "MaRating": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaRating"
+              }
+            ],
+            "nullable": true
+          },
+          "OscRating": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaRating"
+              }
+            ],
+            "nullable": true
+          },
+          "Summary": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaRating"
+              }
+            ],
+            "nullable": true
+          },
+          "MaVotes": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaVotes"
+              }
+            ],
+            "nullable": true
+          },
+          "OscVotes": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaVotes"
+              }
+            ],
+            "nullable": true
+          },
+          "LevelsBuy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaLevels"
+              }
+            ],
+            "nullable": true
+          },
+          "LevelsSell": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaLevels"
+              }
+            ],
+            "nullable": true
+          }
+        }
+      },
+      "DtoTaMarketRatings": {
+        "type": "object",
+        "properties": {
+          "SumSig": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Signal"
+              }
+            ],
+            "nullable": true
+          },
+          "MavSig": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Signal"
+              }
+            ],
+            "nullable": true
+          },
+          "OscSig": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Signal"
+              }
+            ],
+            "nullable": true
+          },
+          "AnaSig": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Signal"
+              }
+            ],
+            "nullable": true
+          },
+          "AsOf": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "WindowSeconds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Fresh": {
+            "type": "boolean"
+          },
+          "Status": {
+            "type": "string",
+            "nullable": true
+          },
+          "Reason": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "DtoTaMarketState": {
+        "type": "object",
+        "properties": {
+          "Lane": {
+            "type": "string",
+            "nullable": true
+          },
+          "Symbol": {
+            "type": "string",
+            "nullable": true
+          },
+          "SourceId": {
+            "type": "string",
+            "nullable": true
+          },
+          "Tf": {
+            "type": "string",
+            "nullable": true
+          },
+          "Ver": {
+            "type": "string",
+            "nullable": true
+          },
+          "State": {
+            "type": "string",
+            "nullable": true
+          },
+          "StateSince": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "StateBars": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ShockReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "BarCloseTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ComputedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ValidUntil": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "Adx": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Er": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Atr": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "H4Dir": {
+            "type": "string",
+            "nullable": true
+          },
+          "Support": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaMarketZone"
+              }
+            ],
+            "nullable": true
+          },
+          "Resistance": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaMarketZone"
+              }
+            ],
+            "nullable": true
+          },
+          "RangeValid": {
+            "type": "boolean"
+          },
+          "RangeWidth": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "RangeId": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "DtoTaSymbolReading": {
+        "type": "object",
+        "properties": {
+          "Lane": {
+            "type": "string",
+            "nullable": true
+          },
+          "Symbol": {
+            "type": "string",
+            "nullable": true
+          },
+          "Name": {
+            "type": "string",
+            "nullable": true
+          },
+          "SourceId": {
+            "type": "string",
+            "nullable": true
+          },
+          "Price": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Signal": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaSignal"
+              }
+            ],
+            "nullable": true
+          },
+          "PriceReading": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaSignal"
+              }
+            ],
+            "nullable": true
+          },
+          "TaByTimeframe": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/TaFrame"
+            },
+            "nullable": true
+          },
+          "MarketRatings": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DtoTaMarketRatings"
+              }
+            ],
+            "nullable": true
+          },
+          "Patterns": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaPatterns"
+              }
+            ],
+            "nullable": true
+          },
+          "News": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaNews"
+              }
+            ],
+            "nullable": true
+          },
+          "MarketState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DtoTaMarketState"
+              }
+            ],
+            "nullable": true
+          },
+          "Id": {
+            "type": "string",
+            "nullable": true
+          },
+          "CkSm": {
+            "type": "string",
+            "nullable": true
+          },
+          "CrBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "CrDt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "CrMk": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "UpBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "UpDt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "UpMk": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
           }
         }
       },
@@ -9333,6 +11380,62 @@
           }
         }
       },
+      "Pat": {
+        "type": "string",
+        "enum": [
+          "NONE",
+          "LINEAR_UP",
+          "LINEAR_DOWN",
+          "SIDEWAYS",
+          "ZIGZAG",
+          "SINE",
+          "RANDOM_WALK",
+          "BULL_FLAG",
+          "BEAR_FLAG",
+          "DOUBLE_TOP",
+          "DOUBLE_BOTTOM",
+          "HEAD_SHOULDERS",
+          "INV_HEAD_SHOULDERS",
+          "PUMP_DUMP",
+          "V_BOTTOM",
+          "V_TOP",
+          "BREAKOUT_UP",
+          "BREAKDOWN_DOWN",
+          "ASC_TRIANGLE",
+          "DESC_TRIANGLE",
+          "WYCKOFF_ACCUM",
+          "WYCKOFF_DISTRIB",
+          "CAPITULATION",
+          "PARABOLIC_UP",
+          "PARABOLIC_DOWN",
+          "ROUNDING_BOTTOM",
+          "ROUNDING_TOP",
+          "RANGE_EXPANSION",
+          "RANGE_COMPRESSION",
+          "SPIKE_REVERSAL",
+          "ELLIOTT_IMPULSE_5",
+          "ELLIOTT_ABC",
+          "HIGHER_HIGH_HIGHER_LOW",
+          "LOWER_HIGH_LOWER_LOW",
+          "SUPPORT_BOUNCE",
+          "RESISTANCE_REJECT",
+          "DEAD_CAT_BOUNCE",
+          "BULL_TRAP",
+          "BEAR_TRAP",
+          "GAP_UP_CONTINUATION",
+          "CUP_HANDLE",
+          "WEDGE_RISING",
+          "WEDGE_FALLING",
+          "CHANNEL_UP",
+          "CHANNEL_DOWN",
+          "CHANNEL_SIDEWAYS",
+          "VOLUME_BREAKOUT",
+          "VOLUME_DIVERGENCE_BEAR",
+          "VOLUME_DIVERGENCE_BULL",
+          "MCAP_PRICE_DIVERGENCE",
+          "LIQUIDITY_DRY_UP"
+        ]
+      },
       "PatDirection": {
         "type": "string",
         "enum": [
@@ -9364,6 +11467,243 @@
           "SWING",
           "MACRO"
         ]
+      },
+      "PubCalEvent": {
+        "type": "object",
+        "properties": {
+          "occurrence_key": {
+            "type": "string",
+            "nullable": true,
+            "description": "Stable key of this occurrence; pass it to the calendar event call."
+          },
+          "name": {
+            "type": "string",
+            "nullable": true,
+            "description": "Event name as the source publishes it, for example Consumer Price Index (MoM)."
+          },
+          "date_utc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Scheduled release time, UTC. For an all-day event, the day at 00:00 UTC."
+          },
+          "country_code": {
+            "type": "string",
+            "nullable": true,
+            "description": "ISO country code of the releasing country or area, for example US or EU."
+          },
+          "currency_code": {
+            "type": "string",
+            "nullable": true,
+            "description": "Currency the event moves, for example USD."
+          },
+          "period": {
+            "type": "string",
+            "nullable": true,
+            "description": "Period the figure covers, for example Nov."
+          },
+          "unit": {
+            "type": "string",
+            "nullable": true,
+            "description": "Unit of actual, previous and revised: %, count, or a currency code for an amount."
+          },
+          "actual": {
+            "type": "number",
+            "nullable": true,
+            "description": "Released figure; null until it is released."
+          },
+          "previous": {
+            "type": "number",
+            "nullable": true,
+            "description": "The previous release's figure."
+          },
+          "revised": {
+            "type": "number",
+            "nullable": true,
+            "description": "The previous figure as revised with this release, when it was revised."
+          },
+          "is_all_day": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "True when the event has a day but no time, such as a holiday."
+          },
+          "is_tentative": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "True when the time is not yet confirmed."
+          },
+          "is_preliminary": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "True when the figure is a preliminary (flash) reading."
+          },
+          "first_seen_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When FinGraph first saw this occurrence, UTC."
+          },
+          "actual_seen_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When FinGraph first saw the released figure, UTC."
+          },
+          "impact": {
+            "type": "string",
+            "nullable": true,
+            "description": "Our impact: LOW, MEDIUM or HIGH; null when not yet classified."
+          },
+          "surprise_band": {
+            "type": "string",
+            "nullable": true,
+            "description": "How the figure compares with what was expected, for the currency: BIG_MISS, MISS, IN_LINE, BEAT or BIG_BEAT; null before the release or for an event with no side."
+          },
+          "affected_symbols": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "description": "Forex pairs that carry this currency, for example EURUSD and USDJPY for USD."
+          }
+        }
+      },
+      "PubTaLevels": {
+        "type": "object",
+        "properties": {
+          "SYM": {
+            "type": "string",
+            "nullable": true
+          },
+          "SVRNAME": {
+            "type": "string",
+            "nullable": true
+          },
+          "Intv": {
+            "$ref": "#/components/schemas/CUnit"
+          },
+          "BarOpenTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "BarCloseTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "Fresh": {
+            "type": "boolean"
+          },
+          "Valid": {
+            "type": "boolean"
+          },
+          "Close": {
+            "type": "number",
+            "format": "double"
+          },
+          "Atr": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "LevelsBuy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaLevels"
+              }
+            ],
+            "nullable": true
+          },
+          "LevelsSell": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaLevels"
+              }
+            ],
+            "nullable": true
+          },
+          "LibVer": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "PubTaRatings": {
+        "type": "object",
+        "properties": {
+          "SYM": {
+            "type": "string",
+            "nullable": true
+          },
+          "SVRNAME": {
+            "type": "string",
+            "nullable": true
+          },
+          "Intv": {
+            "$ref": "#/components/schemas/CUnit"
+          },
+          "BarOpenTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "BarCloseTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "Fresh": {
+            "type": "boolean"
+          },
+          "Valid": {
+            "type": "boolean"
+          },
+          "BarsUsed": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "MaRating": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaRating"
+              }
+            ],
+            "nullable": true
+          },
+          "OscRating": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaRating"
+              }
+            ],
+            "nullable": true
+          },
+          "Summary": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaRating"
+              }
+            ],
+            "nullable": true
+          },
+          "MaVotes": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaVotes"
+              }
+            ],
+            "nullable": true
+          },
+          "OscVotes": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaVotes"
+              }
+            ],
+            "nullable": true
+          },
+          "LibVer": {
+            "type": "string",
+            "nullable": true
+          }
+        }
       },
       "PubV1Aggregate": {
         "type": "object",
@@ -9454,6 +11794,20 @@
           }
         }
       },
+      "PubV1ItemOfPubCalEvent": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PubCalEvent"
+              }
+            ],
+            "nullable": true,
+            "description": "The returned object."
+          }
+        }
+      },
       "PubV1ItemOfPubV1Asset": {
         "type": "object",
         "properties": {
@@ -9493,6 +11847,168 @@
             ],
             "nullable": true,
             "description": "The returned object."
+          }
+        }
+      },
+      "PubV1ListOfDtoCdlPattern": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DtoCdlPattern"
+            },
+            "nullable": true,
+            "description": "The returned rows."
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of rows in data."
+          }
+        }
+      },
+      "PubV1ListOfDtoSigCdl": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DtoSigCdl"
+            },
+            "nullable": true,
+            "description": "The returned rows."
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of rows in data."
+          }
+        }
+      },
+      "PubV1ListOfDtoSigCdlStat": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DtoSigCdlStat"
+            },
+            "nullable": true,
+            "description": "The returned rows."
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of rows in data."
+          }
+        }
+      },
+      "PubV1ListOfDtoSigPatDetection": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DtoSigPatDetection"
+            },
+            "nullable": true,
+            "description": "The returned rows."
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of rows in data."
+          }
+        }
+      },
+      "PubV1ListOfDtoSigPatStat": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DtoSigPatStat"
+            },
+            "nullable": true,
+            "description": "The returned rows."
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of rows in data."
+          }
+        }
+      },
+      "PubV1ListOfDtoTaFxs": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DtoTaFxs"
+            },
+            "nullable": true,
+            "description": "The returned rows."
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of rows in data."
+          }
+        }
+      },
+      "PubV1ListOfDtoTaSymbolReading": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DtoTaSymbolReading"
+            },
+            "nullable": true,
+            "description": "The returned rows."
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of rows in data."
+          }
+        }
+      },
+      "PubV1ListOfPubTaLevels": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PubTaLevels"
+            },
+            "nullable": true,
+            "description": "The returned rows."
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of rows in data."
+          }
+        }
+      },
+      "PubV1ListOfPubTaRatings": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PubTaRatings"
+            },
+            "nullable": true,
+            "description": "The returned rows."
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of rows in data."
           }
         }
       },
@@ -9539,6 +12055,34 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PubV1Pattern"
+            },
+            "nullable": true,
+            "description": "The returned rows."
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of rows in data."
+          }
+        }
+      },
+      "PubV1PageOfPubCalEvent": {
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Rows skipped before this page."
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Maximum rows per page that was applied."
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PubCalEvent"
             },
             "nullable": true,
             "description": "The returned rows."
@@ -10159,33 +12703,1108 @@
           }
         }
       },
-      "ResPonseOfObject": {
+      "STerm": {
+        "type": "string",
+        "enum": [
+          "NONE",
+          "SHORT",
+          "MEDIUM",
+          "LONG"
+        ]
+      },
+      "STy": {
+        "type": "string",
+        "enum": [
+          "NONE",
+          "S",
+          "M",
+          "L"
+        ]
+      },
+      "Signal": {
+        "type": "string",
+        "enum": [
+          "N",
+          "NB",
+          "B",
+          "SB",
+          "VSB",
+          "VSS",
+          "SS",
+          "S",
+          "NS"
+        ]
+      },
+      "TAStatus": {
+        "type": "string",
+        "enum": [
+          "Valid",
+          "NoData",
+          "Warmup",
+          "InsufficientHistory",
+          "BelowCadence",
+          "Stale",
+          "MarketClosed"
+        ]
+      },
+      "TATrendStatus": {
+        "type": "string",
+        "enum": [
+          "Valid",
+          "ThinSeries",
+          "Stale",
+          "NoData"
+        ]
+      },
+      "TaArticle": {
         "type": "object",
         "properties": {
-          "data": {
-            "nullable": true
-          },
-          "code": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "isOk": {
-            "type": "boolean"
-          },
-          "message": {
+          "Id": {
             "type": "string",
             "nullable": true
           },
-          "errors": {
+          "Title": {
+            "type": "string",
+            "nullable": true
+          },
+          "Source": {
+            "type": "string",
+            "nullable": true
+          },
+          "Url": {
+            "type": "string",
+            "nullable": true
+          },
+          "PublishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "Sentiment": {
+            "type": "string",
+            "nullable": true
+          },
+          "Materiality": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Breaking": {
+            "type": "boolean"
+          }
+        }
+      },
+      "TaDirStr": {
+        "type": "object",
+        "properties": {
+          "Side": {
+            "type": "string",
+            "nullable": true
+          },
+          "Grade": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "TaForming": {
+        "type": "object",
+        "properties": {
+          "Id": {
+            "type": "string",
+            "nullable": true
+          },
+          "Pattern": {
+            "type": "string",
+            "nullable": true
+          },
+          "Timeframe": {
+            "type": "string",
+            "nullable": true
+          },
+          "Direction": {
+            "type": "string",
+            "nullable": true
+          },
+          "Source": {
+            "type": "string",
+            "nullable": true
+          },
+          "FeedSymbol": {
+            "type": "string",
+            "nullable": true
+          },
+          "State": {
+            "type": "string",
+            "nullable": true
+          },
+          "ShapeStart": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "AsOf": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "FirstSeen": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "LastSeen": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "ConfirmedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "TriggerInclusive": {
+            "type": "boolean"
+          },
+          "TriggerLevel": {
+            "type": "number",
+            "format": "double"
+          },
+          "Price": {
+            "type": "number",
+            "format": "double"
+          },
+          "DistancePct": {
+            "type": "number",
+            "format": "double"
+          },
+          "StepsInPlace": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "StepsToComplete": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ProgressPct": {
+            "type": "number",
+            "format": "double"
+          },
+          "Atr": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Race": {
+            "type": "string",
+            "nullable": true
+          },
+          "BarsSeen": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "M3": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "M6": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "M12": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "MaxFav": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "MaxAdv": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Done": {
+            "type": "boolean"
+          },
+          "Named": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "HitRate": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "RecordBasis": {
+            "type": "string",
+            "nullable": true
+          },
+          "RecordKeys": {
             "type": "array",
             "items": {
               "type": "string"
             },
             "nullable": true
-          },
-          "chksum": {
+          }
+        }
+      },
+      "TaFrame": {
+        "type": "object",
+        "properties": {
+          "Timeframe": {
             "type": "string",
             "nullable": true
+          },
+          "Source": {
+            "type": "string",
+            "nullable": true
+          },
+          "FeedSymbol": {
+            "type": "string",
+            "nullable": true
+          },
+          "BarOpenTime": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "BarCloseTime": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "ComputedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "LibVer": {
+            "type": "string",
+            "nullable": true
+          },
+          "BarsUsed": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Valid": {
+            "type": "boolean"
+          },
+          "Close": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "NotComputed": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "Indicators": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaIndicators"
+              }
+            ],
+            "nullable": true
+          },
+          "Ratings": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaRatings"
+              }
+            ],
+            "nullable": true
+          },
+          "LevelsBuy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaLevels"
+              }
+            ],
+            "nullable": true
+          },
+          "LevelsSell": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaLevels"
+              }
+            ],
+            "nullable": true
+          },
+          "AsOf": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "WindowSeconds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Fresh": {
+            "type": "boolean"
+          },
+          "Status": {
+            "type": "string",
+            "nullable": true
+          },
+          "Reason": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "TaIndicators": {
+        "type": "object",
+        "properties": {
+          "Atr": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "AtrPct": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "AtrPctile": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "BbWidth": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "BbWidthPctile": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Adx": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Pdi": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Mdi": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "DcUp": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "DcLo": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "ChandLong": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "ChandShort": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Ema20": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Ema50": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Ema20Slope": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Ema50Slope": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "PivP": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "PivR1": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "PivS1": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "PivR2": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "PivS2": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "VolRatio": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Regime": {
+            "type": "string",
+            "nullable": true
+          },
+          "DirStr": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaDirStr"
+              }
+            ],
+            "nullable": true
+          }
+        }
+      },
+      "TaLevels": {
+        "type": "object",
+        "properties": {
+          "SlAtr": {
+            "type": "number",
+            "format": "double"
+          },
+          "SlSnapped": {
+            "type": "number",
+            "format": "double"
+          },
+          "Snapped": {
+            "type": "boolean"
+          },
+          "Floored": {
+            "type": "boolean"
+          },
+          "Tp1": {
+            "type": "number",
+            "format": "double"
+          },
+          "Tp2": {
+            "type": "number",
+            "format": "double"
+          },
+          "Tp2Snapped": {
+            "type": "boolean"
+          },
+          "Tp3": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "TaMarketZone": {
+        "type": "object",
+        "properties": {
+          "Lo": {
+            "type": "number",
+            "format": "double"
+          },
+          "Hi": {
+            "type": "number",
+            "format": "double"
+          },
+          "Swings": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "FirstAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "LastAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "KnownAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "TaMood": {
+        "type": "object",
+        "properties": {
+          "Day": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "Articles": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Bullish": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Bearish": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Neutral": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Unscored": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Value": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        }
+      },
+      "TaNews": {
+        "type": "object",
+        "properties": {
+          "Symbol": {
+            "type": "string",
+            "nullable": true
+          },
+          "BreakingAvailable": {
+            "type": "boolean"
+          },
+          "BreakingAsOf": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "Breaking": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TaArticle"
+            },
+            "nullable": true
+          },
+          "Articles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TaArticle"
+            },
+            "nullable": true
+          },
+          "DailyMood": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaMood"
+              }
+            ],
+            "nullable": true
+          },
+          "AsOf": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "WindowSeconds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Fresh": {
+            "type": "boolean"
+          },
+          "Status": {
+            "type": "string",
+            "nullable": true
+          },
+          "Reason": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "TaPattern": {
+        "type": "object",
+        "properties": {
+          "Kind": {
+            "type": "string",
+            "nullable": true
+          },
+          "Pattern": {
+            "type": "string",
+            "nullable": true
+          },
+          "Timeframe": {
+            "type": "string",
+            "nullable": true
+          },
+          "Direction": {
+            "type": "string",
+            "nullable": true
+          },
+          "Source": {
+            "type": "string",
+            "nullable": true
+          },
+          "FeedSymbol": {
+            "type": "string",
+            "nullable": true
+          },
+          "BarOpen": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "BarClose": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "DetectedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "Confidence": {
+            "type": "number",
+            "format": "double"
+          },
+          "Live": {
+            "type": "boolean"
+          },
+          "Done": {
+            "type": "boolean"
+          },
+          "Race": {
+            "type": "string",
+            "nullable": true
+          },
+          "BarsSeen": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "M3": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "M6": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "M12": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "MaxFav": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "MaxAdv": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Named": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "RecordKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        }
+      },
+      "TaPatternRecord": {
+        "type": "object",
+        "properties": {
+          "Lane": {
+            "type": "string",
+            "nullable": true
+          },
+          "Timeframe": {
+            "type": "string",
+            "nullable": true
+          },
+          "Pattern": {
+            "type": "string",
+            "nullable": true
+          },
+          "Live": {
+            "type": "boolean"
+          },
+          "N": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Done": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Fav": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Adv": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Neither": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "HitRate": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "BaseRate": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "BaseN": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Named": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "SameDayLiftPp": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "SameDaySePp": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "SameDayDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "SameDayN": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "LatestThirdLiftPp": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "LatestThirdSePp": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "LatestThirdDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "LatestThirdN": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "AvgM3": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "AvgM6": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "AvgM12": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "AvgMaxFav": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "AvgMaxAdv": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "FirstBar": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "LastBar": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "AsOf": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "TaPatterns": {
+        "type": "object",
+        "properties": {
+          "Records": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/TaPatternRecord"
+            },
+            "nullable": true
+          },
+          "Completed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TaPattern"
+            },
+            "nullable": true
+          },
+          "Forming": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TaForming"
+            },
+            "nullable": true
+          },
+          "AsOf": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "WindowSeconds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Fresh": {
+            "type": "boolean"
+          },
+          "Status": {
+            "type": "string",
+            "nullable": true
+          },
+          "Reason": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "TaRating": {
+        "type": "object",
+        "properties": {
+          "Value": {
+            "type": "number",
+            "format": "double"
+          },
+          "Band": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "TaRatings": {
+        "type": "object",
+        "properties": {
+          "MaRating": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaRating"
+              }
+            ],
+            "nullable": true
+          },
+          "OscRating": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaRating"
+              }
+            ],
+            "nullable": true
+          },
+          "Summary": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaRating"
+              }
+            ],
+            "nullable": true
+          },
+          "MaVotes": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaVotes"
+              }
+            ],
+            "nullable": true
+          },
+          "OscVotes": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaVotes"
+              }
+            ],
+            "nullable": true
+          }
+        }
+      },
+      "TaSignal": {
+        "type": "object",
+        "properties": {
+          "Signal": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Signal"
+              }
+            ],
+            "nullable": true
+          },
+          "Trend": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Trend"
+              }
+            ],
+            "nullable": true
+          },
+          "Confidence": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Confidence"
+              }
+            ],
+            "nullable": true
+          },
+          "Score": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "ScoreMin": {
+            "type": "number",
+            "format": "double"
+          },
+          "ScoreMax": {
+            "type": "number",
+            "format": "double"
+          },
+          "Rank": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "STy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/STy"
+              }
+            ],
+            "nullable": true
+          },
+          "STerm": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/STerm"
+              }
+            ],
+            "nullable": true
+          },
+          "TAStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TAStatus"
+              }
+            ],
+            "nullable": true
+          },
+          "TATrendStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TATrendStatus"
+              }
+            ],
+            "nullable": true
+          },
+          "ComputedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "Source": {
+            "type": "string",
+            "nullable": true
+          },
+          "AsOf": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "WindowSeconds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Fresh": {
+            "type": "boolean"
+          },
+          "Status": {
+            "type": "string",
+            "nullable": true
+          },
+          "Reason": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "TaVotes": {
+        "type": "object",
+        "properties": {
+          "Counted": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Buy": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Sell": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Neutral": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
@@ -10216,6 +13835,20 @@
             "format": "int64"
           }
         }
+      },
+      "Trend": {
+        "type": "string",
+        "enum": [
+          "N",
+          "NU",
+          "U",
+          "SU",
+          "VSU",
+          "VSD",
+          "SD",
+          "D",
+          "ND"
+        ]
       }
     },
     "securitySchemes": {

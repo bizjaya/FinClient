@@ -51,44 +51,9 @@ describe("service keys and addresses", () => {
     for (const s of seen) expect(s.headers.get("X-Api-Key")).toBeNull();
   });
 
-  it("uses a service block's own baseUrl and keeps FinCopy on X-Api-Key", async () => {
-    const { seen, fetch } = recorder(ok({ data: [], code: 200, isOk: true }));
-    const fin = new FinClient({
-      apiKey: "copy-key", graph: { apiKey: "g", baseUrl: "https://graph.example.test/" }, fetch, retryDelay: noWait,
-    });
-
-    await fin.graph.assets.exchanges();
-    await fin.copy.accounts.list();
-
-    expect(seen[0]!.url.href).toBe("https://graph.example.test/api/assets/exchanges");
-    expect(seen[0]!.headers.get("FinUsrKey")).toBe("g");
-    expect(seen[1]!.url.origin).toBe("https://api.fincopy.io");
-    expect(seen[1]!.headers.get("X-Api-Key")).toBe("copy-key");
-    expect(seen[1]!.headers.get("FinUsrKey")).toBeNull();
-  });
-
-  it("builds without FinCopy's key when a service block is given, and fails only when FinCopy is first used", async () => {
-    const { seen, fetch } = recorder(ok({ data: [], code: 200, isOk: true }));
-    // With no custom fetch, FinCopy has nothing to authenticate with.
-    vi.stubGlobal("fetch", fetch);
-    try {
-      const fin = new FinClient({ graph: { apiKey: "g" } });
-
-      await expect(fin.graph.assets.exchanges()).resolves.toBeDefined();
-      await expect(fin.copy.accounts.list()).rejects.toThrow(/FinCopy needs an API key/);
-      expect(seen).toHaveLength(1);
-    } finally {
-      vi.unstubAllGlobals();
-    }
-  });
-
-  it("still refuses a client with no key and no service block", () => {
-    expect(() => new FinClient({})).toThrow(/apiKey is required/);
-  });
-
   it("throws a clear error at first use of a part whose key is missing, without sending anything", async () => {
     const { seen, fetch } = recorder(ok({ data: [], code: 200, isOk: true }));
-    const fin = new FinClient({ apiKey: "copy-key", news: { apiKey: "n" }, fetch });
+    const fin = new FinClient({ news: { apiKey: "n" }, fetch });
 
     await expect(fin.graph.assets.exchanges()).rejects.toThrow(/FinGraph needs an API key.*graph: \{ apiKey \}/);
     await expect(fin.social.pulse.pulse()).rejects.toThrow(/FinSocial needs an API key/);
@@ -153,25 +118,47 @@ describe("the two surfaces", () => {
     const fin = clientFor(fetch);
 
     await fin.graph.assets.list({ exchange: "BINANCE", canTrade: false, size: 25, quote: undefined });
-    await fin.graph.ohlcv.view("BTCUSDT", { timeframe: "1d", from: "2026-11-01T00:00:00Z", limit: 10 });
+    await fin.graph.v1.quotes.realtime("BTCUSDT", { market: "crypto" });
     await fin.graph.markets.eqtUsa({ syms: "NVDA,MSFT", sort: "-chg1d" });
 
     expect(seen[0]!.url.search).toBe("?exchange=BINANCE&canTrade=false&size=25");
-    expect(seen[1]!.url.search).toBe("?timeframe=1d&from=2026-11-01T00%3A00%3A00Z&limit=10");
+    expect(seen[1]!.url.search).toBe("?market=crypto");
     expect(seen[2]!.url.pathname).toBe("/api/markets/eqtusa");
     expect(seen[2]!.url.searchParams.get("syms")).toBe("NVDA,MSFT");
     expect(seen[2]!.url.searchParams.get("sort")).toBe("-chg1d");
+  });
+
+  it("exposes every new typed FinGraph public operation", async () => {
+    const { seen, fetch } = recorder(ok({ data: [], isOk: true }));
+    const fin = clientFor(fetch);
+    await fin.graph.v1.ta.indicators({ syms: "BTCUSDT", intv: "1h" });
+    await fin.graph.v1.ta.levels({ syms: "BTCUSDT", intv: "1h" });
+    await fin.graph.v1.ta.ratings({ syms: "BTCUSDT" });
+    await fin.graph.v1.ta.taReadingList({ syms: "BTCUSDT" });
+    await fin.graph.v1.ta.taReadingView("BTCUSDT");
+    await fin.graph.v1.signals.patternCandlesList();
+    await fin.graph.v1.signals.chartDetections({ sym: "BTCUSDT" });
+    await fin.graph.v1.signals.chartStats();
+    await fin.graph.v1.signals.patternDetectionsList({ syms: "BTCUSDT" });
+    await fin.graph.v1.signals.patternStatsList();
+    await fin.graph.v1.calendar.list({ limit: 10 });
+    await fin.graph.v1.calendar.view("event-1");
+    expect(seen.map(x => x.url.pathname)).toEqual([
+      "/v1/indicators", "/v1/levels", "/v1/ratings", "/v1/ta", "/v1/ta/BTCUSDT",
+      "/v1/patterns/candles", "/v1/patterns/charts/detections", "/v1/patterns/charts/stats",
+      "/v1/patterns/detections", "/v1/patterns/stats", "/v1/calendar", "/v1/calendar/event-1",
+    ]);
   });
 
   it("sends list filters as plain query values and no qry parameter", async () => {
     const { seen, fetch } = recorder(ok({ data: [], paging: { pageNo: 1, pageCount: 1 }, isOk: true }));
     const fin = clientFor(fetch);
 
-    await fin.news.news.list({ syms: "AAPL,MSFT", sort: "-published", page: 2, size: 10, q: undefined });
+    await fin.news.news.list({ syms: "AAPL,MSFT", sort: "-published", page: 2, size: 10, breaking: true, q: undefined });
     await fin.social.v1.posts.posts({ syms: "BTC", stance: "bull" });
 
     expect(seen[0]!.url.pathname).toBe("/api/news");
-    expect(seen[0]!.url.search).toBe("?syms=AAPL%2CMSFT&sort=-published&page=2&size=10");
+    expect(seen[0]!.url.search).toBe("?syms=AAPL%2CMSFT&sort=-published&page=2&size=10&breaking=true");
     expect(seen[1]!.url.pathname).toBe("/v1/posts");
     expect(seen[1]!.url.searchParams.has("qry")).toBe(false);
     expect(seen[1]!.url.searchParams.get("stance")).toBe("bull");
@@ -187,13 +174,14 @@ describe("the two surfaces", () => {
   });
 
   it("returns the whole documented reply, not just its data", async () => {
-    const body = { data: [{ Id: 1 }], paging: { pageNo: 1, pageSize: 10, pageCount: 1, resCount: 1 }, code: 200, isOk: true, errors: [] };
+    const body = { data: [{ Id: "n1", Breaking: true, BreakingAtUtc: "2026-12-14T10:00:00Z", BreakingSymbols: ["AAPL"] }], paging: { pageNo: 1, pageSize: 10, pageCount: 1, resCount: 1 }, code: 200, isOk: true, errors: [] };
     const { fetch } = recorder(ok(body));
     const fin = clientFor(fetch);
 
     const reply = await fin.news.news.list();
 
     expect(reply).toEqual(body);
+    expect(reply.data?.[0]?.BreakingSymbols).toEqual(["AAPL"]);
   });
 
   it("returns a /v1 reply as it is, with the symbols a lookup did not find", async () => {

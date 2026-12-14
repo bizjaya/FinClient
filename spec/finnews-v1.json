@@ -96,8 +96,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1,
-        "x-fin-configured-cost": 1,
+        "x-fin-cost": 1.0,
+        "x-fin-configured-cost": 1.0,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -240,7 +240,7 @@
       "get": {
         "operationId": "Api_News_List",
         "summary": "List news",
-        "description": "Lists news articles, newest first, with tickers, categories, sentiment, importance and a summary when one exists. Filter by ticker, category, publisher, time, text, importance and sentiment; sort by time, rank or score; 50 rows a page.",
+        "description": "Lists news articles, newest first, with tickers, categories, sentiment, importance, Breaking and a summary when one exists. Filter by ticker, category, publisher, time, text, importance and sentiment; set breaking=true with syms to find Breaking articles published within the last hour; sort by time, rank or score; 50 rows a page.",
         "tags": [
           "News"
         ],
@@ -269,6 +269,11 @@
             "syms": "NVDA",
             "sentiment": "Bullish",
             "sort": "-rank",
+            "size": 10
+          },
+          "breaking": {
+            "syms": "NVDA",
+            "breaking": true,
             "size": 10
           }
         },
@@ -342,6 +347,9 @@
               },
               "filtering": {
                 "value": "NVDA"
+              },
+              "breaking": {
+                "value": "NVDA"
               }
             }
           },
@@ -408,6 +416,20 @@
             "examples": {}
           },
           {
+            "name": "breaking",
+            "in": "query",
+            "description": "Return only articles FinNews marked breaking for syms within the last hour. Requires syms.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "examples": {
+              "breaking": {
+                "value": true
+              }
+            }
+          },
+          {
             "name": "sentiment",
             "in": "query",
             "description": "Only articles with this reading: Bullish, Bearish, Neutral or Unscored.",
@@ -467,6 +489,9 @@
                 "value": 10
               },
               "filtering": {
+                "value": 10
+              },
+              "breaking": {
                 "value": 10
               }
             }
@@ -582,8 +607,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1,
-        "x-fin-configured-cost": 1,
+        "x-fin-cost": 1.0,
+        "x-fin-configured-cost": 1.0,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -821,8 +846,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1,
-        "x-fin-configured-cost": 1,
+        "x-fin-cost": 1.0,
+        "x-fin-configured-cost": 1.0,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -1316,8 +1341,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1,
-        "x-fin-configured-cost": 1,
+        "x-fin-cost": 1.0,
+        "x-fin-configured-cost": 1.0,
         "x-fin-tiers": [
           1,
           2,
@@ -1470,7 +1495,7 @@
       "get": {
         "operationId": "Pub_News_List",
         "summary": "List news",
-        "description": "Lists news articles, newest first, with tickers, categories, sentiment, importance and a summary when one exists. Filter by ticker, category, publisher, time, text, importance and sentiment; sort by time, rank or score; 50 rows a page. Needs a Basic plan or above.",
+        "description": "Lists news articles, newest first, with tickers, categories, sentiment, importance, Breaking and a summary when one exists. Filter by ticker, category, publisher, time, text, importance and sentiment; set breaking=true with syms to find Breaking articles published within the last hour; sort by time, rank or score; 50 rows a page. Needs a Basic plan or above.",
         "tags": [
           "News"
         ],
@@ -1509,6 +1534,11 @@
             "syms": "NVDA",
             "sentiment": "Bullish",
             "sort": "-rank",
+            "size": 10
+          },
+          "breaking": {
+            "syms": "NVDA",
+            "breaking": true,
             "size": 10
           }
         },
@@ -1582,6 +1612,9 @@
               },
               "filtering": {
                 "value": "NVDA"
+              },
+              "breaking": {
+                "value": "NVDA"
               }
             }
           },
@@ -1648,6 +1681,20 @@
             "examples": {}
           },
           {
+            "name": "breaking",
+            "in": "query",
+            "description": "Return only articles FinNews marked breaking for syms within the last hour. Requires syms.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "examples": {
+              "breaking": {
+                "value": true
+              }
+            }
+          },
+          {
             "name": "sentiment",
             "in": "query",
             "description": "Only articles with this reading: Bullish, Bearish, Neutral or Unscored.",
@@ -1707,6 +1754,9 @@
                 "value": 10
               },
               "filtering": {
+                "value": 10
+              },
+              "breaking": {
                 "value": 10
               }
             }
@@ -1832,8 +1882,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1,
-        "x-fin-configured-cost": 1,
+        "x-fin-cost": 1.0,
+        "x-fin-configured-cost": 1.0,
         "x-fin-tiers": [
           1,
           2,
@@ -2091,8 +2141,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1,
-        "x-fin-configured-cost": 1,
+        "x-fin-cost": 1.0,
+        "x-fin-configured-cost": 1.0,
         "x-fin-tiers": [
           1,
           2,
@@ -2745,6 +2795,24 @@
             "nullable": true,
             "description": "Importance rank score from 0 to 10, adjusted for how sure the reading is; null when not yet scored."
           },
+          "Breaking": {
+            "type": "boolean",
+            "description": "True when FinNews scoring marked this article as breaking for one or more tickers."
+          },
+          "BreakingAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "UTC instant when this article became breaking; the trading bots treat it as active for one hour."
+          },
+          "BreakingSymbols": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "description": "Ticker symbols for which this article is breaking."
+          },
           "Summary": {
             "type": "string",
             "nullable": true,
@@ -2857,6 +2925,24 @@
             "type": "number",
             "nullable": true,
             "description": "Importance rank score from 0 to 10, adjusted for how sure the reading is; null when not yet scored."
+          },
+          "Breaking": {
+            "type": "boolean",
+            "description": "True when FinNews scoring marked this article as breaking for one or more tickers."
+          },
+          "BreakingAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "UTC instant when this article became breaking; the trading bots treat it as active for one hour."
+          },
+          "BreakingSymbols": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "description": "Ticker symbols for which this article is breaking."
           },
           "Summary": {
             "type": "string",

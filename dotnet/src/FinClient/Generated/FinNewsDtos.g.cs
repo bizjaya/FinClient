@@ -342,6 +342,24 @@ namespace Fin.News
         public double? Rank { get; set; } = default!;
 
         /// <summary>
+        /// True when FinNews scoring marked this article as breaking for one or more tickers.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Breaking")]
+        public bool? Breaking { get; set; } = default!;
+
+        /// <summary>
+        /// UTC instant when this article became breaking; the trading bots treat it as active for one hour.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("BreakingAtUtc")]
+        public System.DateTimeOffset? BreakingAtUtc { get; set; } = default!;
+
+        /// <summary>
+        /// Ticker symbols for which this article is breaking.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("BreakingSymbols")]
+        public System.Collections.Generic.ICollection<string>? BreakingSymbols { get; set; } = default!;
+
+        /// <summary>
         /// Short summary written by FinNews when one exists.
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("Summary")]
@@ -469,6 +487,24 @@ namespace Fin.News
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("Rank")]
         public double? Rank { get; set; } = default!;
+
+        /// <summary>
+        /// True when FinNews scoring marked this article as breaking for one or more tickers.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("Breaking")]
+        public bool? Breaking { get; set; } = default!;
+
+        /// <summary>
+        /// UTC instant when this article became breaking; the trading bots treat it as active for one hour.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("BreakingAtUtc")]
+        public System.DateTimeOffset? BreakingAtUtc { get; set; } = default!;
+
+        /// <summary>
+        /// Ticker symbols for which this article is breaking.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("BreakingSymbols")]
+        public System.Collections.Generic.ICollection<string>? BreakingSymbols { get; set; } = default!;
 
         /// <summary>
         /// Short summary written by FinNews when one exists.

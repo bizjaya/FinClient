@@ -1,31 +1,5 @@
 import { FinApiError } from "./api-error.js";
-import { FinSseParser, type FinStreamEvent } from "./sse.js";
 import type { FinClientOptions, FinRequestOptions } from "./options.js";
-import type { components } from "./generated/schema.js";
-
-interface FinEnvelope<T> {
-  data?: T;
-  code?: number;
-  isOk?: boolean;
-  message?: string | null;
-  errors?: string[] | null;
-  chksum?: string | null;
-  paging?: FinPageInfo | null;
-}
-
-/** The paging block of a list reply, as the API sends it (camel-case, like the rest of the envelope). */
-export type FinPageInfo = components["schemas"]["ResPage"];
-
-/** A paged response from a FinCopy list endpoint. DTO members retain their wire casing. */
-export interface FinPage<T> {
-  items: readonly T[];
-  paging: FinPageInfo | null;
-  code: number;
-  isOk: true;
-  message: string | null;
-  errors: readonly string[];
-  chksum: string | null;
-}
 
 /** How one Fin service is reached: its name in messages, its key header, its key and its address. */
 export interface FinServiceConfig {
@@ -71,16 +45,9 @@ export class FinHttpTransport {
   private readonly delay: (milliseconds: number, signal?: AbortSignal) => Promise<void>;
   private readonly random: () => number;
 
-  /** Creates the transport for FinCopy, or for another service when its configuration is given. */
-  constructor(options: FinClientOptions, service?: FinServiceConfig) {
-    this.service = service ?? {
-      label: "FinCopy",
-      keyHeader: "X-Api-Key",
-      apiKey: options.apiKey,
-      baseUrl: options.baseUrl ?? "https://api.fincopy.io",
-      requireKey: options.fetch ? "never" : "construct",
-      keyHint: "the apiKey option",
-    };
+  /** Creates a transport with an explicit service configuration. */
+  constructor(options: FinClientOptions, service: FinServiceConfig) {
+    this.service = service;
     this.apiKey = this.service.apiKey?.trim() ?? "";
     if (!this.apiKey && this.service.requireKey === "construct") {
       throw new TypeError("apiKey is required unless a custom fetch authenticates the member session.");
@@ -107,31 +74,6 @@ export class FinHttpTransport {
       if (signal?.aborted) onAbort();
     }));
     this.random = options.random ?? Math.random;
-  }
-
-  async request<T>(method: string, path: string, body?: unknown, requestOptions: FinRequestOptions = {}): Promise<T> {
-    const envelope = await this.sendEnvelope<T>(method, path, body, requestOptions);
-    return envelope.data as T;
-  }
-
-  private async sendEnvelope<T>(method: string, path: string, body?: unknown, requestOptions: FinRequestOptions = {}): Promise<FinEnvelope<T>> {
-    const label = this.service.label;
-    const reply = await this.exchange(method, path, body, requestOptions);
-    const { status, raw, serverWait } = reply;
-    let envelope: FinEnvelope<T> | null = null;
-    try { envelope = raw ? JSON.parse(raw) as FinEnvelope<T> : null; } catch { /* mapped to a typed API error below */ }
-    if (!reply.ok || !envelope || envelope.isOk !== true) {
-      const fallback = `The ${label} API request failed with HTTP ${status}.`;
-      const message = typeof envelope?.message === "string" && envelope.message ? envelope.message : fallback;
-      const errorCode = status === 429 ? "rate_limited" : reply.ok ? "invalid_response" : null;
-      throw new FinApiError(status, message, envelope?.code ?? null, errorsOf(envelope?.errors),
-        { errorCode, retryAfterMs: serverWait });
-    }
-    if (!Object.prototype.hasOwnProperty.call(envelope, "data") || envelope.data === null) {
-      throw new FinApiError(status, `The ${label} API returned an empty response.`, envelope.code ?? null,
-        errorsOf(envelope.errors), { errorCode: "empty_response" });
-    }
-    return envelope;
   }
 
   /**
@@ -223,81 +165,6 @@ export class FinHttpTransport {
     }
   }
 
-  async requestPage<T>(method: string, path: string, requestOptions: FinRequestOptions = {}): Promise<FinPage<T>> {
-    const envelope = await this.sendEnvelope<T[]>(method, path, undefined, requestOptions);
-    if (!Array.isArray(envelope.data)) {
-      throw new FinApiError(200, `The ${this.service.label} API returned an invalid page.`, envelope.code ?? null, envelope.errors ?? []);
-    }
-    return {
-      items: envelope.data,
-      paging: envelope.paging ?? null,
-      code: envelope.code ?? 200,
-      isOk: true,
-      message: envelope.message ?? null,
-      errors: envelope.errors ?? [],
-      chksum: envelope.chksum ?? null,
-    };
-  }
-
-  /** Reads the event stream until the server closes it or the caller aborts. It does not reconnect. */
-  async *requestEvents(path: string, requestOptions: FinRequestOptions = {}): AsyncGenerator<FinStreamEvent, void, undefined> {
-    const url = new URL(path.replace(/^\//, ""), `${this.baseUrl}/`);
-    const headers = new Headers({ Accept: "text/event-stream" });
-    if (this.apiKey) headers.set(this.service.keyHeader, this.apiKey);
-    let response: Response;
-    try {
-      response = await this.fetcher(url, {
-        method: "GET", headers, signal: requestOptions.signal, credentials: this.credentials,
-      });
-    } catch (error) {
-      if (requestOptions.signal?.aborted) throw error;
-      throw new FinApiError(0, "The FinCopy event stream could not be opened.", null, [], { errorCode: "network", cause: error });
-    }
-    if (!response.ok) {
-      const raw = await response.text();
-      let envelope: FinEnvelope<unknown> | null = null;
-      try { envelope = raw ? JSON.parse(raw) as FinEnvelope<unknown> : null; } catch { /* report as a typed API error */ }
-      const fallback = `The FinCopy API request failed with HTTP ${response.status}.`;
-      throw new FinApiError(response.status, envelope?.message || fallback, envelope?.code ?? null,
-        errorsOf(envelope?.errors), { errorCode: response.status === 429 ? "rate_limited" : null,
-          retryAfterMs: retryAfterMsOf(response.headers.get("Retry-After")) });
-    }
-    if (!response.body) throw new FinApiError(response.status, "The FinCopy API returned an empty event stream.", null, [], { errorCode: "empty_response" });
-    const reader = response.body.getReader();
-    const decoder = new TextDecoder();
-    const parser = new FinSseParser();
-    let buffer = "";
-    try {
-      while (true) {
-        if (requestOptions.signal?.aborted) throw requestOptions.signal.reason;
-        let next: Awaited<ReturnType<typeof reader.read>>;
-        try {
-          next = await reader.read();
-        } catch (error) {
-          // The caller's own cancellation is not wrapped; a dropped connection is a network error.
-          if (requestOptions.signal?.aborted) throw error;
-          throw new FinApiError(0, "The FinCopy event stream was interrupted.", null, [], { errorCode: "network", cause: error });
-        }
-        buffer += decoder.decode(next.value, { stream: !next.done });
-        const lines = buffer.split(/\r?\n/);
-        buffer = lines.pop() ?? "";
-        for (const line of lines) {
-          const item = parser.add(line);
-          if (item) yield item;
-        }
-        if (next.done) {
-          if (buffer) { const item = parser.add(buffer); if (item) yield item; }
-          const final = parser.complete();
-          if (final) yield final;
-          return;
-        }
-      }
-    } finally {
-      await reader.cancel().catch(() => undefined);
-      reader.releaseLock();
-    }
-  }
-
   private backoff(retry: number): number {
     return Math.min(maxBackoffMs, 250 * 2 ** retry * (0.75 + this.random() * 0.5));
   }
@@ -312,7 +179,7 @@ export class FinHttpTransport {
 const maxServerRetryAfterMs = 60_000;
 const maxBackoffMs = 30_000;
 
-/** A 429 without Retry-After: FinCopy's limit is per minute, so wait whole seconds (1, 2, 4 …, at most 30). */
+/** A 429 without Retry-After: wait whole seconds (1, 2, 4 …, at most 30). */
 function rateLimitBackoff(retry: number): number {
   return Math.min(maxBackoffMs, Math.max(1_000, 1_000 * 2 ** retry));
 }

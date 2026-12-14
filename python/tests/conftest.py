@@ -83,7 +83,6 @@ def make_client(sleeps: Sleeps) -> MakeClient:
     def build(*items: Item, **kwargs: Any) -> Tuple[FinClient, FakeTransport]:
         transport = FakeTransport(*items)
         options: Dict[str, Any] = {
-            "api_key": "copy-key",
             "graph": ServiceOptions(api_key="graph-key"),
             "news": ServiceOptions(api_key="news-key"),
             "social": ServiceOptions(api_key="social-key"),

@@ -8,7 +8,7 @@ public sealed class FinApiException : Exception
     /// <summary>The HTTP status code returned by the API, or 0 when no response arrived (timeout or network failure).</summary>
     public int StatusCode { get; }
 
-    /// <summary>The FinCopy response code, when present.</summary>
+    /// <summary>The API response code, when present.</summary>
     public int? Code { get; }
 
     /// <summary>
