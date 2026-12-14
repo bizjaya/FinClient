@@ -829,6 +829,39 @@ public sealed class V1AssetsResource
 }
 
 /// <summary>
+/// FinGraph Calendar: the plan-included /v1 operations.
+/// </summary>
+public sealed class V1CalendarResource
+{
+    private readonly FinHttpTransport _http;
+    internal V1CalendarResource(FinHttpTransport http) => _http = http;
+
+    /// <summary>
+    /// Economic calendar. Scheduled economic events with released figures, our impact and surprise band, observation
+    /// times and affected forex symbols. Consensus and source labels are internal. GET /v1/calendar. Included in paid
+    /// plans, for package tiers 1, 2, 3, 4.
+    /// </summary>
+    /// <param name="from">Inclusive ISO UTC date or timestamp. Defaults to today at 00:00 UTC.</param>
+    /// <param name="to">Exclusive ISO UTC date or timestamp. Defaults to seven days after from; the range is at most 31 days.</param>
+    /// <param name="currencies">Comma-separated currency codes, for example USD,EUR. Omit for all currencies.</param>
+    /// <param name="impact">Minimum impact: LOW, MEDIUM or HIGH. Omit for every classification, including unknown.</param>
+    /// <param name="offset">Rows skipped, starting at 0.</param>
+    /// <param name="limit">Rows per page, from 1 to 200. Defaults to 100.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    public Task<PubV1PageOfPubCalEvent> ListAsync(string? @from = null, string? @to = null, string? currencies = null, string? impact = null, int? offset = null, int? limit = null, CancellationToken cancellationToken = default)
+        => _http.SendApiAsync<PubV1PageOfPubCalEvent>("GET", FinQuery.Path("v1/calendar", ("from", @from), ("to", @to), ("currencies", currencies), ("impact", impact), ("offset", offset), ("limit", limit)), null, null, cancellationToken);
+
+    /// <summary>
+    /// Calendar event. One economic calendar occurrence by its stable key, with released figures, our classifications
+    /// and affected symbols. GET /v1/calendar/{occurrenceKey}. Included in paid plans, for package tiers 1, 2, 3, 4.
+    /// </summary>
+    /// <param name="occurrenceKey">Exact stable occurrence key supplied by the calendar list.</param>
+    /// <param name="cancellationToken">Cancels the call.</param>
+    public Task<PubV1ItemOfPubCalEvent> ViewAsync(string occurrenceKey, CancellationToken cancellationToken = default)
+        => _http.SendApiAsync<PubV1ItemOfPubCalEvent>("GET", FinQuery.Path($"v1/calendar/{FinQuery.Segment(occurrenceKey)}"), null, null, cancellationToken);
+}
+
+/// <summary>
 /// FinGraph Markets: the plan-included /v1 operations.
 /// </summary>
 public sealed class V1MarketsResource
@@ -1673,6 +1706,7 @@ public sealed class FinGraphV1Resource
     internal FinGraphV1Resource(FinHttpTransport http)
     {
         Assets = new V1AssetsResource(http);
+        Calendar = new V1CalendarResource(http);
         Markets = new V1MarketsResource(http);
         Quotes = new V1QuotesResource(http);
         Record = new V1RecordResource(http);
@@ -1688,6 +1722,11 @@ public sealed class FinGraphV1Resource
     /// Assets.
     /// </summary>
     public V1AssetsResource Assets { get; }
+
+    /// <summary>
+    /// Calendar.
+    /// </summary>
+    public V1CalendarResource Calendar { get; }
 
     /// <summary>
     /// Markets.

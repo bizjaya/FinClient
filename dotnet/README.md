@@ -59,6 +59,7 @@ and stop after the last page or at an empty page.
 
 ```csharp
 var page = await fin.News.News.ListAsync(syms: "AAPL,MSFT", sort: "-published", page: 1, size: 20);
+var breaking = await fin.News.News.ListAsync(syms: "AAPL", breaking: true);
 await foreach (var article in fin.News.News.ListItemsAsync(syms: "AAPL"))
     Console.WriteLine(article.Title);
 ```

@@ -3108,6 +3108,84 @@ namespace Fin.Graph
     }
 
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class DtoTaMarketState
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Lane")]
+        public string? Lane { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Symbol")]
+        public string? Symbol { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("SourceId")]
+        public string? SourceId { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Tf")]
+        public string? Tf { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Ver")]
+        public string? Ver { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("State")]
+        public string? State { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("StateSince")]
+        public System.DateTimeOffset? StateSince { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("StateBars")]
+        public int? StateBars { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ShockReason")]
+        public string? ShockReason { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("BarCloseTime")]
+        public System.DateTimeOffset? BarCloseTime { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ComputedAt")]
+        public System.DateTimeOffset? ComputedAt { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("ValidUntil")]
+        public System.DateTimeOffset? ValidUntil { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Adx")]
+        public double? Adx { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Er")]
+        public double? Er { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Atr")]
+        public double? Atr { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("H4Dir")]
+        public string? H4Dir { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Support")]
+        public TaMarketZone? Support { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Resistance")]
+        public TaMarketZone? Resistance { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("RangeValid")]
+        public bool? RangeValid { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("RangeWidth")]
+        public double? RangeWidth { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("RangeId")]
+        public string? RangeId { get; set; } = default!;
+
+        private System.Collections.Generic.IDictionary<string, object>? _additionalProperties;
+
+        [System.Text.Json.Serialization.JsonExtensionData]
+        public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
+        {
+            get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
+            set { _additionalProperties = value; }
+        }
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
     public partial class DtoTaSymbolReading
     {
 
@@ -3143,6 +3221,9 @@ namespace Fin.Graph
 
         [System.Text.Json.Serialization.JsonPropertyName("News")]
         public TaNews? News { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("MarketState")]
+        public DtoTaMarketState? MarketState { get; set; } = default!;
 
         [System.Text.Json.Serialization.JsonPropertyName("Id")]
         public string? Id { get; set; } = default!;
@@ -3483,6 +3564,129 @@ namespace Fin.Graph
     }
 
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class PubCalEvent
+    {
+
+        /// <summary>
+        /// Stable key of this occurrence; pass it to the calendar event call.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("occurrence_key")]
+        public string? Occurrence_key { get; set; } = default!;
+
+        /// <summary>
+        /// Event name as the source publishes it, for example Consumer Price Index (MoM).
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
+        public string? Name { get; set; } = default!;
+
+        /// <summary>
+        /// Scheduled release time, UTC. For an all-day event, the day at 00:00 UTC.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("date_utc")]
+        public System.DateTimeOffset? Date_utc { get; set; } = default!;
+
+        /// <summary>
+        /// ISO country code of the releasing country or area, for example US or EU.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("country_code")]
+        public string? Country_code { get; set; } = default!;
+
+        /// <summary>
+        /// Currency the event moves, for example USD.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("currency_code")]
+        public string? Currency_code { get; set; } = default!;
+
+        /// <summary>
+        /// Period the figure covers, for example Nov.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("period")]
+        public string? Period { get; set; } = default!;
+
+        /// <summary>
+        /// Unit of actual, previous and revised: %, count, or a currency code for an amount.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("unit")]
+        public string? Unit { get; set; } = default!;
+
+        /// <summary>
+        /// Released figure; null until it is released.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("actual")]
+        public double? Actual { get; set; } = default!;
+
+        /// <summary>
+        /// The previous release's figure.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("previous")]
+        public double? Previous { get; set; } = default!;
+
+        /// <summary>
+        /// The previous figure as revised with this release, when it was revised.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("revised")]
+        public double? Revised { get; set; } = default!;
+
+        /// <summary>
+        /// True when the event has a day but no time, such as a holiday.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("is_all_day")]
+        public bool? Is_all_day { get; set; } = default!;
+
+        /// <summary>
+        /// True when the time is not yet confirmed.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("is_tentative")]
+        public bool? Is_tentative { get; set; } = default!;
+
+        /// <summary>
+        /// True when the figure is a preliminary (flash) reading.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("is_preliminary")]
+        public bool? Is_preliminary { get; set; } = default!;
+
+        /// <summary>
+        /// When FinGraph first saw this occurrence, UTC.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("first_seen_at")]
+        public System.DateTimeOffset? First_seen_at { get; set; } = default!;
+
+        /// <summary>
+        /// When FinGraph first saw the released figure, UTC.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("actual_seen_at")]
+        public System.DateTimeOffset? Actual_seen_at { get; set; } = default!;
+
+        /// <summary>
+        /// Our impact: LOW, MEDIUM or HIGH; null when not yet classified.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("impact")]
+        public string? Impact { get; set; } = default!;
+
+        /// <summary>
+        /// How the figure compares with what was expected, for the currency: BIG_MISS, MISS, IN_LINE, BEAT or BIG_BEAT; null before the release or for an event with no side.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("surprise_band")]
+        public string? Surprise_band { get; set; } = default!;
+
+        /// <summary>
+        /// Forex pairs that carry this currency, for example EURUSD and USDJPY for USD.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("affected_symbols")]
+        public System.Collections.Generic.ICollection<string>? Affected_symbols { get; set; } = default!;
+
+        private System.Collections.Generic.IDictionary<string, object>? _additionalProperties;
+
+        [System.Text.Json.Serialization.JsonExtensionData]
+        public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
+        {
+            get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
+            set { _additionalProperties = value; }
+        }
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
     public partial class PubTaLevels
     {
 
@@ -3715,6 +3919,27 @@ namespace Fin.Graph
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("value")]
         public int? Value { get; set; } = default!;
+
+        private System.Collections.Generic.IDictionary<string, object>? _additionalProperties;
+
+        [System.Text.Json.Serialization.JsonExtensionData]
+        public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
+        {
+            get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
+            set { _additionalProperties = value; }
+        }
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class PubV1ItemOfPubCalEvent
+    {
+
+        /// <summary>
+        /// The returned object.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
+        public PubCalEvent? Data { get; set; } = default!;
 
         private System.Collections.Generic.IDictionary<string, object>? _additionalProperties;
 
@@ -4096,6 +4321,45 @@ namespace Fin.Graph
         /// </summary>
         [System.Text.Json.Serialization.JsonPropertyName("data")]
         public System.Collections.Generic.ICollection<PubV1Pattern>? Data { get; set; } = default!;
+
+        /// <summary>
+        /// Number of rows in data.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("count")]
+        public int? Count { get; set; } = default!;
+
+        private System.Collections.Generic.IDictionary<string, object>? _additionalProperties;
+
+        [System.Text.Json.Serialization.JsonExtensionData]
+        public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
+        {
+            get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
+            set { _additionalProperties = value; }
+        }
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class PubV1PageOfPubCalEvent
+    {
+
+        /// <summary>
+        /// Rows skipped before this page.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("offset")]
+        public int? Offset { get; set; } = default!;
+
+        /// <summary>
+        /// Maximum rows per page that was applied.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("limit")]
+        public int? Limit { get; set; } = default!;
+
+        /// <summary>
+        /// The returned rows.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
+        public System.Collections.Generic.ICollection<PubCalEvent>? Data { get; set; } = default!;
 
         /// <summary>
         /// Number of rows in data.
@@ -5230,6 +5494,39 @@ namespace Fin.Graph
 
         [System.Text.Json.Serialization.JsonPropertyName("Tp3")]
         public double? Tp3 { get; set; } = default!;
+
+        private System.Collections.Generic.IDictionary<string, object>? _additionalProperties;
+
+        [System.Text.Json.Serialization.JsonExtensionData]
+        public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
+        {
+            get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
+            set { _additionalProperties = value; }
+        }
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.7.1.0 (NJsonSchema v11.6.1.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class TaMarketZone
+    {
+
+        [System.Text.Json.Serialization.JsonPropertyName("Lo")]
+        public double? Lo { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Hi")]
+        public double? Hi { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("Swings")]
+        public int? Swings { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("FirstAt")]
+        public System.DateTimeOffset? FirstAt { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("LastAt")]
+        public System.DateTimeOffset? LastAt { get; set; } = default!;
+
+        [System.Text.Json.Serialization.JsonPropertyName("KnownAt")]
+        public System.DateTimeOffset? KnownAt { get; set; } = default!;
 
         private System.Collections.Generic.IDictionary<string, object>? _additionalProperties;
 

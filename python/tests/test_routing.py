@@ -33,6 +33,28 @@ def test_query_parameters_are_snake_case_keywords_with_wire_names(make_client: M
         "exchange": ["BINANCE"], "inExchange": ["true"], "size": ["10"], "page": ["2"]}
 
 
+def test_all_new_graph_routes_and_news_breaking_filter(make_client: MakeClient) -> None:
+    fin, transport = make_client(envelope([]))
+    fin.graph.v1.ta.indicators(syms="BTCUSDT", intv="1h")
+    assert path_of(transport.last) == "/v1/indicators"
+    fin.graph.v1.ta.levels(syms="BTCUSDT", intv="1h")
+    fin.graph.v1.ta.ratings(syms="BTCUSDT")
+    fin.graph.v1.ta.ta_reading_list(syms="BTCUSDT")
+    fin.graph.v1.ta.ta_reading_view("BTCUSDT")
+    fin.graph.v1.signals.pattern_candles_list()
+    fin.graph.v1.signals.chart_detections(sym="BTCUSDT")
+    fin.graph.v1.signals.chart_stats()
+    fin.graph.v1.signals.pattern_detections_list(syms="BTCUSDT")
+    fin.graph.v1.signals.pattern_stats_list()
+    fin.graph.v1.calendar.list(limit=10)
+    assert path_of(transport.last) == "/v1/calendar"
+    fin.graph.v1.calendar.view("event-1")
+    assert path_of(transport.last) == "/v1/calendar/event-1"
+    fin.news.news.list(syms="AAPL", breaking=True)
+    assert path_of(transport.last) == "/api/news"
+    assert query_of(transport.last) == {"syms": ["AAPL"], "breaking": ["true"]}
+
+
 def test_list_filters_are_plain_query_values_and_no_qry_parameter(make_client: MakeClient) -> None:
     fin, transport = make_client(envelope([], paging={"pageNo": 1, "pageCount": 1}))
     fin.news.news.list(syms="AAPL,MSFT", sort="-published", page=2, size=10, q=None)

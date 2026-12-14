@@ -144,12 +144,12 @@ public sealed class ServiceTests
 
         await fin.Graph.Assets.ListAsync(exchange: "BINANCE", canTrade: false, size: 25);
         await fin.Graph.V1.Quotes.RealtimeAsync("BTCUSDT", market: "crypto");
-        await fin.News.News.ListAsync(since: new DateTimeOffset(2026, 11, 1, 8, 0, 0, TimeSpan.FromHours(8)));
+        await fin.News.News.ListAsync(since: new DateTimeOffset(2026, 11, 1, 8, 0, 0, TimeSpan.FromHours(8)), breaking: true);
         await fin.Graph.Markets.EqtUsaAsync(syms: "NVDA,MSFT", sort: "-chg1d");
 
         Assert.Equal("?exchange=BINANCE&canTrade=false&size=25", handler.Requests[0].RequestUri!.Query);
         Assert.Equal("?market=crypto", handler.Requests[1].RequestUri!.Query);
-        Assert.Equal("?since=2026-11-01T00%3A00%3A00.0000000%2B00%3A00", handler.Requests[2].RequestUri!.Query);
+        Assert.Equal("?since=2026-11-01T00%3A00%3A00.0000000%2B00%3A00&breaking=true", handler.Requests[2].RequestUri!.Query);
         Assert.Equal("/api/markets/eqtusa", handler.Requests[3].RequestUri!.AbsolutePath);
         Assert.Equal("NVDA,MSFT", Query(handler.Requests[3], "syms"));
         Assert.Equal("-chg1d", Query(handler.Requests[3], "sort"));
@@ -175,12 +175,15 @@ public sealed class ServiceTests
     public async Task TheWholeDocumentedReplyIsReturnedNotJustItsData()
     {
         var handler = new Recorder(_ => Json(HttpStatusCode.OK,
-            "{\"data\":[{\"Id\":\"c1\"}],\"paging\":{\"pageNo\":1,\"pageSize\":10,\"pageCount\":1,\"resCount\":1},\"code\":200,\"isOk\":true,\"errors\":[]}"));
+            "{\"data\":[{\"Id\":\"c1\",\"Breaking\":true,\"BreakingAtUtc\":\"2026-12-14T10:00:00Z\",\"BreakingSymbols\":[\"AAPL\"]}],\"paging\":{\"pageNo\":1,\"pageSize\":10,\"pageCount\":1,\"resCount\":1},\"code\":200,\"isOk\":true,\"errors\":[]}"));
         using var fin = NewClient(AllServices(), handler);
 
         var reply = await fin.News.News.ListAsync();
 
-        Assert.Equal("c1", reply.Data!.Single().Id);
+        var article = reply.Data!.Single();
+        Assert.Equal("c1", article.Id);
+        Assert.True(article.Breaking);
+        Assert.Equal("AAPL", article.BreakingSymbols!.Single());
         Assert.Equal(1, reply.Paging!.ResCount);
         Assert.True(reply.IsOk);
     }
@@ -197,6 +200,34 @@ public sealed class ServiceTests
         Assert.Equal("A", reply.Data!.Single().Sym);
         Assert.Equal(["NOPE"], reply.NotFound);
         Assert.Equal(1, reply.Paging!.ResCount);
+    }
+
+    [Fact]
+    public async Task EveryNewFinGraphPublicOperationUsesItsDocumentedRoute()
+    {
+        var handler = new Recorder(request => Json(HttpStatusCode.OK,
+            request.RequestUri!.AbsolutePath.EndsWith("event-1", StringComparison.Ordinal) ||
+            request.RequestUri.AbsolutePath == "/v1/ta/BTCUSDT"
+                ? "{\"data\":{},\"isOk\":true}" : "{\"data\":[],\"isOk\":true}"));
+        using var fin = NewClient(AllServices(), handler);
+
+        await fin.Graph.V1.Ta.IndicatorsAsync(syms: "BTCUSDT", intv: "1h");
+        await fin.Graph.V1.Ta.LevelsAsync(syms: "BTCUSDT", intv: "1h");
+        await fin.Graph.V1.Ta.RatingsAsync(syms: "BTCUSDT");
+        await fin.Graph.V1.Ta.TaReadingListAsync(syms: "BTCUSDT");
+        await fin.Graph.V1.Ta.TaReadingViewAsync("BTCUSDT");
+        await fin.Graph.V1.Signals.PatternCandlesListAsync();
+        await fin.Graph.V1.Signals.ChartDetectionsAsync(sym: "BTCUSDT");
+        await fin.Graph.V1.Signals.ChartStatsAsync();
+        await fin.Graph.V1.Signals.PatternDetectionsListAsync(syms: "BTCUSDT");
+        await fin.Graph.V1.Signals.PatternStatsListAsync();
+        await fin.Graph.V1.Calendar.ListAsync(limit: 10);
+        await fin.Graph.V1.Calendar.ViewAsync("event-1");
+
+        Assert.Equal(["/v1/indicators", "/v1/levels", "/v1/ratings", "/v1/ta", "/v1/ta/BTCUSDT",
+            "/v1/patterns/candles", "/v1/patterns/charts/detections", "/v1/patterns/charts/stats",
+            "/v1/patterns/detections", "/v1/patterns/stats", "/v1/calendar", "/v1/calendar/event-1"],
+            handler.Requests.Select(r => r.RequestUri!.AbsolutePath));
     }
 
     // ---- refusals

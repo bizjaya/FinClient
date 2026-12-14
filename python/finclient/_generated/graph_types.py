@@ -862,6 +862,29 @@ class DtoTaMarketRatings(TypedDict, total=False):
     Status: Optional[str]
     Reason: Optional[str]
 
+class DtoTaMarketState(TypedDict, total=False):
+    Lane: Optional[str]
+    Symbol: Optional[str]
+    SourceId: Optional[str]
+    Tf: Optional[str]
+    Ver: Optional[str]
+    State: Optional[str]
+    StateSince: str
+    StateBars: int
+    ShockReason: Optional[str]
+    BarCloseTime: str
+    ComputedAt: str
+    ValidUntil: str
+    Adx: Optional[float]
+    Er: Optional[float]
+    Atr: Optional[float]
+    H4Dir: Optional[str]
+    Support: Optional["TaMarketZone"]
+    Resistance: Optional["TaMarketZone"]
+    RangeValid: bool
+    RangeWidth: Optional[float]
+    RangeId: Optional[str]
+
 class DtoTaSymbolReading(TypedDict, total=False):
     Lane: Optional[str]
     Symbol: Optional[str]
@@ -874,6 +897,7 @@ class DtoTaSymbolReading(TypedDict, total=False):
     MarketRatings: Optional["DtoTaMarketRatings"]
     Patterns: Optional["TaPatterns"]
     News: Optional["TaNews"]
+    MarketState: Optional["DtoTaMarketState"]
     Id: Optional[str]
     CkSm: Optional[str]
     CrBy: Optional[str]
@@ -912,6 +936,46 @@ PatDirection = Literal["BULLISH", "BEARISH", "NEUTRAL", "CONTEXT"]
 PatFamily = Literal["TREND", "REVERSAL", "CONTINUATION", "EVENT", "VOLUME", "STRUCTURE", "WAVE", "COMPOSITE", "GAP", "DATA"]
 
 PatTfBias = Literal["INTRADAY", "SWING", "MACRO"]
+
+class PubCalEvent(TypedDict, total=False):
+    occurrence_key: Optional[str]
+    """Stable key of this occurrence; pass it to the calendar event call."""
+    name: Optional[str]
+    """Event name as the source publishes it, for example Consumer Price Index (MoM)."""
+    date_utc: Optional[str]
+    """Scheduled release time, UTC. For an all-day event, the day at 00:00 UTC."""
+    country_code: Optional[str]
+    """ISO country code of the releasing country or area, for example US or EU."""
+    currency_code: Optional[str]
+    """Currency the event moves, for example USD."""
+    period: Optional[str]
+    """Period the figure covers, for example Nov."""
+    unit: Optional[str]
+    """Unit of actual, previous and revised: %, count, or a currency code for an amount."""
+    actual: Optional[float]
+    """Released figure; null until it is released."""
+    previous: Optional[float]
+    """The previous release's figure."""
+    revised: Optional[float]
+    """The previous figure as revised with this release, when it was revised."""
+    is_all_day: Optional[bool]
+    """True when the event has a day but no time, such as a holiday."""
+    is_tentative: Optional[bool]
+    """True when the time is not yet confirmed."""
+    is_preliminary: Optional[bool]
+    """True when the figure is a preliminary (flash) reading."""
+    first_seen_at: str
+    """When FinGraph first saw this occurrence, UTC."""
+    actual_seen_at: Optional[str]
+    """When FinGraph first saw the released figure, UTC."""
+    impact: Optional[str]
+    """Our impact: LOW, MEDIUM or HIGH; null when not yet classified."""
+    surprise_band: Optional[str]
+    """How the figure compares with what was expected, for the currency: BIG_MISS, MISS, IN_LINE, BEAT
+    or BIG_BEAT; null before the release or for an event with no side.
+    """
+    affected_symbols: Optional[List[str]]
+    """Forex pairs that carry this currency, for example EURUSD and USDJPY for USD."""
 
 class PubTaLevels(TypedDict, total=False):
     SYM: Optional[str]
@@ -978,6 +1042,10 @@ class PubV1Exchange(TypedDict, total=False):
     """Exchange name, for example BINANCE."""
     value: int
     """Numeric value of the exchange."""
+
+class PubV1ItemOfPubCalEvent(TypedDict, total=False):
+    data: Optional["PubCalEvent"]
+    """The returned object."""
 
 class PubV1ItemOfPubV1Asset(TypedDict, total=False):
     data: Optional["PubV1Asset"]
@@ -1059,6 +1127,16 @@ class PubV1ListOfPubV1Exchange(TypedDict, total=False):
 
 class PubV1ListOfPubV1Pattern(TypedDict, total=False):
     data: Optional[List["PubV1Pattern"]]
+    """The returned rows."""
+    count: int
+    """Number of rows in data."""
+
+class PubV1PageOfPubCalEvent(TypedDict, total=False):
+    offset: int
+    """Rows skipped before this page."""
+    limit: int
+    """Maximum rows per page that was applied."""
+    data: Optional[List["PubCalEvent"]]
     """The returned rows."""
     count: int
     """Number of rows in data."""
@@ -1351,6 +1429,14 @@ class TaLevels(TypedDict, total=False):
     Tp2: float
     Tp2Snapped: bool
     Tp3: float
+
+class TaMarketZone(TypedDict, total=False):
+    Lo: float
+    Hi: float
+    Swings: int
+    FirstAt: str
+    LastAt: str
+    KnownAt: str
 
 class TaMood(TypedDict, total=False):
     Day: str

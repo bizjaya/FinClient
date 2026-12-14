@@ -128,15 +128,37 @@ describe("the two surfaces", () => {
     expect(seen[2]!.url.searchParams.get("sort")).toBe("-chg1d");
   });
 
+  it("exposes every new typed FinGraph public operation", async () => {
+    const { seen, fetch } = recorder(ok({ data: [], isOk: true }));
+    const fin = clientFor(fetch);
+    await fin.graph.v1.ta.indicators({ syms: "BTCUSDT", intv: "1h" });
+    await fin.graph.v1.ta.levels({ syms: "BTCUSDT", intv: "1h" });
+    await fin.graph.v1.ta.ratings({ syms: "BTCUSDT" });
+    await fin.graph.v1.ta.taReadingList({ syms: "BTCUSDT" });
+    await fin.graph.v1.ta.taReadingView("BTCUSDT");
+    await fin.graph.v1.signals.patternCandlesList();
+    await fin.graph.v1.signals.chartDetections({ sym: "BTCUSDT" });
+    await fin.graph.v1.signals.chartStats();
+    await fin.graph.v1.signals.patternDetectionsList({ syms: "BTCUSDT" });
+    await fin.graph.v1.signals.patternStatsList();
+    await fin.graph.v1.calendar.list({ limit: 10 });
+    await fin.graph.v1.calendar.view("event-1");
+    expect(seen.map(x => x.url.pathname)).toEqual([
+      "/v1/indicators", "/v1/levels", "/v1/ratings", "/v1/ta", "/v1/ta/BTCUSDT",
+      "/v1/patterns/candles", "/v1/patterns/charts/detections", "/v1/patterns/charts/stats",
+      "/v1/patterns/detections", "/v1/patterns/stats", "/v1/calendar", "/v1/calendar/event-1",
+    ]);
+  });
+
   it("sends list filters as plain query values and no qry parameter", async () => {
     const { seen, fetch } = recorder(ok({ data: [], paging: { pageNo: 1, pageCount: 1 }, isOk: true }));
     const fin = clientFor(fetch);
 
-    await fin.news.news.list({ syms: "AAPL,MSFT", sort: "-published", page: 2, size: 10, q: undefined });
+    await fin.news.news.list({ syms: "AAPL,MSFT", sort: "-published", page: 2, size: 10, breaking: true, q: undefined });
     await fin.social.v1.posts.posts({ syms: "BTC", stance: "bull" });
 
     expect(seen[0]!.url.pathname).toBe("/api/news");
-    expect(seen[0]!.url.search).toBe("?syms=AAPL%2CMSFT&sort=-published&page=2&size=10");
+    expect(seen[0]!.url.search).toBe("?syms=AAPL%2CMSFT&sort=-published&page=2&size=10&breaking=true");
     expect(seen[1]!.url.pathname).toBe("/v1/posts");
     expect(seen[1]!.url.searchParams.has("qry")).toBe(false);
     expect(seen[1]!.url.searchParams.get("stance")).toBe("bull");
@@ -152,13 +174,14 @@ describe("the two surfaces", () => {
   });
 
   it("returns the whole documented reply, not just its data", async () => {
-    const body = { data: [{ Id: 1 }], paging: { pageNo: 1, pageSize: 10, pageCount: 1, resCount: 1 }, code: 200, isOk: true, errors: [] };
+    const body = { data: [{ Id: "n1", Breaking: true, BreakingAtUtc: "2026-12-14T10:00:00Z", BreakingSymbols: ["AAPL"] }], paging: { pageNo: 1, pageSize: 10, pageCount: 1, resCount: 1 }, code: 200, isOk: true, errors: [] };
     const { fetch } = recorder(ok(body));
     const fin = clientFor(fetch);
 
     const reply = await fin.news.news.list();
 
     expect(reply).toEqual(body);
+    expect(reply.data?.[0]?.BreakingSymbols).toEqual(["AAPL"]);
   });
 
   it("returns a /v1 reply as it is, with the symbols a lookup did not find", async () => {

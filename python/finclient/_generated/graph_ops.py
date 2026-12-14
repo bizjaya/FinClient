@@ -1206,6 +1206,62 @@ class AssetsV1(rt.Group):
         )
 
 
+class CalendarV1(rt.Group):
+    """Calendar operations under ``/v1``."""
+
+    def list(
+        self,
+        *,
+        from_: Optional[str] = None,
+        to: Optional[str] = None,
+        currencies: Optional[str] = None,
+        impact: Optional[str] = None,
+        offset: Optional[int] = None,
+        limit: Optional[int] = None,
+    ) -> List[t.PubCalEvent]:
+        """Economic calendar
+
+        Scheduled economic events with released figures, our impact and surprise band, observation
+        times and affected forex symbols. Consensus and source labels are internal.
+
+        ``GET /v1/calendar``. Included in paid plans (package tiers 1, 2, 3, 4).
+
+        Args:
+            from_: Inclusive ISO UTC date or timestamp. Defaults to today at 00:00 UTC.
+            to: Exclusive ISO UTC date or timestamp. Defaults to seven days after from; the range is
+                at most 31 days.
+            currencies: Comma-separated currency codes, for example USD,EUR. Omit for all
+                currencies.
+            impact: Minimum impact: LOW, MEDIUM or HIGH. Omit for every classification, including
+                unknown.
+            offset: Rows skipped, starting at 0.
+            limit: Rows per page, from 1 to 200. Defaults to 100.
+
+        Returns: the rows.
+        """
+        return self._service.data(
+            "GET", "/v1/calendar", auth="key",
+            query=[("from", from_), ("to", to), ("currencies", currencies), ("impact", impact), ("offset", offset), ("limit", limit)],
+        )
+
+    def view(self, occurrence_key: str) -> t.PubCalEvent:
+        """Calendar event
+
+        One economic calendar occurrence by its stable key, with released figures, our
+        classifications and affected symbols.
+
+        ``GET /v1/calendar/{occurrenceKey}``. Included in paid plans (package tiers 1, 2, 3, 4).
+
+        Args:
+            occurrence_key: Exact stable occurrence key supplied by the calendar list.
+
+        Returns: the result.
+        """
+        return self._service.data(
+            "GET", f"/v1/calendar/{rt.seg(occurrence_key)}", auth="key",
+        )
+
+
 class MarketsV1(rt.Group):
     """Markets operations under ``/v1``."""
 
@@ -2518,6 +2574,7 @@ class GraphV1Groups:
 
     def __init__(self, service: rt.Service) -> None:
         self.assets = AssetsV1(service)
+        self.calendar = CalendarV1(service)
         self.markets = MarketsV1(service)
         self.quotes = QuotesV1(service)
         self.record = RecordV1(service)

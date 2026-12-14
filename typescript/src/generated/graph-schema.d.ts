@@ -544,6 +544,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Economic calendar
+         * @description Scheduled economic events with released figures, our impact and surprise band, observation times and affected forex symbols. Consensus and source labels are internal.
+         */
+        get: operations["Pub_CalendarController_List"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/calendar/{occurrenceKey}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Calendar event
+         * @description One economic calendar occurrence by its stable key, with released figures, our classifications and affected symbols.
+         */
+        get: operations["Pub_CalendarController_View"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/indicators": {
         parameters: {
             query?: never;
@@ -2418,6 +2458,38 @@ export interface components {
             Status?: string | null;
             Reason?: string | null;
         };
+        DtoTaMarketState: {
+            Lane?: string | null;
+            Symbol?: string | null;
+            SourceId?: string | null;
+            Tf?: string | null;
+            Ver?: string | null;
+            State?: string | null;
+            /** Format: date-time */
+            StateSince?: string;
+            /** Format: int32 */
+            StateBars?: number;
+            ShockReason?: string | null;
+            /** Format: date-time */
+            BarCloseTime?: string;
+            /** Format: date-time */
+            ComputedAt?: string;
+            /** Format: date-time */
+            ValidUntil?: string;
+            /** Format: double */
+            Adx?: number | null;
+            /** Format: double */
+            Er?: number | null;
+            /** Format: double */
+            Atr?: number | null;
+            H4Dir?: string | null;
+            Support?: components["schemas"]["TaMarketZone"] | null;
+            Resistance?: components["schemas"]["TaMarketZone"] | null;
+            RangeValid?: boolean;
+            /** Format: double */
+            RangeWidth?: number | null;
+            RangeId?: string | null;
+        };
         DtoTaSymbolReading: {
             Lane?: string | null;
             Symbol?: string | null;
@@ -2433,6 +2505,7 @@ export interface components {
             MarketRatings?: components["schemas"]["DtoTaMarketRatings"] | null;
             Patterns?: components["schemas"]["TaPatterns"] | null;
             News?: components["schemas"]["TaNews"] | null;
+            MarketState?: components["schemas"]["DtoTaMarketState"] | null;
             Id?: string | null;
             CkSm?: string | null;
             CrBy?: string | null;
@@ -2476,6 +2549,53 @@ export interface components {
         PatFamily: "TREND" | "REVERSAL" | "CONTINUATION" | "EVENT" | "VOLUME" | "STRUCTURE" | "WAVE" | "COMPOSITE" | "GAP" | "DATA";
         /** @enum {string} */
         PatTfBias: "INTRADAY" | "SWING" | "MACRO";
+        PubCalEvent: {
+            /** @description Stable key of this occurrence; pass it to the calendar event call. */
+            occurrence_key?: string | null;
+            /** @description Event name as the source publishes it, for example Consumer Price Index (MoM). */
+            name?: string | null;
+            /**
+             * Format: date-time
+             * @description Scheduled release time, UTC. For an all-day event, the day at 00:00 UTC.
+             */
+            date_utc?: string | null;
+            /** @description ISO country code of the releasing country or area, for example US or EU. */
+            country_code?: string | null;
+            /** @description Currency the event moves, for example USD. */
+            currency_code?: string | null;
+            /** @description Period the figure covers, for example Nov. */
+            period?: string | null;
+            /** @description Unit of actual, previous and revised: %, count, or a currency code for an amount. */
+            unit?: string | null;
+            /** @description Released figure; null until it is released. */
+            actual?: number | null;
+            /** @description The previous release's figure. */
+            previous?: number | null;
+            /** @description The previous figure as revised with this release, when it was revised. */
+            revised?: number | null;
+            /** @description True when the event has a day but no time, such as a holiday. */
+            is_all_day?: boolean | null;
+            /** @description True when the time is not yet confirmed. */
+            is_tentative?: boolean | null;
+            /** @description True when the figure is a preliminary (flash) reading. */
+            is_preliminary?: boolean | null;
+            /**
+             * Format: date-time
+             * @description When FinGraph first saw this occurrence, UTC.
+             */
+            first_seen_at?: string;
+            /**
+             * Format: date-time
+             * @description When FinGraph first saw the released figure, UTC.
+             */
+            actual_seen_at?: string | null;
+            /** @description Our impact: LOW, MEDIUM or HIGH; null when not yet classified. */
+            impact?: string | null;
+            /** @description How the figure compares with what was expected, for the currency: BIG_MISS, MISS, IN_LINE, BEAT or BIG_BEAT; null before the release or for an event with no side. */
+            surprise_band?: string | null;
+            /** @description Forex pairs that carry this currency, for example EURUSD and USDJPY for USD. */
+            affected_symbols?: string[] | null;
+        };
         PubTaLevels: {
             SYM?: string | null;
             SVRNAME?: string | null;
@@ -2560,6 +2680,10 @@ export interface components {
              * @description Numeric value of the exchange.
              */
             value?: number;
+        };
+        PubV1ItemOfPubCalEvent: {
+            /** @description The returned object. */
+            data?: components["schemas"]["PubCalEvent"] | null;
         };
         PubV1ItemOfPubV1Asset: {
             /** @description The returned object. */
@@ -2675,6 +2799,25 @@ export interface components {
         PubV1ListOfPubV1Pattern: {
             /** @description The returned rows. */
             data?: components["schemas"]["PubV1Pattern"][] | null;
+            /**
+             * Format: int32
+             * @description Number of rows in data.
+             */
+            count?: number;
+        };
+        PubV1PageOfPubCalEvent: {
+            /**
+             * Format: int32
+             * @description Rows skipped before this page.
+             */
+            offset?: number;
+            /**
+             * Format: int32
+             * @description Maximum rows per page that was applied.
+             */
+            limit?: number;
+            /** @description The returned rows. */
+            data?: components["schemas"]["PubCalEvent"][] | null;
             /**
              * Format: int32
              * @description Number of rows in data.
@@ -3070,6 +3213,20 @@ export interface components {
             Tp2Snapped?: boolean;
             /** Format: double */
             Tp3?: number;
+        };
+        TaMarketZone: {
+            /** Format: double */
+            Lo?: number;
+            /** Format: double */
+            Hi?: number;
+            /** Format: int32 */
+            Swings?: number;
+            /** Format: date-time */
+            FirstAt?: string;
+            /** Format: date-time */
+            LastAt?: string;
+            /** Format: date-time */
+            KnownAt?: string;
         };
         TaMood: {
             /** Format: date-time */
@@ -4939,6 +5096,134 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PubV1ItemOfPubV1Asset"];
+                };
+            };
+            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+        };
+    };
+    Pub_CalendarController_List: {
+        parameters: {
+            query?: {
+                /** @description Inclusive ISO UTC date or timestamp. Defaults to today at 00:00 UTC. */
+                from?: string;
+                /** @description Exclusive ISO UTC date or timestamp. Defaults to seven days after from; the range is at most 31 days. */
+                to?: string;
+                /** @description Comma-separated currency codes, for example USD,EUR. Omit for all currencies. */
+                currencies?: string;
+                /** @description Minimum impact: LOW, MEDIUM or HIGH. Omit for every classification, including unknown. */
+                impact?: string;
+                /** @description Rows skipped, starting at 0. */
+                offset?: number;
+                /** @description Rows per page, from 1 to 200. Defaults to 100. */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PubV1PageOfPubCalEvent"];
+                };
+            };
+            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+        };
+    };
+    Pub_CalendarController_View: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Exact stable occurrence key supplied by the calendar list. */
+                occurrenceKey: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PubV1ItemOfPubCalEvent"];
                 };
             };
             /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */

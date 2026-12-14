@@ -79,4 +79,10 @@ client = FinClient(news=ServiceOptions(api_key="your-key"))
 articles = client.news.v1.news.all(pageSize=10)
 ```
 
+The FinNews list operations accept `breaking=True` to filter to breaking news:
+
+```python
+articles = client.news.news.list(syms="AAPL", breaking=True)
+```
+
 See spec/README.md for regeneration.

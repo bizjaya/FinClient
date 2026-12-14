@@ -1220,6 +1220,44 @@ export class GraphV1AssetsResource {
   }
 }
 
+/** FinGraph Calendar: the plan-included /v1 operations. */
+export class GraphV1CalendarResource {
+  constructor(private readonly http: FinHttpTransport) {}
+
+  /**
+   * Economic calendar. Scheduled economic events with released figures, our impact and surprise band, observation
+   * times and affected forex symbols. Consensus and source labels are internal. GET /v1/calendar. Included in paid
+   * plans, for package tiers 1, 2, 3, 4.
+   */
+  async list(query: {
+    /** Inclusive ISO UTC date or timestamp. Defaults to today at 00:00 UTC. */
+    from?: string;
+    /**
+     * Exclusive ISO UTC date or timestamp. Defaults to seven days after from; the range is at most 31
+     * days.
+     */
+    to?: string;
+    /** Comma-separated currency codes, for example USD,EUR. Omit for all currencies. */
+    currencies?: string;
+    /** Minimum impact: LOW, MEDIUM or HIGH. Omit for every classification, including unknown. */
+    impact?: string;
+    /** Rows skipped, starting at 0. */
+    offset?: number;
+    /** Rows per page, from 1 to 200. Defaults to 100. */
+    limit?: number;
+  } = {}, options: FinRequestOptions = {}): Promise<S["PubV1PageOfPubCalEvent"]> {
+    return this.http.call("GET", "v1/calendar", { query }, options);
+  }
+
+  /**
+   * Calendar event. One economic calendar occurrence by its stable key, with released figures, our classifications
+   * and affected symbols. GET /v1/calendar/{occurrenceKey}. Included in paid plans, for package tiers 1, 2, 3, 4.
+   */
+  async view(occurrenceKey: string, options: FinRequestOptions = {}): Promise<S["PubV1ItemOfPubCalEvent"]> {
+    return this.http.call("GET", `v1/calendar/${pathSegment(occurrenceKey)}`, {  }, options);
+  }
+}
+
 /** FinGraph Markets: the plan-included /v1 operations. */
 export class GraphV1MarketsResource {
   constructor(private readonly http: FinHttpTransport) {}
@@ -2455,6 +2493,7 @@ export class GraphV1TicksResource {
 /** FinGraph's /v1 operations, included in paid plans and gated by package tier. */
 export class FinGraphV1 {
   readonly assets: GraphV1AssetsResource;
+  readonly calendar: GraphV1CalendarResource;
   readonly markets: GraphV1MarketsResource;
   readonly quotes: GraphV1QuotesResource;
   readonly record: GraphV1RecordResource;
@@ -2467,6 +2506,7 @@ export class FinGraphV1 {
 
   constructor(http: FinHttpTransport) {
     this.assets = new GraphV1AssetsResource(http);
+    this.calendar = new GraphV1CalendarResource(http);
     this.markets = new GraphV1MarketsResource(http);
     this.quotes = new GraphV1QuotesResource(http);
     this.record = new GraphV1RecordResource(http);

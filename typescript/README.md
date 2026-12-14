@@ -65,6 +65,7 @@ await foreach (var article in fin.News.News.ListItemsAsync(syms: "AAPL"))
 
 ```ts
 const page = await fin.news.news.list({ syms: "AAPL,MSFT", sort: "-published", page: 1, size: 20 });
+const breaking = await fin.news.news.list({ syms: "AAPL", breaking: true });
 for await (const article of fin.news.news.listItems({ syms: "AAPL" })) console.log(article.Title);
 ```
 
