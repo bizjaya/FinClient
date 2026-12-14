@@ -1,5 +1,4 @@
 using System.Net.Http;
-using Fin.Copy;
 using Fin.Graph;
 using Fin.News;
 using Fin.Social;
@@ -7,19 +6,13 @@ using Fin.Social;
 namespace Fin;
 
 /// <summary>
-/// The client for the Fin services' public APIs: <see cref="Copy"/> reaches FinCopy, <see cref="Graph"/> FinGraph,
-/// <see cref="News"/> FinNews and <see cref="Social"/> FinSocial. Create one per set of API keys and reuse it; it is safe
-/// to share between threads. A service whose key was not given throws a clear error when you first call it.
+/// FinGraph, FinNews and FinSocial public API client.
 /// </summary>
 public sealed class FinClient : IDisposable
 {
     private readonly HttpClient _http;
     private readonly bool _ownsHttp;
     private readonly List<FinHttpTransport> _serviceTransports = new();
-    internal FinHttpTransport Transport { get; }
-
-    /// <summary>FinCopy: accounts, orders, the change feed and webhooks.</summary>
-    public FinCopyResource Copy { get; }
 
     /// <summary>FinGraph: market data, tickers, signals and statistics.</summary>
     public FinGraphResource Graph { get; }
@@ -37,25 +30,22 @@ public sealed class FinClient : IDisposable
     public FinClient(FinClientOptions options, HttpMessageHandler? handler)
     {
         if (options is null) throw new ArgumentNullException(nameof(options));
+        options.Validate();
         _http = CreateOwnedClient(handler);
         _ownsHttp = true;
-        Transport = new FinHttpTransport(_http, options);
-        Copy = new FinCopyResource(Transport);
         (Graph, News, Social) = CreateServices(_http, options);
     }
 
     /// <summary>
-    /// Creates a client around a caller-owned <see cref="HttpClient"/>, which it never disposes. Set <see cref="FinClientOptions.ApiKey"/>
-    /// for API-key access, or configure this client to send the signed-in member session cookie. That client's own
+    /// Creates a client around a caller-owned <see cref="HttpClient"/>, which it never disposes. Configure the service API keys in the options. That client's own
     /// <see cref="HttpClient.Timeout"/> applies as well as <see cref="FinClientOptions.Timeout"/>.
     /// </summary>
     public FinClient(FinClientOptions options, HttpClient httpClient)
     {
         if (options is null) throw new ArgumentNullException(nameof(options));
+        options.Validate();
         _http = httpClient ?? throw new ArgumentNullException(nameof(httpClient));
         _ownsHttp = false;
-        Transport = new FinHttpTransport(_http, options, allowSession: true);
-        Copy = new FinCopyResource(Transport);
         (Graph, News, Social) = CreateServices(_http, options);
     }
 
@@ -77,7 +67,6 @@ public sealed class FinClient : IDisposable
     /// <summary>Replaces the wait between retries on every service, so tests run without real delays.</summary>
     internal void SetDelay(Func<TimeSpan, CancellationToken, Task> delay)
     {
-        Transport.Delay = delay;
         foreach (var transport in _serviceTransports) transport.Delay = delay;
     }
 

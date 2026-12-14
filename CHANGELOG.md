@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.20.0 (2026-12-14)
+
+- Breaking split: TradePlex accounts, orders, SSE, webhooks and DTOs moved to TradePlexClient (NuGet), @bizjaya/tradeplexclient (npm) and tradeplexclient (PyPI). No aliases or re-exports remain.
+- Top-level TradePlex key/host options removed. Configure Graph, News and Social separately.
+- Refreshed FinGraph, FinNews and FinSocial public specs and regenerated all three languages.
+- FinGraph: remove `/api/ohlcv/*` and `/v1/ohlcv/*` methods (TP543 Q966-A). The public SDK includes typed TA, levels,
+  ratings, candle and chart pattern, and calendar methods. Market and screener models carry `Fresh`, `TAStatus`,
+  `TATrendStatus`, `DataAsOf` and `WindowSeconds`; `SumVal`, `MavVal` and `OscVal` are removed from affected DTOs.
+- FinNews: news lists accept the optional `breaking` filter; `NewsItem` and `NewsDetail` include `Breaking`,
+  `BreakingAtUtc` and `BreakingSymbols`.
+
 ## 0.19.0 (2026-12-05)
 
 - Breaking enum rename: FinCopy AMode method 5 is FIXD (fixed risk/reward) in the specification and all three SDKs. Update callers from FIRR to FIXD; its numeric identity remains 5. No alias is retained.

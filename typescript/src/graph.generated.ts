@@ -618,49 +618,6 @@ export class GraphMarketsResource {
   }
 }
 
-/** FinGraph Ohlcv: the credit-charged /api operations. */
-export class GraphOhlcvResource {
-  constructor(private readonly http: FinHttpTransport) {}
-
-  /**
-   * Batch OHLCV. Coming soon: candles for several symbols in one call. This endpoint is not available yet and
-   * answers 501 Not Implemented until it is built. GET /api/ohlcv/batch. Charged 1 credit per call.
-   */
-  async batch(query: {
-    /** Comma-separated trading symbols, for example BTCUSDT,ETHUSDT. */
-    symbols?: string;
-    /** Candle interval, for example 1d. Default 1d. */
-    timeframe?: string;
-  } = {}, options: FinRequestOptions = {}): Promise<S["ResPonseOfObject"]> {
-    return this.http.call("GET", "api/ohlcv/batch", { query }, options);
-  }
-
-  /**
-   * OHLCV candles. Coming soon: candles for one symbol over a time range. This endpoint is not available yet and
-   * answers 501 Not Implemented until it is built. GET /api/ohlcv/{symbol}. Charged 1 credit per call.
-   */
-  async view(symbol: string, query: {
-    /** Candle interval, for example 1d. Default 1d. */
-    timeframe?: string;
-    /** Start of the time range, ISO 8601 in UTC. */
-    from?: string;
-    /** End of the time range, ISO 8601 in UTC. */
-    to?: string;
-    /** Maximum number of candles to return. Default 100. */
-    limit?: number;
-  } = {}, options: FinRequestOptions = {}): Promise<S["ResPonseOfObject"]> {
-    return this.http.call("GET", `api/ohlcv/${pathSegment(symbol)}`, { query }, options);
-  }
-
-  /**
-   * Realtime OHLCV. Coming soon: the latest candle for one symbol. This endpoint is not available yet and answers
-   * 501 Not Implemented until it is built. GET /api/ohlcv/{symbol}/realtime. Charged 1 credit per call.
-   */
-  async realtime(symbol: string, options: FinRequestOptions = {}): Promise<S["ResPonseOfObject"]> {
-    return this.http.call("GET", `api/ohlcv/${pathSegment(symbol)}/realtime`, {  }, options);
-  }
-}
-
 /** FinGraph Record: the credit-charged /api operations. */
 export class GraphRecordResource {
   constructor(private readonly http: FinHttpTransport) {}
@@ -1136,16 +1093,18 @@ export class GraphTicksResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
-   * Ticks: crypto pairs. Latest price of every crypto pair, one entry per exchange and symbol, with the time the
-   * snapshot was taken. GET /api/ticks/dax. Charged 1 credit per call.
+   * Ticks: crypto pairs. Latest cached price of every crypto pair, one entry per exchange and symbol. AsofUnixMs is
+   * when this cache was last written from its source, or 0 if unknown. GET /api/ticks/dax. Charged 1 credit per
+   * call.
    */
   async dax(options: FinRequestOptions = {}): Promise<S["ResPonseOfDtoTickBatch"]> {
     return this.http.call("GET", "api/ticks/dax", {  }, options);
   }
 
   /**
-   * Ticks: US stocks. Latest price of every US stock, one entry per symbol, as [price, time in Unix seconds], with
-   * the time the snapshot was taken. GET /api/ticks/eqtusa. Charged 1 credit per call.
+   * Ticks: US stocks. Latest cached price of every US stock, one entry per symbol, as [price, time in Unix seconds].
+   * AsofUnixMs is when this cache was last written from its source, or 0 if unknown. GET /api/ticks/eqtusa. Charged
+   * 1 credit per call.
    */
   async eqtUsa(options: FinRequestOptions = {}): Promise<S["ResPonseOfDtoPxTickBatch"]> {
     return this.http.call("GET", "api/ticks/eqtusa", {  }, options);
@@ -1153,7 +1112,8 @@ export class GraphTicksResource {
 
   /**
    * Ticks: forex. Latest bid and ask of every forex and CFD instrument the data terminals report, one entry per
-   * symbol, with the time of each quote and of the snapshot. GET /api/ticks/fxs. Charged 1 credit per call.
+   * symbol, with each quote time. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.
+   * GET /api/ticks/fxs. Charged 1 credit per call.
    */
   async fxs(options: FinRequestOptions = {}): Promise<S["ResPonseOfDtoFxsTickBatch"]> {
     return this.http.call("GET", "api/ticks/fxs", {  }, options);
@@ -1257,6 +1217,44 @@ export class GraphV1AssetsResource {
    */
   async get(id: string, options: FinRequestOptions = {}): Promise<S["PubV1ItemOfPubV1Asset"]> {
     return this.http.call("GET", `v1/assets/${pathSegment(id)}`, {  }, options);
+  }
+}
+
+/** FinGraph Calendar: the plan-included /v1 operations. */
+export class GraphV1CalendarResource {
+  constructor(private readonly http: FinHttpTransport) {}
+
+  /**
+   * Economic calendar. Scheduled economic events with released figures, our impact and surprise band, observation
+   * times and affected forex symbols. Consensus and source labels are internal. GET /v1/calendar. Included in paid
+   * plans, for package tiers 1, 2, 3, 4.
+   */
+  async list(query: {
+    /** Inclusive ISO UTC date or timestamp. Defaults to today at 00:00 UTC. */
+    from?: string;
+    /**
+     * Exclusive ISO UTC date or timestamp. Defaults to seven days after from; the range is at most 31
+     * days.
+     */
+    to?: string;
+    /** Comma-separated currency codes, for example USD,EUR. Omit for all currencies. */
+    currencies?: string;
+    /** Minimum impact: LOW, MEDIUM or HIGH. Omit for every classification, including unknown. */
+    impact?: string;
+    /** Rows skipped, starting at 0. */
+    offset?: number;
+    /** Rows per page, from 1 to 200. Defaults to 100. */
+    limit?: number;
+  } = {}, options: FinRequestOptions = {}): Promise<S["PubV1PageOfPubCalEvent"]> {
+    return this.http.call("GET", "v1/calendar", { query }, options);
+  }
+
+  /**
+   * Calendar event. One economic calendar occurrence by its stable key, with released figures, our classifications
+   * and affected symbols. GET /v1/calendar/{occurrenceKey}. Included in paid plans, for package tiers 1, 2, 3, 4.
+   */
+  async view(occurrenceKey: string, options: FinRequestOptions = {}): Promise<S["PubV1ItemOfPubCalEvent"]> {
+    return this.http.call("GET", `v1/calendar/${pathSegment(occurrenceKey)}`, {  }, options);
   }
 }
 
@@ -1776,52 +1774,6 @@ export class GraphV1MarketsResource {
   }
 }
 
-/** FinGraph Ohlcv: the plan-included /v1 operations. */
-export class GraphV1OhlcvResource {
-  constructor(private readonly http: FinHttpTransport) {}
-
-  /**
-   * Batch OHLCV. Coming soon: candles for several symbols in one call. This endpoint is not available yet and
-   * answers 501 Not Implemented until it is built. GET /v1/ohlcv/batch. Included in paid plans, for package tiers 2,
-   * 3, 4.
-   */
-  async batch(query: {
-    /** Comma-separated trading symbols, for example BTCUSDT,ETHUSDT. */
-    symbols?: string;
-    /** Candle interval, for example 1d. Default 1d. */
-    timeframe?: string;
-  } = {}, options: FinRequestOptions = {}): Promise<unknown> {
-    return this.http.call("GET", "v1/ohlcv/batch", { query }, options);
-  }
-
-  /**
-   * OHLCV candles. Coming soon: candles for one symbol over a time range. This endpoint is not available yet and
-   * answers 501 Not Implemented until it is built. GET /v1/ohlcv/{symbol}. Included in paid plans, for package tiers
-   * 2, 3, 4.
-   */
-  async get(symbol: string, query: {
-    /** Candle interval, for example 1d. Default 1d. */
-    timeframe?: string;
-    /** Start of the time range, ISO 8601 in UTC. */
-    from?: string;
-    /** End of the time range, ISO 8601 in UTC. */
-    to?: string;
-    /** Maximum number of candles to return. Default 100. */
-    limit?: number;
-  } = {}, options: FinRequestOptions = {}): Promise<unknown> {
-    return this.http.call("GET", `v1/ohlcv/${pathSegment(symbol)}`, { query }, options);
-  }
-
-  /**
-   * Realtime OHLCV. Coming soon: the latest candle for one symbol. This endpoint is not available yet and answers
-   * 501 Not Implemented until it is built. GET /v1/ohlcv/{symbol}/realtime. Included in paid plans, for package
-   * tiers 2, 3, 4.
-   */
-  async realtime(symbol: string, options: FinRequestOptions = {}): Promise<unknown> {
-    return this.http.call("GET", `v1/ohlcv/${pathSegment(symbol)}/realtime`, {  }, options);
-  }
-}
-
 /** FinGraph Quotes: the plan-included /v1 operations. */
 export class GraphV1QuotesResource {
   constructor(private readonly http: FinHttpTransport) {}
@@ -2122,6 +2074,113 @@ export class GraphV1SignalsResource {
   } = {}, options: FinRequestOptions = {}): Promise<S["PubV1ListOfPubV1Pattern"]> {
     return this.http.call("GET", "v1/patterns", { query }, options);
   }
+
+  /**
+   * Candlestick rules. The candlestick patterns FinGraph recognises, each with what its shape requires, the trend
+   * and level context it needs to count, and how its rule relates to TA-Lib's. GET /v1/patterns/candles. Included in
+   * paid plans, for package tiers 1, 2, 3, 4.
+   */
+  async patternCandlesList(options: FinRequestOptions = {}): Promise<S["PubV1ListOfDtoCdlPattern"]> {
+    return this.http.call("GET", "v1/patterns/candles", {  }, options);
+  }
+
+  /**
+   * Chart-pattern detections. Completed chart-pattern detections on closed H1, H4 and daily candles, with the same
+   * fixed-ATR outcome as candlesticks. Neutral shapes have no directional outcome.
+   * GET /v1/patterns/charts/detections. Included in paid plans, for package tiers 1, 2, 3, 4.
+   */
+  async chartDetections(query: {
+    /** Series symbol, for example BTCUSDT, AAPL or broker symbol. */
+    sym?: string;
+    /** CRY, EQT or FXS; omit for all lanes. */
+    lane?: string;
+    /** H1, H4 or D1; omit for all intervals. */
+    intv?: string;
+    /** Chart pattern enum key, for example DOUBLE_BOTTOM. */
+    pattern?: string;
+    /** Only completions at or after this UTC time. */
+    since?: string | Date;
+    /** Maximum returned rows, 1 through 500. */
+    limit?: number;
+  } = {}, options: FinRequestOptions = {}): Promise<S["PubV1ListOfDtoSigPatDetection"]> {
+    return this.http.call("GET", "v1/patterns/charts/detections", { query }, options);
+  }
+
+  /**
+   * Chart-pattern record. Chart-pattern cases, hit rate and direction-weighted all-bar base rate, by lane and
+   * timeframe, separate history and forward records. GET /v1/patterns/charts/stats. Included in paid plans, for
+   * package tiers 1, 2, 3, 4.
+   */
+  async chartStats(query: {
+    /** CRY, EQT or FXS; omit for all lanes. */
+    lane?: string;
+    /** H1, H4 or D1; omit for all intervals. */
+    intv?: string;
+    /** True for forward detections, false for stored history; omit for both. */
+    live?: boolean;
+  } = {}, options: FinRequestOptions = {}): Promise<S["PubV1ListOfDtoSigPatStat"]> {
+    return this.http.call("GET", "v1/patterns/charts/stats", { query }, options);
+  }
+
+  /**
+   * Candlestick detections. Candlestick patterns FinGraph found on closed 1-hour, 4-hour and daily candles of the
+   * 100 largest crypto pairs, the 100 largest US stocks and broker forex and CFD symbols. A pattern is stored only
+   * when the prior trend ran the other way and price stood at a support or resistance level; each row carries that
+   * context and its outcome after 3, 6 and 12 bars. Newest first; filter by symbol, asset class, timeframe, pattern,
+   * direction and time. GET /v1/patterns/detections. Included in paid plans, for package tiers 1, 2, 3, 4.
+   */
+  async patternDetectionsList(query: {
+    /**
+     * Symbols, comma separated, up to 50: a crypto pair (BTCUSDT), a US stock (AAPL), or a CFD by its
+     * canonical name (EURUSD, XAUUSD) or the broker's own symbol. Omit for every symbol.
+     */
+    syms?: string;
+    /**
+     * Asset class: CRY (crypto spot, the 100 largest Binance pairs), EQT (the 100 largest US stocks) or
+     * FXS (broker forex and CFDs). Omit for all.
+     */
+    lane?: string;
+    /** Timeframe: H1, H4 or D1. Omit for all. */
+    intv?: string;
+    /**
+     * Pattern keys, comma separated (BULL_ENGULFING, HAMMER, MORNING_STAR ...; the list is
+     * /v1/patterns/candles). Omit for all.
+     */
+    pattern?: string;
+    /** BULL or BEAR. Omit for both. */
+    dir?: string;
+    /** Only patterns whose last candle closed at or after this time (UTC, ISO 8601). */
+    since?: string | Date;
+    /** Rows to return, newest first: 1 to 500, default 50. */
+    limit?: number;
+  } = {}, options: FinRequestOptions = {}): Promise<S["PubV1ListOfDtoSigCdl"]> {
+    return this.http.call("GET", "v1/patterns/detections", { query }, options);
+  }
+
+  /**
+   * Candlestick record. Each candlestick pattern's record per asset class and timeframe: how many detections
+   * counted, how often a 1 ATR move in the pattern's direction came before a 1 ATR move against it within 12 bars
+   * (HitRate), and the average move after 3, 6 and 12 bars in ATR. Live rows are the forward record; the others were
+   * found in the stored history. GET /v1/patterns/stats. Included in paid plans, for package tiers 1, 2, 3, 4.
+   */
+  async patternStatsList(query: {
+    /**
+     * Asset class: CRY (crypto spot, the 100 largest Binance pairs), EQT (the 100 largest US stocks) or
+     * FXS (broker forex and CFDs). Omit for all.
+     */
+    lane?: string;
+    /** Timeframe: H1, H4 or D1. Omit for all. */
+    intv?: string;
+    /**
+     * Pattern keys, comma separated (BULL_ENGULFING, HAMMER, MORNING_STAR ...; the list is
+     * /v1/patterns/candles). Omit for all.
+     */
+    pattern?: string;
+    /** True for the forward record only, false for the history only. Omit for both. */
+    live?: boolean;
+  } = {}, options: FinRequestOptions = {}): Promise<S["PubV1ListOfDtoSigCdlStat"]> {
+    return this.http.call("GET", "v1/patterns/stats", { query }, options);
+  }
 }
 
 /** FinGraph Stats: the plan-included /v1 operations. */
@@ -2134,6 +2193,101 @@ export class GraphV1StatsResource {
    */
   async aggregate(options: FinRequestOptions = {}): Promise<S["PubV1ListOfPubV1Aggregate"]> {
     return this.http.call("GET", "v1/stats/aggregate", {  }, options);
+  }
+}
+
+/** FinGraph Ta: the plan-included /v1 operations. */
+export class GraphV1TaResource {
+  constructor(private readonly http: FinHttpTransport) {}
+
+  /**
+   * TA indicators. FinGraph's own focused indicators at the last closed bar: ATR and ATR %, ATR and Bollinger-width
+   * percentiles with the volatility regime (Calm, Normal, Hot), ADX with +DI and -DI, Donchian(20), the Chandelier
+   * stop, and DirStr (side and grade). An indicator is null until the series has the bars it needs; Valid says when
+   * the core ones are settled. GET /v1/indicators. Included in paid plans, for package tiers 1, 2, 3, 4.
+   */
+  async indicators(query: {
+    /**
+     * Symbols, comma separated, up to 50: a market symbol (BTCUSDT, AAPL), a canonical broker name
+     * (EURUSD, XAUUSD), or a broker's own symbol.
+     */
+    syms?: string;
+    /** Timeframe: M15, H1, H4 or D1. */
+    intv?: string;
+    /** Broker server to read, for a symbol held by more than one; omit for each symbol's primary server. */
+    server?: string;
+  } = {}, options: FinRequestOptions = {}): Promise<S["PubV1ListOfDtoTaFxs"]> {
+    return this.http.call("GET", "v1/indicators", { query }, options);
+  }
+
+  /**
+   * TA levels. A suggested stop and three targets for a buy and for a sell, in prices: the stop is 1.5 x ATR from
+   * the last close, pulled just beyond a nearby 20-bar swing level; the targets are 1x, 2x and 3x the stop distance,
+   * with the second moved to the next swing level when one lies between 1.5x and 3x. GET /v1/levels. Included in
+   * paid plans, for package tiers 1, 2, 3, 4.
+   */
+  async levels(query: {
+    /**
+     * Symbols, comma separated, up to 50: a market symbol (BTCUSDT, AAPL), a canonical broker name
+     * (EURUSD, XAUUSD), or a broker's own symbol.
+     */
+    syms?: string;
+    /** Timeframe: M15, H1, H4 or D1. */
+    intv?: string;
+    /** Broker server to read, for a symbol held by more than one; omit for each symbol's primary server. */
+    server?: string;
+  } = {}, options: FinRequestOptions = {}): Promise<S["PubV1ListOfPubTaLevels"]> {
+    return this.http.call("GET", "v1/levels", { query }, options);
+  }
+
+  /**
+   * TA ratings. FinGraph's own five-band technical ratings of crypto pairs, US stocks and broker instruments: the
+   * moving-average rating, the oscillator rating and their summary (Strong Sell, Sell, Neutral, Buy, Strong Buy),
+   * with the votes behind each. Computed from closed candles only; Fresh and BarCloseTime say how current a row is.
+   * GET /v1/ratings. Included in paid plans, for package tiers 1, 2, 3, 4.
+   */
+  async ratings(query: {
+    /**
+     * Symbols, comma separated, up to 50: a market symbol (BTCUSDT, AAPL), a canonical broker name
+     * (EURUSD, XAUUSD), or a broker's own symbol.
+     */
+    syms?: string;
+    /** Timeframe: M15, H1, H4 or D1. */
+    intv?: string;
+    /** Broker server to read, for a symbol held by more than one; omit for each symbol's primary server. */
+    server?: string;
+  } = {}, options: FinRequestOptions = {}): Promise<S["PubV1ListOfPubTaRatings"]> {
+    return this.http.call("GET", "v1/ratings", { query }, options);
+  }
+
+  /**
+   * TA readings. Stored full readings, up to 50 symbols per page: signal, own TA on H1/H4/D1, rating bands,
+   * completed and forming patterns, and news. Each block has its own source time and freshness window. GET /v1/ta.
+   * Included in paid plans.
+   */
+  async taReadingList(query: {
+    /** Symbols, comma separated, up to 50. Omit for a page of every stored reading. */
+    syms?: string;
+    /** Optional storage lane to distinguish instruments sharing a symbol. */
+    lane?: string;
+    /** Page number, starting at 1. */
+    page?: number;
+    /** Rows per page, from 1 to 50. */
+    size?: number;
+  } = {}, options: FinRequestOptions = {}): Promise<S["PubV1ListOfDtoTaSymbolReading"]> {
+    return this.http.call("GET", "v1/ta", { query }, options);
+  }
+
+  /**
+   * TA reading. One symbol's stored full reading. Signal, own TA frames with votes and levels per side, four rating
+   * bands, completed and forming patterns with their measured record, and news with breaking articles first. An old
+   * block stays stale regardless of the document update time. GET /v1/ta/{symbol}. Included in paid plans.
+   */
+  async taReadingView(symbol: string, query: {
+    /** Optional storage lane to distinguish instruments sharing a symbol. */
+    lane?: string;
+  } = {}, options: FinRequestOptions = {}): Promise<S["DtoTaSymbolReading"]> {
+    return this.http.call("GET", `v1/ta/${pathSegment(symbol)}`, { query }, options);
   }
 }
 
@@ -2309,16 +2463,18 @@ export class GraphV1TicksResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
-   * Ticks: crypto pairs. Latest price of every crypto pair, one entry per exchange and symbol, with the time the
-   * snapshot was taken. GET /v1/ticks/dax. Included in paid plans, for package tiers 1, 2, 3, 4.
+   * Ticks: crypto pairs. Latest cached price of every crypto pair, one entry per exchange and symbol. AsofUnixMs is
+   * when this cache was last written from its source, or 0 if unknown. GET /v1/ticks/dax. Included in paid plans,
+   * for package tiers 1, 2, 3, 4.
    */
   async dax(options: FinRequestOptions = {}): Promise<S["ResPonseOfDtoTickBatch"]> {
     return this.http.call("GET", "v1/ticks/dax", {  }, options);
   }
 
   /**
-   * Ticks: US stocks. Latest price of every US stock, one entry per symbol, as [price, time in Unix seconds], with
-   * the time the snapshot was taken. GET /v1/ticks/eqtusa. Included in paid plans, for package tiers 1, 2, 3, 4.
+   * Ticks: US stocks. Latest cached price of every US stock, one entry per symbol, as [price, time in Unix seconds].
+   * AsofUnixMs is when this cache was last written from its source, or 0 if unknown. GET /v1/ticks/eqtusa. Included
+   * in paid plans, for package tiers 1, 2, 3, 4.
    */
   async eqtUsa(options: FinRequestOptions = {}): Promise<S["ResPonseOfDtoPxTickBatch"]> {
     return this.http.call("GET", "v1/ticks/eqtusa", {  }, options);
@@ -2326,8 +2482,8 @@ export class GraphV1TicksResource {
 
   /**
    * Ticks: forex. Latest bid and ask of every forex and CFD instrument the data terminals report, one entry per
-   * symbol, with the time of each quote and of the snapshot. GET /v1/ticks/fxs. Included in paid plans, for package
-   * tiers 1, 2, 3, 4.
+   * symbol, with each quote time. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.
+   * GET /v1/ticks/fxs. Included in paid plans, for package tiers 1, 2, 3, 4.
    */
   async fxs(options: FinRequestOptions = {}): Promise<S["ResPonseOfDtoFxsTickBatch"]> {
     return this.http.call("GET", "v1/ticks/fxs", {  }, options);
@@ -2337,25 +2493,27 @@ export class GraphV1TicksResource {
 /** FinGraph's /v1 operations, included in paid plans and gated by package tier. */
 export class FinGraphV1 {
   readonly assets: GraphV1AssetsResource;
+  readonly calendar: GraphV1CalendarResource;
   readonly markets: GraphV1MarketsResource;
-  readonly ohlcv: GraphV1OhlcvResource;
   readonly quotes: GraphV1QuotesResource;
   readonly record: GraphV1RecordResource;
   readonly screens: GraphV1ScreensResource;
   readonly signals: GraphV1SignalsResource;
   readonly stats: GraphV1StatsResource;
+  readonly ta: GraphV1TaResource;
   readonly tickers: GraphV1TickersResource;
   readonly ticks: GraphV1TicksResource;
 
   constructor(http: FinHttpTransport) {
     this.assets = new GraphV1AssetsResource(http);
+    this.calendar = new GraphV1CalendarResource(http);
     this.markets = new GraphV1MarketsResource(http);
-    this.ohlcv = new GraphV1OhlcvResource(http);
     this.quotes = new GraphV1QuotesResource(http);
     this.record = new GraphV1RecordResource(http);
     this.screens = new GraphV1ScreensResource(http);
     this.signals = new GraphV1SignalsResource(http);
     this.stats = new GraphV1StatsResource(http);
+    this.ta = new GraphV1TaResource(http);
     this.tickers = new GraphV1TickersResource(http);
     this.ticks = new GraphV1TicksResource(http);
   }
@@ -2365,7 +2523,6 @@ export class FinGraphV1 {
 export class FinGraph {
   readonly assets: GraphAssetsResource;
   readonly markets: GraphMarketsResource;
-  readonly ohlcv: GraphOhlcvResource;
   readonly record: GraphRecordResource;
   readonly screens: GraphScreensResource;
   readonly signals: GraphSignalsResource;
@@ -2378,7 +2535,6 @@ export class FinGraph {
   constructor(http: FinHttpTransport) {
     this.assets = new GraphAssetsResource(http);
     this.markets = new GraphMarketsResource(http);
-    this.ohlcv = new GraphOhlcvResource(http);
     this.record = new GraphRecordResource(http);
     this.screens = new GraphScreensResource(http);
     this.signals = new GraphSignalsResource(http);

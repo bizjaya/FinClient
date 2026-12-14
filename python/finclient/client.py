@@ -12,12 +12,10 @@ from ._generated.news_ops import FinNews
 from ._generated.social_ops import FinSocial
 from ._service import Service
 from ._transport import Transport, UrllibTransport
-from .copy import FinCopy
 
 __all__ = ["FinClient", "ServiceOptions", "DEFAULT_URLS"]
 
 DEFAULT_URLS = {
-    "copy": "https://api.fincopy.io",
     "graph": "https://x.fingraph.io",
     "news": "https://x.finnews.io",
     "social": "https://x.finsocial.io",
@@ -44,27 +42,14 @@ def _checked_url(name: str, url: str) -> str:
 
 
 class FinClient:
-    """One client for FinCopy, FinGraph, FinNews and FinSocial.
+    """One client for FinGraph, FinNews and FinSocial, with a key per service."""
 
-    ``api_key`` and ``base_url`` belong to FinCopy (``fin.copy``). The other three parts take their own
-    :class:`ServiceOptions`; their keys travel in the ``FinUsrKey`` header. A part used without its key raises
-    :class:`~finclient.MissingApiKeyError` when it is first used, so a client may be built with only the keys it needs.
-
-    Example:
-        >>> fin = FinClient(api_key="fck_...", news=ServiceOptions(api_key="..."))
-        >>> fin.copy.accounts.list()                      # doctest: +SKIP
-        >>> fin.news.v1.news.all(pageSize=20)             # doctest: +SKIP
-    """
-
-    copy: FinCopy
     graph: FinGraph
     news: FinNews
     social: FinSocial
 
     def __init__(
         self,
-        api_key: Optional[str] = None,
-        base_url: Optional[str] = None,
         *,
         graph: Optional[ServiceOptions] = None,
         news: Optional[ServiceOptions] = None,
@@ -82,7 +67,7 @@ class FinClient:
         shared = transport if transport is not None else UrllibTransport()
 
         def build(
-            key: str, name: str, header: str, options: ServiceOptions, hint: str, strict: bool = False
+            key: str, name: str, header: str, options: ServiceOptions, hint: str
         ) -> Service:
             return Service(
                 name=name,
@@ -94,13 +79,9 @@ class FinClient:
                 max_retries=options.max_retries if options.max_retries is not None else max_retries,
                 sleep=sleep,
                 rand=rand,
-                strict=strict,
                 key_hint=hint,
             )
 
-        self.copy = FinCopy(build(
-            "copy", "FinCopy", "X-Api-Key", ServiceOptions(api_key=api_key, base_url=base_url),
-            "Pass api_key=... to FinClient.", strict=True))
         self.graph = FinGraph(build(
             "graph", "FinGraph", "FinUsrKey", graph or ServiceOptions(),
             "Pass graph=ServiceOptions(api_key=...) to FinClient."))

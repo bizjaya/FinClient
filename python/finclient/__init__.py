@@ -1,4 +1,4 @@
-"""FinClient: one client for the FinCopy, FinGraph, FinNews and FinSocial APIs."""
+"""FinClient: one client for the FinGraph, FinNews and FinSocial APIs."""
 from __future__ import annotations
 
 from ._errors import (
@@ -17,7 +17,6 @@ from ._paging import Page, PageInfo
 from ._transport import HttpRequest, HttpResponse, StreamResponse, Transport, TransportError, UrllibTransport
 from ._version import __version__
 from .client import FinClient, ServiceOptions
-from .copy import FinWebhook, StreamEvent, verify_signature
 
 __all__ = [
     "ApiConnectionError",
@@ -25,7 +24,6 @@ __all__ = [
     "AuthenticationError",
     "FinApiError",
     "FinClient",
-    "FinWebhook",
     "HttpRequest",
     "HttpResponse",
     "InsufficientCreditsError",
@@ -37,11 +35,9 @@ __all__ = [
     "RateLimitError",
     "ServerError",
     "ServiceOptions",
-    "StreamEvent",
     "StreamResponse",
     "Transport",
     "TransportError",
     "UrllibTransport",
     "__version__",
-    "verify_signature",
 ]

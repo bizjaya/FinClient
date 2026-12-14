@@ -18,7 +18,7 @@ public static class FinClientServiceCollectionExtensions
         services.AddSingleton(provider => provider.GetRequiredService<IOptions<FinClientOptions>>().Value);
         return services.AddHttpClient<FinClient>((provider, client) =>
         {
-            _ = provider.GetRequiredService<IOptions<FinClientOptions>>().Value.ValidatedBaseUri(requireApiKey: true);
+            provider.GetRequiredService<IOptions<FinClientOptions>>().Value.Validate();
             client.Timeout = System.Threading.Timeout.InfiniteTimeSpan;
         });
     }

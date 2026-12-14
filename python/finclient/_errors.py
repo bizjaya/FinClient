@@ -24,7 +24,7 @@ class FinApiError(Exception):
     Attributes:
         status_code: The HTTP status, or 0 when no response arrived (timeout, network failure or a missing key).
         code: The API's own error code (``invalid_api_key``, ``insufficient_credits``, ``package_not_allowed`` ...)
-            or, for FinCopy, its numeric response code. ``None`` when the body gave none.
+            or its numeric response code. ``None`` when the body gave none.
         message: A human-readable explanation.
         errors: Further messages the API listed.
         error_code: A short reason set by the SDK: ``timeout``, ``network``, ``rate_limited``, ``invalid_response``,

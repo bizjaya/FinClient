@@ -32,7 +32,7 @@ def _scalar(value: Any) -> Any:
 
 
 def drop_none(value: Any) -> Any:
-    """The value with every ``None`` removed, nested ones too, as FinCopy reads a missing field and a null one alike."""
+    """The value with every ``None`` removed, nested ones too, as missing and null fields are equivalent."""
     if isinstance(value, Mapping):
         return {key: drop_none(item) for key, item in value.items() if item is not None}
     if isinstance(value, (list, tuple)):

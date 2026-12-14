@@ -1,170 +1,88 @@
-# FinClient for Python
+# FinClient
 
-One typed Python client for four APIs: **FinCopy** (trading accounts and orders), **FinGraph** (markets, screens, tickers and
-signals), **FinNews** (news, sentiment and videos) and **FinSocial** (social attention and prediction markets).
+FinGraph, FinNews and FinSocial API clients for .NET, TypeScript and Python.
 
-- Python 3.10 or newer. No runtime dependencies: HTTP uses the standard library.
-- Fully typed (`py.typed`). Request and response shapes are `TypedDict`s generated from each service's OpenAPI document.
-- Retries with backoff, `Retry-After`, one exception hierarchy, and iterators over pages.
+TradePlex's client moved to [TradePlexClient](https://github.com/bizjaya/TradePlexClient) in 0.20.0; install its separate packages for trading accounts, orders, streams and webhooks. No TradePlex aliases remain here.
 
-```sh
-pip install finclient
+
+
+The client reaches FinGraph (markets, screens, closed calls, tickers, candles and statistics), FinNews
+(news, sentiment, mood, trending, sources and videos) and FinSocial (pulse, posts, videos, prediction markets and creators). Install the package
+(`dotnet add package FinClient` or `npm install @bizjaya/finclient`). Each service has its own API key, sent in the
+`FinUsrKey` header, and its own address (`https://x.fingraph.io`, `https://x.finnews.io`,
+`https://x.finsocial.io`). Give the client a block for each service you use; and a service whose key is missing throws a clear error when you first call it.
+
+```csharp
+using var fin = new FinClient(new FinClientOptions
+{
+    Graph = new FinServiceOptions(Environment.GetEnvironmentVariable("FINGRAPH_API_KEY")!),
+    News = new FinServiceOptions(Environment.GetEnvironmentVariable("FINNEWS_API_KEY")!),
+    Social = new FinServiceOptions(Environment.GetEnvironmentVariable("FINSOCIAL_API_KEY")!),
+});
 ```
 
-## Keys
+```ts
+const fin = new FinClient({
+  graph: { apiKey: process.env.FINGRAPH_API_KEY! },
+  news: { apiKey: process.env.FINNEWS_API_KEY! },
+  social: { apiKey: process.env.FINSOCIAL_API_KEY! },
+});
+```
 
-Each service has its own key. Build the client with the keys you have; a part used without its key raises
-`MissingApiKeyError` the first time you call it, before any request is sent.
+### Two surfaces
+
+Every operation in each service's OpenAPI document is a method, and the two surfaces are kept apart because they are billed
+differently:
+
+| | `/api` operations | `/v1` operations |
+| --- | --- | --- |
+| Billing | Charged in credits per call, on any plan. | Included in paid plans, gated by package tier. |
+| TypeScript | `fin.graph.tickers.list()` | `fin.graph.v1.tickers.list()` |
+| .NET | `fin.Graph.Tickers.ListAsync()` | `fin.Graph.V1.Tickers.ListAsync()` |
+
+The group is the operation's tag (`tickers`, `news`, `markets`, ...) and the method is the action part of its operation id
+(`Pub_MarketsController_EqtUsa` is `fin.graph.v1.markets.eqtUsa()` and `fin.Graph.V1.Markets.EqtUsaAsync()`). Path parameters
+are required positional arguments, then come the query and the per-request options (an abort signal or cancellation token).
+Every `/v1` operation needs a key. A method returns the documented 200 reply, typed from the API's document. Refusals
+(`401` `invalid_api_key`, `402` `insufficient_credits`, `403` `package_not_allowed`, `429` rate limited) throw `FinApiError` /
+`FinApiException` with the API's error code, message and the limit fields (`lane`, `limit`, `catag`, `tier`); a `429` is retried
+after `Retry-After`. The full naming and argument rules are in the [TypeScript](./typescript/README.md) and
+[.NET](./dotnet/README.md) READMEs.
+
+### Filtering and paging
+
+Lists take plain query values: `page` (from 1) and `size` (1 to 50), `sort` (a field name; a minus sign in front sorts high to
+low), and the filters each endpoint lists. Symbol lookups take `syms`, up to 50 names, comma-separated and in any case;
+the names no row carries come back in the reply's `NotFound`. Every reply that lists carries `paging` with `pageNo`,
+`pageSize`, `pageCount` and `resCount`. Lists that page also have iterators over pages and over items that advance `page`
+and stop after the last page or at an empty page.
+
+```csharp
+var page = await fin.News.News.ListAsync(syms: "AAPL,MSFT", sort: "-published", page: 1, size: 20);
+await foreach (var article in fin.News.News.ListItemsAsync(syms: "AAPL"))
+    Console.WriteLine(article.Title);
+```
+
+```ts
+const page = await fin.news.news.list({ syms: "AAPL,MSFT", sort: "-published", page: 1, size: 20 });
+for await (const article of fin.news.news.listItems({ syms: "AAPL" })) console.log(article.Title);
+```
+
+Other operations take their own named query values the same way: `fin.graph.markets.eqtUsa({ syms: "NVDA,MSFT", sort: "-chg1d" })`.
+A runnable example for each service is in `typescript/examples`, `dotnet/examples` and `python/examples`, reading its key from
+an environment variable (`FINGRAPH_API_KEY`, `FINNEWS_API_KEY`, `FINSOCIAL_API_KEY`).
+
 
 ```python
-import os
 from finclient import FinClient, ServiceOptions
-
-fin = FinClient(
-    api_key=os.environ["FINCOPY_API_KEY"],                            # FinCopy, sent as X-Api-Key
-    graph=ServiceOptions(api_key=os.environ["FINGRAPH_API_KEY"]),     # FinGraph, sent as FinUsrKey
-    news=ServiceOptions(api_key=os.environ["FINNEWS_API_KEY"]),       # FinNews, sent as FinUsrKey
-    social=ServiceOptions(api_key=os.environ["FINSOCIAL_API_KEY"]),   # FinSocial, sent as FinUsrKey
-)
+client = FinClient(news=ServiceOptions(api_key="your-key"))
+articles = client.news.v1.news.all(pageSize=10)
 ```
 
-Keep keys in trusted server-side code and in the environment or a secret manager, never in source control.
-
-| Part | Reached as | Default address | Key header |
-|---|---|---|---|
-| FinCopy | `fin.copy` | `https://api.fincopy.io` | `X-Api-Key` |
-| FinGraph | `fin.graph` | `https://x.fingraph.io` | `FinUsrKey` |
-| FinNews | `fin.news` | `https://x.finnews.io` | `FinUsrKey` |
-| FinSocial | `fin.social` | `https://x.finsocial.io` | `FinUsrKey` |
-
-`ServiceOptions` also takes `base_url`, `timeout` and `max_retries` for one part; `FinClient(timeout=30, max_retries=3)`
-sets them for all. The top-level `api_key` and `base_url` are FinCopy's.
-
-## FinCopy
-
-The surface mirrors the TypeScript and .NET clients, in snake_case: `fin.copy.accounts`, `.orders`, `.fx`, `.changes` and
-`.webhooks`. Fields keep the API's own names (`ACNO`, `SYM`, `LOT`, ...).
+The FinNews list operations accept `breaking=True` to filter to breaking news:
 
 ```python
-for account in fin.copy.accounts.list_items({"PageSize": 20}):
-    print(account["Fleet"]["Account"]["ACNO"])
-
-# A trade call returns once the work is queued for the terminal; follow the stream, the change feed or a webhook.
-fin.copy.orders.make(52014125, {"SYM": "EURUSD", "ACT": "NEW", "OTY": "OP_BUY", "LOT": 0.01})
-
-for change in fin.copy.changes.read_all():          # follows the cursor
-    print(change)
-for event in fin.copy.fx.stream():                  # live events; reconnect in a loop when it ends
-    print(event.event, event.data)
+articles = client.news.news.list(syms="AAPL", breaking=True)
 ```
 
-Writes carry an `Idempotency-Key` (a fresh one, or pass `idempotency_key=`), so a retried write cannot apply twice.
-
-### Webhooks
-
-```python
-from finclient import verify_signature
-
-# `raw_body` is the exact request body; `headers` the request headers.
-ok = verify_signature(secret, headers["X-FinCopy-Timestamp"], raw_body, headers["X-FinCopy-Signature"])
-```
-
-The signature is an HMAC-SHA256 over `<timestamp>.<body>`. A timestamp more than five minutes from now, in either
-direction, is refused.
-
-## FinGraph, FinNews and FinSocial: two surfaces
-
-Every operation of these three services is reachable, in two kept-apart surfaces:
-
-| Surface | Reached as | Billing |
-|---|---|---|
-| `/api/...` | `fin.graph.<group>.<operation>()` | Credits per call, on any plan. |
-| `/v1/...` | `fin.graph.v1.<group>.<operation>()` | Included in paid plans and gated by package tier. A few are billed per call like `/api`; some currently need no key. |
-
-`<group>` is the operation's tag in snake_case (`tickers`, `news`, `markets`) and `<operation>` the action in snake_case
-(`List` is `list`, `EqtUsa` is `eqt_usa`). Each method's docstring says its route, its billing, and its
-parameters, taken from the API description, so `help(fin.graph.v1.markets.eqt_usa)` is the reference.
-
-```python
-fin.graph.tickers.view("BTCUSDT")                       # GET /api/tickers/BTCUSDT   (credits per call)
-fin.graph.v1.tickers.list(exchange="BINANCE", size=50)  # GET /v1/tickers?exchange=BINANCE&size=50
-fin.graph.markets.eqt_usa(syms="NVDA,MSFT")             # GET /api/markets/eqtusa?syms=NVDA%2CMSFT
-fin.social.v1.pulse.pulse(syms="BTC,ETH", window="24h")
-```
-
-Path parameters are positional and query parameters are keyword arguments in snake_case (`in_exchange=True` sends
-`inExchange=true`). Every `/v1` operation needs a key.
-
-### Filters and symbol lookups
-
-Lists take plain query values: `page` (from 1), `size` (1 to 50), `sort` (a field name; a minus sign in front sorts high to
-low) and the filters each endpoint lists. A symbol lookup takes `syms`, up to 50 names, comma-separated and in any case. A
-list returns a `Page`: `items` are the rows, `paging` is the API's paging block and `not_found` holds the names no row carries.
-
-```python
-page = fin.news.v1.news.list(syms="AAPL,MSFT", sort="-published", page=1, size=20)
-page.items      # the rows (iterating the page yields them too)
-page.paging     # {"pageNo": 1, "pageSize": 20, "pageCount": 7, "resCount": 131}
-page.not_found  # () when every name was found
-```
-
-### Paging
-
-Every operation that pages has two iterators beside it: `<operation>_pages` and `<operation>_items`.
-
-```python
-for page in fin.news.v1.news.list_pages(size=50, syms="AAPL"):            # one Page per request
-    print(page.paging["pageNo"], len(page))
-
-for article in fin.news.v1.news.list_items(size=50):                      # every row, page after page
-    print(article["Title"])
-
-for stock in fin.graph.v1.markets.eqt_usa_items(sort="-vol24"):
-    print(stock["Sym"])
-```
-
-The iterators advance `page` until the last page the paging block names (or an empty one). FinCopy lists have the same helpers:
-`accounts.list_items()`, `fx.orders_pages()`, and so on. Every page is one billed call.
-
-## Errors and retries
-
-Every failure is a `FinApiError`:
-
-| Exception | When |
-|---|---|
-| `AuthenticationError` | 401, or `MissingApiKeyError` when no key was given |
-| `InsufficientCreditsError` | 402 |
-| `PermissionDeniedError` | 403 |
-| `NotFoundError` | 404 |
-| `RateLimitError` | 429 |
-| `ServerError` | 5xx |
-| `ApiConnectionError` | timeout or network failure (`error_code` is `timeout` or `network`) |
-| `ApiResponseError` | an answer that is not a usable reply |
-
-An error carries `status_code`, `code` (the API's own code such as `insufficient_credits`), `message`, `errors`, and, on limit
-refusals, `lane`, `limit`, `catag` and `tier`. A `RateLimitError` has `retry_after` in seconds when the API said.
-
-```python
-from finclient import InsufficientCreditsError, RateLimitError
-
-try:
-    fin.graph.tickers.list()
-except InsufficientCreditsError as error:
-    print(error.code, error.limit, error.tier)
-except RateLimitError as error:
-    print("try again in", error.retry_after)
-```
-
-A `429` is retried (waiting for `Retry-After` when it is 60 seconds or less), and so are `502`, `503` and `504`, up to
-`max_retries` (default 3) with exponential backoff. A request that is not safe to repeat (a `POST` without an
-idempotency key) is retried only on `429`, which the service refused before processing. Redirects are never followed, so
-a key cannot be forwarded to another host.
-
-## Your own transport
-
-`FinClient(transport=...)` takes any object with `send(HttpRequest) -> HttpResponse` and
-`stream(HttpRequest) -> StreamResponse`, for a proxy, extra headers, or tests.
-
-## License
-
-MIT. Copyright BizJaya TechLab S/B.
+See spec/README.md for regeneration.

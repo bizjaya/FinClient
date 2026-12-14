@@ -79,9 +79,10 @@ public sealed class NewsResource
     internal NewsResource(FinHttpTransport http) => _http = http;
 
     /// <summary>
-    /// List news. Lists news articles, newest first, with tickers, categories, sentiment, importance and a summary when
-    /// one exists. Filter by ticker, category, publisher, time, text, importance and sentiment; sort by time, rank or
-    /// score; 50 rows a page. GET /api/news. Charged 0.5 credits per call.
+    /// List news. Lists news articles, newest first, with tickers, categories, sentiment, importance, Breaking and a
+    /// summary when one exists. Filter by ticker, category, publisher, time, text, importance and sentiment; set
+    /// breaking=true with syms to find Breaking articles published within the last hour; sort by time, rank or score;
+    /// 50 rows a page. GET /api/news. Charged 0.5 credits per call.
     /// </summary>
     /// <param name="syms">Ticker symbols, comma-separated, up to 50, any case, for example NVDA,TSLA. Symbols no article carries come back in NotFound.</param>
     /// <param name="cats">Category slugs, comma-separated, from the categories endpoint, for example earnings,crypto.</param>
@@ -90,13 +91,14 @@ public sealed class NewsResource
     /// <param name="until">Only articles published at or before this time (ISO 8601, UTC).</param>
     /// <param name="q">Words to find in the headline or text.</param>
     /// <param name="minScore">Only articles that matter at least this much, 0 to 10.</param>
+    /// <param name="breaking">Return only articles FinNews marked breaking for syms within the last hour. Requires syms.</param>
     /// <param name="sentiment">Only articles with this reading: Bullish, Bearish, Neutral or Unscored.</param>
     /// <param name="sort">Field to sort by: published (default), rank or score. A minus sign in front sorts high to low, and published is high to low unless you say otherwise.</param>
     /// <param name="page">Page to return, from 1. Default 1.</param>
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    public Task<NwsPageOfNewsItem> ListAsync(string? syms = null, string? cats = null, string? src = null, DateTimeOffset? since = null, DateTimeOffset? until = null, string? q = null, double? minScore = null, string? sentiment = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<NwsPageOfNewsItem>("GET", FinQuery.Path("api/news", ("syms", syms), ("cats", cats), ("src", src), ("since", since), ("until", until), ("q", q), ("minScore", minScore), ("sentiment", sentiment), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
+    public Task<NwsPageOfNewsItem> ListAsync(string? syms = null, string? cats = null, string? src = null, DateTimeOffset? since = null, DateTimeOffset? until = null, string? q = null, double? minScore = null, bool? breaking = null, string? sentiment = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
+        => _http.SendApiAsync<NwsPageOfNewsItem>("GET", FinQuery.Path("api/news", ("syms", syms), ("cats", cats), ("src", src), ("since", since), ("until", until), ("q", q), ("minScore", minScore), ("breaking", breaking), ("sentiment", sentiment), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of ListAsync, advancing page from the one you pass (1 when unset). It stops after the last page
@@ -109,14 +111,15 @@ public sealed class NewsResource
     /// <param name="until">Only articles published at or before this time (ISO 8601, UTC).</param>
     /// <param name="q">Words to find in the headline or text.</param>
     /// <param name="minScore">Only articles that matter at least this much, 0 to 10.</param>
+    /// <param name="breaking">Return only articles FinNews marked breaking for syms within the last hour. Requires syms.</param>
     /// <param name="sentiment">Only articles with this reading: Bullish, Bearish, Neutral or Unscored.</param>
     /// <param name="sort">Field to sort by: published (default), rank or score. A minus sign in front sorts high to low, and published is high to low unless you say otherwise.</param>
     /// <param name="page">Page to return, from 1. Default 1.</param>
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    public IAsyncEnumerable<NwsPageOfNewsItem> ListPagesAsync(string? syms = null, string? cats = null, string? src = null, DateTimeOffset? since = null, DateTimeOffset? until = null, string? q = null, double? minScore = null, string? sentiment = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
+    public IAsyncEnumerable<NwsPageOfNewsItem> ListPagesAsync(string? syms = null, string? cats = null, string? src = null, DateTimeOffset? since = null, DateTimeOffset? until = null, string? q = null, double? minScore = null, bool? breaking = null, string? sentiment = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
         => FinPaging.ByPage<NwsPageOfNewsItem, NewsItem>(page ?? 1,
-            (n, ct) => ListAsync(syms, cats, src, since, until, q, minScore, sentiment, sort, n, size, ct),
+            (n, ct) => ListAsync(syms, cats, src, since, until, q, minScore, breaking, sentiment, sort, n, size, ct),
             p => p.Data, p => p.Paging?.PageNo, p => p.Paging?.PageCount, cancellationToken);
 
     /// <summary>
@@ -129,13 +132,14 @@ public sealed class NewsResource
     /// <param name="until">Only articles published at or before this time (ISO 8601, UTC).</param>
     /// <param name="q">Words to find in the headline or text.</param>
     /// <param name="minScore">Only articles that matter at least this much, 0 to 10.</param>
+    /// <param name="breaking">Return only articles FinNews marked breaking for syms within the last hour. Requires syms.</param>
     /// <param name="sentiment">Only articles with this reading: Bullish, Bearish, Neutral or Unscored.</param>
     /// <param name="sort">Field to sort by: published (default), rank or score. A minus sign in front sorts high to low, and published is high to low unless you say otherwise.</param>
     /// <param name="page">Page to return, from 1. Default 1.</param>
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    public IAsyncEnumerable<NewsItem> ListItemsAsync(string? syms = null, string? cats = null, string? src = null, DateTimeOffset? since = null, DateTimeOffset? until = null, string? q = null, double? minScore = null, string? sentiment = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => FinPaging.Items<NwsPageOfNewsItem, NewsItem>(ListPagesAsync(syms, cats, src, since, until, q, minScore, sentiment, sort, page, size, cancellationToken), p => p.Data);
+    public IAsyncEnumerable<NewsItem> ListItemsAsync(string? syms = null, string? cats = null, string? src = null, DateTimeOffset? since = null, DateTimeOffset? until = null, string? q = null, double? minScore = null, bool? breaking = null, string? sentiment = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
+        => FinPaging.Items<NwsPageOfNewsItem, NewsItem>(ListPagesAsync(syms, cats, src, since, until, q, minScore, breaking, sentiment, sort, page, size, cancellationToken), p => p.Data);
 
     /// <summary>
     /// View news article. Returns one article with its full text, author, a reading per ticker and up to five related
@@ -371,10 +375,10 @@ public sealed class V1NewsResource
     internal V1NewsResource(FinHttpTransport http) => _http = http;
 
     /// <summary>
-    /// List news. Lists news articles, newest first, with tickers, categories, sentiment, importance and a summary when
-    /// one exists. Filter by ticker, category, publisher, time, text, importance and sentiment; sort by time, rank or
-    /// score; 50 rows a page. Needs a Basic plan or above. GET /v1/news. Included in paid plans, for package tiers 1,
-    /// 2, 3, 4.
+    /// List news. Lists news articles, newest first, with tickers, categories, sentiment, importance, Breaking and a
+    /// summary when one exists. Filter by ticker, category, publisher, time, text, importance and sentiment; set
+    /// breaking=true with syms to find Breaking articles published within the last hour; sort by time, rank or score;
+    /// 50 rows a page. Needs a Basic plan or above. GET /v1/news. Included in paid plans, for package tiers 1, 2, 3, 4.
     /// </summary>
     /// <param name="syms">Ticker symbols, comma-separated, up to 50, any case, for example NVDA,TSLA. Symbols no article carries come back in NotFound.</param>
     /// <param name="cats">Category slugs, comma-separated, from the categories endpoint, for example earnings,crypto.</param>
@@ -383,13 +387,14 @@ public sealed class V1NewsResource
     /// <param name="until">Only articles published at or before this time (ISO 8601, UTC).</param>
     /// <param name="q">Words to find in the headline or text.</param>
     /// <param name="minScore">Only articles that matter at least this much, 0 to 10.</param>
+    /// <param name="breaking">Return only articles FinNews marked breaking for syms within the last hour. Requires syms.</param>
     /// <param name="sentiment">Only articles with this reading: Bullish, Bearish, Neutral or Unscored.</param>
     /// <param name="sort">Field to sort by: published (default), rank or score. A minus sign in front sorts high to low, and published is high to low unless you say otherwise.</param>
     /// <param name="page">Page to return, from 1. Default 1.</param>
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    public Task<NwsPageOfNewsItem> ListAsync(string? syms = null, string? cats = null, string? src = null, DateTimeOffset? since = null, DateTimeOffset? until = null, string? q = null, double? minScore = null, string? sentiment = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<NwsPageOfNewsItem>("GET", FinQuery.Path("v1/news", ("syms", syms), ("cats", cats), ("src", src), ("since", since), ("until", until), ("q", q), ("minScore", minScore), ("sentiment", sentiment), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
+    public Task<NwsPageOfNewsItem> ListAsync(string? syms = null, string? cats = null, string? src = null, DateTimeOffset? since = null, DateTimeOffset? until = null, string? q = null, double? minScore = null, bool? breaking = null, string? sentiment = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
+        => _http.SendApiAsync<NwsPageOfNewsItem>("GET", FinQuery.Path("v1/news", ("syms", syms), ("cats", cats), ("src", src), ("since", since), ("until", until), ("q", q), ("minScore", minScore), ("breaking", breaking), ("sentiment", sentiment), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of ListAsync, advancing page from the one you pass (1 when unset). It stops after the last page
@@ -402,14 +407,15 @@ public sealed class V1NewsResource
     /// <param name="until">Only articles published at or before this time (ISO 8601, UTC).</param>
     /// <param name="q">Words to find in the headline or text.</param>
     /// <param name="minScore">Only articles that matter at least this much, 0 to 10.</param>
+    /// <param name="breaking">Return only articles FinNews marked breaking for syms within the last hour. Requires syms.</param>
     /// <param name="sentiment">Only articles with this reading: Bullish, Bearish, Neutral or Unscored.</param>
     /// <param name="sort">Field to sort by: published (default), rank or score. A minus sign in front sorts high to low, and published is high to low unless you say otherwise.</param>
     /// <param name="page">Page to return, from 1. Default 1.</param>
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    public IAsyncEnumerable<NwsPageOfNewsItem> ListPagesAsync(string? syms = null, string? cats = null, string? src = null, DateTimeOffset? since = null, DateTimeOffset? until = null, string? q = null, double? minScore = null, string? sentiment = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
+    public IAsyncEnumerable<NwsPageOfNewsItem> ListPagesAsync(string? syms = null, string? cats = null, string? src = null, DateTimeOffset? since = null, DateTimeOffset? until = null, string? q = null, double? minScore = null, bool? breaking = null, string? sentiment = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
         => FinPaging.ByPage<NwsPageOfNewsItem, NewsItem>(page ?? 1,
-            (n, ct) => ListAsync(syms, cats, src, since, until, q, minScore, sentiment, sort, n, size, ct),
+            (n, ct) => ListAsync(syms, cats, src, since, until, q, minScore, breaking, sentiment, sort, n, size, ct),
             p => p.Data, p => p.Paging?.PageNo, p => p.Paging?.PageCount, cancellationToken);
 
     /// <summary>
@@ -422,13 +428,14 @@ public sealed class V1NewsResource
     /// <param name="until">Only articles published at or before this time (ISO 8601, UTC).</param>
     /// <param name="q">Words to find in the headline or text.</param>
     /// <param name="minScore">Only articles that matter at least this much, 0 to 10.</param>
+    /// <param name="breaking">Return only articles FinNews marked breaking for syms within the last hour. Requires syms.</param>
     /// <param name="sentiment">Only articles with this reading: Bullish, Bearish, Neutral or Unscored.</param>
     /// <param name="sort">Field to sort by: published (default), rank or score. A minus sign in front sorts high to low, and published is high to low unless you say otherwise.</param>
     /// <param name="page">Page to return, from 1. Default 1.</param>
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
-    public IAsyncEnumerable<NewsItem> ListItemsAsync(string? syms = null, string? cats = null, string? src = null, DateTimeOffset? since = null, DateTimeOffset? until = null, string? q = null, double? minScore = null, string? sentiment = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => FinPaging.Items<NwsPageOfNewsItem, NewsItem>(ListPagesAsync(syms, cats, src, since, until, q, minScore, sentiment, sort, page, size, cancellationToken), p => p.Data);
+    public IAsyncEnumerable<NewsItem> ListItemsAsync(string? syms = null, string? cats = null, string? src = null, DateTimeOffset? since = null, DateTimeOffset? until = null, string? q = null, double? minScore = null, bool? breaking = null, string? sentiment = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
+        => FinPaging.Items<NwsPageOfNewsItem, NewsItem>(ListPagesAsync(syms, cats, src, since, until, q, minScore, breaking, sentiment, sort, page, size, cancellationToken), p => p.Data);
 
     /// <summary>
     /// View news article. Returns one article with its full text, author, a reading per ticker and up to five related

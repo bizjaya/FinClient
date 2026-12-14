@@ -69,7 +69,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [20, 22, 24]
+        node: [22, 24]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -148,13 +148,12 @@ jobs:
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/live"
-          for pair in fincopy:https://api.fincopy.io fingraph:https://x.fingraph.io finnews:https://x.finnews.io finsocial:https://x.finsocial.io; do
+          for pair in fingraph:https://x.fingraph.io finnews:https://x.finnews.io finsocial:https://x.finsocial.io; do
             curl --fail --silent --show-error --retry 3 --retry-all-errors --max-time 30 \
               "${pair#*:}/openapi/v1.json" --output "$RUNNER_TEMP/live/${pair%%:*}-v1.json"
           done
       - run: >-
           node scripts/check-spec-drift.mjs
-          spec/fincopy-v1.json "$RUNNER_TEMP/live/fincopy-v1.json"
           spec/fingraph-v1.json "$RUNNER_TEMP/live/fingraph-v1.json"
           spec/finnews-v1.json "$RUNNER_TEMP/live/finnews-v1.json"
           spec/finsocial-v1.json "$RUNNER_TEMP/live/finsocial-v1.json"

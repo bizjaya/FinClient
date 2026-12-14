@@ -101,6 +101,7 @@ class NewsApi(rt.Group):
         until: Optional[Union[str, datetime]] = None,
         q: Optional[str] = None,
         min_score: Optional[float] = None,
+        breaking: Optional[bool] = None,
         sentiment: Optional[str] = None,
         sort: Optional[str] = None,
         page: Optional[int] = None,
@@ -108,9 +109,10 @@ class NewsApi(rt.Group):
     ) -> rt.Page[t.NewsItem]:
         """List news
 
-        Lists news articles, newest first, with tickers, categories, sentiment, importance and a
-        summary when one exists. Filter by ticker, category, publisher, time, text, importance and
-        sentiment; sort by time, rank or score; 50 rows a page.
+        Lists news articles, newest first, with tickers, categories, sentiment, importance, Breaking
+        and a summary when one exists. Filter by ticker, category, publisher, time, text, importance
+        and sentiment; set breaking=true with syms to find Breaking articles published within the
+        last hour; sort by time, rank or score; 50 rows a page.
 
         ``GET /api/news``. Billed 0.5 credits per call.
 
@@ -124,6 +126,8 @@ class NewsApi(rt.Group):
             until: Only articles published at or before this time (ISO 8601, UTC).
             q: Words to find in the headline or text.
             min_score: Only articles that matter at least this much, 0 to 10.
+            breaking: Return only articles FinNews marked breaking for syms within the last hour.
+                Requires syms.
             sentiment: Only articles with this reading: Bullish, Bearish, Neutral or Unscored.
             sort: Field to sort by: published (default), rank or score. A minus sign in front sorts
                 high to low, and published is high to low unless you say otherwise.
@@ -134,7 +138,7 @@ class NewsApi(rt.Group):
         """
         return self._service.page(
             "GET", "/api/news", auth="key",
-            query=[("syms", syms), ("cats", cats), ("src", src), ("since", since), ("until", until), ("q", q), ("minScore", min_score), ("sentiment", sentiment), ("sort", sort), ("page", page), ("size", size)],
+            query=[("syms", syms), ("cats", cats), ("src", src), ("since", since), ("until", until), ("q", q), ("minScore", min_score), ("breaking", breaking), ("sentiment", sentiment), ("sort", sort), ("page", page), ("size", size)],
         )
 
     def list_pages(
@@ -147,6 +151,7 @@ class NewsApi(rt.Group):
         until: Optional[Union[str, datetime]] = None,
         q: Optional[str] = None,
         min_score: Optional[float] = None,
+        breaking: Optional[bool] = None,
         sentiment: Optional[str] = None,
         sort: Optional[str] = None,
         page: Optional[int] = None,
@@ -157,7 +162,7 @@ class NewsApi(rt.Group):
         Advances ``page`` until the last page the paging block names or an empty page.
         """
         return rt.iter_pages(
-            lambda n: self.list(syms=syms, cats=cats, src=src, since=since, until=until, q=q, min_score=min_score, sentiment=sentiment, sort=sort, page=n, size=size), first=page)
+            lambda n: self.list(syms=syms, cats=cats, src=src, since=since, until=until, q=q, min_score=min_score, breaking=breaking, sentiment=sentiment, sort=sort, page=n, size=size), first=page)
 
     def list_items(
         self,
@@ -169,6 +174,7 @@ class NewsApi(rt.Group):
         until: Optional[Union[str, datetime]] = None,
         q: Optional[str] = None,
         min_score: Optional[float] = None,
+        breaking: Optional[bool] = None,
         sentiment: Optional[str] = None,
         sort: Optional[str] = None,
         page: Optional[int] = None,
@@ -176,7 +182,7 @@ class NewsApi(rt.Group):
     ) -> Iterator[t.NewsItem]:
         """Yield every row of :meth:`list`, page after page."""
         return rt.iter_items(self.list_pages(
-            syms=syms, cats=cats, src=src, since=since, until=until, q=q, min_score=min_score, sentiment=sentiment, sort=sort, page=page, size=size))
+            syms=syms, cats=cats, src=src, since=since, until=until, q=q, min_score=min_score, breaking=breaking, sentiment=sentiment, sort=sort, page=page, size=size))
 
     def view(self, id: str) -> t.NewsDetail:
         """View news article
@@ -486,6 +492,7 @@ class NewsV1(rt.Group):
         until: Optional[Union[str, datetime]] = None,
         q: Optional[str] = None,
         min_score: Optional[float] = None,
+        breaking: Optional[bool] = None,
         sentiment: Optional[str] = None,
         sort: Optional[str] = None,
         page: Optional[int] = None,
@@ -493,9 +500,10 @@ class NewsV1(rt.Group):
     ) -> rt.Page[t.NewsItem]:
         """List news
 
-        Lists news articles, newest first, with tickers, categories, sentiment, importance and a
-        summary when one exists. Filter by ticker, category, publisher, time, text, importance and
-        sentiment; sort by time, rank or score; 50 rows a page. Needs a Basic plan or above.
+        Lists news articles, newest first, with tickers, categories, sentiment, importance, Breaking
+        and a summary when one exists. Filter by ticker, category, publisher, time, text, importance
+        and sentiment; set breaking=true with syms to find Breaking articles published within the
+        last hour; sort by time, rank or score; 50 rows a page. Needs a Basic plan or above.
 
         ``GET /v1/news``. Included in paid plans (package tiers 1, 2, 3, 4).
 
@@ -509,6 +517,8 @@ class NewsV1(rt.Group):
             until: Only articles published at or before this time (ISO 8601, UTC).
             q: Words to find in the headline or text.
             min_score: Only articles that matter at least this much, 0 to 10.
+            breaking: Return only articles FinNews marked breaking for syms within the last hour.
+                Requires syms.
             sentiment: Only articles with this reading: Bullish, Bearish, Neutral or Unscored.
             sort: Field to sort by: published (default), rank or score. A minus sign in front sorts
                 high to low, and published is high to low unless you say otherwise.
@@ -519,7 +529,7 @@ class NewsV1(rt.Group):
         """
         return self._service.page(
             "GET", "/v1/news", auth="key",
-            query=[("syms", syms), ("cats", cats), ("src", src), ("since", since), ("until", until), ("q", q), ("minScore", min_score), ("sentiment", sentiment), ("sort", sort), ("page", page), ("size", size)],
+            query=[("syms", syms), ("cats", cats), ("src", src), ("since", since), ("until", until), ("q", q), ("minScore", min_score), ("breaking", breaking), ("sentiment", sentiment), ("sort", sort), ("page", page), ("size", size)],
         )
 
     def list_pages(
@@ -532,6 +542,7 @@ class NewsV1(rt.Group):
         until: Optional[Union[str, datetime]] = None,
         q: Optional[str] = None,
         min_score: Optional[float] = None,
+        breaking: Optional[bool] = None,
         sentiment: Optional[str] = None,
         sort: Optional[str] = None,
         page: Optional[int] = None,
@@ -542,7 +553,7 @@ class NewsV1(rt.Group):
         Advances ``page`` until the last page the paging block names or an empty page.
         """
         return rt.iter_pages(
-            lambda n: self.list(syms=syms, cats=cats, src=src, since=since, until=until, q=q, min_score=min_score, sentiment=sentiment, sort=sort, page=n, size=size), first=page)
+            lambda n: self.list(syms=syms, cats=cats, src=src, since=since, until=until, q=q, min_score=min_score, breaking=breaking, sentiment=sentiment, sort=sort, page=n, size=size), first=page)
 
     def list_items(
         self,
@@ -554,6 +565,7 @@ class NewsV1(rt.Group):
         until: Optional[Union[str, datetime]] = None,
         q: Optional[str] = None,
         min_score: Optional[float] = None,
+        breaking: Optional[bool] = None,
         sentiment: Optional[str] = None,
         sort: Optional[str] = None,
         page: Optional[int] = None,
@@ -561,7 +573,7 @@ class NewsV1(rt.Group):
     ) -> Iterator[t.NewsItem]:
         """Yield every row of :meth:`list`, page after page."""
         return rt.iter_items(self.list_pages(
-            syms=syms, cats=cats, src=src, since=since, until=until, q=q, min_score=min_score, sentiment=sentiment, sort=sort, page=page, size=size))
+            syms=syms, cats=cats, src=src, since=since, until=until, q=q, min_score=min_score, breaking=breaking, sentiment=sentiment, sort=sort, page=page, size=size))
 
     def view(self, id: str) -> t.NewsDetail:
         """View news article

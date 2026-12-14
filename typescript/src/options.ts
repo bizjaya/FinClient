@@ -7,14 +7,9 @@ export interface FinServiceOptions {
 }
 
 /**
- * Configuration for a server-side Fin API client. The top-level `apiKey` and `baseUrl` belong to FinCopy; FinGraph, FinNews
- * and FinSocial each have their own block. The timeouts, retries, `fetch` and the rest apply to every service.
+ * Shared timeout, retries and fetch, with one key and address per service.
  */
 export interface FinClientOptions {
-  /** FinCopy API key. Keep it in trusted server-side code. Optional when the supplied fetch authenticates a member session, or when a service block below is given. */
-  apiKey?: string;
-  /** FinCopy's absolute API root. Defaults to the public FinCopy API. */
-  baseUrl?: string;
   /** FinGraph: market data, tickers, signals and statistics. */
   graph?: FinServiceOptions;
   /** FinNews: news, sentiment, trending, sources and videos. */

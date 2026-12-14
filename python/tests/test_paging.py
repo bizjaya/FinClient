@@ -17,6 +17,16 @@ def test_a_page_has_items_paging_and_the_symbols_not_found(make_client: MakeClie
     assert result.not_found == ("NOPE",)
 
 
+def test_news_items_expose_breaking_fields(make_client: MakeClient) -> None:
+    fin, _ = make_client(envelope([{
+        "Id": "n1", "Breaking": True, "BreakingAtUtc": "2026-12-14T10:00:00Z", "BreakingSymbols": ["AAPL"]
+    }]))
+    item = fin.news.news.list().items[0]
+    assert item["Breaking"] is True
+    assert item["BreakingAtUtc"] == "2026-12-14T10:00:00Z"
+    assert item["BreakingSymbols"] == ["AAPL"]
+
+
 def test_a_page_with_every_symbol_found_has_none_missing(make_client: MakeClient) -> None:
     fin, _ = make_client(page([1], 1, 1))
     assert fin.news.news.list().not_found == ()

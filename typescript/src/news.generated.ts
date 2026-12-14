@@ -80,9 +80,10 @@ export class NewsNewsResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
-   * List news. Lists news articles, newest first, with tickers, categories, sentiment, importance and a summary when
-   * one exists. Filter by ticker, category, publisher, time, text, importance and sentiment; sort by time, rank or
-   * score; 50 rows a page. GET /api/news. Charged 0.5 credits per call.
+   * List news. Lists news articles, newest first, with tickers, categories, sentiment, importance, Breaking and a
+   * summary when one exists. Filter by ticker, category, publisher, time, text, importance and sentiment; set
+   * breaking=true with syms to find Breaking articles published within the last hour; sort by time, rank or score;
+   * 50 rows a page. GET /api/news. Charged 0.5 credits per call.
    */
   async list(query: {
     /**
@@ -102,6 +103,8 @@ export class NewsNewsResource {
     q?: string;
     /** Only articles that matter at least this much, 0 to 10. */
     minScore?: number;
+    /** Return only articles FinNews marked breaking for syms within the last hour. Requires syms. */
+    breaking?: boolean;
     /** Only articles with this reading: Bullish, Bearish, Neutral or Unscored. */
     sentiment?: string;
     /**
@@ -139,6 +142,8 @@ export class NewsNewsResource {
     q?: string;
     /** Only articles that matter at least this much, 0 to 10. */
     minScore?: number;
+    /** Return only articles FinNews marked breaking for syms within the last hour. Requires syms. */
+    breaking?: boolean;
     /** Only articles with this reading: Bullish, Bearish, Neutral or Unscored. */
     sentiment?: string;
     /**
@@ -173,6 +178,8 @@ export class NewsNewsResource {
     q?: string;
     /** Only articles that matter at least this much, 0 to 10. */
     minScore?: number;
+    /** Return only articles FinNews marked breaking for syms within the last hour. Requires syms. */
+    breaking?: boolean;
     /** Only articles with this reading: Bullish, Bearish, Neutral or Unscored. */
     sentiment?: string;
     /**
@@ -455,10 +462,10 @@ export class NewsV1NewsResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
-   * List news. Lists news articles, newest first, with tickers, categories, sentiment, importance and a summary when
-   * one exists. Filter by ticker, category, publisher, time, text, importance and sentiment; sort by time, rank or
-   * score; 50 rows a page. Needs a Basic plan or above. GET /v1/news. Included in paid plans, for package tiers 1,
-   * 2, 3, 4.
+   * List news. Lists news articles, newest first, with tickers, categories, sentiment, importance, Breaking and a
+   * summary when one exists. Filter by ticker, category, publisher, time, text, importance and sentiment; set
+   * breaking=true with syms to find Breaking articles published within the last hour; sort by time, rank or score;
+   * 50 rows a page. Needs a Basic plan or above. GET /v1/news. Included in paid plans, for package tiers 1, 2, 3, 4.
    */
   async list(query: {
     /**
@@ -478,6 +485,8 @@ export class NewsV1NewsResource {
     q?: string;
     /** Only articles that matter at least this much, 0 to 10. */
     minScore?: number;
+    /** Return only articles FinNews marked breaking for syms within the last hour. Requires syms. */
+    breaking?: boolean;
     /** Only articles with this reading: Bullish, Bearish, Neutral or Unscored. */
     sentiment?: string;
     /**
@@ -515,6 +524,8 @@ export class NewsV1NewsResource {
     q?: string;
     /** Only articles that matter at least this much, 0 to 10. */
     minScore?: number;
+    /** Return only articles FinNews marked breaking for syms within the last hour. Requires syms. */
+    breaking?: boolean;
     /** Only articles with this reading: Bullish, Bearish, Neutral or Unscored. */
     sentiment?: string;
     /**
@@ -549,6 +560,8 @@ export class NewsV1NewsResource {
     q?: string;
     /** Only articles that matter at least this much, 0 to 10. */
     minScore?: number;
+    /** Return only articles FinNews marked breaking for syms within the last hour. Requires syms. */
+    breaking?: boolean;
     /** Only articles with this reading: Bullish, Bearish, Neutral or Unscored. */
     sentiment?: string;
     /**
