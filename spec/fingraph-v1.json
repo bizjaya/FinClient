@@ -384,8 +384,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -533,8 +533,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -707,8 +707,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -856,8 +856,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -1005,8 +1005,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -1149,8 +1149,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -1293,8 +1293,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -1437,8 +1437,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -1667,8 +1667,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -1800,8 +1800,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -1948,8 +1948,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -2081,8 +2081,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -2338,8 +2338,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -2955,8 +2955,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -3032,8 +3032,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -3109,8 +3109,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -3557,6 +3557,281 @@
         ]
       }
     },
+    "/v1/calendar": {
+      "get": {
+        "operationId": "Pub_CalendarController_List",
+        "summary": "Economic calendar",
+        "description": "Scheduled economic events with released figures, our impact and surprise band, observation times and affected forex symbols. Consensus and source labels are internal.",
+        "tags": [
+          "Calendar"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 0.5,
+        "x-fin-configured-cost": 0.5,
+        "x-fin-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-configured-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "currencies": "USD,EUR",
+            "impact": "MEDIUM",
+            "offset": 0,
+            "limit": 100
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PubV1PageOfPubCalEvent"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "description": "Inclusive ISO UTC date or timestamp. Defaults to today at 00:00 UTC.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "Exclusive ISO UTC date or timestamp. Defaults to seven days after from; the range is at most 31 days.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "currencies",
+            "in": "query",
+            "description": "Comma-separated currency codes, for example USD,EUR. Omit for all currencies.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "USD,EUR"
+              }
+            }
+          },
+          {
+            "name": "impact",
+            "in": "query",
+            "description": "Minimum impact: LOW, MEDIUM or HIGH. Omit for every classification, including unknown.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "MEDIUM"
+              }
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Rows skipped, starting at 0.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "examples": {
+              "request": {
+                "value": 0
+              }
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Rows per page, from 1 to 200. Defaults to 100.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "examples": {
+              "request": {
+                "value": 100
+              }
+            }
+          }
+        ]
+      }
+    },
+    "/v1/calendar/{occurrenceKey}": {
+      "get": {
+        "operationId": "Pub_CalendarController_View",
+        "summary": "Calendar event",
+        "description": "One economic calendar occurrence by its stable key, with released figures, our classifications and affected symbols.",
+        "tags": [
+          "Calendar"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 0.5,
+        "x-fin-configured-cost": 0.5,
+        "x-fin-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-configured-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "occurrenceKey": "9e8d20be-cbaa-43f4-a4c0-dde8fcdd403a"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PubV1ItemOfPubCalEvent"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "occurrenceKey",
+            "in": "path",
+            "description": "Exact stable occurrence key supplied by the calendar list.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "9e8d20be-cbaa-43f4-a4c0-dde8fcdd403a"
+              }
+            }
+          }
+        ]
+      }
+    },
     "/v1/indicators": {
       "get": {
         "operationId": "Pub_TaController_Indicators",
@@ -3571,8 +3846,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -3700,8 +3975,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -3829,8 +4104,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -3988,8 +4263,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -4172,8 +4447,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -4331,8 +4606,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -4490,8 +4765,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -4644,8 +4919,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -4798,8 +5073,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -5339,8 +5614,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -5649,8 +5924,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -5907,8 +6182,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -6036,8 +6311,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -6276,8 +6551,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -6419,8 +6694,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -6577,8 +6852,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -6720,8 +6995,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -6863,8 +7138,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -6940,8 +7215,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 0.0,
-        "x-fin-configured-cost": 0.0,
+        "x-fin-cost": 0,
+        "x-fin-configured-cost": 0,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -7076,8 +7351,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 0.0,
-        "x-fin-configured-cost": 0.0,
+        "x-fin-cost": 0,
+        "x-fin-configured-cost": 0,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -7656,8 +7931,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -7743,8 +8018,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -7830,8 +8105,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -10837,6 +11112,106 @@
           }
         }
       },
+      "DtoTaMarketState": {
+        "type": "object",
+        "properties": {
+          "Lane": {
+            "type": "string",
+            "nullable": true
+          },
+          "Symbol": {
+            "type": "string",
+            "nullable": true
+          },
+          "SourceId": {
+            "type": "string",
+            "nullable": true
+          },
+          "Tf": {
+            "type": "string",
+            "nullable": true
+          },
+          "Ver": {
+            "type": "string",
+            "nullable": true
+          },
+          "State": {
+            "type": "string",
+            "nullable": true
+          },
+          "StateSince": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "StateBars": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ShockReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "BarCloseTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ComputedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ValidUntil": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "Adx": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Er": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "Atr": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "H4Dir": {
+            "type": "string",
+            "nullable": true
+          },
+          "Support": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaMarketZone"
+              }
+            ],
+            "nullable": true
+          },
+          "Resistance": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaMarketZone"
+              }
+            ],
+            "nullable": true
+          },
+          "RangeValid": {
+            "type": "boolean"
+          },
+          "RangeWidth": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "RangeId": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
       "DtoTaSymbolReading": {
         "type": "object",
         "properties": {
@@ -10904,6 +11279,14 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/TaNews"
+              }
+            ],
+            "nullable": true
+          },
+          "MarketState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DtoTaMarketState"
               }
             ],
             "nullable": true
@@ -11084,6 +11467,106 @@
           "SWING",
           "MACRO"
         ]
+      },
+      "PubCalEvent": {
+        "type": "object",
+        "properties": {
+          "occurrence_key": {
+            "type": "string",
+            "nullable": true,
+            "description": "Stable key of this occurrence; pass it to the calendar event call."
+          },
+          "name": {
+            "type": "string",
+            "nullable": true,
+            "description": "Event name as the source publishes it, for example Consumer Price Index (MoM)."
+          },
+          "date_utc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Scheduled release time, UTC. For an all-day event, the day at 00:00 UTC."
+          },
+          "country_code": {
+            "type": "string",
+            "nullable": true,
+            "description": "ISO country code of the releasing country or area, for example US or EU."
+          },
+          "currency_code": {
+            "type": "string",
+            "nullable": true,
+            "description": "Currency the event moves, for example USD."
+          },
+          "period": {
+            "type": "string",
+            "nullable": true,
+            "description": "Period the figure covers, for example Nov."
+          },
+          "unit": {
+            "type": "string",
+            "nullable": true,
+            "description": "Unit of actual, previous and revised: %, count, or a currency code for an amount."
+          },
+          "actual": {
+            "type": "number",
+            "nullable": true,
+            "description": "Released figure; null until it is released."
+          },
+          "previous": {
+            "type": "number",
+            "nullable": true,
+            "description": "The previous release's figure."
+          },
+          "revised": {
+            "type": "number",
+            "nullable": true,
+            "description": "The previous figure as revised with this release, when it was revised."
+          },
+          "is_all_day": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "True when the event has a day but no time, such as a holiday."
+          },
+          "is_tentative": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "True when the time is not yet confirmed."
+          },
+          "is_preliminary": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "True when the figure is a preliminary (flash) reading."
+          },
+          "first_seen_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When FinGraph first saw this occurrence, UTC."
+          },
+          "actual_seen_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When FinGraph first saw the released figure, UTC."
+          },
+          "impact": {
+            "type": "string",
+            "nullable": true,
+            "description": "Our impact: LOW, MEDIUM or HIGH; null when not yet classified."
+          },
+          "surprise_band": {
+            "type": "string",
+            "nullable": true,
+            "description": "How the figure compares with what was expected, for the currency: BIG_MISS, MISS, IN_LINE, BEAT or BIG_BEAT; null before the release or for an event with no side."
+          },
+          "affected_symbols": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "description": "Forex pairs that carry this currency, for example EURUSD and USDJPY for USD."
+          }
+        }
       },
       "PubTaLevels": {
         "type": "object",
@@ -11308,6 +11791,20 @@
             "type": "integer",
             "format": "int32",
             "description": "Numeric value of the exchange."
+          }
+        }
+      },
+      "PubV1ItemOfPubCalEvent": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PubCalEvent"
+              }
+            ],
+            "nullable": true,
+            "description": "The returned object."
           }
         }
       },
@@ -11558,6 +12055,34 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PubV1Pattern"
+            },
+            "nullable": true,
+            "description": "The returned rows."
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of rows in data."
+          }
+        }
+      },
+      "PubV1PageOfPubCalEvent": {
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Rows skipped before this page."
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Maximum rows per page that was applied."
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PubCalEvent"
             },
             "nullable": true,
             "description": "The returned rows."
@@ -12693,6 +13218,35 @@
           "Tp3": {
             "type": "number",
             "format": "double"
+          }
+        }
+      },
+      "TaMarketZone": {
+        "type": "object",
+        "properties": {
+          "Lo": {
+            "type": "number",
+            "format": "double"
+          },
+          "Hi": {
+            "type": "number",
+            "format": "double"
+          },
+          "Swings": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "FirstAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "LastAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "KnownAt": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },
