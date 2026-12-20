@@ -284,13 +284,13 @@ def emit_ops(service: str, spec: dict[str, Any], source: str, types_module: str)
     types = Types("t")
     groups: dict[tuple[str, str], list[tuple[str, str, dict[str, Any]]]] = {}
     for path in sorted(spec["paths"]):
-        surface = "api" if path.startswith("/api/") else "v1" if path.startswith("/v1/") else None
-        if surface is None:
-            raise SystemExit(f"{path}: not under /api or /v1.")
         for method in HTTP_METHODS:
             op = spec["paths"][path].get(method)
             if op is None:
                 continue
+            surface = {"call": "api", "plan": "v1"}.get(op.get("x-fin-surface", ""))
+            if surface is None:
+                raise SystemExit(f"{path}: x-fin-surface must be call or plan.")
             tag = (op.get("tags") or [op["operationId"].split("_")[1].removesuffix("Controller")])[0]
             groups.setdefault((surface, tag), []).append((path, method, op))
 
@@ -300,7 +300,7 @@ def emit_ops(service: str, spec: dict[str, Any], source: str, types_module: str)
         cls = pascal(tag) + ("Api" if surface == "api" else "V1")
         members[surface].append((snake(tag), cls))
         class_lines += ["", "", f"class {cls}(rt.Group):"]
-        where = "/api" if surface == "api" else "/v1"
+        where = "/" if surface == "api" else "/v1"
         class_lines.extend(docstring(f"{tag} operations under ``{where}``.", "    "))
         seen: set[str] = set()
         for path, method, op in ops:
@@ -325,7 +325,7 @@ def emit_ops(service: str, spec: dict[str, Any], source: str, types_module: str)
     short = service.removeprefix("Fin")
     for surface, label in (("api", "Api"), ("v1", "V1")):
         out += ["", "", f"class {short}{label}Groups:"]
-        where = "``/api``" if surface == "api" else "``/v1``"
+        where = "``/``" if surface == "api" else "``/v1``"
         out.extend(docstring(f"Every {service} operation under {where}, by group.", "    "))
         out += ["", "    def __init__(self, service: rt.Service) -> None:"]
         if not members[surface]:

@@ -14,8 +14,8 @@ public sealed class FinServiceOptions
     public string ApiKey { get; set; } = string.Empty;
 
     /// <summary>
-    /// Absolute API root. When null or empty, the service's public address is used: <c>https://x.fingraph.io</c>,
-    /// <c>https://x.finnews.io</c> or <c>https://x.finsocial.io</c>.
+    /// Absolute API root. When null or empty, the service's public address is used: <c>https://api.fingraph.io</c>,
+    /// <c>https://api.finnews.io</c> or <c>https://api.finsocial.io</c>.
     /// </summary>
     public string? BaseUrl { get; set; }
 
@@ -91,7 +91,7 @@ internal static class FinServices
 {
     /// <summary>FinGraph, FinNews and FinSocial take their key in this header.</summary>
     internal const string KeyHeader = "FinUsrKey";
-    internal static readonly FinServiceDefaults Graph = new("FinGraph", "https://x.fingraph.io");
-    internal static readonly FinServiceDefaults News = new("FinNews", "https://x.finnews.io");
-    internal static readonly FinServiceDefaults Social = new("FinSocial", "https://x.finsocial.io");
+    internal static readonly FinServiceDefaults Graph = new("FinGraph", "https://api.fingraph.io");
+    internal static readonly FinServiceDefaults News = new("FinNews", "https://api.finnews.io");
+    internal static readonly FinServiceDefaults Social = new("FinSocial", "https://api.finsocial.io");
 }

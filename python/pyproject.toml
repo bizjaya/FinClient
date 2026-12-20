@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "finclient"
-version = "0.20.0"
+version = "0.21.0"
 description = "Official FinGraph, FinNews and FinSocial API client"
 readme = "README.md"
 requires-python = ">=3.10"

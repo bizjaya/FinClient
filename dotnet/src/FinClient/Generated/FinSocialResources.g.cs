@@ -7,7 +7,7 @@ using System.Text.Json;
 namespace Fin.Social;
 
 /// <summary>
-/// FinSocial Creators: the credit-charged /api operations.
+/// FinSocial Creators: the credit-charged root operations.
 /// </summary>
 public sealed class CreatorsResource
 {
@@ -17,7 +17,7 @@ public sealed class CreatorsResource
     /// <summary>
     /// Creator leaderboard. The accounts FinSocial follows, ranked by the engagement on their posts or by how fast
     /// their following grows: followers, posts and engagement in the window, and follower growth in percent. It answers
-    /// once a source is cleared; until then the list is empty. GET /api/creators. Charged 1 credit per call.
+    /// once a source is cleared; until then the list is empty. GET /creators. Charged 1 credit per call.
     /// </summary>
     /// <param name="platform">Only this platform: HackerNews or Bluesky.</param>
     /// <param name="window">Length of the window: 24h, 7d or 30d. Default 7d.</param>
@@ -26,7 +26,7 @@ public sealed class CreatorsResource
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ApiPageOfCreatorRow> CreatorsAsync(string? platform = null, string? window = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ApiPageOfCreatorRow>("GET", FinQuery.Path("api/creators", ("platform", platform), ("window", window), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<ApiPageOfCreatorRow>("GET", FinQuery.Path("creators", ("platform", platform), ("window", window), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of CreatorsAsync, advancing page from the one you pass (1 when unset). It stops after the last
@@ -57,7 +57,7 @@ public sealed class CreatorsResource
 }
 
 /// <summary>
-/// FinSocial Markets: the credit-charged /api operations.
+/// FinSocial Markets: the credit-charged root operations.
 /// </summary>
 public sealed class MarketsResource
 {
@@ -67,7 +67,7 @@ public sealed class MarketsResource
     /// <summary>
     /// Prediction markets. Prediction markets of Polymarket, Kalshi and Manifold, with the latest probability (the
     /// leading outcome in a market with several), its change over 24 hours, volume, liquidity, closing time and status.
-    /// GET /api/markets. Charged 0.5 credits per call.
+    /// GET /markets. Charged 0.5 credits per call.
     /// </summary>
     /// <param name="q">Only markets whose question contains this text, any case.</param>
     /// <param name="provider">Only this prediction-market provider: Polymarket, Kalshi or Manifold.</param>
@@ -78,7 +78,7 @@ public sealed class MarketsResource
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ApiPageOfMarketRow> MarketsAsync(string? q = null, string? provider = null, string? category = null, string? status = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ApiPageOfMarketRow>("GET", FinQuery.Path("api/markets", ("q", q), ("provider", provider), ("category", category), ("status", status), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<ApiPageOfMarketRow>("GET", FinQuery.Path("markets", ("q", q), ("provider", provider), ("category", category), ("status", status), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of MarketsAsync, advancing page from the one you pass (1 when unset). It stops after the last
@@ -114,14 +114,14 @@ public sealed class MarketsResource
     /// <summary>
     /// Prediction market moves. The biggest probability moves of open prediction markets in a window: the outcome that
     /// moved most in each market, its price at the start and now. It answers once a provider is cleared; until then the
-    /// list is empty. GET /api/markets/moves. Charged 1 credit per call.
+    /// list is empty. GET /markets/moves. Charged 1 credit per call.
     /// </summary>
     /// <param name="window">Length of the window: 1h, 24h or 7d. Default 24h.</param>
     /// <param name="page">Page to return, from 1. Default 1.</param>
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ApiPageOfMarketMove> MovesAsync(string? window = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ApiPageOfMarketMove>("GET", FinQuery.Path("api/markets/moves", ("window", window), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<ApiPageOfMarketMove>("GET", FinQuery.Path("markets/moves", ("window", window), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of MovesAsync, advancing page from the one you pass (1 when unset). It stops after the last
@@ -148,7 +148,7 @@ public sealed class MarketsResource
 
     /// <summary>
     /// Resolved prediction markets. Prediction markets that have settled, newest first: the winner and the crowd's
-    /// probability for the winner 30 days, 7 days, 24 hours and 1 hour before it settled. GET /api/markets/resolved.
+    /// probability for the winner 30 days, 7 days, 24 hours and 1 hour before it settled. GET /markets/resolved.
     /// Charged 0.5 credits per call.
     /// </summary>
     /// <param name="provider">Only this prediction-market provider: Polymarket, Kalshi or Manifold.</param>
@@ -158,7 +158,7 @@ public sealed class MarketsResource
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ApiPageOfResolvedRow> ResolvedAsync(string? provider = null, string? category = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ApiPageOfResolvedRow>("GET", FinQuery.Path("api/markets/resolved", ("provider", provider), ("category", category), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<ApiPageOfResolvedRow>("GET", FinQuery.Path("markets/resolved", ("provider", provider), ("category", category), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of ResolvedAsync, advancing page from the one you pass (1 when unset). It stops after the last
@@ -189,18 +189,18 @@ public sealed class MarketsResource
 
     /// <summary>
     /// Prediction market. One prediction market with its rules, every outcome with its latest price, bid and ask, and
-    /// each outcome's price history by hour or day. GET /api/markets/{id}. Charged 0.5 credits per call.
+    /// each outcome's price history by hour or day. GET /markets/{id}. Charged 0.5 credits per call.
     /// </summary>
     /// <param name="id">The Id of the row, as returned by its list.</param>
     /// <param name="granularity">Size of one price point in the history: hour or day. Default hour.</param>
     /// <param name="days">How many days of history, 1 to 90. Default 7.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ResPonseOfMarketDetail> MarketAsync(string id, string? granularity = null, int? days = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ResPonseOfMarketDetail>("GET", FinQuery.Path($"api/markets/{FinQuery.Segment(id)}", ("granularity", granularity), ("days", days)), null, null, cancellationToken);
+        => _http.SendApiAsync<ResPonseOfMarketDetail>("GET", FinQuery.Path($"markets/{FinQuery.Segment(id)}", ("granularity", granularity), ("days", days)), null, null, cancellationToken);
 }
 
 /// <summary>
-/// FinSocial Posts: the credit-charged /api operations.
+/// FinSocial Posts: the credit-charged root operations.
 /// </summary>
 public sealed class PostsResource
 {
@@ -210,7 +210,7 @@ public sealed class PostsResource
     /// <summary>
     /// Posts. Posts from the social sources FinSocial may serve, newest first, with the tickers they name, the way they
     /// read (Bullish, Bearish, Neutral or Unscored), the score and the engagement now. The text comes only where the
-    /// source allows it. GET /api/posts. Charged 0.5 credits per call.
+    /// source allows it. GET /posts. Charged 0.5 credits per call.
     /// </summary>
     /// <param name="syms">Tickers to look up, comma-separated, up to 50, any case. Leave empty for every ticker. Tickers no row carries come back in NotFound.</param>
     /// <param name="platform">Only this platform: HackerNews or Bluesky.</param>
@@ -222,7 +222,7 @@ public sealed class PostsResource
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ApiPageOfPostRow> PostsAsync(string? syms = null, string? platform = null, string? author = null, string? since = null, string? stance = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ApiPageOfPostRow>("GET", FinQuery.Path("api/posts", ("syms", syms), ("platform", platform), ("author", author), ("since", since), ("stance", stance), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<ApiPageOfPostRow>("GET", FinQuery.Path("posts", ("syms", syms), ("platform", platform), ("author", author), ("since", since), ("stance", stance), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of PostsAsync, advancing page from the one you pass (1 when unset). It stops after the last
@@ -258,17 +258,17 @@ public sealed class PostsResource
         => FinPaging.Items<ApiPageOfPostRow, PostRow>(PostsPagesAsync(syms, platform, author, since, stance, sort, page, size, cancellationToken), p => p.Data);
 
     /// <summary>
-    /// Post. One post with its engagement readings over time, oldest first. GET /api/posts/{id}. Charged 0.5 credits
-    /// per call.
+    /// Post. One post with its engagement readings over time, oldest first. GET /posts/{id}. Charged 0.5 credits per
+    /// call.
     /// </summary>
     /// <param name="id">The Id of the row, as returned by its list.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ResPonseOfPostDetail> PostAsync(string id, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ResPonseOfPostDetail>("GET", FinQuery.Path($"api/posts/{FinQuery.Segment(id)}"), null, null, cancellationToken);
+        => _http.SendApiAsync<ResPonseOfPostDetail>("GET", FinQuery.Path($"posts/{FinQuery.Segment(id)}"), null, null, cancellationToken);
 }
 
 /// <summary>
-/// FinSocial Pulse: the credit-charged /api operations.
+/// FinSocial Pulse: the credit-charged root operations.
 /// </summary>
 public sealed class PulseResource
 {
@@ -279,7 +279,7 @@ public sealed class PulseResource
     /// Ticker pulse. How much each ticker is being talked about on social media in a window: mentions, engagement,
     /// attention against its usual level, the mix of bullish, bearish and neutral posts, their mean score and the
     /// change in mentions against the window before. Ask for up to 50 tickers by name, or leave syms empty for every
-    /// ticker, most-talked-about first. GET /api/pulse. Charged 1 credit per call.
+    /// ticker, most-talked-about first. GET /pulse. Charged 1 credit per call.
     /// </summary>
     /// <param name="syms">Tickers to look up, comma-separated, up to 50, any case. Leave empty for every ticker. Tickers no row carries come back in NotFound.</param>
     /// <param name="window">Length of the window: 1h, 24h or 7d. Default 24h.</param>
@@ -288,7 +288,7 @@ public sealed class PulseResource
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ApiPageOfPulseRow> PulseAsync(string? syms = null, string? window = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ApiPageOfPulseRow>("GET", FinQuery.Path("api/pulse", ("syms", syms), ("window", window), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<ApiPageOfPulseRow>("GET", FinQuery.Path("pulse", ("syms", syms), ("window", window), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of PulseAsync, advancing page from the one you pass (1 when unset). It stops after the last
@@ -320,7 +320,7 @@ public sealed class PulseResource
     /// <summary>
     /// Ticker pulse history. How a ticker's social mentions moved: for each of up to 50 tickers, one row per hour or
     /// per day with mentions, engagement, attention against its usual level and the mean sentiment score. Rows come
-    /// ticker by ticker, in the order asked. GET /api/pulse/history. Charged 1 credit per call.
+    /// ticker by ticker, in the order asked. GET /pulse/history. Charged 1 credit per call.
     /// </summary>
     /// <param name="syms">Tickers to read, comma-separated, up to 50, any case. Required. Tickers no row carries come back in NotFound.</param>
     /// <param name="interval">Size of one point: hour or day. Default hour.</param>
@@ -330,7 +330,7 @@ public sealed class PulseResource
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ApiPageOfPulsePoint> HistoryAsync(string? syms = null, string? interval = null, int? days = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ApiPageOfPulsePoint>("GET", FinQuery.Path("api/pulse/history", ("syms", syms), ("interval", interval), ("days", days), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<ApiPageOfPulsePoint>("GET", FinQuery.Path("pulse/history", ("syms", syms), ("interval", interval), ("days", days), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of HistoryAsync, advancing page from the one you pass (1 when unset). It stops after the last
@@ -363,7 +363,7 @@ public sealed class PulseResource
 }
 
 /// <summary>
-/// FinSocial Videos: the credit-charged /api operations.
+/// FinSocial Videos: the credit-charged root operations.
 /// </summary>
 public sealed class VideosResource
 {
@@ -373,7 +373,7 @@ public sealed class VideosResource
     /// <summary>
     /// Videos. Videos from the channels FinSocial follows, newest first, one row per video, with FinSocial's own score,
     /// signal and summary and what it read about each ticker the video names. Never the transcript or the video itself.
-    /// GET /api/videos. Charged 0.5 credits per call.
+    /// GET /videos. Charged 0.5 credits per call.
     /// </summary>
     /// <param name="syms">Tickers to look up, comma-separated, up to 50, any case. Leave empty for every ticker. Tickers no row carries come back in NotFound.</param>
     /// <param name="channel">Only videos of this channel: its name (any case) or its channel id.</param>
@@ -384,7 +384,7 @@ public sealed class VideosResource
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ApiPageOfVideoRow> VideosAsync(string? syms = null, string? channel = null, string? since = null, double? minScore = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ApiPageOfVideoRow>("GET", FinQuery.Path("api/videos", ("syms", syms), ("channel", channel), ("since", since), ("minScore", minScore), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<ApiPageOfVideoRow>("GET", FinQuery.Path("videos", ("syms", syms), ("channel", channel), ("since", since), ("minScore", minScore), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of VideosAsync, advancing page from the one you pass (1 when unset). It stops after the last
@@ -419,12 +419,12 @@ public sealed class VideosResource
 
     /// <summary>
     /// Video. One video with FinSocial's own score, signal and summary and what it read about each ticker the video
-    /// names. Never the transcript or the video itself. GET /api/videos/{id}. Charged 0.5 credits per call.
+    /// names. Never the transcript or the video itself. GET /videos/{id}. Charged 0.5 credits per call.
     /// </summary>
     /// <param name="id">The Id of the video, as returned by the video list.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ResPonseOfVideoRow> VideoAsync(string id, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ResPonseOfVideoRow>("GET", FinQuery.Path($"api/videos/{FinQuery.Segment(id)}"), null, null, cancellationToken);
+        => _http.SendApiAsync<ResPonseOfVideoRow>("GET", FinQuery.Path($"videos/{FinQuery.Segment(id)}"), null, null, cancellationToken);
 }
 
 /// <summary>

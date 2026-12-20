@@ -8,14 +8,14 @@ import { itemsOf, pagesByPage, pathSegment } from "./service-support.js";
 
 type S = components["schemas"];
 
-/** FinSocial Creators: the credit-charged /api operations. */
+/** FinSocial Creators: the credit-charged root operations. */
 export class SocialCreatorsResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
    * Creator leaderboard. The accounts FinSocial follows, ranked by the engagement on their posts or by how fast
    * their following grows: followers, posts and engagement in the window, and follower growth in percent. It answers
-   * once a source is cleared; until then the list is empty. GET /api/creators. Charged 1 credit per call.
+   * once a source is cleared; until then the list is empty. GET /creators. Charged 1 credit per call.
    */
   async creators(query: {
     /** Only this platform: HackerNews or Bluesky. */
@@ -32,7 +32,7 @@ export class SocialCreatorsResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ApiPageOfCreatorRow"]> {
-    return this.http.call("GET", "api/creators", { query }, options);
+    return this.http.call("GET", "creators", { query }, options);
   }
 
   /**
@@ -77,14 +77,14 @@ export class SocialCreatorsResource {
   }
 }
 
-/** FinSocial Markets: the credit-charged /api operations. */
+/** FinSocial Markets: the credit-charged root operations. */
 export class SocialMarketsResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
    * Prediction markets. Prediction markets of Polymarket, Kalshi and Manifold, with the latest probability (the
    * leading outcome in a market with several), its change over 24 hours, volume, liquidity, closing time and status.
-   * GET /api/markets. Charged 0.5 credits per call.
+   * GET /markets. Charged 0.5 credits per call.
    */
   async markets(query: {
     /** Only markets whose question contains this text, any case. */
@@ -105,7 +105,7 @@ export class SocialMarketsResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ApiPageOfMarketRow"]> {
-    return this.http.call("GET", "api/markets", { query }, options);
+    return this.http.call("GET", "markets", { query }, options);
   }
 
   /**
@@ -160,7 +160,7 @@ export class SocialMarketsResource {
   /**
    * Prediction market moves. The biggest probability moves of open prediction markets in a window: the outcome that
    * moved most in each market, its price at the start and now. It answers once a provider is cleared; until then the
-   * list is empty. GET /api/markets/moves. Charged 1 credit per call.
+   * list is empty. GET /markets/moves. Charged 1 credit per call.
    */
   async moves(query: {
     /** Length of the window: 1h, 24h or 7d. Default 24h. */
@@ -170,7 +170,7 @@ export class SocialMarketsResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ApiPageOfMarketMove"]> {
-    return this.http.call("GET", "api/markets/moves", { query }, options);
+    return this.http.call("GET", "markets/moves", { query }, options);
   }
 
   /**
@@ -202,7 +202,7 @@ export class SocialMarketsResource {
 
   /**
    * Resolved prediction markets. Prediction markets that have settled, newest first: the winner and the crowd's
-   * probability for the winner 30 days, 7 days, 24 hours and 1 hour before it settled. GET /api/markets/resolved.
+   * probability for the winner 30 days, 7 days, 24 hours and 1 hour before it settled. GET /markets/resolved.
    * Charged 0.5 credits per call.
    */
   async resolved(query: {
@@ -217,7 +217,7 @@ export class SocialMarketsResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ApiPageOfResolvedRow"]> {
-    return this.http.call("GET", "api/markets/resolved", { query }, options);
+    return this.http.call("GET", "markets/resolved", { query }, options);
   }
 
   /**
@@ -257,7 +257,7 @@ export class SocialMarketsResource {
 
   /**
    * Prediction market. One prediction market with its rules, every outcome with its latest price, bid and ask, and
-   * each outcome's price history by hour or day. GET /api/markets/{id}. Charged 0.5 credits per call.
+   * each outcome's price history by hour or day. GET /markets/{id}. Charged 0.5 credits per call.
    */
   async market(id: string, query: {
     /** Size of one price point in the history: hour or day. Default hour. */
@@ -265,18 +265,18 @@ export class SocialMarketsResource {
     /** How many days of history, 1 to 90. Default 7. */
     days?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ResPonseOfMarketDetail"]> {
-    return this.http.call("GET", `api/markets/${pathSegment(id)}`, { query }, options);
+    return this.http.call("GET", `markets/${pathSegment(id)}`, { query }, options);
   }
 }
 
-/** FinSocial Posts: the credit-charged /api operations. */
+/** FinSocial Posts: the credit-charged root operations. */
 export class SocialPostsResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
    * Posts. Posts from the social sources FinSocial may serve, newest first, with the tickers they name, the way they
    * read (Bullish, Bearish, Neutral or Unscored), the score and the engagement now. The text comes only where the
-   * source allows it. GET /api/posts. Charged 0.5 credits per call.
+   * source allows it. GET /posts. Charged 0.5 credits per call.
    */
   async posts(query: {
     /**
@@ -302,7 +302,7 @@ export class SocialPostsResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ApiPageOfPostRow"]> {
-    return this.http.call("GET", "api/posts", { query }, options);
+    return this.http.call("GET", "posts", { query }, options);
   }
 
   /**
@@ -365,15 +365,15 @@ export class SocialPostsResource {
   }
 
   /**
-   * Post. One post with its engagement readings over time, oldest first. GET /api/posts/{id}. Charged 0.5 credits
-   * per call.
+   * Post. One post with its engagement readings over time, oldest first. GET /posts/{id}. Charged 0.5 credits per
+   * call.
    */
   async post(id: string, options: FinRequestOptions = {}): Promise<S["ResPonseOfPostDetail"]> {
-    return this.http.call("GET", `api/posts/${pathSegment(id)}`, {  }, options);
+    return this.http.call("GET", `posts/${pathSegment(id)}`, {  }, options);
   }
 }
 
-/** FinSocial Pulse: the credit-charged /api operations. */
+/** FinSocial Pulse: the credit-charged root operations. */
 export class SocialPulseResource {
   constructor(private readonly http: FinHttpTransport) {}
 
@@ -381,7 +381,7 @@ export class SocialPulseResource {
    * Ticker pulse. How much each ticker is being talked about on social media in a window: mentions, engagement,
    * attention against its usual level, the mix of bullish, bearish and neutral posts, their mean score and the
    * change in mentions against the window before. Ask for up to 50 tickers by name, or leave syms empty for every
-   * ticker, most-talked-about first. GET /api/pulse. Charged 1 credit per call.
+   * ticker, most-talked-about first. GET /pulse. Charged 1 credit per call.
    */
   async pulse(query: {
     /**
@@ -402,7 +402,7 @@ export class SocialPulseResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ApiPageOfPulseRow"]> {
-    return this.http.call("GET", "api/pulse", { query }, options);
+    return this.http.call("GET", "pulse", { query }, options);
   }
 
   /**
@@ -457,7 +457,7 @@ export class SocialPulseResource {
   /**
    * Ticker pulse history. How a ticker's social mentions moved: for each of up to 50 tickers, one row per hour or
    * per day with mentions, engagement, attention against its usual level and the mean sentiment score. Rows come
-   * ticker by ticker, in the order asked. GET /api/pulse/history. Charged 1 credit per call.
+   * ticker by ticker, in the order asked. GET /pulse/history. Charged 1 credit per call.
    */
   async history(query: {
     /**
@@ -479,7 +479,7 @@ export class SocialPulseResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ApiPageOfPulsePoint"]> {
-    return this.http.call("GET", "api/pulse/history", { query }, options);
+    return this.http.call("GET", "pulse/history", { query }, options);
   }
 
   /**
@@ -534,14 +534,14 @@ export class SocialPulseResource {
   }
 }
 
-/** FinSocial Videos: the credit-charged /api operations. */
+/** FinSocial Videos: the credit-charged root operations. */
 export class SocialVideosResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
    * Videos. Videos from the channels FinSocial follows, newest first, one row per video, with FinSocial's own score,
    * signal and summary and what it read about each ticker the video names. Never the transcript or the video itself.
-   * GET /api/videos. Charged 0.5 credits per call.
+   * GET /videos. Charged 0.5 credits per call.
    */
   async videos(query: {
     /**
@@ -565,7 +565,7 @@ export class SocialVideosResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ApiPageOfVideoRow"]> {
-    return this.http.call("GET", "api/videos", { query }, options);
+    return this.http.call("GET", "videos", { query }, options);
   }
 
   /**
@@ -625,10 +625,10 @@ export class SocialVideosResource {
 
   /**
    * Video. One video with FinSocial's own score, signal and summary and what it read about each ticker the video
-   * names. Never the transcript or the video itself. GET /api/videos/{id}. Charged 0.5 credits per call.
+   * names. Never the transcript or the video itself. GET /videos/{id}. Charged 0.5 credits per call.
    */
   async video(id: string, options: FinRequestOptions = {}): Promise<S["ResPonseOfVideoRow"]> {
-    return this.http.call("GET", `api/videos/${pathSegment(id)}`, {  }, options);
+    return this.http.call("GET", `videos/${pathSegment(id)}`, {  }, options);
   }
 }
 

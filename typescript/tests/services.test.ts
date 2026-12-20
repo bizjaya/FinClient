@@ -46,7 +46,7 @@ describe("service keys and addresses", () => {
     await fin.news.categories.list();
     await fin.social.videos.videos();
 
-    expect(seen.map((s) => s.url.origin)).toEqual(["https://x.fingraph.io", "https://x.finnews.io", "https://x.finsocial.io"]);
+    expect(seen.map((s) => s.url.origin)).toEqual(["https://api.fingraph.io", "https://api.finnews.io", "https://api.finsocial.io"]);
     expect(seen.map((s) => s.headers.get("FinUsrKey"))).toEqual(["graph-key", "news-key", "social-key"]);
     for (const s of seen) expect(s.headers.get("X-Api-Key")).toBeNull();
   });
@@ -85,7 +85,7 @@ describe("the two surfaces", () => {
     await fin.social.v1.pulse.pulse();
 
     expect(seen.map((s) => s.url.pathname)).toEqual([
-      "/api/tickers", "/v1/tickers", "/api/sources", "/v1/sources", "/api/pulse", "/v1/pulse",
+      "/tickers", "/v1/tickers", "/sources", "/v1/sources", "/pulse", "/v1/pulse",
     ]);
     expect(seen.every((s) => s.init.method === "GET")).toBe(true);
   });
@@ -101,7 +101,7 @@ describe("the two surfaces", () => {
     await fin.graph.screens.eqtUsa("top gain", { page: 2 });
 
     expect(seen.map((s) => s.url.pathname + s.url.search)).toEqual([
-      "/api/tickers/BTC%2FUSDT", "/v1/assets/a%20b", "/api/news/abc123", "/api/markets/m-1?days=5", "/api/screens/eqtusa/top%20gain?page=2",
+      "/tickers/BTC%2FUSDT", "/v1/assets/a%20b", "/news/abc123", "/markets/m-1?days=5", "/screens/eqtusa/top%20gain?page=2",
     ]);
   });
 
@@ -123,7 +123,7 @@ describe("the two surfaces", () => {
 
     expect(seen[0]!.url.search).toBe("?exchange=BINANCE&canTrade=false&size=25");
     expect(seen[1]!.url.search).toBe("?market=crypto");
-    expect(seen[2]!.url.pathname).toBe("/api/markets/eqtusa");
+    expect(seen[2]!.url.pathname).toBe("/markets/eqtusa");
     expect(seen[2]!.url.searchParams.get("syms")).toBe("NVDA,MSFT");
     expect(seen[2]!.url.searchParams.get("sort")).toBe("-chg1d");
   });
@@ -157,7 +157,7 @@ describe("the two surfaces", () => {
     await fin.news.news.list({ syms: "AAPL,MSFT", sort: "-published", page: 2, size: 10, breaking: true, q: undefined });
     await fin.social.v1.posts.posts({ syms: "BTC", stance: "bull" });
 
-    expect(seen[0]!.url.pathname).toBe("/api/news");
+    expect(seen[0]!.url.pathname).toBe("/news");
     expect(seen[0]!.url.search).toBe("?syms=AAPL%2CMSFT&sort=-published&page=2&size=10&breaking=true");
     expect(seen[1]!.url.pathname).toBe("/v1/posts");
     expect(seen[1]!.url.searchParams.has("qry")).toBe(false);
@@ -367,7 +367,7 @@ describe("paging", () => {
     for await (const item of fin.graph.screens.cryptoItems("top gain", { size: 2 })) ids.push((item as unknown as { Id: number }).Id);
 
     expect(ids).toEqual([1, 2, 3]);
-    expect(seen.map((s) => s.url.pathname)).toEqual(["/api/screens/crypto/top%20gain", "/api/screens/crypto/top%20gain"]);
+    expect(seen.map((s) => s.url.pathname)).toEqual(["/screens/crypto/top%20gain", "/screens/crypto/top%20gain"]);
     expect(seen.map((s) => s.url.searchParams.get("page"))).toEqual(["1", "2"]);
   });
 

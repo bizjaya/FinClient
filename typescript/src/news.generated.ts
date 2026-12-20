@@ -8,27 +8,27 @@ import { itemsOf, pagesByPage, pathSegment } from "./service-support.js";
 
 type S = components["schemas"];
 
-/** FinNews Categories: the credit-charged /api operations. */
+/** FinNews Categories: the credit-charged root operations. */
 export class NewsCategoriesResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
    * List categories. Returns the news category tree as rows with a Parent slug, and how many articles each category
-   * got in the last 7 days. GET /api/categories. Charged 0.5 credits per call.
+   * got in the last 7 days. GET /categories. Charged 0.5 credits per call.
    */
   async list(options: FinRequestOptions = {}): Promise<S["ResListOfCategoryRef"]> {
-    return this.http.call("GET", "api/categories", {  }, options);
+    return this.http.call("GET", "categories", {  }, options);
   }
 }
 
-/** FinNews Mood: the credit-charged /api operations. */
+/** FinNews Mood: the credit-charged root operations. */
 export class NewsMoodResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
    * Market mood by category. Returns, for each news category and day, how many articles were filed under it and how
    * many read bullish, bearish, neutral or unscored, with a mood from 0 to 100. An article counts in every category
-   * it is filed under. GET /api/mood. Charged 1 credit per call.
+   * it is filed under. GET /mood. Charged 1 credit per call.
    */
   async list(query: {
     /** How many days back, 1 to 90. Default 7. */
@@ -40,7 +40,7 @@ export class NewsMoodResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["NwsPageOfMoodDay"]> {
-    return this.http.call("GET", "api/mood", { query }, options);
+    return this.http.call("GET", "mood", { query }, options);
   }
 
   /**
@@ -75,7 +75,7 @@ export class NewsMoodResource {
   }
 }
 
-/** FinNews News: the credit-charged /api operations. */
+/** FinNews News: the credit-charged root operations. */
 export class NewsNewsResource {
   constructor(private readonly http: FinHttpTransport) {}
 
@@ -83,7 +83,7 @@ export class NewsNewsResource {
    * List news. Lists news articles, newest first, with tickers, categories, sentiment, importance, Breaking and a
    * summary when one exists. Filter by ticker, category, publisher, time, text, importance and sentiment; set
    * breaking=true with syms to find Breaking articles published within the last hour; sort by time, rank or score;
-   * 50 rows a page. GET /api/news. Charged 0.5 credits per call.
+   * 50 rows a page. GET /news. Charged 0.5 credits per call.
    */
   async list(query: {
     /**
@@ -117,7 +117,7 @@ export class NewsNewsResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["NwsPageOfNewsItem"]> {
-    return this.http.call("GET", "api/news", { query }, options);
+    return this.http.call("GET", "news", { query }, options);
   }
 
   /**
@@ -197,21 +197,21 @@ export class NewsNewsResource {
 
   /**
    * View news article. Returns one article with its full text, author, a reading per ticker and up to five related
-   * articles. GET /api/news/{id}. Charged 0.5 credits per call.
+   * articles. GET /news/{id}. Charged 0.5 credits per call.
    */
   async view(id: string, options: FinRequestOptions = {}): Promise<S["ResPonseOfNewsDetail"]> {
-    return this.http.call("GET", `api/news/${pathSegment(id)}`, {  }, options);
+    return this.http.call("GET", `news/${pathSegment(id)}`, {  }, options);
   }
 }
 
-/** FinNews Sentiment: the credit-charged /api operations. */
+/** FinNews Sentiment: the credit-charged root operations. */
 export class NewsSentimentResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
    * Sentiment history. Returns, for each ticker and day, how many articles named it and how many read bullish,
    * bearish, neutral or unscored, with a mood from 0 to 100 (the bullish share of the scored articles).
-   * GET /api/sentiment/history. Charged 1 credit per call.
+   * GET /sentiment/history. Charged 1 credit per call.
    */
   async history(query: {
     /**
@@ -226,7 +226,7 @@ export class NewsSentimentResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["NwsPageOfSentimentDay"]> {
-    return this.http.call("GET", "api/sentiment/history", { query }, options);
+    return this.http.call("GET", "sentiment/history", { query }, options);
   }
 
   /**
@@ -267,27 +267,27 @@ export class NewsSentimentResource {
   }
 }
 
-/** FinNews Sources: the credit-charged /api operations. */
+/** FinNews Sources: the credit-charged root operations. */
 export class NewsSourcesResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
    * List sources. Returns the publishers FinNews collects news from, with their key, name, kind and whether they are
-   * active. GET /api/sources. Charged 0.5 credits per call.
+   * active. GET /sources. Charged 0.5 credits per call.
    */
   async list(options: FinRequestOptions = {}): Promise<S["ResListOfSourceRef"]> {
-    return this.http.call("GET", "api/sources", {  }, options);
+    return this.http.call("GET", "sources", {  }, options);
   }
 }
 
-/** FinNews Trending: the credit-charged /api operations. */
+/** FinNews Trending: the credit-charged root operations. */
 export class NewsTrendingResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
    * Trending tickers. Returns the tickers named in the most articles in the window, with the change in mentions
-   * against the previous window and how many mentions read bullish or bearish. GET /api/trending. Charged 1 credit
-   * per call.
+   * against the previous window and how many mentions read bullish or bearish. GET /trending. Charged 1 credit per
+   * call.
    */
   async list(query: {
     /** Window: 1h, 24h or 7d. Default 24h. */
@@ -295,18 +295,18 @@ export class NewsTrendingResource {
     /** How many tickers to return, 1 to 50. Default 10. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["NwsPageOfTrendingTicker"]> {
-    return this.http.call("GET", "api/trending", { query }, options);
+    return this.http.call("GET", "trending", { query }, options);
   }
 }
 
-/** FinNews Videos: the credit-charged /api operations. */
+/** FinNews Videos: the credit-charged root operations. */
 export class NewsVideosResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
    * List videos. Lists finance videos with FinNews's score, a summary when one exists and what each video says about
    * the tickers it discusses. Filter by ticker, channel, time and score; sort by time or score; 50 rows a page.
-   * Transcripts are not served. GET /api/videos. Charged 0.5 credits per call.
+   * Transcripts are not served. GET /videos. Charged 0.5 credits per call.
    */
   async list(query: {
     /** Only videos that discuss one of these tickers, comma-separated, up to 50, any case. */
@@ -327,7 +327,7 @@ export class NewsVideosResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["NwsPageOfVideoItem"]> {
-    return this.http.call("GET", "api/videos", { query }, options);
+    return this.http.call("GET", "videos", { query }, options);
   }
 
   /**
@@ -381,10 +381,10 @@ export class NewsVideosResource {
 
   /**
    * View video. Returns one video with its score, summary and what it says about each ticker it discusses. No
-   * transcript. GET /api/videos/{id}. Charged 0.5 credits per call.
+   * transcript. GET /videos/{id}. Charged 0.5 credits per call.
    */
   async view(id: string, options: FinRequestOptions = {}): Promise<S["ResPonseOfVideoItem"]> {
-    return this.http.call("GET", `api/videos/${pathSegment(id)}`, {  }, options);
+    return this.http.call("GET", `videos/${pathSegment(id)}`, {  }, options);
   }
 }
 

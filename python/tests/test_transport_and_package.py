@@ -59,7 +59,7 @@ def test_default_transport_sends_the_key_header_and_reads_json(server: str) -> N
 
 
 def test_default_transport_maps_error_statuses(server: str) -> None:
-    raw = UrllibTransport().send(HttpRequest("GET", f"{server}/api/tickers?exchange=FAIL", {}, None, 5.0))
+    raw = UrllibTransport().send(HttpRequest("GET", f"{server}/tickers?exchange=FAIL", {}, None, 5.0))
     assert raw.status == 500 and json.loads(raw.body)["error"] == "boom"
     fin = FinClient(graph=ServiceOptions(api_key="k", base_url=server), max_retries=0)
     with pytest.raises(ServerError) as raised:

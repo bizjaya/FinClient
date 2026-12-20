@@ -2,7 +2,7 @@
 export interface FinServiceOptions {
   /** The service's API key, sent in the `FinUsrKey` header. Keep it in trusted server-side code. */
   apiKey: string;
-  /** Absolute API root. Defaults to `https://x.fingraph.io`, `https://x.finnews.io` or `https://x.finsocial.io`. */
+  /** Absolute API root. Defaults to `https://api.fingraph.io`, `https://api.finnews.io` or `https://api.finsocial.io`. */
   baseUrl?: string;
 }
 

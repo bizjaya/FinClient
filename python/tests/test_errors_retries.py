@@ -99,14 +99,14 @@ def test_5xx_is_retried_for_a_get(make_client: MakeClient, sleeps: Sleeps) -> No
 def test_5xx_is_not_retried_for_a_post_on_a_plain_service(make_client: MakeClient) -> None:
     fin, transport = make_client(reply({"error": "unavailable", "message": "x"}, status=503))
     with pytest.raises(ServerError):
-        fin.news.news._service.request("POST", "/api/news/abc/rating", body={})
+        fin.news.news._service.request("POST", "/news/abc/rating", body={})
     assert len(transport.requests) == 1
 
 
 def test_a_429_is_retried_even_for_a_post(make_client: MakeClient, sleeps: Sleeps) -> None:
     fin, transport = make_client(reply({"error": "rate_limited", "message": "x"}, status=429,
                                        headers={"Retry-After": "1"}), envelope({"Title": "t"}))
-    assert fin.news.news._service.request("POST", "/api/news/abc/rating", body={})["data"] == {"Title": "t"}
+    assert fin.news.news._service.request("POST", "/news/abc/rating", body={})["data"] == {"Title": "t"}
     assert len(transport.requests) == 2
 
 

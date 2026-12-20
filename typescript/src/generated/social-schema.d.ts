@@ -4,7 +4,7 @@
  */
 
 export interface paths {
-    "/api/creators": {
+    "/creators": {
         parameters: {
             query?: never;
             header?: never;
@@ -24,7 +24,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/markets": {
+    "/markets": {
         parameters: {
             query?: never;
             header?: never;
@@ -44,7 +44,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/markets/moves": {
+    "/markets/moves": {
         parameters: {
             query?: never;
             header?: never;
@@ -64,7 +64,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/markets/resolved": {
+    "/markets/resolved": {
         parameters: {
             query?: never;
             header?: never;
@@ -84,7 +84,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/markets/{id}": {
+    "/markets/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -104,7 +104,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/posts": {
+    "/posts": {
         parameters: {
             query?: never;
             header?: never;
@@ -124,7 +124,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/posts/{id}": {
+    "/posts/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -144,7 +144,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/pulse": {
+    "/pulse": {
         parameters: {
             query?: never;
             header?: never;
@@ -164,7 +164,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/pulse/history": {
+    "/pulse/history": {
         parameters: {
             query?: never;
             header?: never;
@@ -176,46 +176,6 @@ export interface paths {
          * @description How a ticker's social mentions moved: for each of up to 50 tickers, one row per hour or per day with mentions, engagement, attention against its usual level and the mean sentiment score. Rows come ticker by ticker, in the order asked.
          */
         get: operations["Api_PulseController_History"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/videos": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Videos
-         * @description Videos from the channels FinSocial follows, newest first, one row per video, with FinSocial's own score, signal and summary and what it read about each ticker the video names. Never the transcript or the video itself.
-         */
-        get: operations["Api_VideosController_Videos"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/videos/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Video
-         * @description One video with FinSocial's own score, signal and summary and what it read about each ticker the video names. Never the transcript or the video itself.
-         */
-        get: operations["Api_VideosController_Video"];
         put?: never;
         post?: never;
         delete?: never;
@@ -436,6 +396,46 @@ export interface paths {
          * @description One video with FinSocial's own score, signal and summary and what it read about each ticker the video names. Never the transcript or the video itself.
          */
         get: operations["Pub_VideosController_Video"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/videos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Videos
+         * @description Videos from the channels FinSocial follows, newest first, one row per video, with FinSocial's own score, signal and summary and what it read about each ticker the video names. Never the transcript or the video itself.
+         */
+        get: operations["Api_VideosController_Videos"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/videos/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Video
+         * @description One video with FinSocial's own score, signal and summary and what it read about each ticker the video names. Never the transcript or the video itself.
+         */
+        get: operations["Api_VideosController_Video"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1557,136 +1557,6 @@ export interface operations {
             };
         };
     };
-    Api_VideosController_Videos: {
-        parameters: {
-            query?: {
-                /** @description Tickers to look up, comma-separated, up to 50, any case. Leave empty for every ticker. Tickers no row carries come back in NotFound. */
-                syms?: string;
-                /** @description Only videos of this channel: its name (any case) or its channel id. */
-                channel?: string;
-                /** @description Only rows from this time on: a date such as 2026-11-20 or a full UTC time. */
-                since?: string;
-                /** @description Only videos whose own score is at least this, 0 to 10. */
-                minScore?: number;
-                /** @description Field to sort by; a minus sign in front sorts high to low. Fields: published (default, newest first), score. A minus sign sorts high to low; videos without a score come last. */
-                sort?: string;
-                /** @description Page to return, from 1. Default 1. */
-                page?: number;
-                /** @description Rows per page, 1 to 50. Default 50. */
-                size?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiPageOfVideoRow"];
-                };
-            };
-            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
-            402: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-        };
-    };
-    Api_VideosController_Video: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description The Id of the video, as returned by the video list. */
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ResPonseOfVideoRow"];
-                };
-            };
-            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
-            402: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["FinApiError"];
-                };
-            };
-        };
-    };
     Pub_CreatorsController_Creators: {
         parameters: {
             query?: {
@@ -2359,6 +2229,136 @@ export interface operations {
         };
     };
     Pub_VideosController_Video: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The Id of the video, as returned by the video list. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResPonseOfVideoRow"];
+                };
+            };
+            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+        };
+    };
+    Api_VideosController_Videos: {
+        parameters: {
+            query?: {
+                /** @description Tickers to look up, comma-separated, up to 50, any case. Leave empty for every ticker. Tickers no row carries come back in NotFound. */
+                syms?: string;
+                /** @description Only videos of this channel: its name (any case) or its channel id. */
+                channel?: string;
+                /** @description Only rows from this time on: a date such as 2026-11-20 or a full UTC time. */
+                since?: string;
+                /** @description Only videos whose own score is at least this, 0 to 10. */
+                minScore?: number;
+                /** @description Field to sort by; a minus sign in front sorts high to low. Fields: published (default, newest first), score. A minus sign sorts high to low; videos without a score come last. */
+                sort?: string;
+                /** @description Page to return, from 1. Default 1. */
+                page?: number;
+                /** @description Rows per page, 1 to 50. Default 50. */
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiPageOfVideoRow"];
+                };
+            };
+            /** @description The API key is missing, unknown or disabled (invalid_api_key, invalid_token). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description Not enough credits, or a credit budget or call limit was reached (insufficient_credits). */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+            /** @description A rate or call limit was reached; the Retry-After header says how many seconds to wait. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinApiError"];
+                };
+            };
+        };
+    };
+    Api_VideosController_Video: {
         parameters: {
             query?: never;
             header?: never;

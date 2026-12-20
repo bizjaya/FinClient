@@ -10,7 +10,7 @@ from . import social_types as t
 
 
 class CreatorsApi(rt.Group):
-    """Creators operations under ``/api``."""
+    """Creators operations under ``/``."""
 
     def creators(
         self,
@@ -27,7 +27,7 @@ class CreatorsApi(rt.Group):
         following grows: followers, posts and engagement in the window, and follower growth in
         percent. It answers once a source is cleared; until then the list is empty.
 
-        ``GET /api/creators``. Billed 1 credit per call.
+        ``GET /creators``. Billed 1 credit per call.
 
         Args:
             platform: Only this platform: HackerNews or Bluesky.
@@ -41,7 +41,7 @@ class CreatorsApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/creators", auth="key",
+            "GET", "/creators", auth="key",
             query=[("platform", platform), ("window", window), ("sort", sort), ("page", page), ("size", size)],
         )
 
@@ -76,7 +76,7 @@ class CreatorsApi(rt.Group):
 
 
 class MarketsApi(rt.Group):
-    """Markets operations under ``/api``."""
+    """Markets operations under ``/``."""
 
     def markets(
         self,
@@ -95,7 +95,7 @@ class MarketsApi(rt.Group):
         leading outcome in a market with several), its change over 24 hours, volume, liquidity,
         closing time and status.
 
-        ``GET /api/markets``. Billed 0.5 credits per call.
+        ``GET /markets``. Billed 0.5 credits per call.
 
         Args:
             q: Only markets whose question contains this text, any case.
@@ -111,7 +111,7 @@ class MarketsApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/markets", auth="key",
+            "GET", "/markets", auth="key",
             query=[("q", q), ("provider", provider), ("category", category), ("status", status), ("sort", sort), ("page", page), ("size", size)],
         )
 
@@ -161,7 +161,7 @@ class MarketsApi(rt.Group):
         most in each market, its price at the start and now. It answers once a provider is cleared;
         until then the list is empty.
 
-        ``GET /api/markets/moves``. Billed 1 credit per call.
+        ``GET /markets/moves``. Billed 1 credit per call.
 
         Args:
             window: Length of the window: 1h, 24h or 7d. Default 24h.
@@ -171,7 +171,7 @@ class MarketsApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/markets/moves", auth="key",
+            "GET", "/markets/moves", auth="key",
             query=[("window", window), ("page", page), ("size", size)],
         )
 
@@ -214,7 +214,7 @@ class MarketsApi(rt.Group):
         Prediction markets that have settled, newest first: the winner and the crowd's probability
         for the winner 30 days, 7 days, 24 hours and 1 hour before it settled.
 
-        ``GET /api/markets/resolved``. Billed 0.5 credits per call.
+        ``GET /markets/resolved``. Billed 0.5 credits per call.
 
         Args:
             provider: Only this prediction-market provider: Polymarket, Kalshi or Manifold.
@@ -227,7 +227,7 @@ class MarketsApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/markets/resolved", auth="key",
+            "GET", "/markets/resolved", auth="key",
             query=[("provider", provider), ("category", category), ("sort", sort), ("page", page), ("size", size)],
         )
 
@@ -272,7 +272,7 @@ class MarketsApi(rt.Group):
         One prediction market with its rules, every outcome with its latest price, bid and ask, and
         each outcome's price history by hour or day.
 
-        ``GET /api/markets/{id}``. Billed 0.5 credits per call.
+        ``GET /markets/{id}``. Billed 0.5 credits per call.
 
         Args:
             id: The Id of the row, as returned by its list.
@@ -282,13 +282,13 @@ class MarketsApi(rt.Group):
         Returns: the result.
         """
         return self._service.data(
-            "GET", f"/api/markets/{rt.seg(id)}", auth="key",
+            "GET", f"/markets/{rt.seg(id)}", auth="key",
             query=[("granularity", granularity), ("days", days)],
         )
 
 
 class PostsApi(rt.Group):
-    """Posts operations under ``/api``."""
+    """Posts operations under ``/``."""
 
     def posts(
         self,
@@ -308,7 +308,7 @@ class PostsApi(rt.Group):
         the way they read (Bullish, Bearish, Neutral or Unscored), the score and the engagement now.
         The text comes only where the source allows it.
 
-        ``GET /api/posts``. Billed 0.5 credits per call.
+        ``GET /posts``. Billed 0.5 credits per call.
 
         Args:
             syms: Tickers to look up, comma-separated, up to 50, any case. Leave empty for every
@@ -326,7 +326,7 @@ class PostsApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/posts", auth="key",
+            "GET", "/posts", auth="key",
             query=[("syms", syms), ("platform", platform), ("author", author), ("since", since), ("stance", stance), ("sort", sort), ("page", page), ("size", size)],
         )
 
@@ -370,7 +370,7 @@ class PostsApi(rt.Group):
 
         One post with its engagement readings over time, oldest first.
 
-        ``GET /api/posts/{id}``. Billed 0.5 credits per call.
+        ``GET /posts/{id}``. Billed 0.5 credits per call.
 
         Args:
             id: The Id of the row, as returned by its list.
@@ -378,12 +378,12 @@ class PostsApi(rt.Group):
         Returns: the result.
         """
         return self._service.data(
-            "GET", f"/api/posts/{rt.seg(id)}", auth="key",
+            "GET", f"/posts/{rt.seg(id)}", auth="key",
         )
 
 
 class PulseApi(rt.Group):
-    """Pulse operations under ``/api``."""
+    """Pulse operations under ``/``."""
 
     def pulse(
         self,
@@ -401,7 +401,7 @@ class PulseApi(rt.Group):
         posts, their mean score and the change in mentions against the window before. Ask for up to
         50 tickers by name, or leave syms empty for every ticker, most-talked-about first.
 
-        ``GET /api/pulse``. Billed 1 credit per call.
+        ``GET /pulse``. Billed 1 credit per call.
 
         Args:
             syms: Tickers to look up, comma-separated, up to 50, any case. Leave empty for every
@@ -416,7 +416,7 @@ class PulseApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/pulse", auth="key",
+            "GET", "/pulse", auth="key",
             query=[("syms", syms), ("window", window), ("sort", sort), ("page", page), ("size", size)],
         )
 
@@ -465,7 +465,7 @@ class PulseApi(rt.Group):
         day with mentions, engagement, attention against its usual level and the mean sentiment
         score. Rows come ticker by ticker, in the order asked.
 
-        ``GET /api/pulse/history``. Billed 1 credit per call.
+        ``GET /pulse/history``. Billed 1 credit per call.
 
         Args:
             syms: Tickers to read, comma-separated, up to 50, any case. Required. Tickers no row
@@ -480,7 +480,7 @@ class PulseApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/pulse/history", auth="key",
+            "GET", "/pulse/history", auth="key",
             query=[("syms", syms), ("interval", interval), ("days", days), ("sort", sort), ("page", page), ("size", size)],
         )
 
@@ -517,7 +517,7 @@ class PulseApi(rt.Group):
 
 
 class VideosApi(rt.Group):
-    """Videos operations under ``/api``."""
+    """Videos operations under ``/``."""
 
     def videos(
         self,
@@ -536,7 +536,7 @@ class VideosApi(rt.Group):
         FinSocial's own score, signal and summary and what it read about each ticker the video
         names. Never the transcript or the video itself.
 
-        ``GET /api/videos``. Billed 0.5 credits per call.
+        ``GET /videos``. Billed 0.5 credits per call.
 
         Args:
             syms: Tickers to look up, comma-separated, up to 50, any case. Leave empty for every
@@ -553,7 +553,7 @@ class VideosApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/videos", auth="key",
+            "GET", "/videos", auth="key",
             query=[("syms", syms), ("channel", channel), ("since", since), ("minScore", min_score), ("sort", sort), ("page", page), ("size", size)],
         )
 
@@ -596,7 +596,7 @@ class VideosApi(rt.Group):
         One video with FinSocial's own score, signal and summary and what it read about each ticker
         the video names. Never the transcript or the video itself.
 
-        ``GET /api/videos/{id}``. Billed 0.5 credits per call.
+        ``GET /videos/{id}``. Billed 0.5 credits per call.
 
         Args:
             id: The Id of the video, as returned by the video list.
@@ -604,7 +604,7 @@ class VideosApi(rt.Group):
         Returns: the result.
         """
         return self._service.data(
-            "GET", f"/api/videos/{rt.seg(id)}", auth="key",
+            "GET", f"/videos/{rt.seg(id)}", auth="key",
         )
 
 
@@ -1208,7 +1208,7 @@ class VideosV1(rt.Group):
 
 
 class SocialApiGroups:
-    """Every FinSocial operation under ``/api``, by group."""
+    """Every FinSocial operation under ``/``, by group."""
 
     def __init__(self, service: rt.Service) -> None:
         self.creators = CreatorsApi(service)

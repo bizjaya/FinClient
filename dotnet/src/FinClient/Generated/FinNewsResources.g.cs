@@ -7,7 +7,7 @@ using System.Text.Json;
 namespace Fin.News;
 
 /// <summary>
-/// FinNews Categories: the credit-charged /api operations.
+/// FinNews Categories: the credit-charged root operations.
 /// </summary>
 public sealed class CategoriesResource
 {
@@ -16,15 +16,15 @@ public sealed class CategoriesResource
 
     /// <summary>
     /// List categories. Returns the news category tree as rows with a Parent slug, and how many articles each category
-    /// got in the last 7 days. GET /api/categories. Charged 0.5 credits per call.
+    /// got in the last 7 days. GET /categories. Charged 0.5 credits per call.
     /// </summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ResListOfCategoryRef> ListAsync(CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ResListOfCategoryRef>("GET", FinQuery.Path("api/categories"), null, null, cancellationToken);
+        => _http.SendApiAsync<ResListOfCategoryRef>("GET", FinQuery.Path("categories"), null, null, cancellationToken);
 }
 
 /// <summary>
-/// FinNews Mood: the credit-charged /api operations.
+/// FinNews Mood: the credit-charged root operations.
 /// </summary>
 public sealed class MoodResource
 {
@@ -34,7 +34,7 @@ public sealed class MoodResource
     /// <summary>
     /// Market mood by category. Returns, for each news category and day, how many articles were filed under it and how
     /// many read bullish, bearish, neutral or unscored, with a mood from 0 to 100. An article counts in every category
-    /// it is filed under. GET /api/mood. Charged 1 credit per call.
+    /// it is filed under. GET /mood. Charged 1 credit per call.
     /// </summary>
     /// <param name="days">How many days back, 1 to 90. Default 7.</param>
     /// <param name="cats">Category slugs, comma-separated, from the categories endpoint. Leave empty for every category.</param>
@@ -42,7 +42,7 @@ public sealed class MoodResource
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<NwsPageOfMoodDay> ListAsync(int? days = null, string? cats = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<NwsPageOfMoodDay>("GET", FinQuery.Path("api/mood", ("days", days), ("cats", cats), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<NwsPageOfMoodDay>("GET", FinQuery.Path("mood", ("days", days), ("cats", cats), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of ListAsync, advancing page from the one you pass (1 when unset). It stops after the last page
@@ -71,7 +71,7 @@ public sealed class MoodResource
 }
 
 /// <summary>
-/// FinNews News: the credit-charged /api operations.
+/// FinNews News: the credit-charged root operations.
 /// </summary>
 public sealed class NewsResource
 {
@@ -82,7 +82,7 @@ public sealed class NewsResource
     /// List news. Lists news articles, newest first, with tickers, categories, sentiment, importance, Breaking and a
     /// summary when one exists. Filter by ticker, category, publisher, time, text, importance and sentiment; set
     /// breaking=true with syms to find Breaking articles published within the last hour; sort by time, rank or score;
-    /// 50 rows a page. GET /api/news. Charged 0.5 credits per call.
+    /// 50 rows a page. GET /news. Charged 0.5 credits per call.
     /// </summary>
     /// <param name="syms">Ticker symbols, comma-separated, up to 50, any case, for example NVDA,TSLA. Symbols no article carries come back in NotFound.</param>
     /// <param name="cats">Category slugs, comma-separated, from the categories endpoint, for example earnings,crypto.</param>
@@ -98,7 +98,7 @@ public sealed class NewsResource
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<NwsPageOfNewsItem> ListAsync(string? syms = null, string? cats = null, string? src = null, DateTimeOffset? since = null, DateTimeOffset? until = null, string? q = null, double? minScore = null, bool? breaking = null, string? sentiment = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<NwsPageOfNewsItem>("GET", FinQuery.Path("api/news", ("syms", syms), ("cats", cats), ("src", src), ("since", since), ("until", until), ("q", q), ("minScore", minScore), ("breaking", breaking), ("sentiment", sentiment), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<NwsPageOfNewsItem>("GET", FinQuery.Path("news", ("syms", syms), ("cats", cats), ("src", src), ("since", since), ("until", until), ("q", q), ("minScore", minScore), ("breaking", breaking), ("sentiment", sentiment), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of ListAsync, advancing page from the one you pass (1 when unset). It stops after the last page
@@ -143,16 +143,16 @@ public sealed class NewsResource
 
     /// <summary>
     /// View news article. Returns one article with its full text, author, a reading per ticker and up to five related
-    /// articles. GET /api/news/{id}. Charged 0.5 credits per call.
+    /// articles. GET /news/{id}. Charged 0.5 credits per call.
     /// </summary>
     /// <param name="id">Article id, as returned in the Id field of the news list.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ResPonseOfNewsDetail> ViewAsync(string id, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ResPonseOfNewsDetail>("GET", FinQuery.Path($"api/news/{FinQuery.Segment(id)}"), null, null, cancellationToken);
+        => _http.SendApiAsync<ResPonseOfNewsDetail>("GET", FinQuery.Path($"news/{FinQuery.Segment(id)}"), null, null, cancellationToken);
 }
 
 /// <summary>
-/// FinNews Sentiment: the credit-charged /api operations.
+/// FinNews Sentiment: the credit-charged root operations.
 /// </summary>
 public sealed class SentimentResource
 {
@@ -162,7 +162,7 @@ public sealed class SentimentResource
     /// <summary>
     /// Sentiment history. Returns, for each ticker and day, how many articles named it and how many read bullish,
     /// bearish, neutral or unscored, with a mood from 0 to 100 (the bullish share of the scored articles).
-    /// GET /api/sentiment/history. Charged 1 credit per call.
+    /// GET /sentiment/history. Charged 1 credit per call.
     /// </summary>
     /// <param name="syms">Ticker symbols, comma-separated, 1 to 50, any case, for example NVDA,TSLA. Required. Symbols with no articles in the window come back in NotFound.</param>
     /// <param name="days">How many days back, 1 to 90. Default 30.</param>
@@ -170,7 +170,7 @@ public sealed class SentimentResource
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<NwsPageOfSentimentDay> HistoryAsync(string? syms = null, int? days = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<NwsPageOfSentimentDay>("GET", FinQuery.Path("api/sentiment/history", ("syms", syms), ("days", days), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<NwsPageOfSentimentDay>("GET", FinQuery.Path("sentiment/history", ("syms", syms), ("days", days), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of HistoryAsync, advancing page from the one you pass (1 when unset). It stops after the last
@@ -199,7 +199,7 @@ public sealed class SentimentResource
 }
 
 /// <summary>
-/// FinNews Sources: the credit-charged /api operations.
+/// FinNews Sources: the credit-charged root operations.
 /// </summary>
 public sealed class SourcesResource
 {
@@ -208,15 +208,15 @@ public sealed class SourcesResource
 
     /// <summary>
     /// List sources. Returns the publishers FinNews collects news from, with their key, name, kind and whether they are
-    /// active. GET /api/sources. Charged 0.5 credits per call.
+    /// active. GET /sources. Charged 0.5 credits per call.
     /// </summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ResListOfSourceRef> ListAsync(CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ResListOfSourceRef>("GET", FinQuery.Path("api/sources"), null, null, cancellationToken);
+        => _http.SendApiAsync<ResListOfSourceRef>("GET", FinQuery.Path("sources"), null, null, cancellationToken);
 }
 
 /// <summary>
-/// FinNews Trending: the credit-charged /api operations.
+/// FinNews Trending: the credit-charged root operations.
 /// </summary>
 public sealed class TrendingResource
 {
@@ -225,18 +225,18 @@ public sealed class TrendingResource
 
     /// <summary>
     /// Trending tickers. Returns the tickers named in the most articles in the window, with the change in mentions
-    /// against the previous window and how many mentions read bullish or bearish. GET /api/trending. Charged 1 credit
-    /// per call.
+    /// against the previous window and how many mentions read bullish or bearish. GET /trending. Charged 1 credit per
+    /// call.
     /// </summary>
     /// <param name="window">Window: 1h, 24h or 7d. Default 24h.</param>
     /// <param name="size">How many tickers to return, 1 to 50. Default 10.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<NwsPageOfTrendingTicker> ListAsync(string? window = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<NwsPageOfTrendingTicker>("GET", FinQuery.Path("api/trending", ("window", window), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<NwsPageOfTrendingTicker>("GET", FinQuery.Path("trending", ("window", window), ("size", size)), null, null, cancellationToken);
 }
 
 /// <summary>
-/// FinNews Videos: the credit-charged /api operations.
+/// FinNews Videos: the credit-charged root operations.
 /// </summary>
 public sealed class VideosResource
 {
@@ -246,7 +246,7 @@ public sealed class VideosResource
     /// <summary>
     /// List videos. Lists finance videos with FinNews's score, a summary when one exists and what each video says about
     /// the tickers it discusses. Filter by ticker, channel, time and score; sort by time or score; 50 rows a page.
-    /// Transcripts are not served. GET /api/videos. Charged 0.5 credits per call.
+    /// Transcripts are not served. GET /videos. Charged 0.5 credits per call.
     /// </summary>
     /// <param name="syms">Only videos that discuss one of these tickers, comma-separated, up to 50, any case.</param>
     /// <param name="channel">Only videos from this channel, by channel name or key.</param>
@@ -257,7 +257,7 @@ public sealed class VideosResource
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<NwsPageOfVideoItem> ListAsync(string? syms = null, string? channel = null, DateTimeOffset? since = null, double? minScore = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<NwsPageOfVideoItem>("GET", FinQuery.Path("api/videos", ("syms", syms), ("channel", channel), ("since", since), ("minScore", minScore), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<NwsPageOfVideoItem>("GET", FinQuery.Path("videos", ("syms", syms), ("channel", channel), ("since", since), ("minScore", minScore), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of ListAsync, advancing page from the one you pass (1 when unset). It stops after the last page
@@ -292,12 +292,12 @@ public sealed class VideosResource
 
     /// <summary>
     /// View video. Returns one video with its score, summary and what it says about each ticker it discusses. No
-    /// transcript. GET /api/videos/{id}. Charged 0.5 credits per call.
+    /// transcript. GET /videos/{id}. Charged 0.5 credits per call.
     /// </summary>
     /// <param name="id">Video id, as returned in the Id field of the video list.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ResPonseOfVideoItem> ViewAsync(string id, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ResPonseOfVideoItem>("GET", FinQuery.Path($"api/videos/{FinQuery.Segment(id)}"), null, null, cancellationToken);
+        => _http.SendApiAsync<ResPonseOfVideoItem>("GET", FinQuery.Path($"videos/{FinQuery.Segment(id)}"), null, null, cancellationToken);
 }
 
 /// <summary>

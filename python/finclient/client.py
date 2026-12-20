@@ -16,9 +16,9 @@ from ._transport import Transport, UrllibTransport
 __all__ = ["FinClient", "ServiceOptions", "DEFAULT_URLS"]
 
 DEFAULT_URLS = {
-    "graph": "https://x.fingraph.io",
-    "news": "https://x.finnews.io",
-    "social": "https://x.finsocial.io",
+    "graph": "https://api.fingraph.io",
+    "news": "https://api.finnews.io",
+    "social": "https://api.finsocial.io",
 }
 DEFAULT_TIMEOUT = 30.0
 DEFAULT_MAX_RETRIES = 3

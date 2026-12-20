@@ -133,7 +133,7 @@ jobs:
           python -m build python --outdir "$RUNNER_TEMP/python-dist"
           ls "$RUNNER_TEMP/python-dist"
 
-  # Daily (and on demand): have the live API descriptions of FinCopy, FinGraph, FinNews and FinSocial moved away from
+  # Daily (and on demand): have the live API descriptions of FinGraph, FinNews and FinSocial moved away from
   # spec/? A difference means the SDK needs regenerating and a release. GitHub pauses scheduled workflows after 60 days
   # without repository activity.
   spec-drift:
@@ -148,7 +148,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/live"
-          for pair in fingraph:https://x.fingraph.io finnews:https://x.finnews.io finsocial:https://x.finsocial.io; do
+          for pair in fingraph:https://api.fingraph.io finnews:https://api.finnews.io finsocial:https://api.finsocial.io; do
             curl --fail --silent --show-error --retry 3 --retry-all-errors --max-time 30 \
               "${pair#*:}/openapi/v1.json" --output "$RUNNER_TEMP/live/${pair%%:*}-v1.json"
           done

@@ -10,7 +10,7 @@ from . import news_types as t
 
 
 class CategoriesApi(rt.Group):
-    """Categories operations under ``/api``."""
+    """Categories operations under ``/``."""
 
     def list(self) -> List[t.CategoryRef]:
         """List categories
@@ -18,17 +18,17 @@ class CategoriesApi(rt.Group):
         Returns the news category tree as rows with a Parent slug, and how many articles each
         category got in the last 7 days.
 
-        ``GET /api/categories``. Billed 0.5 credits per call.
+        ``GET /categories``. Billed 0.5 credits per call.
 
         Returns: the rows.
         """
         return self._service.data(
-            "GET", "/api/categories", auth="key",
+            "GET", "/categories", auth="key",
         )
 
 
 class MoodApi(rt.Group):
-    """Mood operations under ``/api``."""
+    """Mood operations under ``/``."""
 
     def list(
         self,
@@ -44,7 +44,7 @@ class MoodApi(rt.Group):
         read bullish, bearish, neutral or unscored, with a mood from 0 to 100. An article counts in
         every category it is filed under.
 
-        ``GET /api/mood``. Billed 1 credit per call.
+        ``GET /mood``. Billed 1 credit per call.
 
         Args:
             days: How many days back, 1 to 90. Default 7.
@@ -56,7 +56,7 @@ class MoodApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/mood", auth="key",
+            "GET", "/mood", auth="key",
             query=[("days", days), ("cats", cats), ("page", page), ("size", size)],
         )
 
@@ -89,7 +89,7 @@ class MoodApi(rt.Group):
 
 
 class NewsApi(rt.Group):
-    """News operations under ``/api``."""
+    """News operations under ``/``."""
 
     def list(
         self,
@@ -114,7 +114,7 @@ class NewsApi(rt.Group):
         and sentiment; set breaking=true with syms to find Breaking articles published within the
         last hour; sort by time, rank or score; 50 rows a page.
 
-        ``GET /api/news``. Billed 0.5 credits per call.
+        ``GET /news``. Billed 0.5 credits per call.
 
         Args:
             syms: Ticker symbols, comma-separated, up to 50, any case, for example NVDA,TSLA.
@@ -137,7 +137,7 @@ class NewsApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/news", auth="key",
+            "GET", "/news", auth="key",
             query=[("syms", syms), ("cats", cats), ("src", src), ("since", since), ("until", until), ("q", q), ("minScore", min_score), ("breaking", breaking), ("sentiment", sentiment), ("sort", sort), ("page", page), ("size", size)],
         )
 
@@ -190,7 +190,7 @@ class NewsApi(rt.Group):
         Returns one article with its full text, author, a reading per ticker and up to five related
         articles.
 
-        ``GET /api/news/{id}``. Billed 0.5 credits per call.
+        ``GET /news/{id}``. Billed 0.5 credits per call.
 
         Args:
             id: Article id, as returned in the Id field of the news list.
@@ -198,12 +198,12 @@ class NewsApi(rt.Group):
         Returns: the result.
         """
         return self._service.data(
-            "GET", f"/api/news/{rt.seg(id)}", auth="key",
+            "GET", f"/news/{rt.seg(id)}", auth="key",
         )
 
 
 class SentimentApi(rt.Group):
-    """Sentiment operations under ``/api``."""
+    """Sentiment operations under ``/``."""
 
     def history(
         self,
@@ -219,7 +219,7 @@ class SentimentApi(rt.Group):
         bearish, neutral or unscored, with a mood from 0 to 100 (the bullish share of the scored
         articles).
 
-        ``GET /api/sentiment/history``. Billed 1 credit per call.
+        ``GET /sentiment/history``. Billed 1 credit per call.
 
         Args:
             syms: Ticker symbols, comma-separated, 1 to 50, any case, for example NVDA,TSLA.
@@ -231,7 +231,7 @@ class SentimentApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/sentiment/history", auth="key",
+            "GET", "/sentiment/history", auth="key",
             query=[("syms", syms), ("days", days), ("page", page), ("size", size)],
         )
 
@@ -264,7 +264,7 @@ class SentimentApi(rt.Group):
 
 
 class SourcesApi(rt.Group):
-    """Sources operations under ``/api``."""
+    """Sources operations under ``/``."""
 
     def list(self) -> List[t.SourceRef]:
         """List sources
@@ -272,17 +272,17 @@ class SourcesApi(rt.Group):
         Returns the publishers FinNews collects news from, with their key, name, kind and whether
         they are active.
 
-        ``GET /api/sources``. Billed 0.5 credits per call.
+        ``GET /sources``. Billed 0.5 credits per call.
 
         Returns: the rows.
         """
         return self._service.data(
-            "GET", "/api/sources", auth="key",
+            "GET", "/sources", auth="key",
         )
 
 
 class TrendingApi(rt.Group):
-    """Trending operations under ``/api``."""
+    """Trending operations under ``/``."""
 
     def list(
         self,
@@ -295,7 +295,7 @@ class TrendingApi(rt.Group):
         Returns the tickers named in the most articles in the window, with the change in mentions
         against the previous window and how many mentions read bullish or bearish.
 
-        ``GET /api/trending``. Billed 1 credit per call.
+        ``GET /trending``. Billed 1 credit per call.
 
         Args:
             window: Window: 1h, 24h or 7d. Default 24h.
@@ -304,13 +304,13 @@ class TrendingApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/trending", auth="key",
+            "GET", "/trending", auth="key",
             query=[("window", window), ("size", size)],
         )
 
 
 class VideosApi(rt.Group):
-    """Videos operations under ``/api``."""
+    """Videos operations under ``/``."""
 
     def list(
         self,
@@ -329,7 +329,7 @@ class VideosApi(rt.Group):
         says about the tickers it discusses. Filter by ticker, channel, time and score; sort by time
         or score; 50 rows a page. Transcripts are not served.
 
-        ``GET /api/videos``. Billed 0.5 credits per call.
+        ``GET /videos``. Billed 0.5 credits per call.
 
         Args:
             syms: Only videos that discuss one of these tickers, comma-separated, up to 50, any
@@ -345,7 +345,7 @@ class VideosApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/videos", auth="key",
+            "GET", "/videos", auth="key",
             query=[("syms", syms), ("channel", channel), ("since", since), ("minScore", min_score), ("sort", sort), ("page", page), ("size", size)],
         )
 
@@ -388,7 +388,7 @@ class VideosApi(rt.Group):
         Returns one video with its score, summary and what it says about each ticker it discusses.
         No transcript.
 
-        ``GET /api/videos/{id}``. Billed 0.5 credits per call.
+        ``GET /videos/{id}``. Billed 0.5 credits per call.
 
         Args:
             id: Video id, as returned in the Id field of the video list.
@@ -396,7 +396,7 @@ class VideosApi(rt.Group):
         Returns: the result.
         """
         return self._service.data(
-            "GET", f"/api/videos/{rt.seg(id)}", auth="key",
+            "GET", f"/videos/{rt.seg(id)}", auth="key",
         )
 
 
@@ -793,7 +793,7 @@ class VideosV1(rt.Group):
 
 
 class NewsApiGroups:
-    """Every FinNews operation under ``/api``, by group."""
+    """Every FinNews operation under ``/``, by group."""
 
     def __init__(self, service: rt.Service) -> None:
         self.categories = CategoriesApi(service)
