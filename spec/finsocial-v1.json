@@ -5,11 +5,12 @@
     "version": "v1"
   },
   "paths": {
-    "/api/creators": {
+    "/creators": {
       "get": {
         "operationId": "Api_CreatorsController_Creators",
         "summary": "Creator leaderboard",
         "description": "The accounts FinSocial follows, ranked by the engagement on their posts or by how fast their following grows: followers, posts and engagement in the window, and follower growth in percent. It answers once a source is cleared; until then the list is empty.",
+        "x-fin-surface": "call",
         "tags": [
           "Creators"
         ],
@@ -19,8 +20,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -173,11 +174,12 @@
         ]
       }
     },
-    "/api/markets": {
+    "/markets": {
       "get": {
         "operationId": "Api_MarketsController_Markets",
         "summary": "Prediction markets",
         "description": "Prediction markets of Polymarket, Kalshi and Manifold, with the latest probability (the leading outcome in a market with several), its change over 24 hours, volume, liquidity, closing time and status.",
+        "x-fin-surface": "call",
         "tags": [
           "Markets"
         ],
@@ -362,11 +364,12 @@
         ]
       }
     },
-    "/api/markets/moves": {
+    "/markets/moves": {
       "get": {
         "operationId": "Api_MarketsController_Moves",
         "summary": "Prediction market moves",
         "description": "The biggest probability moves of open prediction markets in a window: the outcome that moved most in each market, its price at the start and now. It answers once a provider is cleared; until then the list is empty.",
+        "x-fin-surface": "call",
         "tags": [
           "Markets"
         ],
@@ -376,8 +379,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -500,11 +503,12 @@
         ]
       }
     },
-    "/api/markets/resolved": {
+    "/markets/resolved": {
       "get": {
         "operationId": "Api_MarketsController_Resolved",
         "summary": "Resolved prediction markets",
         "description": "Prediction markets that have settled, newest first: the winner and the crowd's probability for the winner 30 days, 7 days, 24 hours and 1 hour before it settled.",
+        "x-fin-surface": "call",
         "tags": [
           "Markets"
         ],
@@ -655,11 +659,12 @@
         ]
       }
     },
-    "/api/markets/{id}": {
+    "/markets/{id}": {
       "get": {
         "operationId": "Api_MarketsController_Market",
         "summary": "Prediction market",
         "description": "One prediction market with its rules, every outcome with its latest price, bid and ask, and each outcome's price history by hour or day.",
+        "x-fin-surface": "call",
         "tags": [
           "Markets"
         ],
@@ -780,11 +785,12 @@
         ]
       }
     },
-    "/api/posts": {
+    "/posts": {
       "get": {
         "operationId": "Api_PostsController_Posts",
         "summary": "Posts",
         "description": "Posts from the social sources FinSocial may serve, newest first, with the tickers they name, the way they read (Bullish, Bearish, Neutral or Unscored), the score and the engagement now. The text comes only where the source allows it.",
+        "x-fin-surface": "call",
         "tags": [
           "Posts"
         ],
@@ -983,11 +989,12 @@
         ]
       }
     },
-    "/api/posts/{id}": {
+    "/posts/{id}": {
       "get": {
         "operationId": "Api_PostsController_Post",
         "summary": "Post",
         "description": "One post with its engagement readings over time, oldest first.",
+        "x-fin-surface": "call",
         "tags": [
           "Posts"
         ],
@@ -1077,11 +1084,12 @@
         ]
       }
     },
-    "/api/pulse": {
+    "/pulse": {
       "get": {
         "operationId": "Api_PulseController_Pulse",
         "summary": "Ticker pulse",
         "description": "How much each ticker is being talked about on social media in a window: mentions, engagement, attention against its usual level, the mix of bullish, bearish and neutral posts, their mean score and the change in mentions against the window before. Ask for up to 50 tickers by name, or leave syms empty for every ticker, most-talked-about first.",
+        "x-fin-surface": "call",
         "tags": [
           "Pulse"
         ],
@@ -1091,8 +1099,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -1248,11 +1256,12 @@
         ]
       }
     },
-    "/api/pulse/history": {
+    "/pulse/history": {
       "get": {
         "operationId": "Api_PulseController_History",
         "summary": "Ticker pulse history",
         "description": "How a ticker's social mentions moved: for each of up to 50 tickers, one row per hour or per day with mentions, engagement, attention against its usual level and the mean sentiment score. Rows come ticker by ticker, in the order asked.",
+        "x-fin-surface": "call",
         "tags": [
           "Pulse"
         ],
@@ -1262,8 +1271,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -1448,285 +1457,12 @@
         ]
       }
     },
-    "/api/videos": {
-      "get": {
-        "operationId": "Api_VideosController_Videos",
-        "summary": "Videos",
-        "description": "Videos from the channels FinSocial follows, newest first, one row per video, with FinSocial's own score, signal and summary and what it read about each ticker the video names. Never the transcript or the video itself.",
-        "tags": [
-          "Videos"
-        ],
-        "security": [
-          {
-            "FinUsrKey": []
-          }
-        ],
-        "x-fin-auth": "key",
-        "x-fin-cost": 0.5,
-        "x-fin-configured-cost": 0.5,
-        "x-fin-tiers": [],
-        "x-fin-configured-tiers": [],
-        "x-fin-status": "Active",
-        "x-fin-examples": {
-          "request": {
-            "size": 20
-          },
-          "paging": {
-            "page": 2
-          },
-          "filtering": {
-            "since": "2026-11-01",
-            "minScore": 5,
-            "sort": "-score"
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiPageOfVideoRow"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "syms",
-            "in": "query",
-            "description": "Tickers to look up, comma-separated, up to 50, any case. Leave empty for every ticker. Tickers no row carries come back in NotFound.",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "examples": {}
-          },
-          {
-            "name": "channel",
-            "in": "query",
-            "description": "Only videos of this channel: its name (any case) or its channel id.",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "examples": {}
-          },
-          {
-            "name": "since",
-            "in": "query",
-            "description": "Only rows from this time on: a date such as 2026-11-20 or a full UTC time.",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "examples": {
-              "filtering": {
-                "value": "2026-11-01"
-              }
-            }
-          },
-          {
-            "name": "minScore",
-            "in": "query",
-            "description": "Only videos whose own score is at least this, 0 to 10.",
-            "required": false,
-            "schema": {
-              "type": "number"
-            },
-            "examples": {
-              "filtering": {
-                "value": 5
-              }
-            }
-          },
-          {
-            "name": "sort",
-            "in": "query",
-            "description": "Field to sort by; a minus sign in front sorts high to low. Fields: published (default, newest first), score. A minus sign sorts high to low; videos without a score come last.",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "examples": {
-              "filtering": {
-                "value": "-score"
-              }
-            }
-          },
-          {
-            "name": "page",
-            "in": "query",
-            "description": "Page to return, from 1. Default 1.",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            },
-            "examples": {
-              "paging": {
-                "value": 2
-              }
-            }
-          },
-          {
-            "name": "size",
-            "in": "query",
-            "description": "Rows per page, 1 to 50. Default 50.",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            },
-            "examples": {
-              "request": {
-                "value": 20
-              }
-            }
-          }
-        ]
-      }
-    },
-    "/api/videos/{id}": {
-      "get": {
-        "operationId": "Api_VideosController_Video",
-        "summary": "Video",
-        "description": "One video with FinSocial's own score, signal and summary and what it read about each ticker the video names. Never the transcript or the video itself.",
-        "tags": [
-          "Videos"
-        ],
-        "security": [
-          {
-            "FinUsrKey": []
-          }
-        ],
-        "x-fin-auth": "key",
-        "x-fin-cost": 0.5,
-        "x-fin-configured-cost": 0.5,
-        "x-fin-tiers": [],
-        "x-fin-configured-tiers": [],
-        "x-fin-status": "Active",
-        "x-fin-examples": {
-          "request": {
-            "id": "oPgE-ECuJEs"
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ResPonseOfVideoRow"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "description": "The Id of the video, as returned by the video list.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "examples": {
-              "request": {
-                "value": "oPgE-ECuJEs"
-              }
-            }
-          }
-        ]
-      }
-    },
     "/v1/creators": {
       "get": {
         "operationId": "Pub_CreatorsController_Creators",
         "summary": "Creator leaderboard",
         "description": "The accounts FinSocial follows, ranked by the engagement on their posts or by how fast their following grows: followers, posts and engagement in the window, and follower growth in percent. It answers once a source is cleared; until then the list is empty.",
+        "x-fin-surface": "plan",
         "tags": [
           "Creators"
         ],
@@ -1736,8 +1472,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -1905,6 +1641,7 @@
         "operationId": "Pub_MarketsController_Markets",
         "summary": "Prediction markets",
         "description": "Prediction markets of Polymarket, Kalshi and Manifold, with the latest probability (the leading outcome in a market with several), its change over 24 hours, volume, liquidity, closing time and status.",
+        "x-fin-surface": "plan",
         "tags": [
           "Markets"
         ],
@@ -2104,6 +1841,7 @@
         "operationId": "Pub_MarketsController_Moves",
         "summary": "Prediction market moves",
         "description": "The biggest probability moves of open prediction markets in a window: the outcome that moved most in each market, its price at the start and now. It answers once a provider is cleared; until then the list is empty.",
+        "x-fin-surface": "plan",
         "tags": [
           "Markets"
         ],
@@ -2113,8 +1851,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -2252,6 +1990,7 @@
         "operationId": "Pub_MarketsController_Resolved",
         "summary": "Resolved prediction markets",
         "description": "Prediction markets that have settled, newest first: the winner and the crowd's probability for the winner 30 days, 7 days, 24 hours and 1 hour before it settled.",
+        "x-fin-surface": "plan",
         "tags": [
           "Markets"
         ],
@@ -2417,6 +2156,7 @@
         "operationId": "Pub_MarketsController_Market",
         "summary": "Prediction market",
         "description": "One prediction market with its rules, every outcome with its latest price, bid and ask, and each outcome's price history by hour or day.",
+        "x-fin-surface": "plan",
         "tags": [
           "Markets"
         ],
@@ -2552,6 +2292,7 @@
         "operationId": "Pub_PostsController_Posts",
         "summary": "Posts",
         "description": "Posts from the social sources FinSocial may serve, newest first, with the tickers they name, the way they read (Bullish, Bearish, Neutral or Unscored), the score and the engagement now. The text comes only where the source allows it.",
+        "x-fin-surface": "plan",
         "tags": [
           "Posts"
         ],
@@ -2765,6 +2506,7 @@
         "operationId": "Pub_PostsController_Post",
         "summary": "Post",
         "description": "One post with its engagement readings over time, oldest first.",
+        "x-fin-surface": "plan",
         "tags": [
           "Posts"
         ],
@@ -2869,6 +2611,7 @@
         "operationId": "Pub_PulseController_Pulse",
         "summary": "Ticker pulse",
         "description": "How much each ticker is being talked about on social media in a window: mentions, engagement, attention against its usual level, the mix of bullish, bearish and neutral posts, their mean score and the change in mentions against the window before. Ask for up to 50 tickers by name, or leave syms empty for every ticker, most-talked-about first.",
+        "x-fin-surface": "plan",
         "tags": [
           "Pulse"
         ],
@@ -2878,8 +2621,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -3050,6 +2793,7 @@
         "operationId": "Pub_PulseController_History",
         "summary": "Ticker pulse history",
         "description": "How a ticker's social mentions moved: for each of up to 50 tickers, one row per hour or per day with mentions, engagement, attention against its usual level and the mean sentiment score. Rows come ticker by ticker, in the order asked.",
+        "x-fin-surface": "plan",
         "tags": [
           "Pulse"
         ],
@@ -3059,8 +2803,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -3260,6 +3004,7 @@
         "operationId": "Pub_VideosController_Videos",
         "summary": "Videos",
         "description": "Videos from the channels FinSocial follows, newest first, one row per video, with FinSocial's own score, signal and summary and what it read about each ticker the video names. Never the transcript or the video itself.",
+        "x-fin-surface": "plan",
         "tags": [
           "Videos"
         ],
@@ -3450,6 +3195,7 @@
         "operationId": "Pub_VideosController_Video",
         "summary": "Video",
         "description": "One video with FinSocial's own score, signal and summary and what it read about each ticker the video names. Never the transcript or the video itself.",
+        "x-fin-surface": "plan",
         "tags": [
           "Videos"
         ],
@@ -3473,6 +3219,282 @@
           3,
           4
         ],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "id": "oPgE-ECuJEs"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResPonseOfVideoRow"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The Id of the video, as returned by the video list.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "oPgE-ECuJEs"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "/videos": {
+      "get": {
+        "operationId": "Api_VideosController_Videos",
+        "summary": "Videos",
+        "description": "Videos from the channels FinSocial follows, newest first, one row per video, with FinSocial's own score, signal and summary and what it read about each ticker the video names. Never the transcript or the video itself.",
+        "x-fin-surface": "call",
+        "tags": [
+          "Videos"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 0.5,
+        "x-fin-configured-cost": 0.5,
+        "x-fin-tiers": [],
+        "x-fin-configured-tiers": [],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "size": 20
+          },
+          "paging": {
+            "page": 2
+          },
+          "filtering": {
+            "since": "2026-11-01",
+            "minScore": 5,
+            "sort": "-score"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiPageOfVideoRow"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "syms",
+            "in": "query",
+            "description": "Tickers to look up, comma-separated, up to 50, any case. Leave empty for every ticker. Tickers no row carries come back in NotFound.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "channel",
+            "in": "query",
+            "description": "Only videos of this channel: its name (any case) or its channel id.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "description": "Only rows from this time on: a date such as 2026-11-20 or a full UTC time.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "filtering": {
+                "value": "2026-11-01"
+              }
+            }
+          },
+          {
+            "name": "minScore",
+            "in": "query",
+            "description": "Only videos whose own score is at least this, 0 to 10.",
+            "required": false,
+            "schema": {
+              "type": "number"
+            },
+            "examples": {
+              "filtering": {
+                "value": 5
+              }
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Field to sort by; a minus sign in front sorts high to low. Fields: published (default, newest first), score. A minus sign sorts high to low; videos without a score come last.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "filtering": {
+                "value": "-score"
+              }
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page to return, from 1. Default 1.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "examples": {
+              "paging": {
+                "value": 2
+              }
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "Rows per page, 1 to 50. Default 50.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "examples": {
+              "request": {
+                "value": 20
+              }
+            }
+          }
+        ]
+      }
+    },
+    "/videos/{id}": {
+      "get": {
+        "operationId": "Api_VideosController_Video",
+        "summary": "Video",
+        "description": "One video with FinSocial's own score, signal and summary and what it read about each ticker the video names. Never the transcript or the video itself.",
+        "x-fin-surface": "call",
+        "tags": [
+          "Videos"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 0.5,
+        "x-fin-configured-cost": 0.5,
+        "x-fin-tiers": [],
+        "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
         "x-fin-examples": {
           "request": {

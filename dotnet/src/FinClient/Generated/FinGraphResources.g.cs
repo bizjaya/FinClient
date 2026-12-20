@@ -7,7 +7,7 @@ using System.Text.Json;
 namespace Fin.Graph;
 
 /// <summary>
-/// FinGraph Assets: the credit-charged /api operations.
+/// FinGraph Assets: the credit-charged root operations.
 /// </summary>
 public sealed class AssetsResource
 {
@@ -16,7 +16,7 @@ public sealed class AssetsResource
 
     /// <summary>
     /// Assets list. Lists assets from the asset registry. Filter by exchange, tradability and quote coin; sort by
-    /// symbol; 50 rows a page. GET /api/assets. Charged 0.5 credits per call.
+    /// symbol; 50 rows a page. GET /assets. Charged 0.5 credits per call.
     /// </summary>
     /// <param name="exchange">Exchange name to filter by: BINANCE, KUCOIN, HUOBI, KRAKEN, GATEIO or OKX. Omit to include every exchange.</param>
     /// <param name="canTrade">When true, only assets the exchange currently allows trading; when false, only the others. Omit for both.</param>
@@ -26,7 +26,7 @@ public sealed class AssetsResource
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ApiMktPageOfDtoApiAsset> ListAsync(string? exchange = null, bool? canTrade = null, string? quote = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ApiMktPageOfDtoApiAsset>("GET", FinQuery.Path("api/assets", ("exchange", exchange), ("canTrade", canTrade), ("quote", quote), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<ApiMktPageOfDtoApiAsset>("GET", FinQuery.Path("assets", ("exchange", exchange), ("canTrade", canTrade), ("quote", quote), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of ListAsync, advancing page from the one you pass (1 when unset). It stops after the last page
@@ -58,24 +58,24 @@ public sealed class AssetsResource
         => FinPaging.Items<ApiMktPageOfDtoApiAsset, DtoApiAsset>(ListPagesAsync(exchange, canTrade, quote, sort, page, size, cancellationToken), p => p.Data);
 
     /// <summary>
-    /// Exchanges. Lists the exchanges FinGraph reads, with their name and numeric value. GET /api/assets/exchanges.
-    /// Charged 0.5 credits per call.
+    /// Exchanges. Lists the exchanges FinGraph reads, with their name and numeric value. GET /assets/exchanges. Charged
+    /// 0.5 credits per call.
     /// </summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ResListOfDtoApiExchange> ExchangesAsync(CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ResListOfDtoApiExchange>("GET", FinQuery.Path("api/assets/exchanges"), null, null, cancellationToken);
+        => _http.SendApiAsync<ResListOfDtoApiExchange>("GET", FinQuery.Path("assets/exchanges"), null, null, cancellationToken);
 
     /// <summary>
-    /// Asset detail. Returns one asset from the registry by its id. GET /api/assets/{id}. Charged 0.5 credits per call.
+    /// Asset detail. Returns one asset from the registry by its id. GET /assets/{id}. Charged 0.5 credits per call.
     /// </summary>
     /// <param name="id">Asset id, as returned in the id field of the asset list (24-character hexadecimal string).</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ResPonseOfDtoApiAsset> ViewAsync(string id, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ResPonseOfDtoApiAsset>("GET", FinQuery.Path($"api/assets/{FinQuery.Segment(id)}"), null, null, cancellationToken);
+        => _http.SendApiAsync<ResPonseOfDtoApiAsset>("GET", FinQuery.Path($"assets/{FinQuery.Segment(id)}"), null, null, cancellationToken);
 }
 
 /// <summary>
-/// FinGraph Markets: the credit-charged /api operations.
+/// FinGraph Markets: the credit-charged root operations.
 /// </summary>
 public sealed class MarketsResource
 {
@@ -85,7 +85,7 @@ public sealed class MarketsResource
     /// <summary>
     /// Markets: Crypto. Every coin with its latest Sum, Mav and Osc ratings, price changes, market value, volume and
     /// FinGraph's own reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask for up to 50 symbols
-    /// by name. Two coins that share a ticker each have their own symbol. GET /api/markets/crypto. Charged 1 credit per
+    /// by name. Two coins that share a ticker each have their own symbol. GET /markets/crypto. Charged 1 credit per
     /// call.
     /// </summary>
     /// <param name="syms">Symbols to look up, comma-separated, up to 50, any case. Leave empty for the whole market. Symbols no row carries come back in NotFound.</param>
@@ -94,7 +94,7 @@ public sealed class MarketsResource
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ApiMktPageOfDtoMktCrypto> CryptoAsync(string? syms = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ApiMktPageOfDtoMktCrypto>("GET", FinQuery.Path("api/markets/crypto", ("syms", syms), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<ApiMktPageOfDtoMktCrypto>("GET", FinQuery.Path("markets/crypto", ("syms", syms), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of CryptoAsync, advancing page from the one you pass (1 when unset). It stops after the last
@@ -124,7 +124,7 @@ public sealed class MarketsResource
     /// <summary>
     /// Markets: Crypto pairs. Every crypto pair of an exchange with its price, 24-hour change, volume and FinGraph's
     /// own reading (signal, trend, confidence, score, term, rank). Pairs carry no Sum, Mav or Osc ratings. 50 rows a
-    /// page; ask for up to 50 symbols by name. GET /api/markets/dax. Charged 1 credit per call.
+    /// page; ask for up to 50 symbols by name. GET /markets/dax. Charged 1 credit per call.
     /// </summary>
     /// <param name="exchange">Exchange name: BINANCE, KUCOIN, HUOBI, KRAKEN, GATEIO or OKX. Default BINANCE; only BINANCE has data today, the others answer an empty page.</param>
     /// <param name="quote">Only pairs priced in this coin, for example USDT.</param>
@@ -134,7 +134,7 @@ public sealed class MarketsResource
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ApiMktPageOfDtoMktPair> DaxAsync(string? exchange = null, string? quote = null, string? syms = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ApiMktPageOfDtoMktPair>("GET", FinQuery.Path("api/markets/dax", ("exchange", exchange), ("quote", quote), ("syms", syms), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<ApiMktPageOfDtoMktPair>("GET", FinQuery.Path("markets/dax", ("exchange", exchange), ("quote", quote), ("syms", syms), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of DaxAsync, advancing page from the one you pass (1 when unset). It stops after the last page
@@ -168,7 +168,7 @@ public sealed class MarketsResource
     /// <summary>
     /// Markets: US stocks. Every US stock with its latest Sum, Mav and Osc ratings, the analysts' rating, price
     /// changes, volume and FinGraph's own reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask
-    /// for up to 50 symbols by name. GET /api/markets/eqtusa. Charged 1 credit per call.
+    /// for up to 50 symbols by name. GET /markets/eqtusa. Charged 1 credit per call.
     /// </summary>
     /// <param name="syms">Symbols to look up, comma-separated, up to 50, any case. Leave empty for the whole market. Symbols no row carries come back in NotFound.</param>
     /// <param name="sort">Field to sort by; a minus sign in front sorts high to low. Default rank (1 is FinGraph's strongest). Missing values come last. Fields: rank, sym, price, sum, mav, osc, chg1d, chg1w, chg1m, chgytd, vol24, score.</param>
@@ -176,7 +176,7 @@ public sealed class MarketsResource
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ApiMktPageOfDtoMktEqtUsa> EqtUsaAsync(string? syms = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ApiMktPageOfDtoMktEqtUsa>("GET", FinQuery.Path("api/markets/eqtusa", ("syms", syms), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<ApiMktPageOfDtoMktEqtUsa>("GET", FinQuery.Path("markets/eqtusa", ("syms", syms), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of EqtUsaAsync, advancing page from the one you pass (1 when unset). It stops after the last
@@ -206,7 +206,7 @@ public sealed class MarketsResource
     /// <summary>
     /// Markets: Forex. Every forex pair with its latest Sum, Mav and Osc ratings, price changes and FinGraph's own
     /// reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask for up to 50 symbols by name.
-    /// GET /api/markets/forex. Charged 1 credit per call.
+    /// GET /markets/forex. Charged 1 credit per call.
     /// </summary>
     /// <param name="syms">Symbols to look up, comma-separated, up to 50, any case. Leave empty for the whole market. Symbols no row carries come back in NotFound.</param>
     /// <param name="sort">Field to sort by; a minus sign in front sorts high to low. Default rank (1 is FinGraph's strongest). Missing values come last. Fields: rank, sym, price, sum, mav, osc, chg1d, chg1w, chg1m, chgytd, score.</param>
@@ -214,7 +214,7 @@ public sealed class MarketsResource
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ApiMktPageOfDtoMktCfd> ForexAsync(string? syms = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ApiMktPageOfDtoMktCfd>("GET", FinQuery.Path("api/markets/forex", ("syms", syms), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<ApiMktPageOfDtoMktCfd>("GET", FinQuery.Path("markets/forex", ("syms", syms), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of ForexAsync, advancing page from the one you pass (1 when unset). It stops after the last
@@ -244,7 +244,7 @@ public sealed class MarketsResource
     /// <summary>
     /// Markets: Futures. Every futures contract (energy, agricultural, interest-rate and index futures) with its latest
     /// Sum, Mav and Osc ratings, price changes and FinGraph's own reading (signal, trend, confidence, score, term,
-    /// rank). 50 rows a page; ask for up to 50 symbols by name. GET /api/markets/futures. Charged 1 credit per call.
+    /// rank). 50 rows a page; ask for up to 50 symbols by name. GET /markets/futures. Charged 1 credit per call.
     /// </summary>
     /// <param name="syms">Symbols to look up, comma-separated, up to 50, any case. Leave empty for the whole market. Symbols no row carries come back in NotFound.</param>
     /// <param name="sort">Field to sort by; a minus sign in front sorts high to low. Default rank (1 is FinGraph's strongest). Missing values come last. Fields: rank, sym, price, sum, mav, osc, chg1d, chg1w, chg1m, chgytd, score.</param>
@@ -252,7 +252,7 @@ public sealed class MarketsResource
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ApiMktPageOfDtoMktCfd> FuturesAsync(string? syms = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ApiMktPageOfDtoMktCfd>("GET", FinQuery.Path("api/markets/futures", ("syms", syms), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<ApiMktPageOfDtoMktCfd>("GET", FinQuery.Path("markets/futures", ("syms", syms), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of FuturesAsync, advancing page from the one you pass (1 when unset). It stops after the last
@@ -282,7 +282,7 @@ public sealed class MarketsResource
     /// <summary>
     /// Markets: Indices. Every stock index with its latest Sum, Mav and Osc ratings, price changes and FinGraph's own
     /// reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask for up to 50 symbols by name.
-    /// GET /api/markets/indices. Charged 1 credit per call.
+    /// GET /markets/indices. Charged 1 credit per call.
     /// </summary>
     /// <param name="syms">Symbols to look up, comma-separated, up to 50, any case. Leave empty for the whole market. Symbols no row carries come back in NotFound.</param>
     /// <param name="sort">Field to sort by; a minus sign in front sorts high to low. Default rank (1 is FinGraph's strongest). Missing values come last. Fields: rank, sym, price, sum, mav, osc, chg1d, chg1w, chg1m, chgytd, score.</param>
@@ -290,7 +290,7 @@ public sealed class MarketsResource
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ApiMktPageOfDtoMktCfd> IndicesAsync(string? syms = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ApiMktPageOfDtoMktCfd>("GET", FinQuery.Path("api/markets/indices", ("syms", syms), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<ApiMktPageOfDtoMktCfd>("GET", FinQuery.Path("markets/indices", ("syms", syms), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of IndicesAsync, advancing page from the one you pass (1 when unset). It stops after the last
@@ -320,7 +320,7 @@ public sealed class MarketsResource
     /// <summary>
     /// Markets: Metals. Every metals contract with its latest Sum, Mav and Osc ratings, price changes and FinGraph's
     /// own reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask for up to 50 symbols by name.
-    /// GET /api/markets/metals. Charged 1 credit per call.
+    /// GET /markets/metals. Charged 1 credit per call.
     /// </summary>
     /// <param name="syms">Symbols to look up, comma-separated, up to 50, any case. Leave empty for the whole market. Symbols no row carries come back in NotFound.</param>
     /// <param name="sort">Field to sort by; a minus sign in front sorts high to low. Default rank (1 is FinGraph's strongest). Missing values come last. Fields: rank, sym, price, sum, mav, osc, chg1d, chg1w, chg1m, chgytd, score.</param>
@@ -328,7 +328,7 @@ public sealed class MarketsResource
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ApiMktPageOfDtoMktCfd> MetalsAsync(string? syms = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ApiMktPageOfDtoMktCfd>("GET", FinQuery.Path("api/markets/metals", ("syms", syms), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<ApiMktPageOfDtoMktCfd>("GET", FinQuery.Path("markets/metals", ("syms", syms), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of MetalsAsync, advancing page from the one you pass (1 when unset). It stops after the last
@@ -357,7 +357,7 @@ public sealed class MarketsResource
 }
 
 /// <summary>
-/// FinGraph Record: the credit-charged /api operations.
+/// FinGraph Record: the credit-charged root operations.
 /// </summary>
 public sealed class RecordResource
 {
@@ -366,8 +366,8 @@ public sealed class RecordResource
 
     /// <summary>
     /// Track record: closed calls. Every call FinGraph has followed to its end, newest first, with entry, exit and
-    /// result. Filter by market, symbols, side, horizon, confidence, outcome and dates. 50 a page.
-    /// GET /api/record/calls. Charged 1 credit per call.
+    /// result. Filter by market, symbols, side, horizon, confidence, outcome and dates. 50 a page. GET /record/calls.
+    /// Charged 1 credit per call.
     /// </summary>
     /// <param name="market">Only this market: eqtusa, crypto, dax or fxs.</param>
     /// <param name="syms">Only these symbols, comma-separated, up to 50, any case.</param>
@@ -382,7 +382,7 @@ public sealed class RecordResource
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ApiMktPageOfDtoRecordCall> CallsAsync(string? market = null, string? syms = null, string? side = null, string? horizon = null, string? conf = null, string? outcome = null, string? @from = null, string? @to = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ApiMktPageOfDtoRecordCall>("GET", FinQuery.Path("api/record/calls", ("market", market), ("syms", syms), ("side", side), ("horizon", horizon), ("conf", conf), ("outcome", outcome), ("from", @from), ("to", @to), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<ApiMktPageOfDtoRecordCall>("GET", FinQuery.Path("record/calls", ("market", market), ("syms", syms), ("side", side), ("horizon", horizon), ("conf", conf), ("outcome", outcome), ("from", @from), ("to", @to), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of CallsAsync, advancing page from the one you pass (1 when unset). It stops after the last
@@ -425,7 +425,7 @@ public sealed class RecordResource
 }
 
 /// <summary>
-/// FinGraph Screens: the credit-charged /api operations.
+/// FinGraph Screens: the credit-charged root operations.
 /// </summary>
 public sealed class ScreensResource
 {
@@ -435,14 +435,14 @@ public sealed class ScreensResource
     /// <summary>
     /// Screens: Crypto. FinGraph's ranked shortlists of coins: strongest risers, strongest fallers, moving fastest in
     /// price, volume rising fastest and breaking out of range. The same row as the markets list, plus LaneRank. 50 a
-    /// page. GET /api/screens/crypto/{lane}. Charged 1 credit per call.
+    /// page. GET /screens/crypto/{lane}. Charged 1 credit per call.
     /// </summary>
     /// <param name="lane">Which shortlist: fastprc (moving fastest in price now), topgain (strongest risers), toplose (strongest fallers), fastvol (volume rising fastest) or breakout (breaking out of its range). Forex has no volume, so its fastvol is empty.</param>
     /// <param name="page">Page to return, from 1. Default 1.</param>
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ApiMktPageOfDtoScrCrypto> CryptoAsync(string lane, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ApiMktPageOfDtoScrCrypto>("GET", FinQuery.Path($"api/screens/crypto/{FinQuery.Segment(lane)}", ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<ApiMktPageOfDtoScrCrypto>("GET", FinQuery.Path($"screens/crypto/{FinQuery.Segment(lane)}", ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of CryptoAsync, advancing page from the one you pass (1 when unset). It stops after the last
@@ -470,7 +470,7 @@ public sealed class ScreensResource
     /// <summary>
     /// Screens: Crypto pairs. FinGraph's ranked shortlists of crypto pairs: strongest risers, strongest fallers, moving
     /// fastest in price, volume rising fastest and breaking out of range. The same row as the markets list, plus
-    /// LaneRank. 50 a page. GET /api/screens/dax/{lane}. Charged 1 credit per call.
+    /// LaneRank. 50 a page. GET /screens/dax/{lane}. Charged 1 credit per call.
     /// </summary>
     /// <param name="lane">Which shortlist: fastprc (moving fastest in price now), topgain (strongest risers), toplose (strongest fallers), fastvol (volume rising fastest) or breakout (breaking out of its range). Forex has no volume, so its fastvol is empty.</param>
     /// <param name="exchange">Exchange name: BINANCE, KUCOIN, HUOBI, KRAKEN, GATEIO or OKX. Default BINANCE.</param>
@@ -478,7 +478,7 @@ public sealed class ScreensResource
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ApiMktPageOfDtoScrPair> DaxAsync(string lane, string? exchange = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ApiMktPageOfDtoScrPair>("GET", FinQuery.Path($"api/screens/dax/{FinQuery.Segment(lane)}", ("exchange", exchange), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<ApiMktPageOfDtoScrPair>("GET", FinQuery.Path($"screens/dax/{FinQuery.Segment(lane)}", ("exchange", exchange), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of DaxAsync, advancing page from the one you pass (1 when unset). It stops after the last page
@@ -508,14 +508,14 @@ public sealed class ScreensResource
     /// <summary>
     /// Screens: US stocks. FinGraph's ranked shortlists of US stocks: strongest risers, strongest fallers, moving
     /// fastest in price, volume rising fastest and breaking out of range. The same row as the markets list, plus
-    /// LaneRank. 50 a page. GET /api/screens/eqtusa/{lane}. Charged 1 credit per call.
+    /// LaneRank. 50 a page. GET /screens/eqtusa/{lane}. Charged 1 credit per call.
     /// </summary>
     /// <param name="lane">Which shortlist: fastprc (moving fastest in price now), topgain (strongest risers), toplose (strongest fallers), fastvol (volume rising fastest) or breakout (breaking out of its range). Forex has no volume, so its fastvol is empty.</param>
     /// <param name="page">Page to return, from 1. Default 1.</param>
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ApiMktPageOfDtoScrEqtUsa> EqtUsaAsync(string lane, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ApiMktPageOfDtoScrEqtUsa>("GET", FinQuery.Path($"api/screens/eqtusa/{FinQuery.Segment(lane)}", ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<ApiMktPageOfDtoScrEqtUsa>("GET", FinQuery.Path($"screens/eqtusa/{FinQuery.Segment(lane)}", ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of EqtUsaAsync, advancing page from the one you pass (1 when unset). It stops after the last
@@ -543,14 +543,14 @@ public sealed class ScreensResource
     /// <summary>
     /// Screens: Forex. FinGraph's ranked shortlists of forex pairs: strongest risers, strongest fallers, moving fastest
     /// in price, volume rising fastest and breaking out of range. The same row as the markets list, plus LaneRank. 50 a
-    /// page. GET /api/screens/fxs/{lane}. Charged 1 credit per call.
+    /// page. GET /screens/fxs/{lane}. Charged 1 credit per call.
     /// </summary>
     /// <param name="lane">Which shortlist: fastprc (moving fastest in price now), topgain (strongest risers), toplose (strongest fallers), fastvol (volume rising fastest) or breakout (breaking out of its range). Forex has no volume, so its fastvol is empty.</param>
     /// <param name="page">Page to return, from 1. Default 1.</param>
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ApiMktPageOfDtoScrCfd> FxsAsync(string lane, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ApiMktPageOfDtoScrCfd>("GET", FinQuery.Path($"api/screens/fxs/{FinQuery.Segment(lane)}", ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<ApiMktPageOfDtoScrCfd>("GET", FinQuery.Path($"screens/fxs/{FinQuery.Segment(lane)}", ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of FxsAsync, advancing page from the one you pass (1 when unset). It stops after the last page
@@ -577,7 +577,7 @@ public sealed class ScreensResource
 }
 
 /// <summary>
-/// FinGraph Signals: the credit-charged /api operations.
+/// FinGraph Signals: the credit-charged root operations.
 /// </summary>
 public sealed class SignalsResource
 {
@@ -586,19 +586,19 @@ public sealed class SignalsResource
 
     /// <summary>
     /// Pattern detector registry. Lists the chart-pattern detectors with their family, direction, time-frame bias and
-    /// minimum confidence. Filter by family, direction or enabled state. GET /api/signals/patterns. Charged 0.5 credits
-    /// per call.
+    /// minimum confidence. Filter by family, direction or enabled state. GET /signals/patterns. Charged 0.5 credits per
+    /// call.
     /// </summary>
     /// <param name="family">Pattern family to filter by: TREND, REVERSAL, CONTINUATION, EVENT, VOLUME, STRUCTURE, WAVE, COMPOSITE, GAP or DATA. Case-insensitive; an unrecognised value is ignored.</param>
     /// <param name="direction">Pattern direction to filter by: BULLISH, BEARISH, NEUTRAL or CONTEXT. Case-insensitive; an unrecognised value is ignored.</param>
     /// <param name="enabled">When true, only detectors that are switched on; when false, only those switched off. Omit for both.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ResListOfDtoApiPattern> PatternsAsync(string? family = null, string? direction = null, bool? enabled = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ResListOfDtoApiPattern>("GET", FinQuery.Path("api/signals/patterns", ("family", family), ("direction", direction), ("enabled", enabled)), null, null, cancellationToken);
+        => _http.SendApiAsync<ResListOfDtoApiPattern>("GET", FinQuery.Path("signals/patterns", ("family", family), ("direction", direction), ("enabled", enabled)), null, null, cancellationToken);
 }
 
 /// <summary>
-/// FinGraph Stats: the credit-charged /api operations.
+/// FinGraph Stats: the credit-charged root operations.
 /// </summary>
 public sealed class StatsResource
 {
@@ -607,15 +607,15 @@ public sealed class StatsResource
 
     /// <summary>
     /// Market aggregate. Per-exchange ticker count, average 24-hour price change and total quote volume.
-    /// GET /api/stats/aggregate. Charged 1 credit per call.
+    /// GET /stats/aggregate. Charged 1 credit per call.
     /// </summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ResListOfDtoApiAggregate> AggregateAsync(CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ResListOfDtoApiAggregate>("GET", FinQuery.Path("api/stats/aggregate"), null, null, cancellationToken);
+        => _http.SendApiAsync<ResListOfDtoApiAggregate>("GET", FinQuery.Path("stats/aggregate"), null, null, cancellationToken);
 }
 
 /// <summary>
-/// FinGraph Tickers: the credit-charged /api operations.
+/// FinGraph Tickers: the credit-charged root operations.
 /// </summary>
 public sealed class TickersResource
 {
@@ -624,8 +624,8 @@ public sealed class TickersResource
 
     /// <summary>
     /// Tickers list. Lists crypto-pair tickers with last price, 24-hour change and volume. Filter by exchange, quote
-    /// coin and listing state; sort by symbol, lastprice, chgpct or quotvol; 50 rows a page. GET /api/tickers. Charged
-    /// 0.5 credits per call.
+    /// coin and listing state; sort by symbol, lastprice, chgpct or quotvol; 50 rows a page. GET /tickers. Charged 0.5
+    /// credits per call.
     /// </summary>
     /// <param name="exchange">Exchange name to filter by: BINANCE, KUCOIN, HUOBI, KRAKEN, GATEIO or OKX. Omit to include every exchange.</param>
     /// <param name="quote">Quote coin to filter by, for example USDT. Omit for every quote coin.</param>
@@ -635,7 +635,7 @@ public sealed class TickersResource
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ApiMktPageOfDtoApiTicker> ListAsync(string? exchange = null, string? quote = null, bool? inExchange = null, string? sort = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ApiMktPageOfDtoApiTicker>("GET", FinQuery.Path("api/tickers", ("exchange", exchange), ("quote", quote), ("inExchange", inExchange), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<ApiMktPageOfDtoApiTicker>("GET", FinQuery.Path("tickers", ("exchange", exchange), ("quote", quote), ("inExchange", inExchange), ("sort", sort), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of ListAsync, advancing page from the one you pass (1 when unset). It stops after the last page
@@ -668,7 +668,7 @@ public sealed class TickersResource
 
     /// <summary>
     /// Ticker search. Finds crypto-pair tickers whose symbol contains the search text, case-insensitive. 50 rows a
-    /// page. GET /api/tickers/search. Charged 0.5 credits per call.
+    /// page. GET /tickers/search. Charged 0.5 credits per call.
     /// </summary>
     /// <param name="q">Text to look for inside the ticker symbol. Case-insensitive; matches anywhere in the symbol. Required.</param>
     /// <param name="exchange">Exchange name to filter by: BINANCE, KUCOIN, HUOBI, KRAKEN, GATEIO or OKX. Omit to include every exchange.</param>
@@ -676,7 +676,7 @@ public sealed class TickersResource
     /// <param name="size">Rows per page, 1 to 50. Default 50.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ApiMktPageOfDtoApiTickerLite> SearchAsync(string? q = null, string? exchange = null, int? page = null, int? size = null, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ApiMktPageOfDtoApiTickerLite>("GET", FinQuery.Path("api/tickers/search", ("q", q), ("exchange", exchange), ("page", page), ("size", size)), null, null, cancellationToken);
+        => _http.SendApiAsync<ApiMktPageOfDtoApiTickerLite>("GET", FinQuery.Path("tickers/search", ("q", q), ("exchange", exchange), ("page", page), ("size", size)), null, null, cancellationToken);
 
     /// <summary>
     /// Reads every page of SearchAsync, advancing page from the one you pass (1 when unset). It stops after the last
@@ -705,25 +705,25 @@ public sealed class TickersResource
 
     /// <summary>
     /// Ticker detail. Full detail for one ticker symbol: prices, bid and ask, 24-hour range and volume.
-    /// GET /api/tickers/{symbol}. Charged 0.5 credits per call.
+    /// GET /tickers/{symbol}. Charged 0.5 credits per call.
     /// </summary>
     /// <param name="symbol">Trading symbol, for example BTCUSDT. Must match exactly.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ResPonseOfDtoApiTickerDetail> ViewAsync(string symbol, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ResPonseOfDtoApiTickerDetail>("GET", FinQuery.Path($"api/tickers/{FinQuery.Segment(symbol)}"), null, null, cancellationToken);
+        => _http.SendApiAsync<ResPonseOfDtoApiTickerDetail>("GET", FinQuery.Path($"tickers/{FinQuery.Segment(symbol)}"), null, null, cancellationToken);
 
     /// <summary>
     /// Realtime quote. Latest quote for one ticker symbol: last price, bid and ask with quantities, quote volume and
-    /// update time. GET /api/tickers/{symbol}/realtime. Charged 0.5 credits per call.
+    /// update time. GET /tickers/{symbol}/realtime. Charged 0.5 credits per call.
     /// </summary>
     /// <param name="symbol">Trading symbol, for example BTCUSDT. Must match exactly.</param>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ResPonseOfDtoApiTickerRealtime> RealtimeAsync(string symbol, CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ResPonseOfDtoApiTickerRealtime>("GET", FinQuery.Path($"api/tickers/{FinQuery.Segment(symbol)}/realtime"), null, null, cancellationToken);
+        => _http.SendApiAsync<ResPonseOfDtoApiTickerRealtime>("GET", FinQuery.Path($"tickers/{FinQuery.Segment(symbol)}/realtime"), null, null, cancellationToken);
 }
 
 /// <summary>
-/// FinGraph Ticks: the credit-charged /api operations.
+/// FinGraph Ticks: the credit-charged root operations.
 /// </summary>
 public sealed class TicksResource
 {
@@ -732,30 +732,29 @@ public sealed class TicksResource
 
     /// <summary>
     /// Ticks: crypto pairs. Latest cached price of every crypto pair, one entry per exchange and symbol. AsofUnixMs is
-    /// when this cache was last written from its source, or 0 if unknown. GET /api/ticks/dax. Charged 1 credit per
-    /// call.
+    /// when this cache was last written from its source, or 0 if unknown. GET /ticks/dax. Charged 1 credit per call.
     /// </summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ResPonseOfDtoTickBatch> DaxAsync(CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ResPonseOfDtoTickBatch>("GET", FinQuery.Path("api/ticks/dax"), null, null, cancellationToken);
+        => _http.SendApiAsync<ResPonseOfDtoTickBatch>("GET", FinQuery.Path("ticks/dax"), null, null, cancellationToken);
 
     /// <summary>
     /// Ticks: US stocks. Latest cached price of every US stock, one entry per symbol, as [price, time in Unix seconds].
-    /// AsofUnixMs is when this cache was last written from its source, or 0 if unknown. GET /api/ticks/eqtusa. Charged
-    /// 1 credit per call.
+    /// AsofUnixMs is when this cache was last written from its source, or 0 if unknown. GET /ticks/eqtusa. Charged 1
+    /// credit per call.
     /// </summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ResPonseOfDtoPxTickBatch> EqtUsaAsync(CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ResPonseOfDtoPxTickBatch>("GET", FinQuery.Path("api/ticks/eqtusa"), null, null, cancellationToken);
+        => _http.SendApiAsync<ResPonseOfDtoPxTickBatch>("GET", FinQuery.Path("ticks/eqtusa"), null, null, cancellationToken);
 
     /// <summary>
     /// Ticks: forex. Latest bid and ask of every forex and CFD instrument the data terminals report, one entry per
     /// symbol, with each quote time. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.
-    /// GET /api/ticks/fxs. Charged 1 credit per call.
+    /// GET /ticks/fxs. Charged 1 credit per call.
     /// </summary>
     /// <param name="cancellationToken">Cancels the call.</param>
     public Task<ResPonseOfDtoFxsTickBatch> FxsAsync(CancellationToken cancellationToken = default)
-        => _http.SendApiAsync<ResPonseOfDtoFxsTickBatch>("GET", FinQuery.Path("api/ticks/fxs"), null, null, cancellationToken);
+        => _http.SendApiAsync<ResPonseOfDtoFxsTickBatch>("GET", FinQuery.Path("ticks/fxs"), null, null, cancellationToken);
 }
 
 /// <summary>

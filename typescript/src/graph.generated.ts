@@ -8,13 +8,13 @@ import { itemsOf, pagesByPage, pathSegment } from "./service-support.js";
 
 type S = components["schemas"];
 
-/** FinGraph Assets: the credit-charged /api operations. */
+/** FinGraph Assets: the credit-charged root operations. */
 export class GraphAssetsResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
    * Assets list. Lists assets from the asset registry. Filter by exchange, tradability and quote coin; sort by
-   * symbol; 50 rows a page. GET /api/assets. Charged 0.5 credits per call.
+   * symbol; 50 rows a page. GET /assets. Charged 0.5 credits per call.
    */
   async list(query: {
     /**
@@ -36,7 +36,7 @@ export class GraphAssetsResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ApiMktPageOfDtoApiAsset"]> {
-    return this.http.call("GET", "api/assets", { query }, options);
+    return this.http.call("GET", "assets", { query }, options);
   }
 
   /**
@@ -91,27 +91,27 @@ export class GraphAssetsResource {
   }
 
   /**
-   * Exchanges. Lists the exchanges FinGraph reads, with their name and numeric value. GET /api/assets/exchanges.
-   * Charged 0.5 credits per call.
+   * Exchanges. Lists the exchanges FinGraph reads, with their name and numeric value. GET /assets/exchanges. Charged
+   * 0.5 credits per call.
    */
   async exchanges(options: FinRequestOptions = {}): Promise<S["ResListOfDtoApiExchange"]> {
-    return this.http.call("GET", "api/assets/exchanges", {  }, options);
+    return this.http.call("GET", "assets/exchanges", {  }, options);
   }
 
-  /** Asset detail. Returns one asset from the registry by its id. GET /api/assets/{id}. Charged 0.5 credits per call. */
+  /** Asset detail. Returns one asset from the registry by its id. GET /assets/{id}. Charged 0.5 credits per call. */
   async view(id: string, options: FinRequestOptions = {}): Promise<S["ResPonseOfDtoApiAsset"]> {
-    return this.http.call("GET", `api/assets/${pathSegment(id)}`, {  }, options);
+    return this.http.call("GET", `assets/${pathSegment(id)}`, {  }, options);
   }
 }
 
-/** FinGraph Markets: the credit-charged /api operations. */
+/** FinGraph Markets: the credit-charged root operations. */
 export class GraphMarketsResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
    * Markets: Crypto. Every coin with its latest Sum, Mav and Osc ratings, price changes, market value, volume and
    * FinGraph's own reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask for up to 50 symbols
-   * by name. Two coins that share a ticker each have their own symbol. GET /api/markets/crypto. Charged 1 credit per
+   * by name. Two coins that share a ticker each have their own symbol. GET /markets/crypto. Charged 1 credit per
    * call.
    */
   async crypto(query: {
@@ -131,7 +131,7 @@ export class GraphMarketsResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ApiMktPageOfDtoMktCrypto"]> {
-    return this.http.call("GET", "api/markets/crypto", { query }, options);
+    return this.http.call("GET", "markets/crypto", { query }, options);
   }
 
   /**
@@ -182,7 +182,7 @@ export class GraphMarketsResource {
   /**
    * Markets: Crypto pairs. Every crypto pair of an exchange with its price, 24-hour change, volume and FinGraph's
    * own reading (signal, trend, confidence, score, term, rank). Pairs carry no Sum, Mav or Osc ratings. 50 rows a
-   * page; ask for up to 50 symbols by name. GET /api/markets/dax. Charged 1 credit per call.
+   * page; ask for up to 50 symbols by name. GET /markets/dax. Charged 1 credit per call.
    */
   async dax(query: {
     /**
@@ -207,7 +207,7 @@ export class GraphMarketsResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ApiMktPageOfDtoMktPair"]> {
-    return this.http.call("GET", "api/markets/dax", { query }, options);
+    return this.http.call("GET", "markets/dax", { query }, options);
   }
 
   /**
@@ -270,7 +270,7 @@ export class GraphMarketsResource {
   /**
    * Markets: US stocks. Every US stock with its latest Sum, Mav and Osc ratings, the analysts' rating, price
    * changes, volume and FinGraph's own reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask
-   * for up to 50 symbols by name. GET /api/markets/eqtusa. Charged 1 credit per call.
+   * for up to 50 symbols by name. GET /markets/eqtusa. Charged 1 credit per call.
    */
   async eqtUsa(query: {
     /**
@@ -289,7 +289,7 @@ export class GraphMarketsResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ApiMktPageOfDtoMktEqtUsa"]> {
-    return this.http.call("GET", "api/markets/eqtusa", { query }, options);
+    return this.http.call("GET", "markets/eqtusa", { query }, options);
   }
 
   /**
@@ -340,7 +340,7 @@ export class GraphMarketsResource {
   /**
    * Markets: Forex. Every forex pair with its latest Sum, Mav and Osc ratings, price changes and FinGraph's own
    * reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask for up to 50 symbols by name.
-   * GET /api/markets/forex. Charged 1 credit per call.
+   * GET /markets/forex. Charged 1 credit per call.
    */
   async forex(query: {
     /**
@@ -359,7 +359,7 @@ export class GraphMarketsResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ApiMktPageOfDtoMktCfd"]> {
-    return this.http.call("GET", "api/markets/forex", { query }, options);
+    return this.http.call("GET", "markets/forex", { query }, options);
   }
 
   /**
@@ -410,7 +410,7 @@ export class GraphMarketsResource {
   /**
    * Markets: Futures. Every futures contract (energy, agricultural, interest-rate and index futures) with its latest
    * Sum, Mav and Osc ratings, price changes and FinGraph's own reading (signal, trend, confidence, score, term,
-   * rank). 50 rows a page; ask for up to 50 symbols by name. GET /api/markets/futures. Charged 1 credit per call.
+   * rank). 50 rows a page; ask for up to 50 symbols by name. GET /markets/futures. Charged 1 credit per call.
    */
   async futures(query: {
     /**
@@ -429,7 +429,7 @@ export class GraphMarketsResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ApiMktPageOfDtoMktCfd"]> {
-    return this.http.call("GET", "api/markets/futures", { query }, options);
+    return this.http.call("GET", "markets/futures", { query }, options);
   }
 
   /**
@@ -480,7 +480,7 @@ export class GraphMarketsResource {
   /**
    * Markets: Indices. Every stock index with its latest Sum, Mav and Osc ratings, price changes and FinGraph's own
    * reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask for up to 50 symbols by name.
-   * GET /api/markets/indices. Charged 1 credit per call.
+   * GET /markets/indices. Charged 1 credit per call.
    */
   async indices(query: {
     /**
@@ -499,7 +499,7 @@ export class GraphMarketsResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ApiMktPageOfDtoMktCfd"]> {
-    return this.http.call("GET", "api/markets/indices", { query }, options);
+    return this.http.call("GET", "markets/indices", { query }, options);
   }
 
   /**
@@ -550,7 +550,7 @@ export class GraphMarketsResource {
   /**
    * Markets: Metals. Every metals contract with its latest Sum, Mav and Osc ratings, price changes and FinGraph's
    * own reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask for up to 50 symbols by name.
-   * GET /api/markets/metals. Charged 1 credit per call.
+   * GET /markets/metals. Charged 1 credit per call.
    */
   async metals(query: {
     /**
@@ -569,7 +569,7 @@ export class GraphMarketsResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ApiMktPageOfDtoMktCfd"]> {
-    return this.http.call("GET", "api/markets/metals", { query }, options);
+    return this.http.call("GET", "markets/metals", { query }, options);
   }
 
   /**
@@ -618,14 +618,14 @@ export class GraphMarketsResource {
   }
 }
 
-/** FinGraph Record: the credit-charged /api operations. */
+/** FinGraph Record: the credit-charged root operations. */
 export class GraphRecordResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
    * Track record: closed calls. Every call FinGraph has followed to its end, newest first, with entry, exit and
-   * result. Filter by market, symbols, side, horizon, confidence, outcome and dates. 50 a page.
-   * GET /api/record/calls. Charged 1 credit per call.
+   * result. Filter by market, symbols, side, horizon, confidence, outcome and dates. 50 a page. GET /record/calls.
+   * Charged 1 credit per call.
    */
   async calls(query: {
     /** Only this market: eqtusa, crypto, dax or fxs. */
@@ -651,7 +651,7 @@ export class GraphRecordResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ApiMktPageOfDtoRecordCall"]> {
-    return this.http.call("GET", "api/record/calls", { query }, options);
+    return this.http.call("GET", "record/calls", { query }, options);
   }
 
   /**
@@ -714,14 +714,14 @@ export class GraphRecordResource {
   }
 }
 
-/** FinGraph Screens: the credit-charged /api operations. */
+/** FinGraph Screens: the credit-charged root operations. */
 export class GraphScreensResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
    * Screens: Crypto. FinGraph's ranked shortlists of coins: strongest risers, strongest fallers, moving fastest in
    * price, volume rising fastest and breaking out of range. The same row as the markets list, plus LaneRank. 50 a
-   * page. GET /api/screens/crypto/{lane}. Charged 1 credit per call.
+   * page. GET /screens/crypto/{lane}. Charged 1 credit per call.
    */
   async crypto(lane: string, query: {
     /** Page to return, from 1. Default 1. */
@@ -729,7 +729,7 @@ export class GraphScreensResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ApiMktPageOfDtoScrCrypto"]> {
-    return this.http.call("GET", `api/screens/crypto/${pathSegment(lane)}`, { query }, options);
+    return this.http.call("GET", `screens/crypto/${pathSegment(lane)}`, { query }, options);
   }
 
   /**
@@ -758,7 +758,7 @@ export class GraphScreensResource {
   /**
    * Screens: Crypto pairs. FinGraph's ranked shortlists of crypto pairs: strongest risers, strongest fallers, moving
    * fastest in price, volume rising fastest and breaking out of range. The same row as the markets list, plus
-   * LaneRank. 50 a page. GET /api/screens/dax/{lane}. Charged 1 credit per call.
+   * LaneRank. 50 a page. GET /screens/dax/{lane}. Charged 1 credit per call.
    */
   async dax(lane: string, query: {
     /** Exchange name: BINANCE, KUCOIN, HUOBI, KRAKEN, GATEIO or OKX. Default BINANCE. */
@@ -768,7 +768,7 @@ export class GraphScreensResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ApiMktPageOfDtoScrPair"]> {
-    return this.http.call("GET", `api/screens/dax/${pathSegment(lane)}`, { query }, options);
+    return this.http.call("GET", `screens/dax/${pathSegment(lane)}`, { query }, options);
   }
 
   /**
@@ -801,7 +801,7 @@ export class GraphScreensResource {
   /**
    * Screens: US stocks. FinGraph's ranked shortlists of US stocks: strongest risers, strongest fallers, moving
    * fastest in price, volume rising fastest and breaking out of range. The same row as the markets list, plus
-   * LaneRank. 50 a page. GET /api/screens/eqtusa/{lane}. Charged 1 credit per call.
+   * LaneRank. 50 a page. GET /screens/eqtusa/{lane}. Charged 1 credit per call.
    */
   async eqtUsa(lane: string, query: {
     /** Page to return, from 1. Default 1. */
@@ -809,7 +809,7 @@ export class GraphScreensResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ApiMktPageOfDtoScrEqtUsa"]> {
-    return this.http.call("GET", `api/screens/eqtusa/${pathSegment(lane)}`, { query }, options);
+    return this.http.call("GET", `screens/eqtusa/${pathSegment(lane)}`, { query }, options);
   }
 
   /**
@@ -838,7 +838,7 @@ export class GraphScreensResource {
   /**
    * Screens: Forex. FinGraph's ranked shortlists of forex pairs: strongest risers, strongest fallers, moving fastest
    * in price, volume rising fastest and breaking out of range. The same row as the markets list, plus LaneRank. 50 a
-   * page. GET /api/screens/fxs/{lane}. Charged 1 credit per call.
+   * page. GET /screens/fxs/{lane}. Charged 1 credit per call.
    */
   async fxs(lane: string, query: {
     /** Page to return, from 1. Default 1. */
@@ -846,7 +846,7 @@ export class GraphScreensResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ApiMktPageOfDtoScrCfd"]> {
-    return this.http.call("GET", `api/screens/fxs/${pathSegment(lane)}`, { query }, options);
+    return this.http.call("GET", `screens/fxs/${pathSegment(lane)}`, { query }, options);
   }
 
   /**
@@ -873,14 +873,14 @@ export class GraphScreensResource {
   }
 }
 
-/** FinGraph Signals: the credit-charged /api operations. */
+/** FinGraph Signals: the credit-charged root operations. */
 export class GraphSignalsResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
    * Pattern detector registry. Lists the chart-pattern detectors with their family, direction, time-frame bias and
-   * minimum confidence. Filter by family, direction or enabled state. GET /api/signals/patterns. Charged 0.5 credits
-   * per call.
+   * minimum confidence. Filter by family, direction or enabled state. GET /signals/patterns. Charged 0.5 credits per
+   * call.
    */
   async patterns(query: {
     /**
@@ -896,31 +896,31 @@ export class GraphSignalsResource {
     /** When true, only detectors that are switched on; when false, only those switched off. Omit for both. */
     enabled?: boolean;
   } = {}, options: FinRequestOptions = {}): Promise<S["ResListOfDtoApiPattern"]> {
-    return this.http.call("GET", "api/signals/patterns", { query }, options);
+    return this.http.call("GET", "signals/patterns", { query }, options);
   }
 }
 
-/** FinGraph Stats: the credit-charged /api operations. */
+/** FinGraph Stats: the credit-charged root operations. */
 export class GraphStatsResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
    * Market aggregate. Per-exchange ticker count, average 24-hour price change and total quote volume.
-   * GET /api/stats/aggregate. Charged 1 credit per call.
+   * GET /stats/aggregate. Charged 1 credit per call.
    */
   async aggregate(options: FinRequestOptions = {}): Promise<S["ResListOfDtoApiAggregate"]> {
-    return this.http.call("GET", "api/stats/aggregate", {  }, options);
+    return this.http.call("GET", "stats/aggregate", {  }, options);
   }
 }
 
-/** FinGraph Tickers: the credit-charged /api operations. */
+/** FinGraph Tickers: the credit-charged root operations. */
 export class GraphTickersResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
    * Tickers list. Lists crypto-pair tickers with last price, 24-hour change and volume. Filter by exchange, quote
-   * coin and listing state; sort by symbol, lastprice, chgpct or quotvol; 50 rows a page. GET /api/tickers. Charged
-   * 0.5 credits per call.
+   * coin and listing state; sort by symbol, lastprice, chgpct or quotvol; 50 rows a page. GET /tickers. Charged 0.5
+   * credits per call.
    */
   async list(query: {
     /**
@@ -945,7 +945,7 @@ export class GraphTickersResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ApiMktPageOfDtoApiTicker"]> {
-    return this.http.call("GET", "api/tickers", { query }, options);
+    return this.http.call("GET", "tickers", { query }, options);
   }
 
   /**
@@ -1007,7 +1007,7 @@ export class GraphTickersResource {
 
   /**
    * Ticker search. Finds crypto-pair tickers whose symbol contains the search text, case-insensitive. 50 rows a
-   * page. GET /api/tickers/search. Charged 0.5 credits per call.
+   * page. GET /tickers/search. Charged 0.5 credits per call.
    */
   async search(query: {
     /**
@@ -1025,7 +1025,7 @@ export class GraphTickersResource {
     /** Rows per page, 1 to 50. Default 50. */
     size?: number;
   } = {}, options: FinRequestOptions = {}): Promise<S["ApiMktPageOfDtoApiTickerLite"]> {
-    return this.http.call("GET", "api/tickers/search", { query }, options);
+    return this.http.call("GET", "tickers/search", { query }, options);
   }
 
   /**
@@ -1073,50 +1073,49 @@ export class GraphTickersResource {
 
   /**
    * Ticker detail. Full detail for one ticker symbol: prices, bid and ask, 24-hour range and volume.
-   * GET /api/tickers/{symbol}. Charged 0.5 credits per call.
+   * GET /tickers/{symbol}. Charged 0.5 credits per call.
    */
   async view(symbol: string, options: FinRequestOptions = {}): Promise<S["ResPonseOfDtoApiTickerDetail"]> {
-    return this.http.call("GET", `api/tickers/${pathSegment(symbol)}`, {  }, options);
+    return this.http.call("GET", `tickers/${pathSegment(symbol)}`, {  }, options);
   }
 
   /**
    * Realtime quote. Latest quote for one ticker symbol: last price, bid and ask with quantities, quote volume and
-   * update time. GET /api/tickers/{symbol}/realtime. Charged 0.5 credits per call.
+   * update time. GET /tickers/{symbol}/realtime. Charged 0.5 credits per call.
    */
   async realtime(symbol: string, options: FinRequestOptions = {}): Promise<S["ResPonseOfDtoApiTickerRealtime"]> {
-    return this.http.call("GET", `api/tickers/${pathSegment(symbol)}/realtime`, {  }, options);
+    return this.http.call("GET", `tickers/${pathSegment(symbol)}/realtime`, {  }, options);
   }
 }
 
-/** FinGraph Ticks: the credit-charged /api operations. */
+/** FinGraph Ticks: the credit-charged root operations. */
 export class GraphTicksResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
    * Ticks: crypto pairs. Latest cached price of every crypto pair, one entry per exchange and symbol. AsofUnixMs is
-   * when this cache was last written from its source, or 0 if unknown. GET /api/ticks/dax. Charged 1 credit per
-   * call.
+   * when this cache was last written from its source, or 0 if unknown. GET /ticks/dax. Charged 1 credit per call.
    */
   async dax(options: FinRequestOptions = {}): Promise<S["ResPonseOfDtoTickBatch"]> {
-    return this.http.call("GET", "api/ticks/dax", {  }, options);
+    return this.http.call("GET", "ticks/dax", {  }, options);
   }
 
   /**
    * Ticks: US stocks. Latest cached price of every US stock, one entry per symbol, as [price, time in Unix seconds].
-   * AsofUnixMs is when this cache was last written from its source, or 0 if unknown. GET /api/ticks/eqtusa. Charged
-   * 1 credit per call.
+   * AsofUnixMs is when this cache was last written from its source, or 0 if unknown. GET /ticks/eqtusa. Charged 1
+   * credit per call.
    */
   async eqtUsa(options: FinRequestOptions = {}): Promise<S["ResPonseOfDtoPxTickBatch"]> {
-    return this.http.call("GET", "api/ticks/eqtusa", {  }, options);
+    return this.http.call("GET", "ticks/eqtusa", {  }, options);
   }
 
   /**
    * Ticks: forex. Latest bid and ask of every forex and CFD instrument the data terminals report, one entry per
    * symbol, with each quote time. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.
-   * GET /api/ticks/fxs. Charged 1 credit per call.
+   * GET /ticks/fxs. Charged 1 credit per call.
    */
   async fxs(options: FinRequestOptions = {}): Promise<S["ResPonseOfDtoFxsTickBatch"]> {
-    return this.http.call("GET", "api/ticks/fxs", {  }, options);
+    return this.http.call("GET", "ticks/fxs", {  }, options);
   }
 }
 

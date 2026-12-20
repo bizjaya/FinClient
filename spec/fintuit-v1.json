@@ -1,0 +1,2991 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "FT member API",
+    "version": "v1"
+  },
+  "paths": {
+    "/tui/chart": {
+      "get": {
+        "operationId": "Api_TuiController_ChartView",
+        "summary": "Fintuit Chart",
+        "description": "Chart with explicit information kind and calculation conventions.",
+        "x-fin-surface": "call",
+        "tags": [
+          "Tui"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
+        "x-fin-tiers": [],
+        "x-fin-configured-tiers": [],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "EntityKey": "entity-key",
+            "AnchorKey": "anchor-key",
+            "Style": "western"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResPonseOfDtoTuiAnswerOfObject"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "CfgKey",
+            "in": "query",
+            "description": "Stored calculation configuration key; western-tropical by default.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "EntityKey",
+            "in": "query",
+            "description": "Stable approved entity key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "AnchorKey",
+            "in": "query",
+            "description": "Verified anchor key belonging to EntityKey; otherwise its primary anchor.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "OtherEntityKey",
+            "in": "query",
+            "description": "Second approved entity key for comparison.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "OtherAnchorKey",
+            "in": "query",
+            "description": "Second entity verified anchor key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Style",
+            "in": "query",
+            "description": "western or vedic; must match the configuration zodiac.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "At",
+            "in": "query",
+            "description": "Explicit UTC instant; omitted means now.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "From",
+            "in": "query",
+            "description": "UTC lower bound, inclusive.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "To",
+            "in": "query",
+            "description": "UTC upper bound, exclusive for searches.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          }
+        ]
+      }
+    },
+    "/tui/compare": {
+      "get": {
+        "operationId": "Api_TuiController_CompareView",
+        "summary": "Fintuit Compare",
+        "description": "Compare with explicit information kind and calculation conventions.",
+        "x-fin-surface": "call",
+        "tags": [
+          "Tui"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
+        "x-fin-tiers": [],
+        "x-fin-configured-tiers": [],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "EntityKey": "entity-key",
+            "AnchorKey": "anchor-key",
+            "OtherEntityKey": "other-key",
+            "OtherAnchorKey": "other-anchor"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResPonseOfDtoTuiAnswerOfObject"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "CfgKey",
+            "in": "query",
+            "description": "Stored calculation configuration key; western-tropical by default.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "EntityKey",
+            "in": "query",
+            "description": "Stable approved entity key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "AnchorKey",
+            "in": "query",
+            "description": "Verified anchor key belonging to EntityKey; otherwise its primary anchor.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "OtherEntityKey",
+            "in": "query",
+            "description": "Second approved entity key for comparison.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "OtherAnchorKey",
+            "in": "query",
+            "description": "Second entity verified anchor key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Style",
+            "in": "query",
+            "description": "western or vedic; must match the configuration zodiac.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "At",
+            "in": "query",
+            "description": "Explicit UTC instant; omitted means now.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "From",
+            "in": "query",
+            "description": "UTC lower bound, inclusive.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "To",
+            "in": "query",
+            "description": "UTC upper bound, exclusive for searches.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          }
+        ]
+      }
+    },
+    "/tui/entities": {
+      "get": {
+        "operationId": "Api_TuiController_EntitiesList",
+        "summary": "Fintuit Entities",
+        "description": "Entities with explicit information kind and calculation conventions.",
+        "x-fin-surface": "call",
+        "tags": [
+          "Tui"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 0.5,
+        "x-fin-configured-cost": 0.5,
+        "x-fin-tiers": [],
+        "x-fin-configured-tiers": [],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "Kind": "Company",
+            "Search": "sample"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResPonseOfDtoTuiAnswerOfObject"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Search",
+            "in": "query",
+            "description": "Literal case-insensitive name, alias, ticker or key search.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Kind",
+            "in": "query",
+            "description": "Entity or event kind, using the exact enum name.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Kinds",
+            "in": "query",
+            "description": "Comma-separated event kinds; each must be a TuiEventKind name.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Status",
+            "in": "query",
+            "description": "Admin verification status filter. Customer reads always enforce approval.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "EntityKey",
+            "in": "query",
+            "description": "Stable approved entity key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "CfgKey",
+            "in": "query",
+            "description": "Stored calculation configuration key; western-tropical by default.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "ConflictGroup",
+            "in": "query",
+            "description": "Admin conflict group key; * selects all grouped claims.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Bodies",
+            "in": "query",
+            "description": "Comma-separated body enum names.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "From",
+            "in": "query",
+            "description": "UTC lower bound, inclusive.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "To",
+            "in": "query",
+            "description": "UTC upper bound, exclusive for searches.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "description": "One-based page number.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Size",
+            "in": "query",
+            "description": "Rows per page, 1..1000.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "examples": {}
+          }
+        ]
+      }
+    },
+    "/tui/entity": {
+      "get": {
+        "operationId": "Api_TuiController_EntityView",
+        "summary": "Fintuit entity",
+        "description": "One approved entity with verified anchors and links.",
+        "x-fin-surface": "call",
+        "tags": [
+          "Tui"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 0.5,
+        "x-fin-configured-cost": 0.5,
+        "x-fin-tiers": [],
+        "x-fin-configured-tiers": [],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "Key": "entity-key"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResPonseOfDtoTuiAnswerOfObject"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "query",
+            "description": "Stable approved entity key.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          }
+        ]
+      }
+    },
+    "/tui/events": {
+      "get": {
+        "operationId": "Api_TuiController_EventsList",
+        "summary": "Fintuit Events",
+        "description": "Events with explicit information kind and calculation conventions.",
+        "x-fin-surface": "call",
+        "tags": [
+          "Tui"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 0.5,
+        "x-fin-configured-cost": 0.5,
+        "x-fin-tiers": [],
+        "x-fin-configured-tiers": [],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "CfgKey": "western-tropical",
+            "From": "2026-01-01T00:00:00Z",
+            "To": "2027-01-01T00:00:00Z",
+            "Kinds": "NewMoon,FullMoon"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResPonseOfDtoTuiAnswerOfObject"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Search",
+            "in": "query",
+            "description": "Literal case-insensitive name, alias, ticker or key search.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Kind",
+            "in": "query",
+            "description": "Entity or event kind, using the exact enum name.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Kinds",
+            "in": "query",
+            "description": "Comma-separated event kinds; each must be a TuiEventKind name.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Status",
+            "in": "query",
+            "description": "Admin verification status filter. Customer reads always enforce approval.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "EntityKey",
+            "in": "query",
+            "description": "Stable approved entity key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "CfgKey",
+            "in": "query",
+            "description": "Stored calculation configuration key; western-tropical by default.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "ConflictGroup",
+            "in": "query",
+            "description": "Admin conflict group key; * selects all grouped claims.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Bodies",
+            "in": "query",
+            "description": "Comma-separated body enum names.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "From",
+            "in": "query",
+            "description": "UTC lower bound, inclusive.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "To",
+            "in": "query",
+            "description": "UTC upper bound, exclusive for searches.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "description": "One-based page number.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Size",
+            "in": "query",
+            "description": "Rows per page, 1..1000.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "examples": {}
+          }
+        ]
+      }
+    },
+    "/tui/numerology": {
+      "get": {
+        "operationId": "Api_TuiController_NumerologyView",
+        "summary": "Fintuit numerology",
+        "description": "Versioned name and date numerology; traditional interpretation.",
+        "x-fin-surface": "call",
+        "tags": [
+          "Tui"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
+        "x-fin-tiers": [],
+        "x-fin-configured-tiers": [],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "Name": "Example",
+            "Options": {
+              "System": "Pythagorean"
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResPonseOfDtoTuiAnswerOfObject"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Name",
+            "in": "query",
+            "description": "Name or ticker to calculate; supply Name or Date.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Date",
+            "in": "query",
+            "description": "Birth or inception calendar date.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/DateOnly"
+            },
+            "examples": {}
+          },
+          {
+            "name": "CycleDate",
+            "in": "query",
+            "description": "Calendar date of the numerology cycle; defaults to today UTC.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/DateOnly"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Options",
+            "in": "query",
+            "description": "Explicit numerology system, reduction and text-normalisation conventions.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/TuiNumberOptions"
+            },
+            "examples": {}
+          }
+        ]
+      }
+    },
+    "/tui/sky": {
+      "get": {
+        "operationId": "Api_TuiController_SkyView",
+        "summary": "Fintuit Sky",
+        "description": "Sky with explicit information kind and calculation conventions.",
+        "x-fin-surface": "call",
+        "tags": [
+          "Tui"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
+        "x-fin-tiers": [],
+        "x-fin-configured-tiers": [],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "CfgKey": "western-tropical",
+            "At": "2026-11-29T00:00:00Z"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResPonseOfDtoTuiAnswerOfObject"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "CfgKey",
+            "in": "query",
+            "description": "Stored calculation configuration key; western-tropical by default.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "EntityKey",
+            "in": "query",
+            "description": "Stable approved entity key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "AnchorKey",
+            "in": "query",
+            "description": "Verified anchor key belonging to EntityKey; otherwise its primary anchor.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "OtherEntityKey",
+            "in": "query",
+            "description": "Second approved entity key for comparison.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "OtherAnchorKey",
+            "in": "query",
+            "description": "Second entity verified anchor key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Style",
+            "in": "query",
+            "description": "western or vedic; must match the configuration zodiac.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "At",
+            "in": "query",
+            "description": "Explicit UTC instant; omitted means now.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "From",
+            "in": "query",
+            "description": "UTC lower bound, inclusive.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "To",
+            "in": "query",
+            "description": "UTC upper bound, exclusive for searches.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          }
+        ]
+      }
+    },
+    "/tui/transits": {
+      "get": {
+        "operationId": "Api_TuiController_TransitsList",
+        "summary": "Fintuit Transits",
+        "description": "Transits with explicit information kind and calculation conventions.",
+        "x-fin-surface": "call",
+        "tags": [
+          "Tui"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
+        "x-fin-tiers": [],
+        "x-fin-configured-tiers": [],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "EntityKey": "entity-key",
+            "AnchorKey": "anchor-key",
+            "From": "2026-11-01T00:00:00Z",
+            "To": "2026-12-01T00:00:00Z"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResPonseOfDtoTuiAnswerOfObject"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "CfgKey",
+            "in": "query",
+            "description": "Stored calculation configuration key; western-tropical by default.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "EntityKey",
+            "in": "query",
+            "description": "Stable approved entity key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "AnchorKey",
+            "in": "query",
+            "description": "Verified anchor key belonging to EntityKey; otherwise its primary anchor.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "OtherEntityKey",
+            "in": "query",
+            "description": "Second approved entity key for comparison.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "OtherAnchorKey",
+            "in": "query",
+            "description": "Second entity verified anchor key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Style",
+            "in": "query",
+            "description": "western or vedic; must match the configuration zodiac.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "At",
+            "in": "query",
+            "description": "Explicit UTC instant; omitted means now.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "From",
+            "in": "query",
+            "description": "UTC lower bound, inclusive.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "To",
+            "in": "query",
+            "description": "UTC upper bound, exclusive for searches.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          }
+        ]
+      }
+    },
+    "/v1/tui/chart": {
+      "get": {
+        "operationId": "Pub_TuiController_ChartView",
+        "summary": "Fintuit Chart",
+        "description": "Chart with explicit information kind and calculation conventions.",
+        "x-fin-surface": "plan",
+        "tags": [
+          "Tui"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
+        "x-fin-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-configured-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "EntityKey": "entity-key",
+            "AnchorKey": "anchor-key",
+            "Style": "western"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResPonseOfDtoTuiAnswerOfObject"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "CfgKey",
+            "in": "query",
+            "description": "Stored calculation configuration key; western-tropical by default.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "EntityKey",
+            "in": "query",
+            "description": "Stable approved entity key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "AnchorKey",
+            "in": "query",
+            "description": "Verified anchor key belonging to EntityKey; otherwise its primary anchor.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "OtherEntityKey",
+            "in": "query",
+            "description": "Second approved entity key for comparison.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "OtherAnchorKey",
+            "in": "query",
+            "description": "Second entity verified anchor key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Style",
+            "in": "query",
+            "description": "western or vedic; must match the configuration zodiac.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "At",
+            "in": "query",
+            "description": "Explicit UTC instant; omitted means now.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "From",
+            "in": "query",
+            "description": "UTC lower bound, inclusive.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "To",
+            "in": "query",
+            "description": "UTC upper bound, exclusive for searches.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          }
+        ]
+      }
+    },
+    "/v1/tui/compare": {
+      "get": {
+        "operationId": "Pub_TuiController_CompareView",
+        "summary": "Fintuit Compare",
+        "description": "Compare with explicit information kind and calculation conventions.",
+        "x-fin-surface": "plan",
+        "tags": [
+          "Tui"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
+        "x-fin-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-configured-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "EntityKey": "entity-key",
+            "AnchorKey": "anchor-key",
+            "OtherEntityKey": "other-key",
+            "OtherAnchorKey": "other-anchor"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResPonseOfDtoTuiAnswerOfObject"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "CfgKey",
+            "in": "query",
+            "description": "Stored calculation configuration key; western-tropical by default.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "EntityKey",
+            "in": "query",
+            "description": "Stable approved entity key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "AnchorKey",
+            "in": "query",
+            "description": "Verified anchor key belonging to EntityKey; otherwise its primary anchor.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "OtherEntityKey",
+            "in": "query",
+            "description": "Second approved entity key for comparison.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "OtherAnchorKey",
+            "in": "query",
+            "description": "Second entity verified anchor key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Style",
+            "in": "query",
+            "description": "western or vedic; must match the configuration zodiac.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "At",
+            "in": "query",
+            "description": "Explicit UTC instant; omitted means now.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "From",
+            "in": "query",
+            "description": "UTC lower bound, inclusive.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "To",
+            "in": "query",
+            "description": "UTC upper bound, exclusive for searches.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          }
+        ]
+      }
+    },
+    "/v1/tui/entities": {
+      "get": {
+        "operationId": "Pub_TuiController_EntitiesList",
+        "summary": "Fintuit Entities",
+        "description": "Entities with explicit information kind and calculation conventions.",
+        "x-fin-surface": "plan",
+        "tags": [
+          "Tui"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 0.5,
+        "x-fin-configured-cost": 0.5,
+        "x-fin-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-configured-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "Kind": "Company",
+            "Search": "sample"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResPonseOfDtoTuiAnswerOfObject"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Search",
+            "in": "query",
+            "description": "Literal case-insensitive name, alias, ticker or key search.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Kind",
+            "in": "query",
+            "description": "Entity or event kind, using the exact enum name.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Kinds",
+            "in": "query",
+            "description": "Comma-separated event kinds; each must be a TuiEventKind name.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Status",
+            "in": "query",
+            "description": "Admin verification status filter. Customer reads always enforce approval.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "EntityKey",
+            "in": "query",
+            "description": "Stable approved entity key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "CfgKey",
+            "in": "query",
+            "description": "Stored calculation configuration key; western-tropical by default.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "ConflictGroup",
+            "in": "query",
+            "description": "Admin conflict group key; * selects all grouped claims.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Bodies",
+            "in": "query",
+            "description": "Comma-separated body enum names.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "From",
+            "in": "query",
+            "description": "UTC lower bound, inclusive.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "To",
+            "in": "query",
+            "description": "UTC upper bound, exclusive for searches.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "description": "One-based page number.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Size",
+            "in": "query",
+            "description": "Rows per page, 1..1000.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "examples": {}
+          }
+        ]
+      }
+    },
+    "/v1/tui/entity": {
+      "get": {
+        "operationId": "Pub_TuiController_EntityView",
+        "summary": "Fintuit entity",
+        "description": "One approved entity with verified anchors and links.",
+        "x-fin-surface": "plan",
+        "tags": [
+          "Tui"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 0.5,
+        "x-fin-configured-cost": 0.5,
+        "x-fin-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-configured-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "Key": "entity-key"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResPonseOfDtoTuiAnswerOfObject"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "key",
+            "in": "query",
+            "description": "Stable approved entity key.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          }
+        ]
+      }
+    },
+    "/v1/tui/events": {
+      "get": {
+        "operationId": "Pub_TuiController_EventsList",
+        "summary": "Fintuit Events",
+        "description": "Events with explicit information kind and calculation conventions.",
+        "x-fin-surface": "plan",
+        "tags": [
+          "Tui"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 0.5,
+        "x-fin-configured-cost": 0.5,
+        "x-fin-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-configured-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "CfgKey": "western-tropical",
+            "From": "2026-01-01T00:00:00Z",
+            "To": "2027-01-01T00:00:00Z",
+            "Kinds": "NewMoon,FullMoon"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResPonseOfDtoTuiAnswerOfObject"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Search",
+            "in": "query",
+            "description": "Literal case-insensitive name, alias, ticker or key search.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Kind",
+            "in": "query",
+            "description": "Entity or event kind, using the exact enum name.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Kinds",
+            "in": "query",
+            "description": "Comma-separated event kinds; each must be a TuiEventKind name.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Status",
+            "in": "query",
+            "description": "Admin verification status filter. Customer reads always enforce approval.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "EntityKey",
+            "in": "query",
+            "description": "Stable approved entity key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "CfgKey",
+            "in": "query",
+            "description": "Stored calculation configuration key; western-tropical by default.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "ConflictGroup",
+            "in": "query",
+            "description": "Admin conflict group key; * selects all grouped claims.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Bodies",
+            "in": "query",
+            "description": "Comma-separated body enum names.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "From",
+            "in": "query",
+            "description": "UTC lower bound, inclusive.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "To",
+            "in": "query",
+            "description": "UTC upper bound, exclusive for searches.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "description": "One-based page number.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Size",
+            "in": "query",
+            "description": "Rows per page, 1..1000.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "examples": {}
+          }
+        ]
+      }
+    },
+    "/v1/tui/numerology": {
+      "get": {
+        "operationId": "Pub_TuiController_NumerologyView",
+        "summary": "Fintuit numerology",
+        "description": "Versioned name and date numerology; traditional interpretation.",
+        "x-fin-surface": "plan",
+        "tags": [
+          "Tui"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
+        "x-fin-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-configured-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "Name": "Example",
+            "Options": {
+              "System": "Pythagorean"
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResPonseOfDtoTuiAnswerOfObject"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Name",
+            "in": "query",
+            "description": "Name or ticker to calculate; supply Name or Date.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Date",
+            "in": "query",
+            "description": "Birth or inception calendar date.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/DateOnly"
+            },
+            "examples": {}
+          },
+          {
+            "name": "CycleDate",
+            "in": "query",
+            "description": "Calendar date of the numerology cycle; defaults to today UTC.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/DateOnly"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Options",
+            "in": "query",
+            "description": "Explicit numerology system, reduction and text-normalisation conventions.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/TuiNumberOptions"
+            },
+            "examples": {}
+          }
+        ]
+      }
+    },
+    "/v1/tui/sky": {
+      "get": {
+        "operationId": "Pub_TuiController_SkyView",
+        "summary": "Fintuit Sky",
+        "description": "Sky with explicit information kind and calculation conventions.",
+        "x-fin-surface": "plan",
+        "tags": [
+          "Tui"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
+        "x-fin-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-configured-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "CfgKey": "western-tropical",
+            "At": "2026-11-29T00:00:00Z"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResPonseOfDtoTuiAnswerOfObject"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "CfgKey",
+            "in": "query",
+            "description": "Stored calculation configuration key; western-tropical by default.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "EntityKey",
+            "in": "query",
+            "description": "Stable approved entity key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "AnchorKey",
+            "in": "query",
+            "description": "Verified anchor key belonging to EntityKey; otherwise its primary anchor.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "OtherEntityKey",
+            "in": "query",
+            "description": "Second approved entity key for comparison.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "OtherAnchorKey",
+            "in": "query",
+            "description": "Second entity verified anchor key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Style",
+            "in": "query",
+            "description": "western or vedic; must match the configuration zodiac.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "At",
+            "in": "query",
+            "description": "Explicit UTC instant; omitted means now.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "From",
+            "in": "query",
+            "description": "UTC lower bound, inclusive.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "To",
+            "in": "query",
+            "description": "UTC upper bound, exclusive for searches.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          }
+        ]
+      }
+    },
+    "/v1/tui/transits": {
+      "get": {
+        "operationId": "Pub_TuiController_TransitsList",
+        "summary": "Fintuit Transits",
+        "description": "Transits with explicit information kind and calculation conventions.",
+        "x-fin-surface": "plan",
+        "tags": [
+          "Tui"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
+        "x-fin-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-configured-tiers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "EntityKey": "entity-key",
+            "AnchorKey": "anchor-key",
+            "From": "2026-11-01T00:00:00Z",
+            "To": "2026-12-01T00:00:00Z"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResPonseOfDtoTuiAnswerOfObject"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "CfgKey",
+            "in": "query",
+            "description": "Stored calculation configuration key; western-tropical by default.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "EntityKey",
+            "in": "query",
+            "description": "Stable approved entity key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "AnchorKey",
+            "in": "query",
+            "description": "Verified anchor key belonging to EntityKey; otherwise its primary anchor.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "OtherEntityKey",
+            "in": "query",
+            "description": "Second approved entity key for comparison.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "OtherAnchorKey",
+            "in": "query",
+            "description": "Second entity verified anchor key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "Style",
+            "in": "query",
+            "description": "western or vedic; must match the configuration zodiac.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "At",
+            "in": "query",
+            "description": "Explicit UTC instant; omitted means now.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "From",
+            "in": "query",
+            "description": "UTC lower bound, inclusive.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "To",
+            "in": "query",
+            "description": "UTC upper bound, exclusive for searches.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DateOnly": {
+        "type": "object",
+        "properties": {
+          "Year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Month": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Day": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "DayOfWeek": {
+            "$ref": "#/components/schemas/DayOfWeek"
+          },
+          "DayOfYear": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "DayNumber": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "DayOfWeek": {
+        "type": "string",
+        "enum": [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ]
+      },
+      "DtoTuiAnswerOfObject": {
+        "type": "object",
+        "properties": {
+          "InformationKind": {
+            "type": "string",
+            "nullable": true
+          },
+          "Data": {
+            "nullable": true
+          }
+        }
+      },
+      "FinApiError": {
+        "type": "object",
+        "required": [
+          "error",
+          "message"
+        ],
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Machine-readable code, such as invalid_api_key, insufficient_credits or package_not_allowed."
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable explanation."
+          },
+          "lane": {
+            "type": "string",
+            "description": "On limit refusals: the setting that governs the limit that was hit."
+          },
+          "limit": {
+            "description": "On limit refusals: the value that was hit."
+          },
+          "catag": {
+            "type": "string",
+            "description": "On per-category limits: the category tag."
+          },
+          "tier": {
+            "type": "string",
+            "description": "On per-category limits: the package tier of the caller."
+          }
+        }
+      },
+      "ResPonseOfDtoTuiAnswerOfObject": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DtoTuiAnswerOfObject"
+              }
+            ],
+            "nullable": true
+          },
+          "code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isOk": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "chksum": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "TuiAccentHandling": {
+        "type": "string",
+        "enum": [
+          "LatinTransliteration",
+          "Reject"
+        ]
+      },
+      "TuiDigitHandling": {
+        "type": "string",
+        "enum": [
+          "Ignore",
+          "Include",
+          "Reject"
+        ]
+      },
+      "TuiLetterSelection": {
+        "type": "string",
+        "enum": [
+          "All",
+          "Vowels",
+          "Consonants"
+        ]
+      },
+      "TuiNumberOptions": {
+        "type": "object",
+        "properties": {
+          "System": {
+            "$ref": "#/components/schemas/TuiNumberSystem"
+          },
+          "KeepMasterNumbers": {
+            "type": "boolean"
+          },
+          "Reduction": {
+            "$ref": "#/components/schemas/TuiReduction"
+          },
+          "Accents": {
+            "$ref": "#/components/schemas/TuiAccentHandling"
+          },
+          "Punctuation": {
+            "$ref": "#/components/schemas/TuiPunctuationHandling"
+          },
+          "Digits": {
+            "$ref": "#/components/schemas/TuiDigitHandling"
+          },
+          "Spaces": {
+            "$ref": "#/components/schemas/TuiSpaceHandling"
+          },
+          "CompanySuffixes": {
+            "$ref": "#/components/schemas/TuiSuffixHandling"
+          },
+          "Suffixes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "Letters": {
+            "$ref": "#/components/schemas/TuiLetterSelection"
+          },
+          "YIsVowel": {
+            "type": "boolean"
+          },
+          "Uppercase": {
+            "type": "boolean"
+          }
+        }
+      },
+      "TuiNumberSystem": {
+        "type": "string",
+        "enum": [
+          "Pythagorean",
+          "Chaldean"
+        ]
+      },
+      "TuiPunctuationHandling": {
+        "type": "string",
+        "enum": [
+          "Remove",
+          "Space",
+          "Reject"
+        ]
+      },
+      "TuiReduction": {
+        "type": "string",
+        "enum": [
+          "WholeTotal",
+          "ComponentsFirst"
+        ]
+      },
+      "TuiSpaceHandling": {
+        "type": "string",
+        "enum": [
+          "Remove",
+          "Preserve"
+        ]
+      },
+      "TuiSuffixHandling": {
+        "type": "string",
+        "enum": [
+          "Keep",
+          "Remove"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "FinUsrKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "FinUsrKey"
+      }
+    }
+  }
+}

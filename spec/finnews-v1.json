@@ -5,11 +5,12 @@
     "version": "v1"
   },
   "paths": {
-    "/api/categories": {
+    "/categories": {
       "get": {
         "operationId": "Api_Categories_List",
         "summary": "List categories",
         "description": "Returns the news category tree as rows with a Parent slug, and how many articles each category got in the last 7 days.",
+        "x-fin-surface": "call",
         "tags": [
           "Categories"
         ],
@@ -82,11 +83,12 @@
         "parameters": []
       }
     },
-    "/api/mood": {
+    "/mood": {
       "get": {
         "operationId": "Api_Mood_List",
         "summary": "Market mood by category",
         "description": "Returns, for each news category and day, how many articles were filed under it and how many read bullish, bearish, neutral or unscored, with a mood from 0 to 100. An article counts in every category it is filed under.",
+        "x-fin-surface": "call",
         "tags": [
           "Mood"
         ],
@@ -96,8 +98,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -236,11 +238,12 @@
         ]
       }
     },
-    "/api/news": {
+    "/news": {
       "get": {
         "operationId": "Api_News_List",
         "summary": "List news",
         "description": "Lists news articles, newest first, with tickers, categories, sentiment, importance, Breaking and a summary when one exists. Filter by ticker, category, publisher, time, text, importance and sentiment; set breaking=true with syms to find Breaking articles published within the last hour; sort by time, rank or score; 50 rows a page.",
+        "x-fin-surface": "call",
         "tags": [
           "News"
         ],
@@ -499,11 +502,12 @@
         ]
       }
     },
-    "/api/news/{id}": {
+    "/news/{id}": {
       "get": {
         "operationId": "Api_News_View",
         "summary": "View news article",
         "description": "Returns one article with its full text, author, a reading per ticker and up to five related articles.",
+        "x-fin-surface": "call",
         "tags": [
           "News"
         ],
@@ -593,11 +597,12 @@
         ]
       }
     },
-    "/api/sentiment/history": {
+    "/sentiment/history": {
       "get": {
         "operationId": "Api_Sentiment_History",
         "summary": "Sentiment history",
         "description": "Returns, for each ticker and day, how many articles named it and how many read bullish, bearish, neutral or unscored, with a mood from 0 to 100 (the bullish share of the scored articles).",
+        "x-fin-surface": "call",
         "tags": [
           "Sentiment"
         ],
@@ -607,8 +612,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -755,11 +760,12 @@
         ]
       }
     },
-    "/api/sources": {
+    "/sources": {
       "get": {
         "operationId": "Api_Sources_List",
         "summary": "List sources",
         "description": "Returns the publishers FinNews collects news from, with their key, name, kind and whether they are active.",
+        "x-fin-surface": "call",
         "tags": [
           "Sources"
         ],
@@ -832,11 +838,12 @@
         "parameters": []
       }
     },
-    "/api/trending": {
+    "/trending": {
       "get": {
         "operationId": "Api_Trending_List",
         "summary": "Trending tickers",
         "description": "Returns the tickers named in the most articles in the window, with the change in mentions against the previous window and how many mentions read bullish or bearish.",
+        "x-fin-surface": "call",
         "tags": [
           "Trending"
         ],
@@ -846,8 +853,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [],
         "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
@@ -962,289 +969,12 @@
         ]
       }
     },
-    "/api/videos": {
-      "get": {
-        "operationId": "Api_Videos_List",
-        "summary": "List videos",
-        "description": "Lists finance videos with FinNews's score, a summary when one exists and what each video says about the tickers it discusses. Filter by ticker, channel, time and score; sort by time or score; 50 rows a page. Transcripts are not served.",
-        "tags": [
-          "Videos"
-        ],
-        "security": [
-          {
-            "FinUsrKey": []
-          }
-        ],
-        "x-fin-auth": "key",
-        "x-fin-cost": 0.5,
-        "x-fin-configured-cost": 0.5,
-        "x-fin-tiers": [],
-        "x-fin-configured-tiers": [],
-        "x-fin-status": "Active",
-        "x-fin-examples": {
-          "request": {
-            "size": 10
-          },
-          "paging": {
-            "page": 2,
-            "size": 10
-          },
-          "filtering": {
-            "syms": "NVDA",
-            "sort": "-score",
-            "size": 10
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/NwsPageOfVideoItem"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "syms",
-            "in": "query",
-            "description": "Only videos that discuss one of these tickers, comma-separated, up to 50, any case.",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "examples": {
-              "filtering": {
-                "value": "NVDA"
-              }
-            }
-          },
-          {
-            "name": "channel",
-            "in": "query",
-            "description": "Only videos from this channel, by channel name or key.",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "examples": {}
-          },
-          {
-            "name": "since",
-            "in": "query",
-            "description": "Only videos published at or after this time (ISO 8601, UTC).",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "format": "date-time"
-            },
-            "examples": {}
-          },
-          {
-            "name": "minScore",
-            "in": "query",
-            "description": "Only videos that matter at least this much, 0 to 10.",
-            "required": false,
-            "schema": {
-              "type": "number"
-            },
-            "examples": {}
-          },
-          {
-            "name": "sort",
-            "in": "query",
-            "description": "Field to sort by: published (default) or score. A minus sign in front sorts high to low, and published is high to low unless you say otherwise.",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "examples": {
-              "filtering": {
-                "value": "-score"
-              }
-            }
-          },
-          {
-            "name": "page",
-            "in": "query",
-            "description": "Page to return, from 1. Default 1.",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            },
-            "examples": {
-              "paging": {
-                "value": 2
-              }
-            }
-          },
-          {
-            "name": "size",
-            "in": "query",
-            "description": "Rows per page, 1 to 50. Default 50.",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            },
-            "examples": {
-              "request": {
-                "value": 10
-              },
-              "paging": {
-                "value": 10
-              },
-              "filtering": {
-                "value": 10
-              }
-            }
-          }
-        ]
-      }
-    },
-    "/api/videos/{id}": {
-      "get": {
-        "operationId": "Api_Videos_View",
-        "summary": "View video",
-        "description": "Returns one video with its score, summary and what it says about each ticker it discusses. No transcript.",
-        "tags": [
-          "Videos"
-        ],
-        "security": [
-          {
-            "FinUsrKey": []
-          }
-        ],
-        "x-fin-auth": "key",
-        "x-fin-cost": 0.5,
-        "x-fin-configured-cost": 0.5,
-        "x-fin-tiers": [],
-        "x-fin-configured-tiers": [],
-        "x-fin-status": "Active",
-        "x-fin-examples": {
-          "request": {
-            "id": "HRIjtvWogyE"
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ResPonseOfVideoItem"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/FinApiError"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "description": "Video id, as returned in the Id field of the video list.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "examples": {
-              "request": {
-                "value": "HRIjtvWogyE"
-              }
-            }
-          }
-        ]
-      }
-    },
     "/v1/categories": {
       "get": {
         "operationId": "Pub_Categories_List",
         "summary": "List categories",
         "description": "Returns the news category tree as rows with a Parent slug, and how many articles each category got in the last 7 days. Needs a Basic plan or above.",
+        "x-fin-surface": "plan",
         "tags": [
           "Categories"
         ],
@@ -1332,6 +1062,7 @@
         "operationId": "Pub_Mood_List",
         "summary": "Market mood by category",
         "description": "Returns, for each news category and day, how many articles were filed under it and how many read bullish, bearish, neutral or unscored, with a mood from 0 to 100. An article counts in every category it is filed under. Needs a Basic plan or above.",
+        "x-fin-surface": "plan",
         "tags": [
           "Mood"
         ],
@@ -1341,8 +1072,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -1496,6 +1227,7 @@
         "operationId": "Pub_News_List",
         "summary": "List news",
         "description": "Lists news articles, newest first, with tickers, categories, sentiment, importance, Breaking and a summary when one exists. Filter by ticker, category, publisher, time, text, importance and sentiment; set breaking=true with syms to find Breaking articles published within the last hour; sort by time, rank or score; 50 rows a page. Needs a Basic plan or above.",
+        "x-fin-surface": "plan",
         "tags": [
           "News"
         ],
@@ -1769,6 +1501,7 @@
         "operationId": "Pub_News_View",
         "summary": "View news article",
         "description": "Returns one article with its full text, author, a reading per ticker and up to five related articles. Needs a Basic plan or above.",
+        "x-fin-surface": "plan",
         "tags": [
           "News"
         ],
@@ -1873,6 +1606,7 @@
         "operationId": "Pub_Sentiment_History",
         "summary": "Sentiment history",
         "description": "Returns, for each ticker and day, how many articles named it and how many read bullish, bearish, neutral or unscored, with a mood from 0 to 100 (the bullish share of the scored articles). Needs a Basic plan or above.",
+        "x-fin-surface": "plan",
         "tags": [
           "Sentiment"
         ],
@@ -1882,8 +1616,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -2045,6 +1779,7 @@
         "operationId": "Pub_Sources_List",
         "summary": "List sources",
         "description": "Returns the publishers FinNews collects news from, with their key, name, kind and whether they are active. Needs a Basic plan or above.",
+        "x-fin-surface": "plan",
         "tags": [
           "Sources"
         ],
@@ -2132,6 +1867,7 @@
         "operationId": "Pub_Trending_List",
         "summary": "Trending tickers",
         "description": "Returns the tickers named in the most articles in the window, with the change in mentions against the previous window and how many mentions read bullish or bearish. Needs a Basic plan or above.",
+        "x-fin-surface": "plan",
         "tags": [
           "Trending"
         ],
@@ -2141,8 +1877,8 @@
           }
         ],
         "x-fin-auth": "key",
-        "x-fin-cost": 1.0,
-        "x-fin-configured-cost": 1.0,
+        "x-fin-cost": 1,
+        "x-fin-configured-cost": 1,
         "x-fin-tiers": [
           1,
           2,
@@ -2272,6 +2008,7 @@
         "operationId": "Pub_Videos_List",
         "summary": "List videos",
         "description": "Lists finance videos with FinNews's score, a summary when one exists and what each video says about the tickers it discusses. Filter by ticker, channel, time and score; sort by time or score; 50 rows a page. Transcripts are not served. Needs a Basic plan or above.",
+        "x-fin-surface": "plan",
         "tags": [
           "Videos"
         ],
@@ -2466,6 +2203,7 @@
         "operationId": "Pub_Videos_View",
         "summary": "View video",
         "description": "Returns one video with its score, summary and what it says about each ticker it discusses. No transcript. Needs a Basic plan or above.",
+        "x-fin-surface": "plan",
         "tags": [
           "Videos"
         ],
@@ -2489,6 +2227,286 @@
           3,
           4
         ],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "id": "HRIjtvWogyE"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResPonseOfVideoItem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Video id, as returned in the Id field of the video list.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "request": {
+                "value": "HRIjtvWogyE"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "/videos": {
+      "get": {
+        "operationId": "Api_Videos_List",
+        "summary": "List videos",
+        "description": "Lists finance videos with FinNews's score, a summary when one exists and what each video says about the tickers it discusses. Filter by ticker, channel, time and score; sort by time or score; 50 rows a page. Transcripts are not served.",
+        "x-fin-surface": "call",
+        "tags": [
+          "Videos"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 0.5,
+        "x-fin-configured-cost": 0.5,
+        "x-fin-tiers": [],
+        "x-fin-configured-tiers": [],
+        "x-fin-status": "Active",
+        "x-fin-examples": {
+          "request": {
+            "size": 10
+          },
+          "paging": {
+            "page": 2,
+            "size": 10
+          },
+          "filtering": {
+            "syms": "NVDA",
+            "sort": "-score",
+            "size": 10
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NwsPageOfVideoItem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing, unknown or disabled (invalid_api_key, invalid_token).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Not enough credits, or a credit budget or call limit was reached (insufficient_credits).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The package of the key may not call this endpoint, or the endpoint is in preview (package_not_allowed, endpoint_preview).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A rate or call limit was reached; the Retry-After header says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "syms",
+            "in": "query",
+            "description": "Only videos that discuss one of these tickers, comma-separated, up to 50, any case.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "filtering": {
+                "value": "NVDA"
+              }
+            }
+          },
+          {
+            "name": "channel",
+            "in": "query",
+            "description": "Only videos from this channel, by channel name or key.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {}
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "description": "Only videos published at or after this time (ISO 8601, UTC).",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "examples": {}
+          },
+          {
+            "name": "minScore",
+            "in": "query",
+            "description": "Only videos that matter at least this much, 0 to 10.",
+            "required": false,
+            "schema": {
+              "type": "number"
+            },
+            "examples": {}
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Field to sort by: published (default) or score. A minus sign in front sorts high to low, and published is high to low unless you say otherwise.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "filtering": {
+                "value": "-score"
+              }
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page to return, from 1. Default 1.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "examples": {
+              "paging": {
+                "value": 2
+              }
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "Rows per page, 1 to 50. Default 50.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "examples": {
+              "request": {
+                "value": 10
+              },
+              "paging": {
+                "value": 10
+              },
+              "filtering": {
+                "value": 10
+              }
+            }
+          }
+        ]
+      }
+    },
+    "/videos/{id}": {
+      "get": {
+        "operationId": "Api_Videos_View",
+        "summary": "View video",
+        "description": "Returns one video with its score, summary and what it says about each ticker it discusses. No transcript.",
+        "x-fin-surface": "call",
+        "tags": [
+          "Videos"
+        ],
+        "security": [
+          {
+            "FinUsrKey": []
+          }
+        ],
+        "x-fin-auth": "key",
+        "x-fin-cost": 0.5,
+        "x-fin-configured-cost": 0.5,
+        "x-fin-tiers": [],
+        "x-fin-configured-tiers": [],
         "x-fin-status": "Active",
         "x-fin-examples": {
           "request": {

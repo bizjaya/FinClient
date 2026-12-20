@@ -7,7 +7,7 @@
 // transport, errors, paging and query helpers) is hand-written; only the per-operation methods are generated.
 //
 // Naming rules (also in the READMEs):
-//   - /api/... operations are the credit-charged surface; /v1/... operations are the plan-included surface. They sit apart:
+//   - Root operations marked call are the credit-charged surface; /v1/... operations are the plan-included surface. They sit apart:
 //     fin.graph.<group>.<op>() and fin.graph.v1.<group>.<op>() (TypeScript), fin.Graph.<Group>.<Op>Async() and
 //     fin.Graph.V1.<Group>.<Op>Async() (.NET).
 //   - <group> is the operation's first tag; <op> is the action part of its operationId (the text after the last "_"),
@@ -22,9 +22,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const METHODS = ["get", "post", "put", "patch", "delete"];
 
 const services = [
-  { id: "graph", name: "Graph", label: "FinGraph", spec: "fingraph-v1.json", baseUrl: "https://x.fingraph.io" },
-  { id: "news", name: "News", label: "FinNews", spec: "finnews-v1.json", baseUrl: "https://x.finnews.io" },
-  { id: "social", name: "Social", label: "FinSocial", spec: "finsocial-v1.json", baseUrl: "https://x.finsocial.io" },
+  { id: "graph", name: "Graph", label: "FinGraph", spec: "fingraph-v1.json", baseUrl: "https://api.fingraph.io" },
+  { id: "news", name: "News", label: "FinNews", spec: "finnews-v1.json", baseUrl: "https://api.finnews.io" },
+  { id: "social", name: "Social", label: "FinSocial", spec: "finsocial-v1.json", baseUrl: "https://api.finsocial.io" },
 ];
 
 const upperFirst = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -49,8 +49,8 @@ function readOperations(svc) {
     for (const method of METHODS) {
       const op = doc.paths[path][method];
       if (!op) continue;
-      const surface = path.startsWith("/api/") ? "api" : path.startsWith("/v1/") ? "v1" : null;
-      if (!surface) throw new Error(`${svc.spec}: ${path} is neither an /api nor a /v1 route.`);
+      const surface = op["x-fin-surface"] === "call" ? "api" : op["x-fin-surface"] === "plan" ? "v1" : null;
+      if (!surface) throw new Error(`${svc.spec}: ${path} must declare x-fin-surface as call or plan.`);
       if (!op.tags?.length) throw new Error(`${svc.spec}: ${method} ${path} has no tag.`);
       const action = op.operationId.split("_").pop();
       const params = (op.parameters ?? []).map((p) => {
@@ -233,7 +233,7 @@ function emitTypeScript(svc, ops) {
     for (const group of groups) {
       const className = `${svc.name}${surface === "v1" ? "V1" : ""}${group}Resource`;
       classes.push({ surface, group, className });
-      const where = surface === "api" ? "credit-charged /api" : "plan-included /v1";
+      const where = surface === "api" ? "credit-charged root" : "plan-included /v1";
       out.push("");
       out.push(tsDoc([`${svc.label} ${group}: the ${where} operations.`], ""));
       out.push(`export class ${className} {`);
@@ -363,7 +363,7 @@ function emitCSharp(svc, ops) {
     for (const group of groups) {
       const className = `${surface === "v1" ? "V1" : ""}${group}Resource`;
       classes.push({ surface, group, className });
-      const where = surface === "api" ? "credit-charged /api" : "plan-included /v1";
+      const where = surface === "api" ? "credit-charged root" : "plan-included /v1";
       out.push("");
       out.push(csDoc([`${svc.label} ${group}: the ${where} operations.`], ""));
       out.push(`public sealed class ${className}`);

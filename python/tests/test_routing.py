@@ -13,7 +13,7 @@ def test_api_and_v1_operations_are_kept_apart(make_client: MakeClient) -> None:
     fin, transport = make_client(envelope([]))
     fin.graph.tickers.list(size=5)
     fin.graph.v1.tickers.list(size=5)
-    assert path_of(transport.requests[0]) == "/api/tickers"
+    assert path_of(transport.requests[0]) == "/tickers"
     assert path_of(transport.requests[1]) == "/v1/tickers"
     assert query_of(transport.requests[1]) == {"size": ["5"]}
 
@@ -22,8 +22,8 @@ def test_path_parameters_are_positional_and_encoded(make_client: MakeClient) -> 
     fin, transport = make_client(envelope({}))
     fin.graph.tickers.view("BTC/USDT")
     fin.news.news.view("abc 123")
-    assert path_of(transport.requests[0]) == "/api/tickers/BTC%2FUSDT"
-    assert path_of(transport.requests[1]) == "/api/news/abc%20123"
+    assert path_of(transport.requests[0]) == "/tickers/BTC%2FUSDT"
+    assert path_of(transport.requests[1]) == "/news/abc%20123"
 
 
 def test_query_parameters_are_snake_case_keywords_with_wire_names(make_client: MakeClient) -> None:
@@ -51,7 +51,7 @@ def test_all_new_graph_routes_and_news_breaking_filter(make_client: MakeClient) 
     fin.graph.v1.calendar.view("event-1")
     assert path_of(transport.last) == "/v1/calendar/event-1"
     fin.news.news.list(syms="AAPL", breaking=True)
-    assert path_of(transport.last) == "/api/news"
+    assert path_of(transport.last) == "/news"
     assert query_of(transport.last) == {"syms": ["AAPL"], "breaking": ["true"]}
 
 
@@ -66,9 +66,9 @@ def test_list_filters_are_plain_query_values_and_no_qry_parameter(make_client: M
 
 def test_a_plain_service_sends_a_json_body_and_no_idempotency_header(make_client: MakeClient) -> None:
     fin, transport = make_client(envelope({"Title": "x"}))
-    result = fin.news.news._service.request("POST", "/api/news/abc/rating", body={"ReqSite": "demo", "ReqUsno": 7})
+    result = fin.news.news._service.request("POST", "/news/abc/rating", body={"ReqSite": "demo", "ReqUsno": 7})
     request = transport.last
-    assert (request.method, path_of(request)) == ("POST", "/api/news/abc/rating")
+    assert (request.method, path_of(request)) == ("POST", "/news/abc/rating")
     assert json.loads(request.body or b"") == {"ReqSite": "demo", "ReqUsno": 7}
     assert request.headers["Content-Type"] == "application/json"
     assert "Idempotency-Key" not in request.headers

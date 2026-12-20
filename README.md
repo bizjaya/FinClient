@@ -9,8 +9,8 @@ TradePlex's client moved to [TradePlexClient](https://github.com/bizjaya/TradePl
 The client reaches FinGraph (markets, screens, closed calls, tickers, candles and statistics), FinNews
 (news, sentiment, mood, trending, sources and videos) and FinSocial (pulse, posts, videos, prediction markets and creators). Install the package
 (`dotnet add package FinClient` or `npm install @bizjaya/finclient`). Each service has its own API key, sent in the
-`FinUsrKey` header, and its own address (`https://x.fingraph.io`, `https://x.finnews.io`,
-`https://x.finsocial.io`). Give the client a block for each service you use; and a service whose key is missing throws a clear error when you first call it.
+`FinUsrKey` header, and its own address (`https://api.fingraph.io`, `https://api.finnews.io`,
+`https://api.finsocial.io`). Give the client a block for each service you use; and a service whose key is missing throws a clear error when you first call it.
 
 ```csharp
 using var fin = new FinClient(new FinClientOptions
@@ -34,7 +34,7 @@ const fin = new FinClient({
 Every operation in each service's OpenAPI document is a method, and the two surfaces are kept apart because they are billed
 differently:
 
-| | `/api` operations | `/v1` operations |
+| | `/` operations | `/v1` operations |
 | --- | --- | --- |
 | Billing | Charged in credits per call, on any plan. | Included in paid plans, gated by package tier. |
 | TypeScript | `fin.graph.tickers.list()` | `fin.graph.v1.tickers.list()` |

@@ -10,7 +10,7 @@ from . import graph_types as t
 
 
 class AssetsApi(rt.Group):
-    """Assets operations under ``/api``."""
+    """Assets operations under ``/``."""
 
     def list(
         self,
@@ -27,7 +27,7 @@ class AssetsApi(rt.Group):
         Lists assets from the asset registry. Filter by exchange, tradability and quote coin; sort
         by symbol; 50 rows a page.
 
-        ``GET /api/assets``. Billed 0.5 credits per call.
+        ``GET /assets``. Billed 0.5 credits per call.
 
         Args:
             exchange: Exchange name to filter by: BINANCE, KUCOIN, HUOBI, KRAKEN, GATEIO or OKX.
@@ -42,7 +42,7 @@ class AssetsApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/assets", auth="key",
+            "GET", "/assets", auth="key",
             query=[("exchange", exchange), ("canTrade", can_trade), ("quote", quote), ("sort", sort), ("page", page), ("size", size)],
         )
 
@@ -82,12 +82,12 @@ class AssetsApi(rt.Group):
 
         Lists the exchanges FinGraph reads, with their name and numeric value.
 
-        ``GET /api/assets/exchanges``. Billed 0.5 credits per call.
+        ``GET /assets/exchanges``. Billed 0.5 credits per call.
 
         Returns: the rows.
         """
         return self._service.data(
-            "GET", "/api/assets/exchanges", auth="key",
+            "GET", "/assets/exchanges", auth="key",
         )
 
     def view(self, id: str) -> t.DtoApiAsset:
@@ -95,7 +95,7 @@ class AssetsApi(rt.Group):
 
         Returns one asset from the registry by its id.
 
-        ``GET /api/assets/{id}``. Billed 0.5 credits per call.
+        ``GET /assets/{id}``. Billed 0.5 credits per call.
 
         Args:
             id: Asset id, as returned in the id field of the asset list (24-character hexadecimal
@@ -104,12 +104,12 @@ class AssetsApi(rt.Group):
         Returns: the result.
         """
         return self._service.data(
-            "GET", f"/api/assets/{rt.seg(id)}", auth="key",
+            "GET", f"/assets/{rt.seg(id)}", auth="key",
         )
 
 
 class MarketsApi(rt.Group):
-    """Markets operations under ``/api``."""
+    """Markets operations under ``/``."""
 
     def crypto(
         self,
@@ -125,7 +125,7 @@ class MarketsApi(rt.Group):
         FinGraph's own reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask
         for up to 50 symbols by name. Two coins that share a ticker each have their own symbol.
 
-        ``GET /api/markets/crypto``. Billed 1 credit per call.
+        ``GET /markets/crypto``. Billed 1 credit per call.
 
         Args:
             syms: Symbols to look up, comma-separated, up to 50, any case. Leave empty for the whole
@@ -139,7 +139,7 @@ class MarketsApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/markets/crypto", auth="key",
+            "GET", "/markets/crypto", auth="key",
             query=[("syms", syms), ("sort", sort), ("page", page), ("size", size)],
         )
 
@@ -186,7 +186,7 @@ class MarketsApi(rt.Group):
         reading (signal, trend, confidence, score, term, rank). Pairs carry no Sum, Mav or Osc
         ratings. 50 rows a page; ask for up to 50 symbols by name.
 
-        ``GET /api/markets/dax``. Billed 1 credit per call.
+        ``GET /markets/dax``. Billed 1 credit per call.
 
         Args:
             exchange: Exchange name: BINANCE, KUCOIN, HUOBI, KRAKEN, GATEIO or OKX. Default BINANCE;
@@ -203,7 +203,7 @@ class MarketsApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/markets/dax", auth="key",
+            "GET", "/markets/dax", auth="key",
             query=[("exchange", exchange), ("quote", quote), ("syms", syms), ("sort", sort), ("page", page), ("size", size)],
         )
 
@@ -252,7 +252,7 @@ class MarketsApi(rt.Group):
         changes, volume and FinGraph's own reading (signal, trend, confidence, score, term, rank).
         50 rows a page; ask for up to 50 symbols by name.
 
-        ``GET /api/markets/eqtusa``. Billed 1 credit per call.
+        ``GET /markets/eqtusa``. Billed 1 credit per call.
 
         Args:
             syms: Symbols to look up, comma-separated, up to 50, any case. Leave empty for the whole
@@ -266,7 +266,7 @@ class MarketsApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/markets/eqtusa", auth="key",
+            "GET", "/markets/eqtusa", auth="key",
             query=[("syms", syms), ("sort", sort), ("page", page), ("size", size)],
         )
 
@@ -311,7 +311,7 @@ class MarketsApi(rt.Group):
         reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask for up to 50
         symbols by name.
 
-        ``GET /api/markets/forex``. Billed 1 credit per call.
+        ``GET /markets/forex``. Billed 1 credit per call.
 
         Args:
             syms: Symbols to look up, comma-separated, up to 50, any case. Leave empty for the whole
@@ -325,7 +325,7 @@ class MarketsApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/markets/forex", auth="key",
+            "GET", "/markets/forex", auth="key",
             query=[("syms", syms), ("sort", sort), ("page", page), ("size", size)],
         )
 
@@ -370,7 +370,7 @@ class MarketsApi(rt.Group):
         latest Sum, Mav and Osc ratings, price changes and FinGraph's own reading (signal, trend,
         confidence, score, term, rank). 50 rows a page; ask for up to 50 symbols by name.
 
-        ``GET /api/markets/futures``. Billed 1 credit per call.
+        ``GET /markets/futures``. Billed 1 credit per call.
 
         Args:
             syms: Symbols to look up, comma-separated, up to 50, any case. Leave empty for the whole
@@ -384,7 +384,7 @@ class MarketsApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/markets/futures", auth="key",
+            "GET", "/markets/futures", auth="key",
             query=[("syms", syms), ("sort", sort), ("page", page), ("size", size)],
         )
 
@@ -429,7 +429,7 @@ class MarketsApi(rt.Group):
         reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask for up to 50
         symbols by name.
 
-        ``GET /api/markets/indices``. Billed 1 credit per call.
+        ``GET /markets/indices``. Billed 1 credit per call.
 
         Args:
             syms: Symbols to look up, comma-separated, up to 50, any case. Leave empty for the whole
@@ -443,7 +443,7 @@ class MarketsApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/markets/indices", auth="key",
+            "GET", "/markets/indices", auth="key",
             query=[("syms", syms), ("sort", sort), ("page", page), ("size", size)],
         )
 
@@ -488,7 +488,7 @@ class MarketsApi(rt.Group):
         own reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask for up to 50
         symbols by name.
 
-        ``GET /api/markets/metals``. Billed 1 credit per call.
+        ``GET /markets/metals``. Billed 1 credit per call.
 
         Args:
             syms: Symbols to look up, comma-separated, up to 50, any case. Leave empty for the whole
@@ -502,7 +502,7 @@ class MarketsApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/markets/metals", auth="key",
+            "GET", "/markets/metals", auth="key",
             query=[("syms", syms), ("sort", sort), ("page", page), ("size", size)],
         )
 
@@ -535,7 +535,7 @@ class MarketsApi(rt.Group):
 
 
 class RecordApi(rt.Group):
-    """Record operations under ``/api``."""
+    """Record operations under ``/``."""
 
     def calls(
         self,
@@ -557,7 +557,7 @@ class RecordApi(rt.Group):
         Every call FinGraph has followed to its end, newest first, with entry, exit and result.
         Filter by market, symbols, side, horizon, confidence, outcome and dates. 50 a page.
 
-        ``GET /api/record/calls``. Billed 1 credit per call.
+        ``GET /record/calls``. Billed 1 credit per call.
 
         Args:
             market: Only this market: eqtusa, crypto, dax or fxs.
@@ -577,7 +577,7 @@ class RecordApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/record/calls", auth="key",
+            "GET", "/record/calls", auth="key",
             query=[("market", market), ("syms", syms), ("side", side), ("horizon", horizon), ("conf", conf), ("outcome", outcome), ("from", from_), ("to", to), ("sort", sort), ("page", page), ("size", size)],
         )
 
@@ -624,7 +624,7 @@ class RecordApi(rt.Group):
 
 
 class ScreensApi(rt.Group):
-    """Screens operations under ``/api``."""
+    """Screens operations under ``/``."""
 
     def crypto(
         self,
@@ -639,7 +639,7 @@ class ScreensApi(rt.Group):
         in price, volume rising fastest and breaking out of range. The same row as the markets list,
         plus LaneRank. 50 a page.
 
-        ``GET /api/screens/crypto/{lane}``. Billed 1 credit per call.
+        ``GET /screens/crypto/{lane}``. Billed 1 credit per call.
 
         Args:
             lane: Which shortlist: fastprc (moving fastest in price now), topgain (strongest
@@ -651,7 +651,7 @@ class ScreensApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", f"/api/screens/crypto/{rt.seg(lane)}", auth="key",
+            "GET", f"/screens/crypto/{rt.seg(lane)}", auth="key",
             query=[("page", page), ("size", size)],
         )
 
@@ -694,7 +694,7 @@ class ScreensApi(rt.Group):
         fastest in price, volume rising fastest and breaking out of range. The same row as the
         markets list, plus LaneRank. 50 a page.
 
-        ``GET /api/screens/dax/{lane}``. Billed 1 credit per call.
+        ``GET /screens/dax/{lane}``. Billed 1 credit per call.
 
         Args:
             lane: Which shortlist: fastprc (moving fastest in price now), topgain (strongest
@@ -707,7 +707,7 @@ class ScreensApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", f"/api/screens/dax/{rt.seg(lane)}", auth="key",
+            "GET", f"/screens/dax/{rt.seg(lane)}", auth="key",
             query=[("exchange", exchange), ("page", page), ("size", size)],
         )
 
@@ -751,7 +751,7 @@ class ScreensApi(rt.Group):
         fastest in price, volume rising fastest and breaking out of range. The same row as the
         markets list, plus LaneRank. 50 a page.
 
-        ``GET /api/screens/eqtusa/{lane}``. Billed 1 credit per call.
+        ``GET /screens/eqtusa/{lane}``. Billed 1 credit per call.
 
         Args:
             lane: Which shortlist: fastprc (moving fastest in price now), topgain (strongest
@@ -763,7 +763,7 @@ class ScreensApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", f"/api/screens/eqtusa/{rt.seg(lane)}", auth="key",
+            "GET", f"/screens/eqtusa/{rt.seg(lane)}", auth="key",
             query=[("page", page), ("size", size)],
         )
 
@@ -805,7 +805,7 @@ class ScreensApi(rt.Group):
         fastest in price, volume rising fastest and breaking out of range. The same row as the
         markets list, plus LaneRank. 50 a page.
 
-        ``GET /api/screens/fxs/{lane}``. Billed 1 credit per call.
+        ``GET /screens/fxs/{lane}``. Billed 1 credit per call.
 
         Args:
             lane: Which shortlist: fastprc (moving fastest in price now), topgain (strongest
@@ -817,7 +817,7 @@ class ScreensApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", f"/api/screens/fxs/{rt.seg(lane)}", auth="key",
+            "GET", f"/screens/fxs/{rt.seg(lane)}", auth="key",
             query=[("page", page), ("size", size)],
         )
 
@@ -848,7 +848,7 @@ class ScreensApi(rt.Group):
 
 
 class SignalsApi(rt.Group):
-    """Signals operations under ``/api``."""
+    """Signals operations under ``/``."""
 
     def patterns(
         self,
@@ -862,7 +862,7 @@ class SignalsApi(rt.Group):
         Lists the chart-pattern detectors with their family, direction, time-frame bias and minimum
         confidence. Filter by family, direction or enabled state.
 
-        ``GET /api/signals/patterns``. Billed 0.5 credits per call.
+        ``GET /signals/patterns``. Billed 0.5 credits per call.
 
         Args:
             family: Pattern family to filter by: TREND, REVERSAL, CONTINUATION, EVENT, VOLUME,
@@ -876,30 +876,30 @@ class SignalsApi(rt.Group):
         Returns: the rows.
         """
         return self._service.data(
-            "GET", "/api/signals/patterns", auth="key",
+            "GET", "/signals/patterns", auth="key",
             query=[("family", family), ("direction", direction), ("enabled", enabled)],
         )
 
 
 class StatsApi(rt.Group):
-    """Stats operations under ``/api``."""
+    """Stats operations under ``/``."""
 
     def aggregate(self) -> List[t.DtoApiAggregate]:
         """Market aggregate
 
         Per-exchange ticker count, average 24-hour price change and total quote volume.
 
-        ``GET /api/stats/aggregate``. Billed 1 credit per call.
+        ``GET /stats/aggregate``. Billed 1 credit per call.
 
         Returns: the rows.
         """
         return self._service.data(
-            "GET", "/api/stats/aggregate", auth="key",
+            "GET", "/stats/aggregate", auth="key",
         )
 
 
 class TickersApi(rt.Group):
-    """Tickers operations under ``/api``."""
+    """Tickers operations under ``/``."""
 
     def list(
         self,
@@ -916,7 +916,7 @@ class TickersApi(rt.Group):
         Lists crypto-pair tickers with last price, 24-hour change and volume. Filter by exchange,
         quote coin and listing state; sort by symbol, lastprice, chgpct or quotvol; 50 rows a page.
 
-        ``GET /api/tickers``. Billed 0.5 credits per call.
+        ``GET /tickers``. Billed 0.5 credits per call.
 
         Args:
             exchange: Exchange name to filter by: BINANCE, KUCOIN, HUOBI, KRAKEN, GATEIO or OKX.
@@ -932,7 +932,7 @@ class TickersApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/tickers", auth="key",
+            "GET", "/tickers", auth="key",
             query=[("exchange", exchange), ("quote", quote), ("inExchange", in_exchange), ("sort", sort), ("page", page), ("size", size)],
         )
 
@@ -980,7 +980,7 @@ class TickersApi(rt.Group):
         Finds crypto-pair tickers whose symbol contains the search text, case-insensitive. 50 rows a
         page.
 
-        ``GET /api/tickers/search``. Billed 0.5 credits per call.
+        ``GET /tickers/search``. Billed 0.5 credits per call.
 
         Args:
             q: Text to look for inside the ticker symbol. Case-insensitive; matches anywhere in the
@@ -993,7 +993,7 @@ class TickersApi(rt.Group):
         Returns: a page of rows with its paging info.
         """
         return self._service.page(
-            "GET", "/api/tickers/search", auth="key",
+            "GET", "/tickers/search", auth="key",
             query=[("q", q), ("exchange", exchange), ("page", page), ("size", size)],
         )
 
@@ -1029,7 +1029,7 @@ class TickersApi(rt.Group):
 
         Full detail for one ticker symbol: prices, bid and ask, 24-hour range and volume.
 
-        ``GET /api/tickers/{symbol}``. Billed 0.5 credits per call.
+        ``GET /tickers/{symbol}``. Billed 0.5 credits per call.
 
         Args:
             symbol: Trading symbol, for example BTCUSDT. Must match exactly.
@@ -1037,7 +1037,7 @@ class TickersApi(rt.Group):
         Returns: the result.
         """
         return self._service.data(
-            "GET", f"/api/tickers/{rt.seg(symbol)}", auth="key",
+            "GET", f"/tickers/{rt.seg(symbol)}", auth="key",
         )
 
     def realtime(self, symbol: str) -> t.DtoApiTickerRealtime:
@@ -1046,7 +1046,7 @@ class TickersApi(rt.Group):
         Latest quote for one ticker symbol: last price, bid and ask with quantities, quote volume
         and update time.
 
-        ``GET /api/tickers/{symbol}/realtime``. Billed 0.5 credits per call.
+        ``GET /tickers/{symbol}/realtime``. Billed 0.5 credits per call.
 
         Args:
             symbol: Trading symbol, for example BTCUSDT. Must match exactly.
@@ -1054,12 +1054,12 @@ class TickersApi(rt.Group):
         Returns: the result.
         """
         return self._service.data(
-            "GET", f"/api/tickers/{rt.seg(symbol)}/realtime", auth="key",
+            "GET", f"/tickers/{rt.seg(symbol)}/realtime", auth="key",
         )
 
 
 class TicksApi(rt.Group):
-    """Ticks operations under ``/api``."""
+    """Ticks operations under ``/``."""
 
     def dax(self) -> t.DtoTickBatch:
         """Ticks: crypto pairs
@@ -1067,12 +1067,12 @@ class TicksApi(rt.Group):
         Latest cached price of every crypto pair, one entry per exchange and symbol. AsofUnixMs is
         when this cache was last written from its source, or 0 if unknown.
 
-        ``GET /api/ticks/dax``. Billed 1 credit per call.
+        ``GET /ticks/dax``. Billed 1 credit per call.
 
         Returns: the result.
         """
         return self._service.data(
-            "GET", "/api/ticks/dax", auth="key",
+            "GET", "/ticks/dax", auth="key",
         )
 
     def eqt_usa(self) -> t.DtoPxTickBatch:
@@ -1081,12 +1081,12 @@ class TicksApi(rt.Group):
         Latest cached price of every US stock, one entry per symbol, as [price, time in Unix
         seconds]. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.
 
-        ``GET /api/ticks/eqtusa``. Billed 1 credit per call.
+        ``GET /ticks/eqtusa``. Billed 1 credit per call.
 
         Returns: the result.
         """
         return self._service.data(
-            "GET", "/api/ticks/eqtusa", auth="key",
+            "GET", "/ticks/eqtusa", auth="key",
         )
 
     def fxs(self) -> t.DtoFxsTickBatch:
@@ -1096,12 +1096,12 @@ class TicksApi(rt.Group):
         per symbol, with each quote time. AsofUnixMs is when this cache was last written from its
         source, or 0 if unknown.
 
-        ``GET /api/ticks/fxs``. Billed 1 credit per call.
+        ``GET /ticks/fxs``. Billed 1 credit per call.
 
         Returns: the result.
         """
         return self._service.data(
-            "GET", "/api/ticks/fxs", auth="key",
+            "GET", "/ticks/fxs", auth="key",
         )
 
 
@@ -2556,7 +2556,7 @@ class TicksV1(rt.Group):
 
 
 class GraphApiGroups:
-    """Every FinGraph operation under ``/api``, by group."""
+    """Every FinGraph operation under ``/``, by group."""
 
     def __init__(self, service: rt.Service) -> None:
         self.assets = AssetsApi(service)

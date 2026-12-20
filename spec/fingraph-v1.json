@@ -5,11 +5,12 @@
     "version": "v1"
   },
   "paths": {
-    "/api/assets": {
+    "/assets": {
       "get": {
         "operationId": "Api_AssetsController_List",
         "summary": "Assets list",
         "description": "Lists assets from the asset registry. Filter by exchange, tradability and quote coin; sort by symbol; 50 rows a page.",
+        "x-fin-surface": "call",
         "tags": [
           "Assets"
         ],
@@ -199,11 +200,12 @@
         ]
       }
     },
-    "/api/assets/exchanges": {
+    "/assets/exchanges": {
       "get": {
         "operationId": "Api_AssetsController_Exchanges",
         "summary": "Exchanges",
         "description": "Lists the exchanges FinGraph reads, with their name and numeric value.",
+        "x-fin-surface": "call",
         "tags": [
           "Assets"
         ],
@@ -276,11 +278,12 @@
         "parameters": []
       }
     },
-    "/api/assets/{id}": {
+    "/assets/{id}": {
       "get": {
         "operationId": "Api_AssetsController_View",
         "summary": "Asset detail",
         "description": "Returns one asset from the registry by its id.",
+        "x-fin-surface": "call",
         "tags": [
           "Assets"
         ],
@@ -370,11 +373,12 @@
         ]
       }
     },
-    "/api/markets/crypto": {
+    "/markets/crypto": {
       "get": {
         "operationId": "Api_MarketsController_Crypto",
         "summary": "Markets: Crypto",
         "description": "Every coin with its latest Sum, Mav and Osc ratings, price changes, market value, volume and FinGraph's own reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask for up to 50 symbols by name. Two coins that share a ticker each have their own symbol.",
+        "x-fin-surface": "call",
         "tags": [
           "Markets"
         ],
@@ -519,11 +523,12 @@
         ]
       }
     },
-    "/api/markets/dax": {
+    "/markets/dax": {
       "get": {
         "operationId": "Api_MarketsController_Dax",
         "summary": "Markets: Crypto pairs",
         "description": "Every crypto pair of an exchange with its price, 24-hour change, volume and FinGraph's own reading (signal, trend, confidence, score, term, rank). Pairs carry no Sum, Mav or Osc ratings. 50 rows a page; ask for up to 50 symbols by name.",
+        "x-fin-surface": "call",
         "tags": [
           "Markets"
         ],
@@ -693,11 +698,12 @@
         ]
       }
     },
-    "/api/markets/eqtusa": {
+    "/markets/eqtusa": {
       "get": {
         "operationId": "Api_MarketsController_EqtUsa",
         "summary": "Markets: US stocks",
         "description": "Every US stock with its latest Sum, Mav and Osc ratings, the analysts' rating, price changes, volume and FinGraph's own reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask for up to 50 symbols by name.",
+        "x-fin-surface": "call",
         "tags": [
           "Markets"
         ],
@@ -842,11 +848,12 @@
         ]
       }
     },
-    "/api/markets/forex": {
+    "/markets/forex": {
       "get": {
         "operationId": "Api_MarketsController_Forex",
         "summary": "Markets: Forex",
         "description": "Every forex pair with its latest Sum, Mav and Osc ratings, price changes and FinGraph's own reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask for up to 50 symbols by name.",
+        "x-fin-surface": "call",
         "tags": [
           "Markets"
         ],
@@ -991,11 +998,12 @@
         ]
       }
     },
-    "/api/markets/futures": {
+    "/markets/futures": {
       "get": {
         "operationId": "Api_MarketsController_Futures",
         "summary": "Markets: Futures",
         "description": "Every futures contract (energy, agricultural, interest-rate and index futures) with its latest Sum, Mav and Osc ratings, price changes and FinGraph's own reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask for up to 50 symbols by name.",
+        "x-fin-surface": "call",
         "tags": [
           "Markets"
         ],
@@ -1135,11 +1143,12 @@
         ]
       }
     },
-    "/api/markets/indices": {
+    "/markets/indices": {
       "get": {
         "operationId": "Api_MarketsController_Indices",
         "summary": "Markets: Indices",
         "description": "Every stock index with its latest Sum, Mav and Osc ratings, price changes and FinGraph's own reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask for up to 50 symbols by name.",
+        "x-fin-surface": "call",
         "tags": [
           "Markets"
         ],
@@ -1279,11 +1288,12 @@
         ]
       }
     },
-    "/api/markets/metals": {
+    "/markets/metals": {
       "get": {
         "operationId": "Api_MarketsController_Metals",
         "summary": "Markets: Metals",
         "description": "Every metals contract with its latest Sum, Mav and Osc ratings, price changes and FinGraph's own reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask for up to 50 symbols by name.",
+        "x-fin-surface": "call",
         "tags": [
           "Markets"
         ],
@@ -1423,11 +1433,12 @@
         ]
       }
     },
-    "/api/record/calls": {
+    "/record/calls": {
       "get": {
         "operationId": "Api_RecordController_Calls",
         "summary": "Track record: closed calls",
         "description": "Every call FinGraph has followed to its end, newest first, with entry, exit and result. Filter by market, symbols, side, horizon, confidence, outcome and dates. 50 a page.",
+        "x-fin-surface": "call",
         "tags": [
           "Record"
         ],
@@ -1653,11 +1664,12 @@
         ]
       }
     },
-    "/api/screens/crypto/{lane}": {
+    "/screens/crypto/{lane}": {
       "get": {
         "operationId": "Api_ScreensController_Crypto",
         "summary": "Screens: Crypto",
         "description": "FinGraph's ranked shortlists of coins: strongest risers, strongest fallers, moving fastest in price, volume rising fastest and breaking out of range. The same row as the markets list, plus LaneRank. 50 a page.",
+        "x-fin-surface": "call",
         "tags": [
           "Screens"
         ],
@@ -1786,11 +1798,12 @@
         ]
       }
     },
-    "/api/screens/dax/{lane}": {
+    "/screens/dax/{lane}": {
       "get": {
         "operationId": "Api_ScreensController_Dax",
         "summary": "Screens: Crypto pairs",
         "description": "FinGraph's ranked shortlists of crypto pairs: strongest risers, strongest fallers, moving fastest in price, volume rising fastest and breaking out of range. The same row as the markets list, plus LaneRank. 50 a page.",
+        "x-fin-surface": "call",
         "tags": [
           "Screens"
         ],
@@ -1934,11 +1947,12 @@
         ]
       }
     },
-    "/api/screens/eqtusa/{lane}": {
+    "/screens/eqtusa/{lane}": {
       "get": {
         "operationId": "Api_ScreensController_EqtUsa",
         "summary": "Screens: US stocks",
         "description": "FinGraph's ranked shortlists of US stocks: strongest risers, strongest fallers, moving fastest in price, volume rising fastest and breaking out of range. The same row as the markets list, plus LaneRank. 50 a page.",
+        "x-fin-surface": "call",
         "tags": [
           "Screens"
         ],
@@ -2067,11 +2081,12 @@
         ]
       }
     },
-    "/api/screens/fxs/{lane}": {
+    "/screens/fxs/{lane}": {
       "get": {
         "operationId": "Api_ScreensController_Fxs",
         "summary": "Screens: Forex",
         "description": "FinGraph's ranked shortlists of forex pairs: strongest risers, strongest fallers, moving fastest in price, volume rising fastest and breaking out of range. The same row as the markets list, plus LaneRank. 50 a page.",
+        "x-fin-surface": "call",
         "tags": [
           "Screens"
         ],
@@ -2200,11 +2215,12 @@
         ]
       }
     },
-    "/api/signals/patterns": {
+    "/signals/patterns": {
       "get": {
         "operationId": "Api_SignalsController_Patterns",
         "summary": "Pattern detector registry",
         "description": "Lists the chart-pattern detectors with their family, direction, time-frame bias and minimum confidence. Filter by family, direction or enabled state.",
+        "x-fin-surface": "call",
         "tags": [
           "Signals"
         ],
@@ -2324,11 +2340,12 @@
         ]
       }
     },
-    "/api/stats/aggregate": {
+    "/stats/aggregate": {
       "get": {
         "operationId": "Api_StatsController_Aggregate",
         "summary": "Market aggregate",
         "description": "Per-exchange ticker count, average 24-hour price change and total quote volume.",
+        "x-fin-surface": "call",
         "tags": [
           "Stats"
         ],
@@ -2401,11 +2418,12 @@
         "parameters": []
       }
     },
-    "/api/tickers": {
+    "/tickers": {
       "get": {
         "operationId": "Api_TickersController_List",
         "summary": "Tickers list",
         "description": "Lists crypto-pair tickers with last price, 24-hour change and volume. Filter by exchange, quote coin and listing state; sort by symbol, lastprice, chgpct or quotvol; 50 rows a page.",
+        "x-fin-surface": "call",
         "tags": [
           "Tickers"
         ],
@@ -2592,11 +2610,12 @@
         ]
       }
     },
-    "/api/tickers/search": {
+    "/tickers/search": {
       "get": {
         "operationId": "Api_TickersController_Search",
         "summary": "Ticker search",
         "description": "Finds crypto-pair tickers whose symbol contains the search text, case-insensitive. 50 rows a page.",
+        "x-fin-surface": "call",
         "tags": [
           "Tickers"
         ],
@@ -2753,11 +2772,12 @@
         ]
       }
     },
-    "/api/tickers/{symbol}": {
+    "/tickers/{symbol}": {
       "get": {
         "operationId": "Api_TickersController_View",
         "summary": "Ticker detail",
         "description": "Full detail for one ticker symbol: prices, bid and ask, 24-hour range and volume.",
+        "x-fin-surface": "call",
         "tags": [
           "Tickers"
         ],
@@ -2847,11 +2867,12 @@
         ]
       }
     },
-    "/api/tickers/{symbol}/realtime": {
+    "/tickers/{symbol}/realtime": {
       "get": {
         "operationId": "Api_TickersController_Realtime",
         "summary": "Realtime quote",
         "description": "Latest quote for one ticker symbol: last price, bid and ask with quantities, quote volume and update time.",
+        "x-fin-surface": "call",
         "tags": [
           "Tickers"
         ],
@@ -2941,11 +2962,12 @@
         ]
       }
     },
-    "/api/ticks/dax": {
+    "/ticks/dax": {
       "get": {
         "operationId": "Api_TicksController_Dax",
         "summary": "Ticks: crypto pairs",
         "description": "Latest cached price of every crypto pair, one entry per exchange and symbol. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.",
+        "x-fin-surface": "call",
         "tags": [
           "Ticks"
         ],
@@ -3018,11 +3040,12 @@
         "parameters": []
       }
     },
-    "/api/ticks/eqtusa": {
+    "/ticks/eqtusa": {
       "get": {
         "operationId": "Api_TicksController_EqtUsa",
         "summary": "Ticks: US stocks",
         "description": "Latest cached price of every US stock, one entry per symbol, as [price, time in Unix seconds]. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.",
+        "x-fin-surface": "call",
         "tags": [
           "Ticks"
         ],
@@ -3095,11 +3118,12 @@
         "parameters": []
       }
     },
-    "/api/ticks/fxs": {
+    "/ticks/fxs": {
       "get": {
         "operationId": "Api_TicksController_Fxs",
         "summary": "Ticks: forex",
         "description": "Latest bid and ask of every forex and CFD instrument the data terminals report, one entry per symbol, with each quote time. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.",
+        "x-fin-surface": "call",
         "tags": [
           "Ticks"
         ],
@@ -3177,6 +3201,7 @@
         "operationId": "Pub_AssetsController_List",
         "summary": "Assets list",
         "description": "Lists assets from the asset registry. Filter by exchange, tradability and quote coin; sort by symbol; 50 rows a page.",
+        "x-fin-surface": "plan",
         "tags": [
           "Assets"
         ],
@@ -3381,6 +3406,7 @@
         "operationId": "Pub_AssetsController_Exchanges",
         "summary": "Exchanges",
         "description": "Lists the exchanges FinGraph reads, each with its name and numeric value, for use in the exchange filter of the asset, ticker and market lists.",
+        "x-fin-surface": "plan",
         "tags": [
           "Assets"
         ],
@@ -3458,6 +3484,7 @@
         "operationId": "Pub_AssetsController_Get",
         "summary": "Asset detail",
         "description": "Returns one asset from the registry by its id: symbol, exchange, base and quote coin, status and what the exchange allows (trading, spot, margin).",
+        "x-fin-surface": "plan",
         "tags": [
           "Assets"
         ],
@@ -3562,6 +3589,7 @@
         "operationId": "Pub_CalendarController_List",
         "summary": "Economic calendar",
         "description": "Scheduled economic events with released figures, our impact and surprise band, observation times and affected forex symbols. Consensus and source labels are internal.",
+        "x-fin-surface": "plan",
         "tags": [
           "Calendar"
         ],
@@ -3733,6 +3761,7 @@
         "operationId": "Pub_CalendarController_View",
         "summary": "Calendar event",
         "description": "One economic calendar occurrence by its stable key, with released figures, our classifications and affected symbols.",
+        "x-fin-surface": "plan",
         "tags": [
           "Calendar"
         ],
@@ -3837,6 +3866,7 @@
         "operationId": "Pub_TaController_Indicators",
         "summary": "TA indicators",
         "description": "FinGraph's own focused indicators at the last closed bar: ATR and ATR %, ATR and Bollinger-width percentiles with the volatility regime (Calm, Normal, Hot), ADX with +DI and -DI, Donchian(20), the Chandelier stop, and DirStr (side and grade). An indicator is null until the series has the bars it needs; Valid says when the core ones are settled.",
+        "x-fin-surface": "plan",
         "tags": [
           "Ta"
         ],
@@ -3966,6 +3996,7 @@
         "operationId": "Pub_TaController_Levels",
         "summary": "TA levels",
         "description": "A suggested stop and three targets for a buy and for a sell, in prices: the stop is 1.5 x ATR from the last close, pulled just beyond a nearby 20-bar swing level; the targets are 1x, 2x and 3x the stop distance, with the second moved to the next swing level when one lies between 1.5x and 3x.",
+        "x-fin-surface": "plan",
         "tags": [
           "Ta"
         ],
@@ -4095,6 +4126,7 @@
         "operationId": "Pub_MarketsController_Crypto",
         "summary": "Markets: Crypto",
         "description": "Every coin with its latest Sum, Mav and Osc ratings, price changes, market value, volume and FinGraph's own reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask for up to 50 symbols by name. Two coins that share a ticker each have their own symbol.",
+        "x-fin-surface": "plan",
         "tags": [
           "Markets"
         ],
@@ -4254,6 +4286,7 @@
         "operationId": "Pub_MarketsController_Dax",
         "summary": "Markets: Crypto pairs",
         "description": "Every crypto pair of an exchange with its price, 24-hour change, volume and FinGraph's own reading (signal, trend, confidence, score, term, rank). Pairs carry no Sum, Mav or Osc ratings. 50 rows a page; ask for up to 50 symbols by name.",
+        "x-fin-surface": "plan",
         "tags": [
           "Markets"
         ],
@@ -4438,6 +4471,7 @@
         "operationId": "Pub_MarketsController_EqtUsa",
         "summary": "Markets: US stocks",
         "description": "Every US stock with its latest Sum, Mav and Osc ratings, the analysts' rating, price changes, volume and FinGraph's own reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask for up to 50 symbols by name.",
+        "x-fin-surface": "plan",
         "tags": [
           "Markets"
         ],
@@ -4597,6 +4631,7 @@
         "operationId": "Pub_MarketsController_Forex",
         "summary": "Markets: Forex",
         "description": "Every forex pair with its latest Sum, Mav and Osc ratings, price changes and FinGraph's own reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask for up to 50 symbols by name.",
+        "x-fin-surface": "plan",
         "tags": [
           "Markets"
         ],
@@ -4756,6 +4791,7 @@
         "operationId": "Pub_MarketsController_Futures",
         "summary": "Markets: Futures",
         "description": "Every futures contract (energy, agricultural, interest-rate and index futures) with its latest Sum, Mav and Osc ratings, price changes and FinGraph's own reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask for up to 50 symbols by name.",
+        "x-fin-surface": "plan",
         "tags": [
           "Markets"
         ],
@@ -4910,6 +4946,7 @@
         "operationId": "Pub_MarketsController_Indices",
         "summary": "Markets: Indices",
         "description": "Every stock index with its latest Sum, Mav and Osc ratings, price changes and FinGraph's own reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask for up to 50 symbols by name.",
+        "x-fin-surface": "plan",
         "tags": [
           "Markets"
         ],
@@ -5064,6 +5101,7 @@
         "operationId": "Pub_MarketsController_Metals",
         "summary": "Markets: Metals",
         "description": "Every metals contract with its latest Sum, Mav and Osc ratings, price changes and FinGraph's own reading (signal, trend, confidence, score, term, rank). 50 rows a page; ask for up to 50 symbols by name.",
+        "x-fin-surface": "plan",
         "tags": [
           "Markets"
         ],
@@ -5218,6 +5256,7 @@
         "operationId": "Pub_SignalsController_Patterns",
         "summary": "Pattern detector registry",
         "description": "Lists the chart-pattern detectors with their family, direction, time-frame bias and minimum confidence. Filter by family, direction or enabled state.",
+        "x-fin-surface": "plan",
         "tags": [
           "Signals"
         ],
@@ -5352,6 +5391,7 @@
         "operationId": "Pub_SignalsController_PatternCandlesList",
         "summary": "Candlestick rules",
         "description": "The candlestick patterns FinGraph recognises, each with what its shape requires, the trend and level context it needs to count, and how its rule relates to TA-Lib's.",
+        "x-fin-surface": "plan",
         "tags": [
           "Signals"
         ],
@@ -5439,6 +5479,7 @@
         "operationId": "Pub_SignalsController_ChartDetections",
         "summary": "Chart-pattern detections",
         "description": "Completed chart-pattern detections on closed H1, H4 and daily candles, with the same fixed-ATR outcome as candlesticks. Neutral shapes have no directional outcome.",
+        "x-fin-surface": "plan",
         "tags": [
           "Signals"
         ],
@@ -5605,6 +5646,7 @@
         "operationId": "Pub_SignalsController_ChartStats",
         "summary": "Chart-pattern record",
         "description": "Chart-pattern cases, hit rate and direction-weighted all-bar base rate, by lane and timeframe, separate history and forward records.",
+        "x-fin-surface": "plan",
         "tags": [
           "Signals"
         ],
@@ -5739,6 +5781,7 @@
         "operationId": "Pub_SignalsController_PatternDetectionsList",
         "summary": "Candlestick detections",
         "description": "Candlestick patterns FinGraph found on closed 1-hour, 4-hour and daily candles of the 100 largest crypto pairs, the 100 largest US stocks and broker forex and CFD symbols. A pattern is stored only when the prior trend ran the other way and price stood at a support or resistance level; each row carries that context and its outcome after 3, 6 and 12 bars. Newest first; filter by symbol, asset class, timeframe, pattern, direction and time.",
+        "x-fin-surface": "plan",
         "tags": [
           "Signals"
         ],
@@ -5915,6 +5958,7 @@
         "operationId": "Pub_SignalsController_PatternStatsList",
         "summary": "Candlestick record",
         "description": "Each candlestick pattern's record per asset class and timeframe: how many detections counted, how often a 1 ATR move in the pattern's direction came before a 1 ATR move against it within 12 bars (HitRate), and the average move after 3, 6 and 12 bars in ATR. Live rows are the forward record; the others were found in the stored history.",
+        "x-fin-surface": "plan",
         "tags": [
           "Signals"
         ],
@@ -6054,6 +6098,7 @@
         "operationId": "Pub_QuotesController_Realtime",
         "summary": "Realtime quote",
         "description": "Latest price, 1-day change and volume for a symbol in any market (for example BTC, NVDA, EURUSD or an exchange pair). Set market to search one market only.",
+        "x-fin-surface": "plan",
         "tags": [
           "Quotes"
         ],
@@ -6173,6 +6218,7 @@
         "operationId": "Pub_TaController_Ratings",
         "summary": "TA ratings",
         "description": "FinGraph's own five-band technical ratings of crypto pairs, US stocks and broker instruments: the moving-average rating, the oscillator rating and their summary (Strong Sell, Sell, Neutral, Buy, Strong Buy), with the votes behind each. Computed from closed candles only; Fresh and BarCloseTime say how current a row is.",
+        "x-fin-surface": "plan",
         "tags": [
           "Ta"
         ],
@@ -6302,6 +6348,7 @@
         "operationId": "Pub_RecordController_Calls",
         "summary": "Track record: closed calls",
         "description": "Every call FinGraph has followed to its end, newest first, with entry, exit and result. Filter by market, symbols, side, horizon, confidence, outcome and dates. 50 a page.",
+        "x-fin-surface": "plan",
         "tags": [
           "Record"
         ],
@@ -6542,6 +6589,7 @@
         "operationId": "Pub_ScreensController_Crypto",
         "summary": "Screens: Crypto",
         "description": "FinGraph's ranked shortlists of coins: strongest risers, strongest fallers, moving fastest in price, volume rising fastest and breaking out of range. The same row as the markets list, plus LaneRank. 50 a page.",
+        "x-fin-surface": "plan",
         "tags": [
           "Screens"
         ],
@@ -6685,6 +6733,7 @@
         "operationId": "Pub_ScreensController_Dax",
         "summary": "Screens: Crypto pairs",
         "description": "FinGraph's ranked shortlists of crypto pairs: strongest risers, strongest fallers, moving fastest in price, volume rising fastest and breaking out of range. The same row as the markets list, plus LaneRank. 50 a page.",
+        "x-fin-surface": "plan",
         "tags": [
           "Screens"
         ],
@@ -6843,6 +6892,7 @@
         "operationId": "Pub_ScreensController_EqtUsa",
         "summary": "Screens: US stocks",
         "description": "FinGraph's ranked shortlists of US stocks: strongest risers, strongest fallers, moving fastest in price, volume rising fastest and breaking out of range. The same row as the markets list, plus LaneRank. 50 a page.",
+        "x-fin-surface": "plan",
         "tags": [
           "Screens"
         ],
@@ -6986,6 +7036,7 @@
         "operationId": "Pub_ScreensController_Fxs",
         "summary": "Screens: Forex",
         "description": "FinGraph's ranked shortlists of forex pairs: strongest risers, strongest fallers, moving fastest in price, volume rising fastest and breaking out of range. The same row as the markets list, plus LaneRank. 50 a page.",
+        "x-fin-surface": "plan",
         "tags": [
           "Screens"
         ],
@@ -7129,6 +7180,7 @@
         "operationId": "Pub_StatsController_Aggregate",
         "summary": "Market aggregate",
         "description": "Per-exchange ticker count, average 24-hour price change and total quote volume.",
+        "x-fin-surface": "plan",
         "tags": [
           "Stats"
         ],
@@ -7206,6 +7258,7 @@
         "operationId": "Pub_TaController_TaReadingList",
         "summary": "TA readings",
         "description": "Stored full readings, up to 50 symbols per page: signal, own TA on H1/H4/D1, rating bands, completed and forming patterns, and news. Each block has its own source time and freshness window.",
+        "x-fin-surface": "plan",
         "tags": [
           "Ta"
         ],
@@ -7342,6 +7395,7 @@
         "operationId": "Pub_TaController_TaReadingView",
         "summary": "TA reading",
         "description": "One symbol's stored full reading. Signal, own TA frames with votes and levels per side, four rating bands, completed and forming patterns with their measured record, and news with breaking articles first. An old block stays stale regardless of the document update time.",
+        "x-fin-surface": "plan",
         "tags": [
           "Ta"
         ],
@@ -7446,6 +7500,7 @@
         "operationId": "Pub_TickersController_List",
         "summary": "Tickers list",
         "description": "Lists crypto-pair tickers with last price, 24-hour change and volume. Filter by exchange, quote coin and listing state; sort by symbol, lastprice, chgpct or quotvol; 50 rows a page.",
+        "x-fin-surface": "plan",
         "tags": [
           "Tickers"
         ],
@@ -7647,6 +7702,7 @@
         "operationId": "Pub_TickersController_Search",
         "summary": "Ticker search",
         "description": "Finds crypto-pair tickers whose symbol contains the search text, case-insensitive. 50 rows a page.",
+        "x-fin-surface": "plan",
         "tags": [
           "Tickers"
         ],
@@ -7818,6 +7874,7 @@
         "operationId": "Pub_TickersController_Get",
         "summary": "Ticker detail",
         "description": "Full detail for one ticker symbol: prices, bid and ask, 24-hour range and volume.",
+        "x-fin-surface": "plan",
         "tags": [
           "Tickers"
         ],
@@ -7922,6 +7979,7 @@
         "operationId": "Pub_TicksController_Dax",
         "summary": "Ticks: crypto pairs",
         "description": "Latest cached price of every crypto pair, one entry per exchange and symbol. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.",
+        "x-fin-surface": "plan",
         "tags": [
           "Ticks"
         ],
@@ -8009,6 +8067,7 @@
         "operationId": "Pub_TicksController_EqtUsa",
         "summary": "Ticks: US stocks",
         "description": "Latest cached price of every US stock, one entry per symbol, as [price, time in Unix seconds]. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.",
+        "x-fin-surface": "plan",
         "tags": [
           "Ticks"
         ],
@@ -8096,6 +8155,7 @@
         "operationId": "Pub_TicksController_Fxs",
         "summary": "Ticks: forex",
         "description": "Latest bid and ask of every forex and CFD instrument the data terminals report, one entry per symbol, with each quote time. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.",
+        "x-fin-surface": "plan",
         "tags": [
           "Ticks"
         ],

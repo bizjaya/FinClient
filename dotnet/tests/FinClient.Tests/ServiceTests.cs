@@ -26,7 +26,7 @@ public sealed class ServiceTests
         await fin.News.Categories.ListAsync();
         await fin.Social.Videos.VideosAsync();
 
-        Assert.Equal(["https://x.fingraph.io", "https://x.finnews.io", "https://x.finsocial.io"],
+        Assert.Equal(["https://api.fingraph.io", "https://api.finnews.io", "https://api.finsocial.io"],
             handler.Requests.Select(r => r.RequestUri!.GetLeftPart(UriPartial.Authority)));
         Assert.Equal(["graph-key", "news-key", "social-key"], handler.Requests.Select(r => r.Headers.GetValues("FinUsrKey").Single()));
         Assert.All(handler.Requests, r => Assert.False(r.Headers.Contains("X-Api-Key")));
@@ -105,7 +105,7 @@ public sealed class ServiceTests
         await fin.Social.Pulse.PulseAsync();
         await fin.Social.V1.Pulse.PulseAsync();
 
-        Assert.Equal(["/api/tickers", "/v1/tickers", "/api/sources", "/v1/sources", "/api/pulse", "/v1/pulse"],
+        Assert.Equal(["/tickers", "/v1/tickers", "/sources", "/v1/sources", "/pulse", "/v1/pulse"],
             handler.Requests.Select(r => r.RequestUri!.AbsolutePath));
         Assert.All(handler.Requests, r => Assert.Equal(HttpMethod.Get, r.Method));
     }
@@ -122,7 +122,7 @@ public sealed class ServiceTests
         await fin.Social.Markets.MarketAsync("m-1", days: 5);
         await fin.Graph.Screens.EqtUsaAsync("top gain", page: 2);
 
-        Assert.Equal(["/api/tickers/BTC%2FUSDT", "/v1/assets/a%20b", "/api/news/abc123", "/api/markets/m-1?days=5", "/api/screens/eqtusa/top%20gain?page=2"],
+        Assert.Equal(["/tickers/BTC%2FUSDT", "/v1/assets/a%20b", "/news/abc123", "/markets/m-1?days=5", "/screens/eqtusa/top%20gain?page=2"],
             handler.Requests.Select(r => r.RequestUri!.PathAndQuery));
     }
 
@@ -150,7 +150,7 @@ public sealed class ServiceTests
         Assert.Equal("?exchange=BINANCE&canTrade=false&size=25", handler.Requests[0].RequestUri!.Query);
         Assert.Equal("?market=crypto", handler.Requests[1].RequestUri!.Query);
         Assert.Equal("?since=2026-11-01T00%3A00%3A00.0000000%2B00%3A00&breaking=true", handler.Requests[2].RequestUri!.Query);
-        Assert.Equal("/api/markets/eqtusa", handler.Requests[3].RequestUri!.AbsolutePath);
+        Assert.Equal("/markets/eqtusa", handler.Requests[3].RequestUri!.AbsolutePath);
         Assert.Equal("NVDA,MSFT", Query(handler.Requests[3], "syms"));
         Assert.Equal("-chg1d", Query(handler.Requests[3], "sort"));
     }
@@ -164,7 +164,7 @@ public sealed class ServiceTests
         await fin.News.News.ListAsync(syms: "AAPL,MSFT", sort: "-published", page: 2, size: 10);
         await fin.Social.V1.Posts.PostsAsync(syms: "BTC", stance: "bull");
 
-        Assert.Equal("/api/news", handler.Requests[0].RequestUri!.AbsolutePath);
+        Assert.Equal("/news", handler.Requests[0].RequestUri!.AbsolutePath);
         Assert.Equal("?syms=AAPL%2CMSFT&sort=-published&page=2&size=10", handler.Requests[0].RequestUri!.Query);
         Assert.Equal("/v1/posts", handler.Requests[1].RequestUri!.AbsolutePath);
         Assert.Null(Query(handler.Requests[1], "qry"));
@@ -449,7 +449,7 @@ public sealed class ServiceTests
         await foreach (var _ in fin.Graph.Screens.CryptoItemsAsync("top gain", size: 2)) count++;
 
         Assert.Equal(3, count);
-        Assert.All(handler.Requests, r => Assert.Equal("/api/screens/crypto/top%20gain", r.RequestUri!.AbsolutePath));
+        Assert.All(handler.Requests, r => Assert.Equal("/screens/crypto/top%20gain", r.RequestUri!.AbsolutePath));
         Assert.Equal(["1", "2"], handler.Requests.Select(r => Query(r, "page")));
     }
 

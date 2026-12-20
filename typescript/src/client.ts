@@ -16,9 +16,9 @@ export class FinClient {
   readonly social: FinSocial;
 
   constructor(options: FinClientOptions) {
-    this.graph = new FinGraph(service(options, "FinGraph", "graph", options.graph, "https://x.fingraph.io"));
-    this.news = new FinNews(service(options, "FinNews", "news", options.news, "https://x.finnews.io"));
-    this.social = new FinSocial(service(options, "FinSocial", "social", options.social, "https://x.finsocial.io"));
+    this.graph = new FinGraph(service(options, "FinGraph", "graph", options.graph, "https://api.fingraph.io"));
+    this.news = new FinNews(service(options, "FinNews", "news", options.news, "https://api.finnews.io"));
+    this.social = new FinSocial(service(options, "FinSocial", "social", options.social, "https://api.finsocial.io"));
   }
 }
 

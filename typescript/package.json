@@ -1,6 +1,6 @@
 {
   "name": "@bizjaya/finclient",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "description": "Official API client for FinGraph, FinNews and FinSocial",
   "license": "MIT",
   "author": "BizJaya TechLab S/B",

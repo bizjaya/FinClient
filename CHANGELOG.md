@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.21.0 (2026-12-19)
+
+- Breaking: FinGraph, FinNews and FinSocial default to api.<brand>.io. Per-call paths move from /api to the host root; plan paths keep /v1.
+- Regenerate all three clients from the new public-only documents. Surface selection reads x-fin-surface (call or plan), independently of the path.
+- Site, member and fleet endpoints stay on x.<brand>.io and are excluded from these clients.
+
 ## 0.20.0 (2026-12-14)
 
 - Breaking split: TradePlex accounts, orders, SSE, webhooks and DTOs moved to TradePlexClient (NuGet), @bizjaya/tradeplexclient (npm) and tradeplexclient (PyPI). No aliases or re-exports remain.

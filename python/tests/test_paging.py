@@ -55,5 +55,5 @@ def test_paging_can_start_after_page_one(make_client: MakeClient) -> None:
 def test_a_path_addressed_list_is_walked_with_its_path_argument(make_client: MakeClient) -> None:
     fin, transport = make_client(page([1, 2], 1, 2), page([3], 2, 2))
     assert list(fin.graph.screens.crypto_items("top gain", size=2)) == [1, 2, 3]
-    assert {path_of(r) for r in transport.requests} == {"/api/screens/crypto/top%20gain"}
+    assert {path_of(r) for r in transport.requests} == {"/screens/crypto/top%20gain"}
     assert [query_of(r)["page"] for r in transport.requests] == [["1"], ["2"]]
