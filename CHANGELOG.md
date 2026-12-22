@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- FinGraph: `DtoTickBatch` carries `AsofByDax`, each enabled exchange's last successful price write (Unix ms); `AsofUnixMs` is now the oldest of those times. Spec refreshed from the live API and all three languages regenerated.
+
 ## 0.21.0 (2026-12-19)
 
 - Breaking: FinGraph, FinNews and FinSocial default to api.<brand>.io. Per-call paths move from /api to the host root; plan paths keep /v1.

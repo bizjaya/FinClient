@@ -910,6 +910,7 @@ class DtoTaSymbolReading(TypedDict, total=False):
 class DtoTickBatch(TypedDict, total=False):
     Ticks: Optional[Dict[str, float]]
     AsofUnixMs: int
+    AsofByDax: Optional[Dict[str, int]]
     IsSnapshot: bool
 
 class _FinApiErrorRequired(TypedDict):

@@ -1093,8 +1093,9 @@ export class GraphTicksResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
-   * Ticks: crypto pairs. Latest cached price of every crypto pair, one entry per exchange and symbol. AsofUnixMs is
-   * when this cache was last written from its source, or 0 if unknown. GET /ticks/dax. Charged 1 credit per call.
+   * Ticks: crypto pairs. Latest cached price of every crypto pair, one entry per exchange and symbol. AsofByDax
+   * gives each enabled exchange's last successful write time. AsofUnixMs is the oldest of those times, or 0 if any
+   * is unknown. GET /ticks/dax. Charged 1 credit per call.
    */
   async dax(options: FinRequestOptions = {}): Promise<S["ResPonseOfDtoTickBatch"]> {
     return this.http.call("GET", "ticks/dax", {  }, options);
@@ -2462,9 +2463,9 @@ export class GraphV1TicksResource {
   constructor(private readonly http: FinHttpTransport) {}
 
   /**
-   * Ticks: crypto pairs. Latest cached price of every crypto pair, one entry per exchange and symbol. AsofUnixMs is
-   * when this cache was last written from its source, or 0 if unknown. GET /v1/ticks/dax. Included in paid plans,
-   * for package tiers 1, 2, 3, 4.
+   * Ticks: crypto pairs. Latest cached price of every crypto pair, one entry per exchange and symbol. AsofByDax
+   * gives each enabled exchange's last successful write time. AsofUnixMs is the oldest of those times, or 0 if any
+   * is unknown. GET /v1/ticks/dax. Included in paid plans, for package tiers 1, 2, 3, 4.
    */
   async dax(options: FinRequestOptions = {}): Promise<S["ResPonseOfDtoTickBatch"]> {
     return this.http.call("GET", "v1/ticks/dax", {  }, options);
