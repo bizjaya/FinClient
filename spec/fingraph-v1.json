@@ -2966,7 +2966,7 @@
       "get": {
         "operationId": "Api_TicksController_Dax",
         "summary": "Ticks: crypto pairs",
-        "description": "Latest cached price of every crypto pair, one entry per exchange and symbol. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.",
+        "description": "Latest cached price of every crypto pair, one entry per exchange and symbol. AsofByDax gives each enabled exchange's last successful write time. AsofUnixMs is the oldest of those times, or 0 if any is unknown.",
         "x-fin-surface": "call",
         "tags": [
           "Ticks"
@@ -7978,7 +7978,7 @@
       "get": {
         "operationId": "Pub_TicksController_Dax",
         "summary": "Ticks: crypto pairs",
-        "description": "Latest cached price of every crypto pair, one entry per exchange and symbol. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.",
+        "description": "Latest cached price of every crypto pair, one entry per exchange and symbol. AsofByDax gives each enabled exchange's last successful write time. AsofUnixMs is the oldest of those times, or 0 if any is unknown.",
         "x-fin-surface": "plan",
         "tags": [
           "Ticks"
@@ -11402,6 +11402,14 @@
           "AsofUnixMs": {
             "type": "integer",
             "format": "int64"
+          },
+          "AsofByDax": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "nullable": true
           },
           "IsSnapshot": {
             "type": "boolean"

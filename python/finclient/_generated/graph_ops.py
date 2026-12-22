@@ -1064,8 +1064,9 @@ class TicksApi(rt.Group):
     def dax(self) -> t.DtoTickBatch:
         """Ticks: crypto pairs
 
-        Latest cached price of every crypto pair, one entry per exchange and symbol. AsofUnixMs is
-        when this cache was last written from its source, or 0 if unknown.
+        Latest cached price of every crypto pair, one entry per exchange and symbol. AsofByDax gives
+        each enabled exchange's last successful write time. AsofUnixMs is the oldest of those times,
+        or 0 if any is unknown.
 
         ``GET /ticks/dax``. Billed 1 credit per call.
 
@@ -2514,8 +2515,9 @@ class TicksV1(rt.Group):
     def dax(self) -> t.DtoTickBatch:
         """Ticks: crypto pairs
 
-        Latest cached price of every crypto pair, one entry per exchange and symbol. AsofUnixMs is
-        when this cache was last written from its source, or 0 if unknown.
+        Latest cached price of every crypto pair, one entry per exchange and symbol. AsofByDax gives
+        each enabled exchange's last successful write time. AsofUnixMs is the oldest of those times,
+        or 0 if any is unknown.
 
         ``GET /v1/ticks/dax``. Included in paid plans (package tiers 1, 2, 3, 4).
 

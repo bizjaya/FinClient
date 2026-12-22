@@ -3270,6 +3270,9 @@ namespace Fin.Graph
         [System.Text.Json.Serialization.JsonPropertyName("AsofUnixMs")]
         public long? AsofUnixMs { get; set; } = default!;
 
+        [System.Text.Json.Serialization.JsonPropertyName("AsofByDax")]
+        public System.Collections.Generic.IDictionary<string, long>? AsofByDax { get; set; } = default!;
+
         [System.Text.Json.Serialization.JsonPropertyName("IsSnapshot")]
         public bool? IsSnapshot { get; set; } = default!;
 

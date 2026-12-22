@@ -433,7 +433,7 @@ export interface paths {
         };
         /**
          * Ticks: crypto pairs
-         * @description Latest cached price of every crypto pair, one entry per exchange and symbol. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.
+         * @description Latest cached price of every crypto pair, one entry per exchange and symbol. AsofByDax gives each enabled exchange's last successful write time. AsofUnixMs is the oldest of those times, or 0 if any is unknown.
          */
         get: operations["Api_TicksController_Dax"];
         put?: never;
@@ -1153,7 +1153,7 @@ export interface paths {
         };
         /**
          * Ticks: crypto pairs
-         * @description Latest cached price of every crypto pair, one entry per exchange and symbol. AsofUnixMs is when this cache was last written from its source, or 0 if unknown.
+         * @description Latest cached price of every crypto pair, one entry per exchange and symbol. AsofByDax gives each enabled exchange's last successful write time. AsofUnixMs is the oldest of those times, or 0 if any is unknown.
          */
         get: operations["Pub_TicksController_Dax"];
         put?: never;
@@ -2525,6 +2525,9 @@ export interface components {
             } | null;
             /** Format: int64 */
             AsofUnixMs?: number;
+            AsofByDax?: {
+                [key: string]: number;
+            } | null;
             IsSnapshot?: boolean;
         };
         FinApiError: {
