@@ -3,7 +3,8 @@ name: Release
 # A tag vX.Y.Z on main publishes FinClient to nuget.org, finclient to npmjs.com and finclient to pypi.org through trusted
 # publishing: GitHub's OIDC token is exchanged for a short-lived credential, so no long-lived registry key is stored
 # here. Everything is built and tested before anything is published; NuGet and npm are published back to back, and
-# PyPI follows in its own job (the `pypi` environment is what PyPI's trusted publisher is registered for).
+# PyPI follows in its own job (the `pypi` environment is what PyPI's trusted publisher is registered for). The npm
+# package also goes to GitHub Packages with GitHub's own token (TP440 Q895-A).
 on:
   push:
     tags:
@@ -12,6 +13,7 @@ on:
 permissions:
   contents: write
   id-token: write
+  packages: write
 
 jobs:
   publish:
@@ -127,6 +129,18 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish --access public --provenance
+
+      # TP440 Q895-A: the same package also goes to GitHub Packages, where the private @bizjaya packages live, so a repo
+      # whose @bizjaya scope reads GitHub Packages installs FinClient with a plain npm install. GitHub's own token
+      # publishes it; the package's settings on GitHub give this repository write access. npm packs the same files the
+      # same way, so both registries hold the same tarball. npmjs.com stays the public home.
+      - name: Publish to GitHub Packages
+        working-directory: typescript
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '@bizjaya:registry=https://npm.pkg.github.com\n//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}\n' > "$RUNNER_TEMP/github-packages.npmrc"
+          npm publish --userconfig "$RUNNER_TEMP/github-packages.npmrc" --registry https://npm.pkg.github.com
 
       - name: Create GitHub release
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
